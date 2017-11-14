@@ -1,0 +1,100 @@
+import { Injectable } from '@angular/core';
+import { Http, Headers, Response } from '@angular/http';
+import { Events } from 'ionic-angular';
+import { Storage } from '@ionic/storage';
+import { Observable } from 'rxjs/Observable';
+import 'rxjs/add/operator/first';
+import 'rxjs/add/operator/map';
+//Services
+import { ConfigService } from './config.service';
+
+/*
+  Handles all Auth functions
+*/ 
+@Injectable()
+export class AuthService {
+
+  public isLoggedIn = false;
+
+  // Logged in agent details
+  private _accessToken;
+
+  private _urlBasicAuth: string = "/auth/login";
+  
+  constructor(
+    private _http: Http,
+    private _config: ConfigService,
+    private _storage: Storage,
+    private _events: Events,
+    ) { }
+
+  /**
+   * Logs a user out by setting logged in to false and clearing token from storage
+   * @param {string} [reason]
+   */
+  logout(reason?: string){
+    // Remove from Storage then process logout
+    this._accessToken = null;
+    this._storage.clear().then(() => {
+       this._events.publish('user:logout', reason?reason:false);
+    });
+
+    localStorage.clear();
+  }
+
+  /**
+   * Set the access token
+   */
+  setAccessToken(token: string) {
+
+    this._accessToken = token;
+
+    // Save to Storage 
+    this._storage.set('studenthub-admin-bearer', token);
+
+    // Log User In by Triggering Event that Access Token has been Set
+    this._events.publish('user:login');
+  }
+
+  /**
+   * Get Access Token from Service or LocalStorage
+   * @returns {string} token
+   */
+  getAccessToken() {
+
+    // Return Access Token if set already
+    if(this._accessToken){
+      return this._accessToken;
+    }
+
+    this._storage.get('studenthub-admin-bearer').then(results => {
+      if(results)
+        this.setAccessToken(results);
+      else 
+        this.logout('token not found');
+    });
+    
+    // No Access Token Available
+    return this._accessToken;
+  }
+
+  /**
+   * Basic auth, exchanges access details for a bearer access token to use in
+   * subsequent requests.
+   * @param  {string} email
+   * @param  {string} password
+   */
+  basicAuth(email: string, password: string): Observable<any>{
+    // Add Basic Auth Header with Base64 encoded email and password
+    const authHeader = new Headers();
+    authHeader.append("Authorization", "Basic "+ btoa(`${email}:${password}`));
+
+    const url = this._config.apiBaseUrl+this._urlBasicAuth;
+
+    return this._http.get(url, {
+        headers: authHeader
+      })
+      .first()
+      .map((res: Response) => res.json());
+  }
+}
