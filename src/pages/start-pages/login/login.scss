@@ -1,0 +1,110 @@
+page-login {
+
+    .content, .text-input {
+        background: #397ef5 !important;
+        color: white !important;
+    }
+
+    .text-input {
+        padding: 0px 0 10px;
+        border-bottom: 1px solid white;
+    }
+
+    .loginCard {
+        max-width:350px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .brand {
+        margin-top: 20px;
+        margin-bottom:20px;
+        text-align: center;
+
+        img{
+            width: 180px;
+        }
+    }
+
+    .authArea button {
+        margin-bottom:7px;
+        height: 50px;
+        border-radius: 4px;
+        color: #ffffff !important;
+        background-color: #7ed321!important;
+        font-size: 18px;
+        font-weight: normal;
+        text-transform: none;
+    }
+
+    .Forgot-Password {
+        opacity: 0.7;
+        font-size: 16px;
+        text-align: center;
+        color: #ffffff;
+        margin: auto;
+        display: block;
+        margin-top: 20px;
+    }
+
+    .Create-Account {
+        font-size: 20px;
+        width: 100%;
+        text-align: center;
+        color: white;
+        display: block;
+        margin-bottom: 30px;
+    }
+
+    .footer-md::before {
+        background: none;
+    }
+
+    .spinner line {
+        stroke: white;
+    }
+
+    .text-input::-moz-placeholder {
+        color: white;
+      }
+      
+      .text-input:-ms-input-placeholder {
+        color: white;
+      }
+      
+      .text-input::-webkit-input-placeholder {
+        text-indent: 0;
+        color: white;
+      }
+
+      button {
+        margin-bottom: 7px;
+        color: #286bde !important;
+        font-size: 18px;
+        font-weight: normal;
+        text-transform: none;
+        width: 335px;
+        height: 4.5rem!important;
+        border-radius: 4px!important;
+        margin-top: 17%!important;
+        margin-bottom: 17%!important;
+        background-color: #ffffff!important;
+      }
+
+      .google-login {
+        border-radius: 4px;
+        box-shadow: 0 2px 4px 0 rgba(11, 65, 157, 0.08);
+        text-align: center;
+        color: #4285f4;
+        background: url(../assets/images/google-plus.jpg) no-repeat #fff;
+        background-position: 12px 7px;
+        background-size: 32px 30px;
+        text-transform: none;
+        height: 43px;
+        font-size: 16px;
+      }
+
+      .google-login:hover{
+        background-color: #fff !important;
+      }
+}
