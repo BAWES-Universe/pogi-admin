@@ -15,6 +15,9 @@ import { CityFormPage } from '../pages/logged-in/city/city-form/city-form';
 import { MajorListPage } from '../pages/logged-in/major/major-list/major-list';
 import { MajorViewPage } from '../pages/logged-in/major/major-view/major-view';
 import { MajorFormPage } from '../pages/logged-in/major/major-form/major-form';
+import { DegreeListPage } from '../pages/logged-in/degree/degree-list/degree-list';
+import { DegreeViewPage } from '../pages/logged-in/degree/degree-view/degree-view';
+import { DegreeFormPage } from '../pages/logged-in/degree/degree-form/degree-form';
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
@@ -24,6 +27,7 @@ import { AuthService } from '../providers/auth.service';
 import { ConfigService } from '../providers/config.service';
 import { AuthHttpService } from '../providers/logged-in/authhttp.service';
 import { MajorService } from '../providers/logged-in/major.service';
+import { DegreeService } from '../providers/logged-in/degree.service';
 import { CityService } from '../providers/logged-in/city.service';
 import { CountryService } from '../providers/logged-in/country.service';
 
@@ -45,7 +49,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     CityFormPage,
     MajorListPage,
     MajorViewPage,
-    MajorFormPage
+    MajorFormPage,
+    DegreeListPage,
+    DegreeViewPage,
+    DegreeFormPage
   ],
   imports: [
     HttpModule,
@@ -67,7 +74,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     CityFormPage,
     MajorListPage,
     MajorViewPage,
-    MajorFormPage
+    MajorFormPage,
+    DegreeListPage,
+    DegreeViewPage,
+    DegreeFormPage
   ],
   providers: [
     StatusBar,
@@ -78,7 +88,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     CityService,
     CountryService,
     AuthHttpService,
-    MajorService
+    MajorService,
+    DegreeService
   ]
 })
 export class AppModule {}
