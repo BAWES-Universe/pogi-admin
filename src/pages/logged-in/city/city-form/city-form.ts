@@ -61,10 +61,10 @@ export class CityFormPage {
   /**
    * Update Model Data based on Form Input
    */
-  updateModelDataFromForm(){
-    this.model.city_name_en = this.form.value.name_en,
-    this.model.city_name_ar = this.form.value.name_ar,
-    this.model.country_id = this.form.value.country_id
+  updateModelDataFromForm() {
+    this.model.city_name_en = this.form.value.name_en;
+    this.model.city_name_ar = this.form.value.name_ar;
+    this.model.country_id = this.form.value.country_id;
   }
 
   /**
