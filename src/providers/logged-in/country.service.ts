@@ -1,0 +1,73 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs/Observable';
+//services
+import { AuthHttpService } from './authhttp.service';
+//Models
+import { Country } from '../../models/country';
+
+/**
+ * Manages Country Functionality on the server
+ */
+@Injectable()
+export class CountryService {
+    private _countryEndpoint: string = "/countries";
+
+    constructor(
+        private _authhttp: AuthHttpService,
+    ) { }
+
+    /**
+     * List cities
+     * @returns {Observable<any>}
+     */
+    listAll(): Observable<any> {
+        let url = this._countryEndpoint + '/list-all';
+        return this._authhttp.get(url);
+    }
+
+    /**
+     * List cities
+     * @returns {Observable<any>}
+     */
+    list(page: number): Observable<any> {
+        let url = this._countryEndpoint + '?page=' + page + '&expand=country';
+        return this._authhttp.get(url);
+    }
+
+    /**
+    * Create country 
+    * @returns {Observable<any>}
+    */
+    create(country: Country): Observable<any> {
+        const url = this._countryEndpoint;
+        let params = {
+            'name_en': country.country_name_en,
+            'name_ar': country.country_name_ar,
+            'country_id': country.country_id
+        };
+        return this._authhttp.post(url, params);
+    }
+
+    /**
+    * Update country 
+    * @returns {Observable<any>}
+    */
+    update(country: Country): Observable<any> {
+        const url = this._countryEndpoint + '/' + country.country_id;
+        let params = {
+            'name_en': country.country_name_en,
+            'name_ar': country.country_name_ar,
+            'country_id': country.country_id
+        };
+        return this._authhttp.patch(url, params);
+    }
+
+    /**
+    * Delete country 
+    * @returns {Observable<any>}
+    */
+    delete(country_id: number): Observable<any> {
+        const url = this._countryEndpoint + '/' + country_id;
+        return this._authhttp.delete(url);
+    }
+}
