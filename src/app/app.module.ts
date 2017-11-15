@@ -12,6 +12,9 @@ import { CountryViewPage } from '../pages/logged-in/country/country-view/country
 import { CityListPage } from '../pages/logged-in/city/city-list/city-list';
 import { CityViewPage } from '../pages/logged-in/city/city-view/city-view';
 import { CityFormPage } from '../pages/logged-in/city/city-form/city-form';
+import { MajorListPage } from '../pages/logged-in/major/major-list/major-list';
+import { MajorViewPage } from '../pages/logged-in/major/major-view/major-view';
+import { MajorFormPage } from '../pages/logged-in/major/major-form/major-form';
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
@@ -20,6 +23,7 @@ import { SplashScreen } from '@ionic-native/splash-screen';
 import { AuthService } from '../providers/auth.service';
 import { ConfigService } from '../providers/config.service';
 import { AuthHttpService } from '../providers/logged-in/authhttp.service';
+import { MajorService } from '../providers/logged-in/major.service';
 import { CityService } from '../providers/logged-in/city.service';
 import { CountryService } from '../providers/logged-in/country.service';
 
@@ -38,7 +42,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     CountryViewPage,
     CityListPage,
     CityViewPage,
-    CityFormPage
+    CityFormPage,
+    MajorListPage,
+    MajorViewPage,
+    MajorFormPage
   ],
   imports: [
     HttpModule,
@@ -57,7 +64,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     CountryViewPage,
     CityListPage,
     CityViewPage,
-    CityFormPage
+    CityFormPage,
+    MajorListPage,
+    MajorViewPage,
+    MajorFormPage
   ],
   providers: [
     StatusBar,
@@ -67,7 +77,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     ConfigService, // Handles Environment-specific Variables
     CityService,
     CountryService,
-    AuthHttpService
+    AuthHttpService,
+    MajorService
   ]
 })
 export class AppModule {}
