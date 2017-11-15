@@ -7,6 +7,11 @@ import { IonicStorageModule } from '@ionic/storage';
 import { MyApp } from './app.component';
 import { HomePage } from '../pages/logged-in/home/home';
 import { LoginPage } from '../pages/start-pages/login/login';
+import { CountryListPage } from '../pages/logged-in/country/country-list/country-list';
+import { CountryViewPage } from '../pages/logged-in/country/country-view/country-view';
+import { CityListPage } from '../pages/logged-in/city/city-list/city-list';
+import { CityViewPage } from '../pages/logged-in/city/city-view/city-view';
+import { CityFormPage } from '../pages/logged-in/city/city-form/city-form';
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
@@ -14,22 +19,32 @@ import { SplashScreen } from '@ionic-native/splash-screen';
 // Providers / Services
 import { AuthService } from '../providers/auth.service';
 import { ConfigService } from '../providers/config.service';
+import { AuthHttpService } from '../providers/logged-in/authhttp.service';
+import { CityService } from '../providers/logged-in/city.service';
+import { CountryService } from '../providers/logged-in/country.service';
 
 /**
  * Modules
  */
 import { EnvironmentsModule } from './environments/environments.module';
+import { SelectSearchModule } from '../components/select-search/select-search.module';
 
 @NgModule({
   declarations: [
     MyApp,
     HomePage,
-    LoginPage
+    LoginPage,
+    CountryListPage,
+    CountryViewPage,
+    CityListPage,
+    CityViewPage,
+    CityFormPage
   ],
   imports: [
     HttpModule,
     BrowserModule,
     EnvironmentsModule,
+    SelectSearchModule,
     IonicModule.forRoot(MyApp),
     IonicStorageModule.forRoot(),
   ],
@@ -37,14 +52,22 @@ import { EnvironmentsModule } from './environments/environments.module';
   entryComponents: [
     MyApp,
     HomePage,
-    LoginPage
+    LoginPage,
+    CountryListPage,
+    CountryViewPage,
+    CityListPage,
+    CityViewPage,
+    CityFormPage
   ],
   providers: [
     StatusBar,
     SplashScreen,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     AuthService, // Handles all Authorization
-    ConfigService // Handles Environment-specific Variables
+    ConfigService, // Handles Environment-specific Variables
+    CityService,
+    CountryService,
+    AuthHttpService
   ]
 })
 export class AppModule {}

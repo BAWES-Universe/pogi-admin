@@ -1,0 +1,161 @@
+import { Component } from '@angular/core';
+import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
+// Pages
+import { CityViewPage } from '../city-view/city-view';
+import { CityFormPage } from '../city-form/city-form';
+// Providers
+import { CityService } from '../../../../providers/logged-in/city.service';
+// Models
+import { City } from '../../../../models/city';
+
+@Component({
+  selector: 'page-city-list',
+  templateUrl: 'city-list.html'
+})
+export class CityListPage {
+
+  public currentPage = 1;
+
+  public cities: City[];
+
+  constructor(
+    public navCtrl: NavController,
+    public cityService: CityService,
+    private _loadingCtrl: LoadingController,
+    private _alertCtrl: AlertController,
+    private _toastCtrl: ToastController,
+    private _modalCtrl: ModalController
+  ) {}
+
+  ionViewDidLoad() {
+    this.loadData(this.currentPage);
+  }
+
+  /**
+   * load city list
+   * @param page 
+   */
+  loadData(page: number) {
+    // Load list of city
+    let loader = this._loadingCtrl.create();
+    loader.present();
+    this.cityService.list(page).subscribe(response => {
+      this.currentPage = page;
+      this.cities = response;
+    },
+    error => {},
+    () => {loader.dismiss();}
+    );
+  }
+
+  /**
+   * Infinite scoll functionality
+   * @param infiniteScroll 
+   */
+  doInfinite(infiniteScroll) {    
+    this.currentPage++;
+
+    this.cityService.list(this.currentPage).subscribe(response => {      
+      for(let city of response) {
+        this.cities.push(city);
+      }
+      infiniteScroll.complete();
+    });
+  }
+
+  /**
+   * When its selected
+   */
+  rowSelected(model){
+    // Load Detail Page
+    this.navCtrl.push(CityViewPage, {
+      'model': model
+    });
+  }
+
+  /**
+   * Loads the create page
+   */
+  create() {
+    let modal = this._modalCtrl.create(CityFormPage, {
+      model: new City()
+    });
+    // Refresh List if required
+    modal.onDidDismiss(data => {
+      if (data) {
+        if (data.refresh) {
+          this.loadData(1);//load first page
+        }
+      }
+    });
+    modal.present();
+  }
+
+  /**
+   * Edit city 
+   * @param model 
+   */
+  edit(model) {
+    let modal = this._modalCtrl.create(CityFormPage, {
+      model: model
+    });
+    // Refresh List if required
+    modal.onDidDismiss(data => {
+      if (data) {
+        if (data.refresh) {
+          this.loadData(1);//load first page
+        }
+      }
+    });
+    modal.present();
+  }
+
+  /**
+   * Delete city
+   * @param model 
+   */
+  delete(model) {
+    let loader = this._loadingCtrl.create();
+    loader.present();
+    let confirm = this._alertCtrl.create({
+      title: 'Delete City?',
+      message: 'Are you sure you want to delete this City?',
+      buttons: [
+        {
+          text: 'Yes',
+          handler: () => {
+            this.cityService.delete(model.city_id).subscribe(jsonResp => {
+              loader.dismiss();
+
+              if (jsonResp.operation == 'error') {
+                let alert = this._alertCtrl.create({
+                  title: 'Deletion Error!',
+                  subTitle: jsonResp.message,
+                  buttons: ['OK']
+                });
+                alert.present();
+              }
+
+              if (jsonResp.operation == 'success') {
+                let toast = this._toastCtrl.create({
+                  message: jsonResp.message,
+                  duration: 3000
+                });
+                toast.present();
+              }
+              this.loadData(1);//load first page
+            });
+          }
+        },
+        {
+          text: 'No',
+          handler: () => {
+            this.loadData(1);//load first page
+            loader.dismiss();
+          }
+        }
+      ]
+    });
+    confirm.present();
+  }
+}

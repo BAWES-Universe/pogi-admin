@@ -1,0 +1,26 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>{{ city.city_name_en }}</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+  <h5>City ID</h5>
+  <p>{{ city.city_id }}</p>
+
+  <h5>City Name</h5>
+  <p>{{ city.city_name_en }}</p>
+
+  <h5>City Name - Arabic</h5>
+  <p>{{ city.city_name_ar }}</p>
+
+  <h5>Country</h5>
+  <p>{{ city.country.country_name_en }}</p>
+  
+  <h5>Country - Arabic</h5>
+  <p>{{ city.country.country_name_ar }}</p>
+
+</ion-content>
