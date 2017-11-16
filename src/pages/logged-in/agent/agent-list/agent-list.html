@@ -1,0 +1,26 @@
+<ion-header>
+    <ion-navbar>
+      <button ion-button menuToggle="left">
+        <ion-icon name="menu"></ion-icon>
+      </button>
+  
+      <ion-title>Agents </ion-title>
+    </ion-navbar>
+  </ion-header>
+  
+  <ion-content>
+    <ion-list>
+        <ion-item (click)="rowSelected(agent)" tappable *ngFor="let agent of agents">
+            <ion-avatar item-start>
+                <img [src]="agent.profile_photo_url">
+            </ion-avatar>
+            <h2>{{ agent.first_name }} {{ agent.last_name }}</h2>
+        </ion-item>
+    </ion-list>
+  
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+      <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  
+  </ion-content>
+  

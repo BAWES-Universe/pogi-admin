@@ -9,6 +9,7 @@ import { CountryListPage } from '../pages/logged-in/country/country-list/country
 import { CityListPage } from '../pages/logged-in/city/city-list/city-list';
 import { MajorListPage } from '../pages/logged-in/major/major-list/major-list';
 import { DegreeListPage } from '../pages/logged-in/degree/degree-list/degree-list';
+import { AgentListPage } from '../pages/logged-in/agent/agent-list/agent-list';
 //Service 
 import { AuthService } from '../providers/auth.service';
 
@@ -36,6 +37,7 @@ export class MyApp {
     // used for an example of ngFor and navigation
     this.pages = [
       { title: 'Home', component: HomePage },
+      { title: 'Agents', component: AgentListPage },
       { title: 'Degree', component: DegreeListPage },
       { title: 'Major', component: MajorListPage },
       { title: 'City', component: CityListPage },

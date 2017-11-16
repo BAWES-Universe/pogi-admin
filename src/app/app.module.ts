@@ -18,6 +18,8 @@ import { MajorFormPage } from '../pages/logged-in/major/major-form/major-form';
 import { DegreeListPage } from '../pages/logged-in/degree/degree-list/degree-list';
 import { DegreeViewPage } from '../pages/logged-in/degree/degree-view/degree-view';
 import { DegreeFormPage } from '../pages/logged-in/degree/degree-form/degree-form';
+import { AgentListPage } from '../pages/logged-in/agent/agent-list/agent-list';
+import { AgentViewPage } from '../pages/logged-in/agent/agent-view/agent-view';
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
@@ -30,6 +32,7 @@ import { MajorService } from '../providers/logged-in/major.service';
 import { DegreeService } from '../providers/logged-in/degree.service';
 import { CityService } from '../providers/logged-in/city.service';
 import { CountryService } from '../providers/logged-in/country.service';
+import { AgentService } from '../providers/logged-in/agent.service';
 
 /**
  * Modules
@@ -52,7 +55,9 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     MajorFormPage,
     DegreeListPage,
     DegreeViewPage,
-    DegreeFormPage
+    DegreeFormPage,
+    AgentListPage,
+    AgentViewPage
   ],
   imports: [
     HttpModule,
@@ -77,7 +82,9 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     MajorFormPage,
     DegreeListPage,
     DegreeViewPage,
-    DegreeFormPage
+    DegreeFormPage,
+    AgentListPage,
+    AgentViewPage
   ],
   providers: [
     StatusBar,
@@ -89,7 +96,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     CountryService,
     AuthHttpService,
     MajorService,
-    DegreeService
+    DegreeService,
+    AgentService
   ]
 })
 export class AppModule {}
