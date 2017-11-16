@@ -1,0 +1,122 @@
+<ion-header>
+    <ion-navbar>
+      <button ion-button menuToggle="left">
+        <ion-icon name="menu"></ion-icon>
+      </button>
+      <ion-title>{{ student.firstname }} {{ student.lastname }}</ion-title>
+    </ion-navbar>
+  </ion-header>
+  
+  <ion-content padding>
+    
+    <ion-avatar item-left *ngIf="student.profile_photo">
+        <img [src]="student.profile_photo">
+    </ion-avatar>
+
+    <h5>ID</h5>
+    <p>{{ student.student_id }}</p>
+  
+    <h5>Name</h5>
+    <p>{{ student.firstname }} {{ student.lastname }}</p>
+  
+    <h5>Objective</h5>
+    <p>{{ student.objective }}</p>
+  
+    <h5>CV</h5>
+    <p>{{ student.cv }}</p>
+    
+    <h5>Date Of Birth</h5>
+    <p>{{ student.dob }}</p>
+
+    <h5>Email</h5>
+    <p>{{ student.email }}</p>
+
+    <h5>Contact Number</h5>
+    <p>{{ student.contact_number }}</p>
+
+    <h5>Gender</h5>
+    <p *ngIf="student.gender">Male</p>
+    <p *ngIf="!student.gender">Female</p>
+
+    <h5>English Level</h5>
+    <p>{{ student.english_level }}</p>
+
+    <h5>Transportation</h5>
+    <p>{{ student.transportation }}</p>
+
+    <h5>Language Pref.</h5>
+    <p>{{ student.language_pref }}</p>
+
+    <h5>Verification Attachment</h5>
+    <p>{{ student.verification_attachment }}</p>
+
+    <h5>ID Verification</h5>
+    <p>{{ student.id_verification }}</p>
+
+    <h5>ID Number</h5>
+    <p>{{ student.id_number }}</p>
+
+    <h5>Latitude</h5>
+    <p>{{ student.latitude }}</p>
+
+    <h5>Longitude</h5>
+    <p>{{ student.longitude }}</p>
+
+    <h5>Status</h5>
+    <p *ngIf="student.status == 0">Deleted</p>
+    <p *ngIf="student.status == 2">In-Active</p>
+    <p *ngIf="student.status == 10">Active</p>
+
+    <h5>City</h5>
+    <p *ngIf="student.city">{{ student.city.city_name_en }}</p>
+
+
+    <ion-item-divider color="light" *ngIf="student.studentEducations && student.studentEducations.length > 0">
+        <ion-list-header>
+            Student Education
+        </ion-list-header>
+        <ion-list>
+            <ion-item *ngFor="let education of student.studentEducations">
+                <p>degree_id:{{education.degree_id}}</p>
+                <p>description:{{education.description}}</p>
+                <p>gpa:{{education.gpa}}</p>
+                <p>month:{{education.graduation_month}}</p>
+                <p>year:{{education.graduation_year}}</p>
+                <p>max_gpa:{{education.max_gpa}}</p>
+            </ion-item>
+        </ion-list>
+    </ion-item-divider>
+  <br/>
+    <ion-item-divider color="light" *ngIf="student.studentExperiences && student.studentExperiences.length > 0">
+        <ion-list-header>
+            Student Experiences
+        </ion-list-header>
+        <ion-list>
+            <ion-item *ngFor="let experience of student.studentExperiences">
+                <p>title : {{experience.title}}</p>
+                <p>company : {{experience.company}}</p>
+                <p>description : {{experience.description}}</p>
+                <p>ended_at_month : {{experience.ended_at_month}}</p>
+                <p>ended_at_year: {{experience.ended_at_year}}</p>
+                <p>is_current: {{experience.is_current}}</p>
+                <p>started month/year: {{experience.started_at_month}}/{{experience.started_at_year}}</p>
+            </ion-item>
+        </ion-list>
+    </ion-item-divider>
+<br/>
+    <ion-item-divider color="light" *ngIf="student.studentTags && student.studentTags.length > 0">
+        <ion-list-header>
+            Student Tags
+        </ion-list-header>
+        <ion-list>
+            <ion-item *ngFor="let tag of student.studentTags">
+                <p>student_tag_id:{{tag.student_tag_id}}</p>
+            </ion-item>
+        </ion-list>
+    </ion-item-divider>
+  </ion-content>
+
+<ion-footer no-padding>
+    <button *ngIf="student.status == 2" color="secondary" (click)="changeStatus(10)" full ion-button> Activate Student</button>
+    <button *ngIf="student.status == 10" color="danger"   (click)="changeStatus(2)"  full ion-button> In-Activate Student</button>
+</ion-footer>
