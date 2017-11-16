@@ -7,20 +7,27 @@ import { IonicStorageModule } from '@ionic/storage';
 import { MyApp } from './app.component';
 import { HomePage } from '../pages/logged-in/home/home';
 import { LoginPage } from '../pages/start-pages/login/login';
+import { ForgotPasswordPage } from '../pages/start-pages/forgot-password/forgot-password'
+import { UpdatePasswordPage } from '../pages/start-pages/update-password/update-password'
+
 import { CountryListPage } from '../pages/logged-in/country/country-list/country-list';
 import { CountryViewPage } from '../pages/logged-in/country/country-view/country-view';
+
 import { CityListPage } from '../pages/logged-in/city/city-list/city-list';
 import { CityViewPage } from '../pages/logged-in/city/city-view/city-view';
 import { CityFormPage } from '../pages/logged-in/city/city-form/city-form';
+
 import { MajorListPage } from '../pages/logged-in/major/major-list/major-list';
 import { MajorViewPage } from '../pages/logged-in/major/major-view/major-view';
 import { MajorFormPage } from '../pages/logged-in/major/major-form/major-form';
+
 import { DegreeListPage } from '../pages/logged-in/degree/degree-list/degree-list';
 import { DegreeViewPage } from '../pages/logged-in/degree/degree-view/degree-view';
 import { DegreeFormPage } from '../pages/logged-in/degree/degree-form/degree-form';
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
+
 
 // Providers / Services
 import { AuthService } from '../providers/auth.service';
@@ -42,6 +49,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     MyApp,
     HomePage,
     LoginPage,
+    ForgotPasswordPage,
+    UpdatePasswordPage,
     CountryListPage,
     CountryViewPage,
     CityListPage,
@@ -67,6 +76,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     MyApp,
     HomePage,
     LoginPage,
+    ForgotPasswordPage,
+    UpdatePasswordPage,
     CountryListPage,
     CountryViewPage,
     CityListPage,

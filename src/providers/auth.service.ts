@@ -20,7 +20,8 @@ export class AuthService {
   private _accessToken;
 
   private _urlBasicAuth: string = "/auth/login";
-  
+  private _urlRequestResetPassword: string = "/auth/request-reset-password";
+  private _urlUpdatePassword: string = "/auth/update-password";
   constructor(
     private _http: Http,
     private _config: ConfigService,
@@ -97,4 +98,33 @@ export class AuthService {
       .first()
       .map((res: Response) => res.json());
   }
+
+  /**
+   * reset password
+   * @param {string} email
+   * @returns {Observable<any>}
+   */
+  requestResetPassword(email: string) {
+      const url = this._config.apiBaseUrl + this._urlRequestResetPassword;
+      const headers = new Headers({'Content-Type': 'application/json'});
+      return this._http.post(url, JSON.stringify({
+          'email': email
+      }), {headers: headers})
+          .first()
+          .map((res: Response) => res.json());
+  }
+
+  /**
+   * update password
+   * @param params
+   * @returns {Observable<any>}
+   */
+  updatePassword(params) {
+      const url = this._config.apiBaseUrl + this._urlUpdatePassword;
+      const headers = new Headers({'Content-Type': 'application/json'});
+      return this._http.patch(url, params, { headers: headers })
+          .first()
+          .map((res: Response) => res.json());
+  }
+
 }
