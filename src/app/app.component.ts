@@ -80,4 +80,12 @@ export class MyApp {
       }
     }); 
   }
+
+  /**
+   * logout from system
+   */
+  logout()
+  {
+    this._auth.logout('Logged out by admin');
+  }
 }
