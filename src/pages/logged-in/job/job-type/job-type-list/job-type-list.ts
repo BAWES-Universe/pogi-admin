@@ -1,0 +1,161 @@
+import { Component } from '@angular/core';
+import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
+// Pages
+import { JobTypeViewPage } from '../job-type-view/job-type-view';
+import { JobTypeFormPage } from '../job-type-form/job-type-form';
+// Providers
+import { JobTypeService } from '../../../../../providers/logged-in/job.type.service';
+// Models
+import { JobType } from '../../../../../models/job.type';
+
+@Component({
+  selector: 'page-job-type-list',
+  templateUrl: 'job-type-list.html'
+})
+export class JobTypeListPage {
+
+  public currentPage = 1;
+
+  public jobTypes: JobType[];
+
+  constructor(
+    public navCtrl: NavController,
+    public jobTypeService: JobTypeService,
+    private _loadingCtrl: LoadingController,
+    private _alertCtrl: AlertController,
+    private _toastCtrl: ToastController,
+    private _modalCtrl: ModalController
+  ) {}
+
+  ionViewDidLoad() {
+    this.loadData(this.currentPage);
+  }
+
+  /**
+   * load major list
+   * @param page 
+   */
+  loadData(page: number) {
+    // Load list of major
+    let loader = this._loadingCtrl.create();
+    loader.present();
+    this.jobTypeService.list(page).subscribe(response => {
+      this.currentPage = page;
+      this.jobTypes = response;
+    },
+    error => {},
+    () => {loader.dismiss();}
+    );
+  }
+
+  /**
+   * Infinite scoll functionality
+   * @param infiniteScroll 
+   */
+  doInfinite(infiniteScroll) {    
+    this.currentPage++;
+
+    this.jobTypeService.list(this.currentPage).subscribe(response => {      
+      for(let jobType of response) {
+        this.jobTypes.push(jobType);
+      }
+      infiniteScroll.complete();
+    });
+  }
+
+  /**
+   * When its selected
+   */
+  rowSelected(model){
+    // Load Detail Page
+    this.navCtrl.push(JobTypeViewPage, {
+      'model': model
+    });
+  }
+
+  /**
+   * Loads the create page
+   */
+  create() {
+    let modal = this._modalCtrl.create(JobTypeFormPage, {
+      model: new JobType()
+    });
+    // Refresh List if required
+    modal.onDidDismiss(data => {
+      if (data) {
+        if (data.refresh) {
+          this.loadData(1);//load first page
+        }
+      }
+    });
+    modal.present();
+  }
+
+  /**
+   * Edit major 
+   * @param model 
+   */
+  edit(model) {
+    let modal = this._modalCtrl.create(JobTypeFormPage, {
+      model: model
+    });
+    // Refresh List if required
+    modal.onDidDismiss(data => {
+      if (data) {
+        if (data.refresh) {
+          this.loadData(1);//load first page
+        }
+      }
+    });
+    modal.present();
+  }
+
+  /**
+   * Delete major
+   * @param model 
+   */
+  delete(model) {
+    let loader = this._loadingCtrl.create();
+    loader.present();
+    let confirm = this._alertCtrl.create({
+      title: 'Delete Job Type?',
+      message: 'Are you sure you want to delete this Job Type?',
+      buttons: [
+        {
+          text: 'Yes',
+          handler: () => {
+            this.jobTypeService.delete(model.job_type_id).subscribe(jsonResp => {
+              loader.dismiss();
+
+              if (jsonResp.operation == 'error') {
+                let alert = this._alertCtrl.create({
+                  title: 'Deletion Error!',
+                  subTitle: jsonResp.message,
+                  buttons: ['OK']
+                });
+                alert.present();
+              }
+
+              if (jsonResp.operation == 'success') {
+                let toast = this._toastCtrl.create({
+                  message: jsonResp.message,
+                  duration: 3000
+                });
+                toast.present();
+              }
+              this.loadData(1);//load first page
+            });
+          }
+        },
+        {
+          text: 'No',
+          handler: () => {
+            this.loadData(1);//load first page
+            loader.dismiss();
+          }
+        }
+      ]
+    });
+    confirm.present();
+  }
+}

@@ -2,6 +2,7 @@ import { Component, ViewChild } from '@angular/core';
 import { Events, Nav, Platform } from 'ionic-angular';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
+
 //Pages
 import { HomePage } from '../pages/logged-in/home/home';
 import { LoginPage } from '../pages/start-pages/login/login';
@@ -10,6 +11,8 @@ import { CityListPage } from '../pages/logged-in/city/city-list/city-list';
 import { MajorListPage } from '../pages/logged-in/major/major-list/major-list';
 import { DegreeListPage } from '../pages/logged-in/degree/degree-list/degree-list';
 import { AgentListPage } from '../pages/logged-in/agent/agent-list/agent-list';
+import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/job-type-list';
+
 //Service 
 import { AuthService } from '../providers/auth.service';
 
@@ -40,6 +43,7 @@ export class MyApp {
       { title: 'Agents', component: AgentListPage },
       { title: 'Degree', component: DegreeListPage },
       { title: 'Major', component: MajorListPage },
+      { title: 'Job Type', component: JobTypeListPage },
       { title: 'City', component: CityListPage },
       { title: 'Country', component: CountryListPage },
      // { title: 'List', component: ListPage }
