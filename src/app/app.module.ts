@@ -24,8 +24,13 @@ import { MajorFormPage } from '../pages/logged-in/major/major-form/major-form';
 import { DegreeListPage } from '../pages/logged-in/degree/degree-list/degree-list';
 import { DegreeViewPage } from '../pages/logged-in/degree/degree-view/degree-view';
 import { DegreeFormPage } from '../pages/logged-in/degree/degree-form/degree-form';
+
 import { AgentListPage } from '../pages/logged-in/agent/agent-list/agent-list';
 import { AgentViewPage } from '../pages/logged-in/agent/agent-view/agent-view';
+
+import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/job-type-list';
+import { JobTypeViewPage } from '../pages/logged-in/job/job-type/job-type-view/job-type-view';
+import { JobTypeFormPage } from '../pages/logged-in/job/job-type/job-type-form/job-type-form';
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
@@ -40,6 +45,7 @@ import { DegreeService } from '../providers/logged-in/degree.service';
 import { CityService } from '../providers/logged-in/city.service';
 import { CountryService } from '../providers/logged-in/country.service';
 import { AgentService } from '../providers/logged-in/agent.service';
+import { JobTypeService } from '../providers/logged-in/job.type.service';
 
 /**
  * Modules
@@ -66,7 +72,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     DegreeViewPage,
     DegreeFormPage,
     AgentListPage,
-    AgentViewPage
+    AgentViewPage,
+    JobTypeListPage,
+    JobTypeViewPage,
+    JobTypeFormPage
   ],
   imports: [
     HttpModule,
@@ -95,7 +104,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     DegreeViewPage,
     DegreeFormPage,
     AgentListPage,
-    AgentViewPage
+    AgentViewPage,
+    JobTypeListPage,
+    JobTypeViewPage,
+    JobTypeFormPage
   ],
   providers: [
     StatusBar,
@@ -108,7 +120,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     AuthHttpService,
     MajorService,
     DegreeService,
-    AgentService
+    AgentService,
+    JobTypeService
   ]
 })
 export class AppModule {}
