@@ -3,9 +3,12 @@ import { Component } from '@angular/core';
 import { NavController, AlertController } from 'ionic-angular';
 // Services
 import { AuthService } from '../../../providers/auth.service';
+
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-//import { ForgotPasswordPage } from '../forgot-password/forgot-password'
+
+//pages
+import { ForgotPasswordPage } from '../forgot-password/forgot-password'
 
 /*
   Login Page
@@ -103,7 +106,10 @@ export class LoginPage {
     });
   }
 
+  /**
+   * forget password page
+   */
   forgetPasswordPage() {
-  //  this.navCtrl.push(ForgotPasswordPage);
+   this.navCtrl.push(ForgotPasswordPage);
   }
 }
