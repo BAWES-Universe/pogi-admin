@@ -15,6 +15,7 @@ import { JobType } from '../../../../../models/job.type';
 export class JobTypeListPage {
 
   public currentPage = 1;
+  public totalPage = 0;
 
   public jobTypes: JobType[];
 
@@ -41,7 +42,8 @@ export class JobTypeListPage {
     loader.present();
     this.jobTypeService.list(page).subscribe(response => {
       this.currentPage = page;
-      this.jobTypes = response;
+      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.jobTypes = response.json();
     },
     error => {},
     () => {loader.dismiss();}
@@ -52,11 +54,17 @@ export class JobTypeListPage {
    * Infinite scoll functionality
    * @param infiniteScroll 
    */
-  doInfinite(infiniteScroll) {    
+  doInfinite(infiniteScroll) { 
+    
+    if(this.currentPage == this.totalPage)
+    {
+      return infiniteScroll.complete();
+    }
+
     this.currentPage++;
 
     this.jobTypeService.list(this.currentPage).subscribe(response => {      
-      for(let jobType of response) {
+      for(let jobType of response.json()) {
         this.jobTypes.push(jobType);
       }
       infiniteScroll.complete();

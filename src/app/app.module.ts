@@ -32,6 +32,10 @@ import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/j
 import { JobTypeViewPage } from '../pages/logged-in/job/job-type/job-type-view/job-type-view';
 import { JobTypeFormPage } from '../pages/logged-in/job/job-type/job-type-form/job-type-form';
 
+import { QuestionListPage } from '../pages/logged-in/question/question-list/question-list';
+import { QuestionViewPage } from '../pages/logged-in/question/question-view/question-view';
+import { QuestionFormPage } from '../pages/logged-in/question/question-form/question-form';
+
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
@@ -46,6 +50,7 @@ import { CityService } from '../providers/logged-in/city.service';
 import { CountryService } from '../providers/logged-in/country.service';
 import { AgentService } from '../providers/logged-in/agent.service';
 import { JobTypeService } from '../providers/logged-in/job.type.service';
+import { QuestionService } from '../providers/logged-in/question.service';
 
 /**
  * Modules
@@ -75,7 +80,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     AgentViewPage,
     JobTypeListPage,
     JobTypeViewPage,
-    JobTypeFormPage
+    JobTypeFormPage,
+    QuestionListPage,
+    QuestionViewPage,
+    QuestionFormPage
   ],
   imports: [
     HttpModule,
@@ -107,7 +115,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     AgentViewPage,
     JobTypeListPage,
     JobTypeViewPage,
-    JobTypeFormPage
+    JobTypeFormPage,
+    QuestionListPage,
+    QuestionViewPage,
+    QuestionFormPage
   ],
   providers: [
     StatusBar,
@@ -121,7 +132,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     MajorService,
     DegreeService,
     AgentService,
-    JobTypeService
+    JobTypeService,
+    QuestionService
   ]
 })
 export class AppModule {}

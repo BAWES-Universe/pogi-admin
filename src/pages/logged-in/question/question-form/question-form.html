@@ -1,0 +1,47 @@
+<ion-header>
+    <ion-navbar>
+        <ion-buttons left>
+            <button ion-button icon-only (click)="close()">
+                <ion-icon name="close"></ion-icon>
+            </button>
+        </ion-buttons>
+
+        <ion-title>{{ operation }}</ion-title>
+
+        <ion-buttons right>
+            <button ion-button clear color="primary" [disabled]="!form.valid" (click)="save()">
+                Save
+            </button>
+        </ion-buttons>
+    </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+    <form [formGroup]="form">
+        <ion-list>
+            <ion-item>
+                <ion-label floating>Type</ion-label>
+                <ion-select formControlName="type">
+                    <ion-option value="1">Boolean</ion-option>    
+                    <ion-option value="2">Multiple Choice</ion-option>
+                    <ion-option value="3">Text Input</ion-option>
+                    <ion-option value="4">File Input</ion-option>
+                </ion-select>
+            </ion-item>
+            <ion-item>
+                <ion-label floating>Question</ion-label>
+                <ion-input type="text" formControlName="text"></ion-input>
+            </ion-item>
+            <ion-item>
+                <ion-label floating>Sort Order</ion-label>
+                <ion-input type="text" formControlName="sort_order"></ion-input>
+            </ion-item>
+            <ion-item>
+                <ion-label>Is required field?</ion-label>
+                <ion-checkbox formControlName="required"></ion-checkbox>
+            </ion-item>                
+        </ion-list>
+    </form>
+</ion-content>
+
+ 

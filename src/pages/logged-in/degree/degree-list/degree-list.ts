@@ -15,6 +15,7 @@ import { Degree } from '../../../../models/degree';
 export class DegreeListPage {
 
   public currentPage = 1;
+  public totalPage = 0;
 
   public degrees: Degree[];
 
@@ -41,7 +42,8 @@ export class DegreeListPage {
     loader.present();
     this.degreeService.list(page).subscribe(response => {
       this.currentPage = page;
-      this.degrees = response;
+      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.degrees = response.json();
     },
     error => {},
     () => {loader.dismiss();}
@@ -53,10 +55,16 @@ export class DegreeListPage {
    * @param infiniteScroll 
    */
   doInfinite(infiniteScroll) {    
+    
+    if(this.currentPage == this.totalPage)
+    {
+      return infiniteScroll.complete();
+    }
+    
     this.currentPage++;
 
     this.degreeService.list(this.currentPage).subscribe(response => {      
-      for(let degree of response) {
+      for(let degree of response.json()) {
         this.degrees.push(degree);
       }
       infiniteScroll.complete();

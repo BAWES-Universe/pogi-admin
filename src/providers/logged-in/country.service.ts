@@ -31,7 +31,7 @@ export class CountryService {
      */
     list(page: number): Observable<any> {
         let url = this._countryEndpoint + '?page=' + page + '&expand=country';
-        return this._authhttp.get(url);
+        return this._authhttp.getResponse(url);
     }
 
     /**

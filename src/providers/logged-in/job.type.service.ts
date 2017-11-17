@@ -22,7 +22,7 @@ export class JobTypeService {
      */
    list(page: number): Observable<any> {
        let url = this._jobTypeEndpoint + '?page=' + page;
-       return this._authhttp.get(url);
+       return this._authhttp.getResponse(url);
    }
    
     /**

@@ -22,7 +22,7 @@ export class MajorService {
      */
    list(page: number): Observable<any> {
        let url = this._majorEndpoint + '?page=' + page;
-       return this._authhttp.get(url);
+       return this._authhttp.getResponse(url);
    }
    
     /**

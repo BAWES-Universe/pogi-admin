@@ -1,0 +1,93 @@
+<ion-header>
+    <ion-navbar>
+      <button ion-button menuToggle="left">
+        <ion-icon name="menu"></ion-icon>
+      </button>
+      <ion-title>{{ question.question_name_en }}</ion-title>
+    </ion-navbar>
+  </ion-header>
+  
+  <ion-content padding>
+    <h5>Question ID</h5>
+    <p>{{ question.question_id }}</p>
+  
+    <h5>Is Required Field?</h5>
+    <p *ngIf="question.question_required">Yes</p>
+    <p *ngIf="!question.question_required">No</p>
+
+    <h5>Question Type</h5>
+    <p>{{ question.question_type_name }}</p>
+
+    <h5>Question</h5>
+    <p>{{ question.question_text }}</p>
+
+    <h5>Question Sort Order</h5>
+    <p>{{ question.question_sort_order }}</p>
+
+    <h5>Question Created At</h5>
+    <p>{{ question.question_created_at }}</p>
+
+    <h5>Question Updated At</h5>
+    <p>{{ question.question_updated_at }}</p>
+    
+    <ion-item-divider color="light" *ngIf="question.questionChoices && question.questionChoices.length > 0">
+        Question Answer Choices 
+    </ion-item-divider>
+
+    <ion-list>
+        <ion-item tappable *ngFor="let questionChoice of question.questionChoices">
+            {{ questionChoice.question_choice_value}}
+        </ion-item>
+    </ion-list>
+
+    <ion-item-divider color="light" *ngIf="question.tagQuestions && question.tagQuestions.length > 0">
+        Tags <small>(Tags on which this question should be asked to student)</small>
+    </ion-item-divider>
+
+    <ion-list>
+        <ion-item tappable *ngFor="let tagQuestion of question.tagQuestions">
+            {{ tagQuestion.tag.tag_name_en }}
+        </ion-item>
+    </ion-list>
+    
+    <ion-item-divider color="light" *ngIf="question.majorQuestions && question.majorQuestions.length > 0">
+        Majors <small>(Majors on which this question should be asked to student)</small>
+    </ion-item-divider>
+
+    <ion-list>
+        <ion-item tappable *ngFor="let majorQuestion of question.majorQuestions">
+            {{ majorQuestion.major.major_name_en }}
+        </ion-item>
+    </ion-list>
+
+    <ion-item-divider color="light" *ngIf="question.rules && question.rules.length > 0">
+        Rules <small>(Rules to apply tag based on students' answer)</small>
+    </ion-item-divider>
+
+    <ion-grid *ngIf="question.rules && question.rules.length > 0">
+        <ion-row>
+            <ion-col>
+                Comparison Operator
+            </ion-col>
+            <ion-col>
+                Comparison Value
+            </ion-col>
+            <ion-col>
+                Tag 
+            </ion-col>
+        </ion-row>
+        <ion-row *ngFor="let rule of question.rules">
+            <ion-col>
+                {{ rule.rule_comparison_operator }}
+            </ion-col>
+            <ion-col>
+                {{ rule.rule_comparison_value }}
+            </ion-col>
+            <ion-col>
+                {{ rule.tag.tag_name_en }}
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+    
+  </ion-content>
+  

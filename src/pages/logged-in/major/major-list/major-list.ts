@@ -15,6 +15,7 @@ import { Major } from '../../../../models/major';
 export class MajorListPage {
 
   public currentPage = 1;
+  public totalPage = 0;
 
   public majors: Major[];
 
@@ -41,7 +42,8 @@ export class MajorListPage {
     loader.present();
     this.majorService.list(page).subscribe(response => {
       this.currentPage = page;
-      this.majors = response;
+      this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
+      this.majors = response.json();
     },
     error => {},
     () => {loader.dismiss();}
@@ -52,11 +54,17 @@ export class MajorListPage {
    * Infinite scoll functionality
    * @param infiniteScroll 
    */
-  doInfinite(infiniteScroll) {    
+  doInfinite(infiniteScroll) { 
+    
+    if(this.currentPage == this.totalPage)
+    {
+      return infiniteScroll.complete();
+    }
+   
     this.currentPage++;
 
     this.majorService.list(this.currentPage).subscribe(response => {      
-      for(let major of response) {
+      for(let major of response.json()) {
         this.majors.push(major);
       }
       infiniteScroll.complete();

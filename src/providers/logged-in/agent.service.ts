@@ -22,6 +22,6 @@ export class AgentService {
      */
    list(page: number): Observable<any> {
        let url = this._agentEndpoint + '?expand=employers&page=' + page;
-       return this._authhttp.get(url);
+       return this._authhttp.getResponse(url);
    }
 }

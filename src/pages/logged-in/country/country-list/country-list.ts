@@ -14,6 +14,7 @@ import { Country } from '../../../../models/country';
 export class CountryListPage {
 
   public currentPage = 1;
+  public totalPage = 0;
 
   public countries: Country[];
 
@@ -36,7 +37,8 @@ export class CountryListPage {
     let loader = this._loadingCtrl.create();
     loader.present();
     this.countryService.list(page).subscribe(response => {
-      this.countries = response;
+      this.countries = response.json();
+      this.totalPage = response.headers.get('X-Pagination-Page-Count');
     },
     error => {},
     () => {loader.dismiss();}
@@ -47,11 +49,17 @@ export class CountryListPage {
    * Infinite scoll functionality
    * @param infiniteScroll 
    */
-  doInfinite(infiniteScroll) {    
+  doInfinite(infiniteScroll) {  
+    
+    if(this.currentPage == this.totalPage)
+    {
+      return infiniteScroll.complete();
+    }
+    
     this.currentPage++;
 
     this.countryService.list(this.currentPage).subscribe(response => {      
-      for(let country of response) {
+      for(let country of response.json()) {
         this.countries.push(country);
       }
       infiniteScroll.complete();

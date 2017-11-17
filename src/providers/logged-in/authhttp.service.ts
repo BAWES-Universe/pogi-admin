@@ -42,6 +42,21 @@ export class AuthHttpService {
     }
 
     /**
+     * Requests via GET verb return original response 
+     * @param {string} endpointUrl
+     * @returns {Observable<any>}
+     */
+    getResponse(endpointUrl: string): Observable<any> {
+
+        const url = this._config.apiBaseUrl + endpointUrl;
+
+        return this._http.get(url, { headers: this._buildAuthHeaders() })
+            .catch((err) => this._handleError(err))
+            .take(1)
+            .map((res: Response) => res);
+    }
+
+    /**
      * Requests via POST verb
      * @param {string} endpointUrl
      * @param {*} params
