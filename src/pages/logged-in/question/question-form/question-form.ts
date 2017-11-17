@@ -1,7 +1,10 @@
 import { Component } from '@angular/core';
-import { ViewController, LoadingController, AlertController, NavParams } from 'ionic-angular';
+import { ViewController, ModalController, LoadingController, AlertController, NavParams } from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+// Pages
+import { QuestionTagPage } from '../question-tag/question-tag';
+import { QuestionMajorPage } from '../question-major/question-major';
 // Providers
 import { QuestionService } from '../../../../providers/logged-in/question.service';
 // Models
@@ -28,7 +31,8 @@ export class QuestionFormPage {
     private _fb: FormBuilder,
     private _viewCtrl: ViewController,
     private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController
+    private _alertCtrl: AlertController,
+    private _modalCtrl: ModalController
   ){
     // Load the passed model if available
     this.model = params.get('model');
@@ -54,9 +58,69 @@ export class QuestionFormPage {
   }
 
   /**
+   * Add tag to question 
+   */
+  addTag() {
+    let mdl = this._modalCtrl.create(QuestionTagPage);
+		mdl.present();
+		mdl.onDidDismiss(data => {
+			if(data && data.tag) {
+        let tagQuestion = new TagQuestion;
+        tagQuestion.tag_id = data.tag.tag_id;
+        tagQuestion.tag = data.tag;
+        this.model.tagQuestions.push(tagQuestion);
+			}
+			console.log("Data =>", data);
+		});
+  }
+
+  /**
+   * Remove tag 
+   * @param tag_id number
+   */
+  removeTag(tag_id: number) {
+    let tagQuestions: TagQuestion[];
+    for(let i of this.model.tagQuestions) {
+      if(i.tag_id != tag_id)
+        tagQuestions.push(i);
+    }
+    this.model.tagQuestions = tagQuestions;
+  }
+
+  /**
+   * Add major to question 
+   */
+  addMajor() {
+    let mdl = this._modalCtrl.create(QuestionMajorPage);
+		mdl.present();
+		mdl.onDidDismiss(data => {
+			if(data && data.major) {
+        let majorQuestion = new MajorQuestion;
+        majorQuestion.major_id = data.major.major_id;
+        majorQuestion.major = data.major;
+        this.model.majorQuestions.push(majorQuestion);
+			}
+			console.log("Data =>", data);
+		});
+  }
+
+  /**
+   * Remove major 
+   * @param major_id number
+   */
+  removeMajor(major_id: number) {
+    let majorQuestions: MajorQuestion[];
+    for(let i of this.model.majorQuestions) {
+      if(i.major_id != major_id)
+        majorQuestions.push(i);
+    }
+    this.model.majorQuestions = majorQuestions;
+  }
+
+  /**
    * Update Model Data based on Form Input
    */
-  updateModelDataFromForm(){
+  updateModelDataFromForm() {
     this.model.question_id = this.model.question_id;
     this.model.question_required = this.form.value.required;
     this.model.question_type = this.form.value.type;
