@@ -14,6 +14,7 @@ import { DegreeListPage } from '../pages/logged-in/degree/degree-list/degree-lis
 import { AgentListPage } from '../pages/logged-in/agent/agent-list/agent-list';
 import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/job-type-list';
 import { StudentListPage } from '../pages/logged-in/student/list/list';
+import { TagListPage } from '../pages/logged-in/tag/tag-list/tag-list';
 
 //Service 
 import { AuthService } from '../providers/auth.service';
@@ -44,6 +45,7 @@ export class MyApp {
       { title: 'Home', component: HomePage },
       { title: 'Question', component: QuestionListPage },
       { title: 'Agents', component: AgentListPage },
+      { title: 'Tag', component: TagListPage },
       { title: 'Degree', component: DegreeListPage },
       { title: 'Major', component: MajorListPage },
       { title: 'Job Type', component: JobTypeListPage },

@@ -39,9 +39,73 @@
             <ion-item>
                 <ion-label>Is required field?</ion-label>
                 <ion-checkbox formControlName="required"></ion-checkbox>
-            </ion-item>                
+            </ion-item>  
+                    
+            <ion-item-divider color="light">
+                Tags <small>(Tags on which this question should be asked to student)</small>
+            </ion-item-divider>
+
+            <ion-list>
+                <ion-item *ngFor="let tagQuestion of model.tagQuestions">
+                    {{ tagQuestion.tag.tag_name_en }}
+                </ion-item>
+                
+            </ion-list>
+
+            <ion-item-divider color="light">
+                Majors <small>(Majors on which this question should be asked to student)</small>
+            </ion-item-divider>
+
+            <ion-list>
+                <ion-item *ngFor="let majorQuestion of model.majorQuestions">
+                    {{ majorQuestion.major.major_name_en }}
+                </ion-item>
+            </ion-list>
+
+            <div *ngIf="form.value.type == 2">
+                <ion-item-divider color="light">
+                    Question Answer Choices 
+                </ion-item-divider>
+    
+                <ion-list>
+                    <ion-item *ngFor="let questionChoice of question.questionChoices">
+                        {{ questionChoice.question_choice_value}}
+                    </ion-item>
+                </ion-list>
+            </div>
+            
+            <ion-item-divider color="light">
+                Rules <small>(Rules to apply tag based on students' answer)</small>
+            </ion-item-divider>
+        
+            <ion-grid>
+                <ion-row>
+                    <ion-col>
+                        Comparison Operator
+                    </ion-col>
+                    <ion-col>
+                        Comparison Value
+                    </ion-col>
+                    <ion-col>
+                        Tag 
+                    </ion-col>
+                </ion-row>
+                <ion-row *ngFor="let rule of question.rules">
+                    <ion-col>
+                        {{ rule.rule_comparison_operator }}
+                    </ion-col>
+                    <ion-col>
+                        {{ rule.rule_comparison_value }}
+                    </ion-col>
+                    <ion-col>
+                        {{ rule.tag.tag_name_en }}
+                    </ion-col>
+                </ion-row>
+            </ion-grid>
+
         </ion-list>
     </form>
+
 </ion-content>
 
  

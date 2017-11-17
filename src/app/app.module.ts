@@ -35,6 +35,11 @@ import { JobTypeFormPage } from '../pages/logged-in/job/job-type/job-type-form/j
 import { QuestionListPage } from '../pages/logged-in/question/question-list/question-list';
 import { QuestionViewPage } from '../pages/logged-in/question/question-view/question-view';
 import { QuestionFormPage } from '../pages/logged-in/question/question-form/question-form';
+
+import { TagListPage } from '../pages/logged-in/tag/tag-list/tag-list';
+import { TagViewPage } from '../pages/logged-in/tag/tag-view/tag-view';
+import { TagFormPage } from '../pages/logged-in/tag/tag-form/tag-form';
+
 import { StudentListPage } from '../pages/logged-in/student/list/list';
 import { StudentViewPage } from '../pages/logged-in/student/view/view';
 
@@ -55,6 +60,7 @@ import { AgentService } from '../providers/logged-in/agent.service';
 import { JobTypeService } from '../providers/logged-in/job.type.service';
 import { QuestionService } from '../providers/logged-in/question.service';
 import { StudentService } from '../providers/logged-in/student.service';
+import { TagService } from '../providers/logged-in/tag.service';
 
 /**
  * Modules
@@ -89,7 +95,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     QuestionViewPage,
     QuestionFormPage,
     StudentListPage,
-    StudentViewPage
+    StudentViewPage,
+    TagListPage,
+    TagViewPage,
+    TagFormPage
   ],
   imports: [
     HttpModule,
@@ -126,7 +135,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     QuestionViewPage,
     QuestionFormPage,
     StudentListPage,
-    StudentViewPage
+    StudentViewPage,    
+    TagListPage,
+    TagViewPage,
+    TagFormPage
   ],
   providers: [
     StatusBar,
@@ -142,7 +154,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     AgentService,
     JobTypeService,
     QuestionService,
-    StudentService
+    StudentService,
+    TagService
   ]
 })
 export class AppModule {}

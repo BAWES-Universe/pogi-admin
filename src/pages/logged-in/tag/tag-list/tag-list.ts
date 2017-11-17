@@ -1,0 +1,169 @@
+import { Component } from '@angular/core';
+import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
+// Pages
+import { TagViewPage } from '../tag-view/tag-view';
+import { TagFormPage } from '../tag-form/tag-form';
+// Providers
+import { TagService } from '../../../../providers/logged-in/tag.service';
+// Models
+import { Tag } from '../../../../models/tag';
+
+@Component({
+  selector: 'page-tag-list',
+  templateUrl: 'tag-list.html'
+})
+export class TagListPage {
+
+  public currentPage = 1;
+  public totalPage = 0;
+
+  public tags: Tag[];
+
+  constructor(
+    public navCtrl: NavController,
+    public tagService: TagService,
+    private _loadingCtrl: LoadingController,
+    private _alertCtrl: AlertController,
+    private _toastCtrl: ToastController,
+    private _modalCtrl: ModalController
+  ) {}
+
+  ionViewDidLoad() {
+    this.loadData(this.currentPage);
+  }
+
+  /**
+   * load tag list
+   * @param page 
+   */
+  loadData(page: number) {
+    // Load list of tag
+    let loader = this._loadingCtrl.create();
+    loader.present();
+    this.tagService.list(page).subscribe(response => {
+      this.currentPage = page;
+      this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
+      this.tags = response.json();
+    },
+    error => {},
+    () => {loader.dismiss();}
+    );
+  }
+
+  /**
+   * Infinite scoll functionality
+   * @param infiniteScroll 
+   */
+  doInfinite(infiniteScroll) { 
+    
+    if(this.currentPage == this.totalPage)
+    {
+      return infiniteScroll.complete();
+    }
+   
+    this.currentPage++;
+
+    this.tagService.list(this.currentPage).subscribe(response => {      
+      for(let tag of response.json()) {
+        this.tags.push(tag);
+      }
+      infiniteScroll.complete();
+    });
+  }
+
+  /**
+   * When its selected
+   */
+  rowSelected(model){
+    // Load Detail Page
+    this.navCtrl.push(TagViewPage, {
+      'model': model
+    });
+  }
+
+  /**
+   * Loads the create page
+   */
+  create() {
+    let modal = this._modalCtrl.create(TagFormPage, {
+      model: new Tag()
+    });
+    // Refresh List if required
+    modal.onDidDismiss(data => {
+      if (data) {
+        if (data.refresh) {
+          this.loadData(1);//load first page
+        }
+      }
+    });
+    modal.present();
+  }
+
+  /**
+   * Edit tag 
+   * @param model 
+   */
+  edit(model) {
+    let modal = this._modalCtrl.create(TagFormPage, {
+      model: model
+    });
+    // Refresh List if required
+    modal.onDidDismiss(data => {
+      if (data) {
+        if (data.refresh) {
+          this.loadData(1);//load first page
+        }
+      }
+    });
+    modal.present();
+  }
+
+  /**
+   * Delete tag
+   * @param model 
+   */
+  delete(model) {
+    let loader = this._loadingCtrl.create();
+    loader.present();
+    let confirm = this._alertCtrl.create({
+      title: 'Delete Tag?',
+      message: 'Are you sure you want to delete this Tag?',
+      buttons: [
+        {
+          text: 'Yes',
+          handler: () => {
+            this.tagService.delete(model.tag_id).subscribe(jsonResp => {
+              loader.dismiss();
+
+              if (jsonResp.operation == 'error') {
+                let alert = this._alertCtrl.create({
+                  title: 'Deletion Error!',
+                  subTitle: jsonResp.message,
+                  buttons: ['OK']
+                });
+                alert.present();
+              }
+
+              if (jsonResp.operation == 'success') {
+                let toast = this._toastCtrl.create({
+                  message: jsonResp.message,
+                  duration: 3000
+                });
+                toast.present();
+              }
+              this.loadData(1);//load first page
+            });
+          }
+        },
+        {
+          text: 'No',
+          handler: () => {
+            this.loadData(1);//load first page
+            loader.dismiss();
+          }
+        }
+      ]
+    });
+    confirm.present();
+  }
+}

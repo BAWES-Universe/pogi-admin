@@ -1,0 +1,7 @@
+export class Tag {
+    tag_id: number;
+    tag_name_en: string;
+    tag_name_ar: string;  
+    tag_created_at: string;
+    tag_updated_at: string;  
+}
