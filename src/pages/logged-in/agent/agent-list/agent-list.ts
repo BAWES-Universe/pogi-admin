@@ -14,6 +14,7 @@ import { Agent } from '../../../../models/agent';
 export class AgentListPage {
 
   public currentPage = 1;
+  public totalPage = 0;
 
   public agents: Agent[];
 
@@ -37,7 +38,8 @@ export class AgentListPage {
     loader.present();
     this.agentService.list(page).subscribe(response => {
       this.currentPage = page;
-      this.agents = response;
+      this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
+      this.agents = response.json();
     },
     error => {},
     () => {loader.dismiss();}
@@ -49,10 +51,16 @@ export class AgentListPage {
    * @param infiniteScroll 
    */
   doInfinite(infiniteScroll) {    
+    
+    if(this.currentPage == this.totalPage)
+    {
+      return infiniteScroll.complete();
+    }
+    
     this.currentPage++;
 
     this.agentService.list(this.currentPage).subscribe(response => {      
-      for(let agent of response) {
+      for(let agent of response.json()) {
         this.agents.push(agent);
       }
       infiniteScroll.complete();

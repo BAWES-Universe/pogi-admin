@@ -6,6 +6,7 @@ import { SplashScreen } from '@ionic-native/splash-screen';
 //Pages
 import { HomePage } from '../pages/logged-in/home/home';
 import { LoginPage } from '../pages/start-pages/login/login';
+import { QuestionListPage } from '../pages/logged-in/question/question-list/question-list';
 import { CountryListPage } from '../pages/logged-in/country/country-list/country-list';
 import { CityListPage } from '../pages/logged-in/city/city-list/city-list';
 import { MajorListPage } from '../pages/logged-in/major/major-list/major-list';
@@ -40,6 +41,7 @@ export class MyApp {
     // used for an example of ngFor and navigation
     this.pages = [
       { title: 'Home', component: HomePage },
+      { title: 'Question', component: QuestionListPage },
       { title: 'Agents', component: AgentListPage },
       { title: 'Degree', component: DegreeListPage },
       { title: 'Major', component: MajorListPage },

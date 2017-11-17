@@ -15,6 +15,7 @@ import { City } from '../../../../models/city';
 export class CityListPage {
 
   public currentPage = 1;
+  public totalPage = 0;
 
   public cities: City[];
 
@@ -41,7 +42,8 @@ export class CityListPage {
     loader.present();
     this.cityService.list(page).subscribe(response => {
       this.currentPage = page;
-      this.cities = response;
+      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.cities = response.json();
     },
     error => {},
     () => {loader.dismiss();}
@@ -52,11 +54,17 @@ export class CityListPage {
    * Infinite scoll functionality
    * @param infiniteScroll 
    */
-  doInfinite(infiniteScroll) {    
+  doInfinite(infiniteScroll) {  
+    
+    if(this.currentPage == this.totalPage)
+    {
+      return infiniteScroll.complete();
+    }
+  
     this.currentPage++;
 
     this.cityService.list(this.currentPage).subscribe(response => {      
-      for(let city of response) {
+      for(let city of response.json()) {
         this.cities.push(city);
       }
       infiniteScroll.complete();

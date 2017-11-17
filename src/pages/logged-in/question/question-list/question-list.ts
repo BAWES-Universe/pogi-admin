@@ -1,0 +1,169 @@
+import { Component } from '@angular/core';
+import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
+// Pages
+import { QuestionViewPage } from '../question-view/question-view';
+import { QuestionFormPage } from '../question-form/question-form';
+// Providers
+import { QuestionService } from '../../../../providers/logged-in/question.service';
+// Models
+import { Question } from '../../../../models/question';
+
+@Component({
+  selector: 'page-question-list',
+  templateUrl: 'question-list.html'
+})
+export class QuestionListPage {
+
+  public currentPage = 1;
+  public totalPage = 0;
+
+  public questions: Question[];
+
+  constructor(
+    public navCtrl: NavController,
+    public questionService: QuestionService,
+    private _loadingCtrl: LoadingController,
+    private _alertCtrl: AlertController,
+    private _toastCtrl: ToastController,
+    private _modalCtrl: ModalController
+  ) {}
+
+  ionViewDidLoad() {
+    this.loadData(this.currentPage);
+  }
+
+  /**
+   * load question list
+   * @param page 
+   */
+  loadData(page: number) {
+    // Load list of question
+    let loader = this._loadingCtrl.create();
+    loader.present();
+    this.questionService.list(page).subscribe(response => {
+      this.currentPage = page;
+      this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
+      this.questions = response.json();
+    },
+    error => {},
+    () => {loader.dismiss();}
+    );
+  }
+
+  /**
+   * Infinite scoll functionality
+   * @param infiniteScroll 
+   */
+  doInfinite(infiniteScroll) {    
+
+    if(this.currentPage == this.totalPage)
+    {
+      return infiniteScroll.complete();
+    }
+
+    this.currentPage++;
+
+    this.questionService.list(this.currentPage).subscribe(response => {      
+      for(let question of response.json()) {
+        this.questions.push(question);
+      }
+      infiniteScroll.complete();
+    });
+  }
+
+  /**
+   * When its selected
+   */
+  rowSelected(model){
+    // Load Detail Page
+    this.navCtrl.push(QuestionViewPage, {
+      'model': model
+    });
+  }
+
+  /**
+   * Loads the create page
+   */
+  create() {
+    let modal = this._modalCtrl.create(QuestionFormPage, {
+      model: new Question()
+    });
+    // Refresh List if required
+    modal.onDidDismiss(data => {
+      if (data) {
+        if (data.refresh) {
+          this.loadData(1);//load first page
+        }
+      }
+    });
+    modal.present();
+  }
+
+  /**
+   * Edit question 
+   * @param model 
+   */
+  edit(model) {
+    let modal = this._modalCtrl.create(QuestionFormPage, {
+      model: model
+    });
+    // Refresh List if required
+    modal.onDidDismiss(data => {
+      if (data) {
+        if (data.refresh) {
+          this.loadData(1);//load first page
+        }
+      }
+    });
+    modal.present();
+  }
+
+  /**
+   * Delete question
+   * @param model 
+   */
+  delete(model) {
+    let loader = this._loadingCtrl.create();
+    loader.present();
+    let confirm = this._alertCtrl.create({
+      title: 'Delete Question?',
+      message: 'Are you sure you want to delete this Question?',
+      buttons: [
+        {
+          text: 'Yes',
+          handler: () => {
+            this.questionService.delete(model.question_id).subscribe(jsonResp => {
+              loader.dismiss();
+
+              if (jsonResp.operation == 'error') {
+                let alert = this._alertCtrl.create({
+                  title: 'Deletion Error!',
+                  subTitle: jsonResp.message,
+                  buttons: ['OK']
+                });
+                alert.present();
+              }
+
+              if (jsonResp.operation == 'success') {
+                let toast = this._toastCtrl.create({
+                  message: jsonResp.message,
+                  duration: 3000
+                });
+                toast.present();
+              }
+              this.loadData(1);//load first page
+            });
+          }
+        },
+        {
+          text: 'No',
+          handler: () => {
+            this.loadData(1);//load first page
+            loader.dismiss();
+          }
+        }
+      ]
+    });
+    confirm.present();
+  }
+}
