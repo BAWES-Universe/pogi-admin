@@ -13,6 +13,7 @@ import { MajorListPage } from '../pages/logged-in/major/major-list/major-list';
 import { DegreeListPage } from '../pages/logged-in/degree/degree-list/degree-list';
 import { AgentListPage } from '../pages/logged-in/agent/agent-list/agent-list';
 import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/job-type-list';
+import { JobListPage } from '../pages/logged-in/job/jobs/list/list';
 import { StudentListPage } from '../pages/logged-in/student/list/list';
 import { TagListPage } from '../pages/logged-in/tag/tag-list/tag-list';
 
@@ -49,10 +50,11 @@ export class MyApp {
       { title: 'Degree', component: DegreeListPage },
       { title: 'Major', component: MajorListPage },
       { title: 'Job Type', component: JobTypeListPage },
+      { title: 'Jobs', component: JobListPage },
       { title: 'City', component: CityListPage },
       { title: 'Country', component: CountryListPage },
       { title: 'Student', component: StudentListPage },
-     // { title: 'List', component: ListPage }
+
     ];
 
   } 
