@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>{{ job.job_title }}</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+
+  <h5>Job Employer</h5>
+  <p>{{ job.employer.employer_company_name }}</p>
+
+  <h5>Job Type</h5>
+  <p *ngIf="job.jobType">{{ job.jobType.job_type_name_en }}</p>
+
+  <h5>Job City</h5>
+  <p *ngIf="job.location">{{ job.location.city_name_ar }}</p>
+
+  <h5>Paid Job</h5>
+  <p *ngIf="job.job_pay">Yes</p>
+  <p *ngIf="!job.job_pay">No</p>
+
+  <h5>Job Compensation</h5>
+  <p>{{ job.job_compensation }}</p>
+
+  <h5>Job latitude</h5>
+  <p>{{ job.job_latitude }}</p>
+
+  <h5>Job longitude</h5>
+  <p>{{ job.job_longitude }}</p>
+
+  <h5>Is Remote work?</h5>
+  <p *ngIf="job.job_is_remote_work">Yes</p>
+  <p *ngIf="!job.job_is_remote_work">No</p>
+
+  <h5>Job Responsibilities</h5>
+  <p>{{ job.job_responsibilities }}</p>
+
+  <h5>Job Desired Skill</h5>
+  <p>{{ job.job_desired_skill }}</p>
+
+  <h5>Job Current Number of Applicants</h5>
+  <p>{{ job.job_current_num_applicants }}</p>
+
+  <h5>Job Status</h5>
+  <p *ngIf="job.job_status == 0">Draft</p>
+  <p *ngIf="job.job_status == 1">Open</p>
+  <p *ngIf="job.job_status == 2">Closed</p>
+  <p *ngIf="job.job_status == 3">Pending</p>
+
+  <h5>Job Created On</h5>
+  <p>{{ job.job_created_at }}</p>
+
+</ion-content>
