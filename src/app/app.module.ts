@@ -32,6 +32,9 @@ import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/j
 import { JobTypeViewPage } from '../pages/logged-in/job/job-type/job-type-view/job-type-view';
 import { JobTypeFormPage } from '../pages/logged-in/job/job-type/job-type-form/job-type-form';
 
+import { JobListPage } from '../pages/logged-in/job/jobs/list/list';
+import { JobViewPage } from '../pages/logged-in/job/jobs/view/view';
+
 import { QuestionListPage } from '../pages/logged-in/question/question-list/question-list';
 import { QuestionViewPage } from '../pages/logged-in/question/question-view/question-view';
 import { QuestionFormPage } from '../pages/logged-in/question/question-form/question-form';
@@ -53,6 +56,7 @@ import { CityService } from '../providers/logged-in/city.service';
 import { CountryService } from '../providers/logged-in/country.service';
 import { AgentService } from '../providers/logged-in/agent.service';
 import { JobTypeService } from '../providers/logged-in/job.type.service';
+import { JobService } from '../providers/logged-in/job.service';
 import { QuestionService } from '../providers/logged-in/question.service';
 import { StudentService } from '../providers/logged-in/student.service';
 
@@ -85,6 +89,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     JobTypeListPage,
     JobTypeViewPage,
     JobTypeFormPage,
+    JobListPage,
+    JobViewPage,
     QuestionListPage,
     QuestionViewPage,
     QuestionFormPage,
@@ -122,6 +128,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     JobTypeListPage,
     JobTypeViewPage,
     JobTypeFormPage,
+    JobListPage,
+    JobViewPage,
     QuestionListPage,
     QuestionViewPage,
     QuestionFormPage,
@@ -141,6 +149,7 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     DegreeService,
     AgentService,
     JobTypeService,
+    JobService,
     QuestionService,
     StudentService
   ]

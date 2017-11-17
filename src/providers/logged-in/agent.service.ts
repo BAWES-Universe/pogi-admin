@@ -2,8 +2,6 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
 //services
 import { AuthHttpService } from './authhttp.service';
-//Models
-import { Agent } from '../../models/agent';
 
 /**
  * Manages Agent Functionality on the server

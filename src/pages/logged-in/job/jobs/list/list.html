@@ -1,0 +1,31 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>Jobs</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-item-sliding *ngFor="let job of jobs">
+      <button ion-item (click)="rowSelected(job)">
+        {{ job.job_title }}
+        <br/>
+        <small>
+          <p *ngIf="job.job_status == 0">Status: Draft</p>
+          <p *ngIf="job.job_status == 1">Status:Open</p>
+          <p *ngIf="job.job_status == 2">Status:Closed</p>
+          <p *ngIf="job.job_status == 3">Status:Pending</p>
+        </small>
+        <small>
+          <p *ngIf="job.jobType">Type : {{ job.jobType.job_type_name_en }}</p>
+        </small>
+      </button>
+    </ion-item-sliding>
+  </ion-list>
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>
