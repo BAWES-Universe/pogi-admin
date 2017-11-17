@@ -38,6 +38,8 @@ import { JobViewPage } from '../pages/logged-in/job/jobs/view/view';
 import { QuestionListPage } from '../pages/logged-in/question/question-list/question-list';
 import { QuestionViewPage } from '../pages/logged-in/question/question-view/question-view';
 import { QuestionFormPage } from '../pages/logged-in/question/question-form/question-form';
+import { QuestionTagPage } from '../pages/logged-in/question/question-tag/question-tag';
+import { QuestionMajorPage } from '../pages/logged-in/question/question-major/question-major';
 
 import { TagListPage } from '../pages/logged-in/tag/tag-list/tag-list';
 import { TagViewPage } from '../pages/logged-in/tag/tag-view/tag-view';
@@ -48,8 +50,6 @@ import { StudentViewPage } from '../pages/logged-in/student/view/view';
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
-
-
 
 // Providers / Services
 import { AuthService } from '../providers/auth.service';
@@ -104,7 +104,9 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     StudentViewPage,
     TagListPage,
     TagViewPage,
-    TagFormPage
+    TagFormPage,
+    QuestionTagPage,
+    QuestionMajorPage
   ],
   imports: [
     HttpModule,
@@ -146,7 +148,9 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     StudentViewPage,    
     TagListPage,
     TagViewPage,
-    TagFormPage
+    TagFormPage,
+    QuestionTagPage,
+    QuestionMajorPage
   ],
   providers: [
     StatusBar,
