@@ -1,0 +1,21 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="query" [debounce]="1000" placeholder="Search Tag"></ion-searchbar>    
+        <ion-buttons start>
+            <button ion-button (click)="dismiss()">
+                <ion-icon name="md-close"></ion-icon>
+            </button>
+        </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+  <ion-content padding>
+    <ion-list>
+      <ion-item *ngFor="let tag of tagListData;let i= index" tappable (click)="rowSelected(tag)">
+          {{ tag.tag_name_en }}
+      </ion-item>        
+    </ion-list>
+  
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>          
+  </ion-content>
