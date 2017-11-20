@@ -54,3 +54,6 @@
   <p>{{ job.job_created_at }}</p>
 
 </ion-content>
+<ion-footer *ngIf="job.job_status == 1">
+  <button ion-button (click)="closeJob(job)" full>Close This Job </button>
+</ion-footer>

@@ -17,7 +17,7 @@ import { Job } from '../../../../../models/job';
 export class JobListPage {
 
   public currentPage:number = 1;
-
+  public totalPage = 0;
   public jobs: Job[];
 
   constructor(
@@ -40,7 +40,8 @@ export class JobListPage {
     loader.present();
     this.jobService.list(page).subscribe(response => {
       this.currentPage = page;
-      this.jobs = response;
+      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.jobs = response.json();
     },
     error => {},
     () => {loader.dismiss();}
@@ -51,7 +52,13 @@ export class JobListPage {
    * Infinite scroll functionality
    * @param infiniteScroll 
    */
-  doInfinite(infiniteScroll) {    
+  doInfinite(infiniteScroll) {
+
+    if(this.currentPage == this.totalPage)
+    {
+        return infiniteScroll.complete();
+    }
+
     this.currentPage++;
 
     this.jobService.list(this.currentPage).subscribe(response => {

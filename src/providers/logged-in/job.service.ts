@@ -24,7 +24,7 @@ export class JobService {
      */
     list(page: number): Observable<any> {
         let url = this._endpoint + '?expand=studentInvitation,jobType,studentInvitation,jobType,employer,offices,questions,studentJobApplications,applicants,payments,location&page=' + page;
-        return this._authHttp.get(url);
+        return this._authHttp.getResponse(url);
     }
 
     /**
@@ -35,4 +35,18 @@ export class JobService {
         let url = this._endpoint +'/'+job.job_id +'?expand=studentInvitation,jobType,studentInvitation,jobType,employer,offices,questions,studentJobApplications,applicants,payments,location';
         return this._authHttp.get(url);
     }
+
+    /**
+     * change job status
+     * @param {Job} job
+     * @param {number} status
+     * @returns {Observable<any>}
+     */
+    changeStatus(job:Job,status:number): Observable<any> {
+        let url = this._endpoint +'/status/'+job.job_id;
+        return this._authHttp.patch(url, {
+            'status': status
+        });
+    }
+
 }
