@@ -1,0 +1,43 @@
+<ion-header>
+    <ion-navbar>
+      <button ion-button menuToggle="left">
+        <ion-icon name="menu"></ion-icon>
+      </button>
+      <ion-title>{{ payment.payment_id }}</ion-title>
+    </ion-navbar>
+  </ion-header>
+  
+  <ion-content padding>
+
+    <h5>ID : {{ payment.payment_id }}</h5>
+  
+    <h5>Job ID : {{ payment.job_id }}</h5>
+
+    <h5>Job title</h5>
+    <p>{{ payment.job.job_title }}</p>
+
+    <h5>Total : {{ payment.payment_total }}</h5>
+
+    <h5>Notes</h5>
+    <p>{{ payment.payment_note }}</p>
+
+    <h5>payment_employer_credit_before</h5>
+    <p>{{ payment.payment_employer_credit_before }}</p>
+
+    <h5>payment_employer_credit_change</h5>
+    <p>{{ payment.payment_employer_credit_change }}</p>
+
+    <h5>payment_employer_credit_after</h5>
+    <p>{{ payment.payment_employer_credit_after }}</p>
+
+    <h5>payment_datetime :{{ payment.payment_datetime }}</h5>
+
+    <h5>Agent Name</h5>
+    <p>{{ payment.agent.first_name}} {{ payment.agent.last_name}}</p>
+
+    <h5>Employer Name</h5>
+    <p>{{ payment.employer.employer_company_name}}</p>
+
+    <h5>Payment Type : {{ payment.paymentType.payment_type_name_en}}</h5>
+  </ion-content>
+  
