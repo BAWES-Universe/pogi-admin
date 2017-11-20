@@ -1,0 +1,42 @@
+<ion-header>
+    <ion-navbar>
+        <ion-buttons left>
+            <button ion-button icon-only (click)="close()">
+                <ion-icon name="close"></ion-icon>
+            </button>
+        </ion-buttons>
+
+        <ion-title>Question Rule</ion-title>
+
+        <ion-buttons right>
+            <button ion-button clear color="primary" [disabled]="!form.valid" (click)="save()">
+                Save
+            </button>
+        </ion-buttons>
+    </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+    <form [formGroup]="form">
+        <ion-list>
+            <ion-item>
+                <ion-label floating>Comparison Operator</ion-label>
+                <ion-select formControlName="comparison_operator">
+                    <ion-option value="contain">Contain</ion-option>
+                    <ion-option value="less_than">Less Then</ion-option>
+                    <ion-option value="greater_than">Greater Then</ion-option>
+                    <ion-option value="equals">Equals</ion-option>
+                </ion-select>
+            </ion-item>
+            <ion-item>
+                <ion-label floating>Comparison Value</ion-label>
+                <ion-input type="text" formControlName="comparison_value"></ion-input>
+            </ion-item>
+            <ion-item>
+                <ion-label floating>Tag to Apply</ion-label>
+                <ion-input type="text" formControlName="tag" (click)="selectTag();" readonly></ion-input>
+            </ion-item>
+        </ion-list>
+    </form>
+</ion-content>
+

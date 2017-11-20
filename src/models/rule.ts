@@ -1,3 +1,5 @@
+import { Tag } from './tag';
+
 export class Rule {
     rule_id: number;
     tag_id: number;
@@ -6,4 +8,5 @@ export class Rule {
     rule_comparison_value: string;
     rule_created_at: string;
     rule_updated_at: string;
+    tag: Tag;
 }

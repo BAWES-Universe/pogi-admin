@@ -38,6 +38,10 @@ import { JobViewPage } from '../pages/logged-in/job/jobs/view/view';
 import { QuestionListPage } from '../pages/logged-in/question/question-list/question-list';
 import { QuestionViewPage } from '../pages/logged-in/question/question-view/question-view';
 import { QuestionFormPage } from '../pages/logged-in/question/question-form/question-form';
+import { QuestionTagPage } from '../pages/logged-in/question/question-tag/question-tag';
+import { QuestionMajorPage } from '../pages/logged-in/question/question-major/question-major';
+import { QuestionChoicePage } from '../pages/logged-in/question/question-choice/question-choice';
+import { QuestionRulePage } from '../pages/logged-in/question/question-rule/question-rule';
 
 import { TagListPage } from '../pages/logged-in/tag/tag-list/tag-list';
 import { TagViewPage } from '../pages/logged-in/tag/tag-view/tag-view';
@@ -55,8 +59,6 @@ import { PaymentListPage } from "../pages/logged-in/payment/list/list";
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
-
-
 
 // Providers / Services
 import { AuthService } from '../providers/auth.service';
@@ -114,6 +116,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     TagListPage,
     TagViewPage,
     TagFormPage,
+    QuestionTagPage,
+    QuestionMajorPage,
+    QuestionChoicePage,
+    QuestionRulePage,
     UniversityListPage,
     UniversityViewPage,
     UniversityFormPage,
@@ -161,6 +167,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     TagListPage,
     TagViewPage,
     TagFormPage,
+    QuestionTagPage,
+    QuestionMajorPage,
+    QuestionChoicePage,
+    QuestionRulePage,
     UniversityListPage,
     UniversityViewPage,
     UniversityFormPage,

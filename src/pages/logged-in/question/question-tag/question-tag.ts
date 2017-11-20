@@ -4,10 +4,10 @@ import { ViewController } from 'ionic-angular';
 import { TagService } from '../../../../providers/logged-in/tag.service';
 
 @Component({
-  selector: 'page-tag',
+  selector: 'page-question-tag',
   templateUrl: 'question-tag.html'
 })
-export class TagPage {
+export class QuestionTagPage {
 
     public tagListData: any[] = [];
     private page: number = 1;
