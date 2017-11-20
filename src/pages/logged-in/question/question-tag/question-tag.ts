@@ -5,7 +5,7 @@ import { TagService } from '../../../../providers/logged-in/tag.service';
 
 @Component({
   selector: 'page-tag',
-  templateUrl: 'tag.html'
+  templateUrl: 'question-tag.html'
 })
 export class TagPage {
 
