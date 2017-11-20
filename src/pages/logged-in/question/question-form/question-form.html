@@ -62,6 +62,10 @@
             <ion-list>
                 <ion-item *ngFor="let majorQuestion of model.majorQuestions">
                     {{ majorQuestion.major.major_name_en }}
+                    <ion-icon name="close" item-right (click)="removeMajor(majorQuestion.major_id)"></ion-icon>          
+                </ion-item>
+                <ion-item>
+                    <button ion-button (click)="addMajor()">+ Add Major</button>
                 </ion-item>
             </ion-list>
 
@@ -71,8 +75,12 @@
                 </ion-item-divider>
     
                 <ion-list>
-                    <ion-item *ngFor="let questionChoice of model.questionChoices">
+                    <ion-item *ngFor="let questionChoice of model.questionChoices;let i = index">
                         {{ questionChoice.question_choice_value}}
+                        <ion-icon name="close" item-right (click)="removeQuestionChoice(i)"></ion-icon>     
+                    </ion-item>
+                    <ion-item>
+                        <button ion-button (click)="addQuestionChoice()">+ Add Question Choice</button>
                     </ion-item>
                 </ion-list>
             </div>
@@ -92,8 +100,11 @@
                     <ion-col>
                         Tag 
                     </ion-col>
+                    <ion-col text-center>
+                        Action
+                    </ion-col>
                 </ion-row>
-                <ion-row *ngFor="let rule of model.rules">
+                <ion-row *ngFor="let rule of model.rules; let i = index;">
                     <ion-col>
                         {{ rule.rule_comparison_operator }}
                     </ion-col>
@@ -102,6 +113,14 @@
                     </ion-col>
                     <ion-col>
                         {{ rule.tag.tag_name_en }}
+                    </ion-col>
+                    <ion-col text-center>
+                        <ion-icon name="close" item-right (click)="removeRule(i)"></ion-icon>    
+                    </ion-col>                     
+                </ion-row>
+                <ion-row>
+                    <ion-col>
+                        <button ion-button (click)="addRule()">+ Add Rule</button>
                     </ion-col>
                 </ion-row>
             </ion-grid>

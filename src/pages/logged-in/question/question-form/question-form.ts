@@ -5,6 +5,8 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Pages
 import { QuestionTagPage } from '../question-tag/question-tag';
 import { QuestionMajorPage } from '../question-major/question-major';
+import { QuestionChoicePage } from '../question-choice/question-choice';
+import { QuestionRulePage } from '../question-rule/question-rule';
 // Providers
 import { QuestionService } from '../../../../providers/logged-in/question.service';
 // Models
@@ -79,7 +81,7 @@ export class QuestionFormPage {
    * @param tag_id number
    */
   removeTag(tag_id: number) {
-    let tagQuestions: TagQuestion[];
+    let tagQuestions: TagQuestion[] = [];
     for(let i of this.model.tagQuestions) {
       if(i.tag_id != tag_id)
         tagQuestions.push(i);
@@ -109,12 +111,70 @@ export class QuestionFormPage {
    * @param major_id number
    */
   removeMajor(major_id: number) {
-    let majorQuestions: MajorQuestion[];
+    let majorQuestions: MajorQuestion[] = [];
     for(let i of this.model.majorQuestions) {
       if(i.major_id != major_id)
         majorQuestions.push(i);
     }
     this.model.majorQuestions = majorQuestions;
+  }
+  
+  /**
+   * Add question choice to question 
+   */
+  addQuestionChoice() {
+    let mdl = this._modalCtrl.create(QuestionChoicePage);
+		mdl.present();
+		mdl.onDidDismiss(data => {
+			if(data && data.questionChoice) {
+        this.model.questionChoices.push(data.questionChoice);
+			}
+			console.log("Data =>", data);
+		});
+  }
+
+  /**
+   * Remove question choice by choice index
+   * @param key number
+   */
+  removeQuestionChoice(key: number) {
+    let questionChoices: QuestionChoice[] = [];
+    for(let i in this.model.questionChoices) {
+      if(parseInt(i) != key)
+        questionChoices.push(this.model.questionChoices[i]);
+    }
+    this.model.questionChoices = questionChoices;
+  }
+
+  
+  /**
+   * Add rule to apply tag to question 
+   */
+  addRule() {
+    let rule = new Rule;
+    rule.question_id = this.model.question_id;
+
+    let mdl = this._modalCtrl.create(QuestionRulePage, { rule: rule });
+		mdl.present();
+		mdl.onDidDismiss(data => {
+			if(data && data.rule) {
+        this.model.rules.push(data.rule);
+			}
+			console.log("Data =>", data);
+		});
+  }
+
+  /**
+   * Remove rule by index
+   * @param key number
+   */
+  removeRule(key: number) {
+    let rules: Rule[] = [];
+    for(let i in this.model.rules) {
+      if(parseInt(i) != key)
+        rules.push(this.model.rules[i]);
+    }
+    this.model.rules = rules;
   }
 
   /**

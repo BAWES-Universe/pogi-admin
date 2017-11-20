@@ -20,8 +20,8 @@ export class MajorService {
      * List majors
      * @returns {Observable<any>}
      */
-   list(page: number): Observable<any> {
-       let url = this._majorEndpoint + '?page=' + page;
+   list(page: number, keyword: string = ''): Observable<any> {
+       let url = this._majorEndpoint + '?page=' + page + '&keyword=' + keyword;
        return this._authhttp.getResponse(url);
    }
    
