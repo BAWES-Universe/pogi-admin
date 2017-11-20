@@ -17,7 +17,7 @@ export class CountryService {
     ) { }
 
     /**
-     * List cities
+     * List all countries
      * @returns {Observable<any>}
      */
     listAll(): Observable<any> {
@@ -26,7 +26,7 @@ export class CountryService {
     }
 
     /**
-     * List cities
+     * List countries with pagination
      * @returns {Observable<any>}
      */
     list(page: number): Observable<any> {

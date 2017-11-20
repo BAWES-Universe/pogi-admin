@@ -50,6 +50,10 @@ import { TagFormPage } from '../pages/logged-in/tag/tag-form/tag-form';
 import { StudentListPage } from '../pages/logged-in/student/list/list';
 import { StudentViewPage } from '../pages/logged-in/student/view/view';
 
+import { UniversityListPage } from '../pages/logged-in/university/list/list';
+import { UniversityViewPage } from '../pages/logged-in/university/view/view';
+import { UniversityFormPage } from '../pages/logged-in/university/form/form';
+
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
@@ -67,6 +71,7 @@ import { JobService } from '../providers/logged-in/job.service';
 import { QuestionService } from '../providers/logged-in/question.service';
 import { StudentService } from '../providers/logged-in/student.service';
 import { TagService } from '../providers/logged-in/tag.service';
+import { UniversityService } from '../providers/logged-in/university.service';
 
 /**
  * Modules
@@ -110,7 +115,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     QuestionTagPage,
     QuestionMajorPage,
     QuestionChoicePage,
-    QuestionRulePage
+    QuestionRulePage,
+    UniversityListPage,
+    UniversityViewPage,
+    UniversityFormPage,
   ],
   imports: [
     HttpModule,
@@ -156,7 +164,10 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     QuestionTagPage,
     QuestionMajorPage,
     QuestionChoicePage,
-    QuestionRulePage
+    QuestionRulePage,
+    UniversityListPage,
+    UniversityViewPage,
+    UniversityFormPage,
   ],
   providers: [
     StatusBar,
@@ -174,7 +185,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     JobService,
     QuestionService,
     StudentService,
-    TagService
+    TagService,
+    UniversityService
   ]
 })
 export class AppModule {}
