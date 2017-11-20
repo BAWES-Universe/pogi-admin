@@ -16,6 +16,7 @@ import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/j
 import { JobListPage } from '../pages/logged-in/job/jobs/list/list';
 import { StudentListPage } from '../pages/logged-in/student/list/list';
 import { TagListPage } from '../pages/logged-in/tag/tag-list/tag-list';
+import { UniversityListPage } from '../pages/logged-in/university/list/list';
 
 //Service 
 import { AuthService } from '../providers/auth.service';
@@ -53,6 +54,7 @@ export class MyApp {
       { title: 'Jobs', component: JobListPage },
       { title: 'City', component: CityListPage },
       { title: 'Country', component: CountryListPage },
+      { title: 'University', component: UniversityListPage },
       { title: 'Student', component: StudentListPage },
 
     ];
