@@ -40,6 +40,8 @@ import { QuestionViewPage } from '../pages/logged-in/question/question-view/ques
 import { QuestionFormPage } from '../pages/logged-in/question/question-form/question-form';
 import { QuestionTagPage } from '../pages/logged-in/question/question-tag/question-tag';
 import { QuestionMajorPage } from '../pages/logged-in/question/question-major/question-major';
+import { QuestionChoicePage } from '../pages/logged-in/question/question-choice/question-choice';
+import { QuestionRulePage } from '../pages/logged-in/question/question-rule/question-rule';
 
 import { TagListPage } from '../pages/logged-in/tag/tag-list/tag-list';
 import { TagViewPage } from '../pages/logged-in/tag/tag-view/tag-view';
@@ -106,7 +108,9 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     TagViewPage,
     TagFormPage,
     QuestionTagPage,
-    QuestionMajorPage
+    QuestionMajorPage,
+    QuestionChoicePage,
+    QuestionRulePage
   ],
   imports: [
     HttpModule,
@@ -150,7 +154,9 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     TagViewPage,
     TagFormPage,
     QuestionTagPage,
-    QuestionMajorPage
+    QuestionMajorPage,
+    QuestionChoicePage,
+    QuestionRulePage
   ],
   providers: [
     StatusBar,
