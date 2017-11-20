@@ -6,10 +6,6 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { QuestionService } from '../../../../providers/logged-in/question.service';
 // Models
 import { Question } from '../../../../models/question';
-import { TagQuestion } from '../../../../models/tag.question';
-import { MajorQuestion } from '../../../../models/major.question';
-import { Rule } from '../../../../models/rule';
-import { QuestionChoice } from '../../../../models/question.choice';
 
 @Component({
   selector: 'page-question-form',
