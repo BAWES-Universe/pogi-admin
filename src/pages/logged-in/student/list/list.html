@@ -12,7 +12,7 @@
     <ion-list>
         <ion-item (click)="rowSelected(student)" tappable *ngFor="let student of students">
             <ion-avatar item-start>
-                <img [src]="student.profile_photo">
+                <img [src]="student.profile_photo_url">
             </ion-avatar>
             <h2>{{ student.firstname }} {{ student.lastname }}</h2>
         </ion-item>
