@@ -54,6 +54,9 @@ import { UniversityListPage } from '../pages/logged-in/university/list/list';
 import { UniversityViewPage } from '../pages/logged-in/university/view/view';
 import { UniversityFormPage } from '../pages/logged-in/university/form/form';
 
+import { PaymentViewPage } from "../pages/logged-in/payment/view/view";
+import { PaymentListPage } from "../pages/logged-in/payment/list/list";
+
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
@@ -72,6 +75,7 @@ import { QuestionService } from '../providers/logged-in/question.service';
 import { StudentService } from '../providers/logged-in/student.service';
 import { TagService } from '../providers/logged-in/tag.service';
 import { UniversityService } from '../providers/logged-in/university.service';
+import { PaymentService } from '../providers/logged-in/payment.service';
 
 /**
  * Modules
@@ -119,6 +123,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     UniversityListPage,
     UniversityViewPage,
     UniversityFormPage,
+    PaymentListPage,
+    PaymentViewPage,
   ],
   imports: [
     HttpModule,
@@ -168,6 +174,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     UniversityListPage,
     UniversityViewPage,
     UniversityFormPage,
+    PaymentListPage,
+    PaymentViewPage,
   ],
   providers: [
     StatusBar,
@@ -186,7 +194,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     QuestionService,
     StudentService,
     TagService,
-    UniversityService
+    UniversityService,
+    PaymentService
   ]
 })
 export class AppModule {}

@@ -11,10 +11,10 @@ import { QuestionRulePage } from '../question-rule/question-rule';
 import { QuestionService } from '../../../../providers/logged-in/question.service';
 // Models
 import { Question } from '../../../../models/question';
-import { TagQuestion } from '../../../../models/tag.question';
-import { MajorQuestion } from '../../../../models/major.question';
-import { Rule } from '../../../../models/rule';
-import { QuestionChoice } from '../../../../models/question.choice';
+import {TagQuestion} from "../../../../models/tag.question";
+import {MajorQuestion} from "../../../../models/major.question";
+import {QuestionChoice} from "../../../../models/question.choice";
+import {Rule} from "../../../../models/rule";
 
 @Component({
   selector: 'page-question-form',

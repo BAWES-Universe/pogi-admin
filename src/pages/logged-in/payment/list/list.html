@@ -1,0 +1,25 @@
+<ion-header>
+    <ion-navbar>
+      <button ion-button menuToggle="left">
+        <ion-icon name="menu"></ion-icon>
+      </button>
+      <ion-title>Payments</ion-title>
+    </ion-navbar>
+  </ion-header>
+  
+  <ion-content>
+    <ion-list>
+        <ion-item (click)="rowSelected(payment)" tappable *ngFor="let payment of payments">
+            <h5>ID : {{ payment.payment_id }}</h5>
+            <h3>Total : {{ payment.payment_total }}</h3>
+            <small>{{payment.payment_note}}</small><br/>
+            <small>Date : {{payment.payment_datetime | date}}</small>
+        </ion-item>
+    </ion-list>
+  
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+      <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  
+  </ion-content>
+  

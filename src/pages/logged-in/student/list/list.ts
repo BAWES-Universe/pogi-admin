@@ -14,7 +14,7 @@ import { Student } from '../../../../models/student';
 export class StudentListPage {
 
   public currentPage = 1;
-
+  public totalPage = 0;
   public students: Student[];
 
   constructor(
@@ -38,7 +38,8 @@ export class StudentListPage {
     loader.present();
     this.studentService.list(page).subscribe(response => {
       this.currentPage = page;
-      this.students = response;
+      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.students = response.json();
     },
     error => {},
     () => {loader.dismiss();}
@@ -49,7 +50,13 @@ export class StudentListPage {
    * Infinite scroll functionality
    * @param infiniteScroll 
    */
-  doInfinite(infiniteScroll) {    
+  doInfinite(infiniteScroll) {
+
+    if(this.currentPage == this.totalPage)
+    {
+        return infiniteScroll.complete();
+    }
+
     this.currentPage++;
 
     this.studentService.list(this.currentPage).subscribe(response => {
