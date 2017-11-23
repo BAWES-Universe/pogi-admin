@@ -2,13 +2,38 @@
     <ion-navbar>
       <button ion-button menuToggle="left">
         <ion-icon name="menu"></ion-icon>
-      </button>
-  
+      </button>  
       <ion-title>Questions </ion-title>
     </ion-navbar>
   </ion-header>
   
   <ion-content>
+
+    <ion-card>
+      <ion-list>
+        <ion-list-header>
+          Filter by
+        </ion-list-header>
+
+        <!-- Filter by Major -->
+        <ion-item>
+          <ion-label color="primary" stacked>Major</ion-label>
+          <ion-input type="text" placeholder="Select Major" [(ngModel)]="major.major_name_en" (click)="selectMajor()" disabled></ion-input>
+        </ion-item>
+  
+        <!-- Filter by Tag -->
+        <ion-item>
+          <ion-label color="primary" stacked>Tag</ion-label>
+          <ion-input type="text" placeholder="Select Tag" [(ngModel)]="tag.tag_name_en" (click)="selectTag()" disabled></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <button ion-button (click)="loadData(1);">Submit</button>
+          <button ion-button (click)="resetFilter();" color="secondary">Reset</button>
+        </ion-item>
+      </ion-list>
+    </ion-card>
+
     <ion-list>
       <ion-item-sliding *ngFor="let question of questions">
         <button ion-item (click)="rowSelected(question)">

@@ -1,6 +1,6 @@
 <ion-header>
     <ion-toolbar>
-        <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="query" [debounce]="1000" placeholder="Search Major"></ion-searchbar>    
+        <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="query" [debounce]="200" placeholder="Search Major"></ion-searchbar>    
         <ion-buttons start>
             <button ion-button (click)="dismiss()">
                 <ion-icon name="md-close"></ion-icon>
