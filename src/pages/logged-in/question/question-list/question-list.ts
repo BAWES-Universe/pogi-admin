@@ -3,10 +3,14 @@ import { NavController, ModalController, ToastController, AlertController, Loadi
 // Pages
 import { QuestionViewPage } from '../question-view/question-view';
 import { QuestionFormPage } from '../question-form/question-form';
+import { QuestionMajorPage } from '../question-major/question-major';
+import { QuestionTagPage } from '../question-tag/question-tag';
 // Providers
 import { QuestionService } from '../../../../providers/logged-in/question.service';
 // Models
 import { Question } from '../../../../models/question';
+import { Major } from '../../../../models/major';
+import { Tag } from '../../../../models/tag';
 
 @Component({
   selector: 'page-question-list',
@@ -18,6 +22,10 @@ export class QuestionListPage {
   public totalPage = 0;
 
   public questions: Question[];
+
+  //filter variable
+  public major: Major = new Major;
+  public tag: Tag = new Tag;
 
   constructor(
     public navCtrl: NavController,
@@ -40,7 +48,10 @@ export class QuestionListPage {
     // Load list of question
     let loader = this._loadingCtrl.create();
     loader.present();
-    this.questionService.list(page).subscribe(response => {
+
+    let urlParams = this.urlParams();
+
+    this.questionService.list(page, urlParams).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
       this.questions = response.json();
@@ -63,7 +74,9 @@ export class QuestionListPage {
 
     this.currentPage++;
 
-    this.questionService.list(this.currentPage).subscribe(response => {      
+    let urlParams = this.urlParams();
+    
+    this.questionService.list(this.currentPage, urlParams).subscribe(response => {      
       for(let question of response.json()) {
         this.questions.push(question);
       }
@@ -165,5 +178,59 @@ export class QuestionListPage {
       ]
     });
     confirm.present();
+  }
+
+  /**
+   * Return url string to filter list
+   */
+  urlParams() {
+    let urlParams = '';
+    
+    if(this.major && this.major.major_id)
+      urlParams += '&major_id=' + this.major.major_id;
+      
+    if(this.tag && this.tag.tag_id)
+      urlParams += '&tag_id=' + this.tag.tag_id;
+
+    return urlParams;
+  }
+
+  /**
+   * Reset question filter 
+   */
+  resetFilter() {
+    this.major.major_id = null;
+    this.major.major_name_en = null;
+    this.tag.tag_id = null;
+    this.tag.tag_name_en = null;
+    this.loadData(1);//reload all result
+  }
+
+  /**
+   * Select major to filter 
+   */
+  selectMajor() {
+    let mdl = this._modalCtrl.create(QuestionMajorPage);
+		mdl.present();
+		mdl.onDidDismiss(data => {
+			if(data && data.major) {
+        this.major = data.major;
+			}
+			console.log("Data =>", data);
+		});
+  }
+
+  /**
+   * Select tag to filter
+   */
+  selectTag() {
+    let mdl = this._modalCtrl.create(QuestionTagPage);
+		mdl.present();
+		mdl.onDidDismiss(data => {
+			if(data && data.tag) {
+        this.tag = data.tag;
+			}
+			console.log("Data =>", data);
+		});
   }
 }

@@ -20,8 +20,8 @@ export class QuestionService {
      * List questions
      * @returns {Observable<any>}
      */
-   list(page: number): Observable<any> {
-       let url = this._questionEndpoint + '?expand=questionChoices,majorQuestions,tagQuestions,questionAnswers,rules&page=' + page;
+   list(page: number, urlParams: string): Observable<any> {
+       let url = this._questionEndpoint + '?expand=questionChoices,majorQuestions,tagQuestions,questionAnswers,rules&page=' + page + urlParams;
        return this._authhttp.getResponse(url);
    }
    
