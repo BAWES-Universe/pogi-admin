@@ -49,4 +49,13 @@ export class JobService {
         });
     }
 
+    /**
+     * Synchronize jobs with algolia 
+     * @param offset 
+     * @param limit 
+     */
+    synch(offset: number, limit: number): Observable<any> {
+        let url = this._endpoint +'/synch?offset=' + offset + '&limit=' + limit;
+        return this._authHttp.get(url);
+    }
 }

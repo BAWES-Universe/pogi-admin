@@ -8,6 +8,9 @@
 </ion-header>
 
 <ion-content>
+
+  
+
   <ion-list>
     <ion-item-sliding *ngFor="let job of jobs">
       <button ion-item (click)="rowSelected(job)">
@@ -29,3 +32,6 @@
     <ion-infinite-scroll-content></ion-infinite-scroll-content>
   </ion-infinite-scroll>
 </ion-content>
+<ion-footer>
+    <button ion-button full (click)="synch()">Synch with Algolia</button>
+</ion-footer>
