@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavController, LoadingController } from 'ionic-angular';
+import { NavController, AlertController, LoadingController } from 'ionic-angular';
 
 // Pages
 import { JobViewPage } from '../view/view';
@@ -18,12 +18,17 @@ export class JobListPage {
 
   public currentPage:number = 1;
   public totalPage = 0;
+  public totalJobs = 0;
+
   public jobs: Job[];
+
+  private synchLoader = null;//loader for synchronization
 
   constructor(
     public navCtrl: NavController,
     public jobService: JobService,
     private _loadingCtrl: LoadingController,
+    private _alertCtrl: AlertController
   ) {}
 
   ionViewDidLoad() {
@@ -41,6 +46,7 @@ export class JobListPage {
     this.jobService.list(page).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalJobs = response.headers.get('X-Pagination-Total-Count');
       this.jobs = response.json();
     },
     error => {},
@@ -79,4 +85,49 @@ export class JobListPage {
     });
   }
 
+  /**
+   * Synch job with algolia 
+   * @param offset 
+   */
+  synch(offset = 0) {
+    
+    let limit = 100;//update this based on server performance and no of jobs 
+   
+    if(!this.synchLoader)
+    {
+      this.synchLoader = this._loadingCtrl.create({
+        'content': 'Progress: ' + offset + '/' + this.totalJobs + ' Synchronized'
+      });
+      this.synchLoader.present();
+    }    
+
+    //call job service to synch 
+
+    this.jobService.synch(offset, limit).subscribe(result => {
+
+      offset += limit;
+
+      //if more jobs there to synch call function recursively and update loading message 
+
+      if(result.operation == 'success' && offset < this.totalJobs) {
+        this.synchLoader.setContent('Progress: ' + offset + '/' + this.totalJobs + ' Synchronized');
+        this.synch(offset);
+      }
+  
+      //all job synched 
+
+      if(offset >= this.totalJobs)
+      {
+        this.synchLoader.dismiss();
+        this.synchLoader = null;
+
+        let alert = this._alertCtrl.create({
+          title: 'Success',
+          subTitle: this.totalJobs + ' Jobs got synchronized',
+          buttons: ['Okay']
+        });
+        alert.present();        
+      }
+    });
+  }
 }
