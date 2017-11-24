@@ -24,12 +24,12 @@ export const environmentList = [
   },
   {
     envName: 'prod',
-    apiEndpoint: 'https://admin-api.studenthub.co/v1',
+    apiEndpoint: 'https://admin.studenthub.co/v1',
     environmentName: 'Production Server'
   },
   {
     envName: 'dev',
-    apiEndpoint: 'http://admin-api.dev.studenthub.co/v1',
+    apiEndpoint: 'http://admin.dev.studenthub.co/v1',
     environmentName: 'Dev Server'
   }
 ]; 
