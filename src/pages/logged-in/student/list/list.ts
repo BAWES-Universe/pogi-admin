@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavController, LoadingController,ModalController } from 'ionic-angular';
+import { NavController, AlertController, LoadingController,ModalController } from 'ionic-angular';
 // Pages
 import { StudentViewPage } from '../view/view';
 // Providers
@@ -15,13 +15,18 @@ export class StudentListPage {
 
   public currentPage = 1;
   public totalPage = 0;
+  public totalStudents = 0;
+
   public students: Student[];
+
+  private synchLoader = null;//loader for synchronization
 
   constructor(
     public navCtrl: NavController,
     public studentService: StudentService,
     private _loadingCtrl: LoadingController,
     private _modalCtrl: ModalController,
+    private _alertCtrl: AlertController
   ) {}
 
   ionViewDidLoad() {
@@ -39,6 +44,7 @@ export class StudentListPage {
     this.studentService.list(page).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalStudents = response.headers.get('X-Pagination-Total-Count');
       this.students = response.json();
     },
     error => {},
@@ -81,5 +87,51 @@ export class StudentListPage {
     });
 
     modal.present();
+  }
+
+  /**
+   * Synch job with algolia 
+   * @param offset 
+   */
+  synch(offset = 0) {
+    
+    let limit = 100;//update this based on server performance and no of jobs 
+   
+    if(!this.synchLoader)
+    {
+      this.synchLoader = this._loadingCtrl.create({
+        'content': 'Progress: ' + offset + '/' + this.totalStudents + ' Synchronized'
+      });
+      this.synchLoader.present();
+    }    
+
+    //call job service to synch 
+
+    this.studentService.synch(offset, limit).subscribe(result => {
+
+      offset += limit;
+
+      //if more jobs there to synch call function recursively and update loading message 
+
+      if(result.operation == 'success' && offset < this.totalStudents) {
+        this.synchLoader.setContent('Progress: ' + offset + '/' + this.totalStudents + ' Synchronized');
+        this.synch(offset);
+      }
+  
+      //all job synched 
+
+      if(offset >= this.totalStudents)
+      {
+        this.synchLoader.dismiss();
+        this.synchLoader = null;
+
+        let alert = this._alertCtrl.create({
+          title: 'Success',
+          subTitle: this.totalStudents + ' Students got synchronized',
+          buttons: ['Okay']
+        });
+        alert.present();        
+      }
+    });
   }
 }

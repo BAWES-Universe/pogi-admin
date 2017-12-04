@@ -3,12 +3,19 @@
     <button ion-button menuToggle="left">
       <ion-icon name="menu"></ion-icon>
     </button>
-
     <ion-title>Majors </ion-title>
   </ion-navbar>
+
+  <ion-toolbar>
+      <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="query" [debounce]="1000" placeholder="Search Majors"></ion-searchbar>   
+  </ion-toolbar>
+  
 </ion-header>
 
 <ion-content>
+
+   
+
   <ion-list>
     <ion-item-sliding *ngFor="let major of majors">
       <button ion-item (click)="rowSelected(major)">
