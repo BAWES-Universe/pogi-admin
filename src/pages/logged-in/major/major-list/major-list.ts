@@ -17,6 +17,8 @@ export class MajorListPage {
   public currentPage = 1;
   public totalPage = 0;
 
+  private query: string = '';
+
   public majors: Major[];
 
   constructor(
@@ -33,6 +35,17 @@ export class MajorListPage {
   }
 
   /**
+   * Load the items
+   * @param {*} ev 
+   * @memberof SearchItemPage
+   */
+  onSearchInput(ev: any) {
+    // Load new set of items based on user input 
+    this.majors = [];
+    this.loadData(1);
+  }
+
+  /**
    * load major list
    * @param page 
    */
@@ -40,7 +53,7 @@ export class MajorListPage {
     // Load list of major
     let loader = this._loadingCtrl.create();
     loader.present();
-    this.majorService.list(page).subscribe(response => {
+    this.majorService.list(page, this.query).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
       this.majors = response.json();
@@ -63,7 +76,7 @@ export class MajorListPage {
    
     this.currentPage++;
 
-    this.majorService.list(this.currentPage).subscribe(response => {      
+    this.majorService.list(this.currentPage, this.query).subscribe(response => {      
       for(let major of response.json()) {
         this.majors.push(major);
       }

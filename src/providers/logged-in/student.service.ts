@@ -43,11 +43,21 @@ export class StudentService {
      * @param {number} status
      * @returns {Observable<any>}
      */
-   changeStatus(student:Student,status:number): Observable<any> {
+    changeStatus(student:Student,status:number): Observable<any> {
 
        let url = this._endpoint + '/status-change/'+ student.student_id;
        return this._authHttp.patch(url, {
            'status': status
        });
-   }
+    }
+
+    /**
+     * Synchronize jobs with algolia 
+     * @param offset 
+     * @param limit 
+     */
+    synch(offset: number, limit: number): Observable<any> {
+        let url = this._endpoint +'/synch?offset=' + offset + '&limit=' + limit;
+        return this._authHttp.get(url);
+    }
 }
