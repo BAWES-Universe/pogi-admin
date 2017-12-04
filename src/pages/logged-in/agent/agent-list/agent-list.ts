@@ -25,6 +25,9 @@ export class AgentListPage {
   ) {}
 
   ionViewDidLoad() {
+
+  }
+  ionViewWillEnter() {
     this.loadData(this.currentPage);
   }
 

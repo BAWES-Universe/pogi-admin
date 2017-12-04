@@ -8,7 +8,7 @@ import { AuthHttpService } from './authhttp.service';
  */
 @Injectable()
 export class PaymentService {
-    private _agentEndpoint: string = "/payments";
+    private _paymentEndpoint: string = "/payments";
 
     constructor(
         private _authHttp: AuthHttpService,
@@ -19,7 +19,21 @@ export class PaymentService {
      * @returns {Observable<any>}
      */
    list(page: number): Observable<any> {
-       let url = this._agentEndpoint + '?expand=job,agent,employer,paymentType&page=' + page;
+       let url = this._paymentEndpoint + '?expand=job,agent,employer,paymentType&page=' + page;
        return this._authHttp.getResponse(url);
+   }
+
+    /**
+     * add credits
+     * @param {number} agent_id
+     * @param {number} amount
+     * @returns {Observable<any>}
+     */
+   addCredits(agent_id:number, amount:number) :Observable<any>{
+       let url = this._paymentEndpoint;
+       return this._authHttp.post(url,{
+           'agent_id':agent_id,
+           'amount':amount
+       });
    }
 }
