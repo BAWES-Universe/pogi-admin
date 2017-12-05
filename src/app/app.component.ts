@@ -31,7 +31,8 @@ export class MyApp {
 
   rootPage: any = HomePage;
 
-  pages: Array<{title: string, component: any}>;
+  // pages: Array<{title: string, component: any}>;
+  pages: any[];
 
   private isLogin = false; 
 
@@ -46,20 +47,41 @@ export class MyApp {
 
     // used for an example of ngFor and navigation
     this.pages = [
-      { title: 'Home', component: HomePage },
-      { title: 'Question', component: QuestionListPage },
-      { title: 'Agents', component: AgentListPage },
-      { title: 'Tag', component: TagListPage },
-      { title: 'Degree', component: DegreeListPage },
-      { title: 'Major', component: MajorListPage },
-      { title: 'Job Type', component: JobTypeListPage },
-      { title: 'Jobs', component: JobListPage },
-      { title: 'City', component: CityListPage },
-      { title: 'Country', component: CountryListPage },
-      { title: 'University', component: UniversityListPage },
-      { title: 'Student', component: StudentListPage },
-      { title: 'Payment', component: PaymentListPage },
-
+      { 
+        title: 'Dashboard', 
+        menu: [
+          { title: 'Stat', component: HomePage },
+        ]
+      },
+        {
+          title: 'Student', 
+          menu: [
+            { title: 'Student', component: StudentListPage },
+            { title: 'Question', component: QuestionListPage },
+            { title: 'Tag', component: TagListPage },
+            { title: 'Degree', component: DegreeListPage },
+            { title: 'Major', component: MajorListPage }
+          ]
+      },
+      
+      { 
+        title: 'Employer', 
+        menu: [
+          { title: 'Employer', component: AgentListPage },
+          { title: 'Agents', component: AgentListPage },
+          { title: 'Job Type', component: JobTypeListPage },
+          { title: 'Jobs', component: JobListPage },
+          { title: 'Payment', component: PaymentListPage },
+        ]
+      },
+      {
+        title : 'Region',
+        menu: [
+          { title: 'City', component: CityListPage },
+          { title: 'Country', component: CountryListPage },
+          { title: 'University', component: UniversityListPage },
+        ]
+      }
     ];
 
   } 
