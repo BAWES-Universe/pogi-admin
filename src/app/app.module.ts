@@ -28,6 +28,9 @@ import { DegreeFormPage } from '../pages/logged-in/degree/degree-form/degree-for
 import { AgentListPage } from '../pages/logged-in/agent/agent-list/agent-list';
 import { AgentViewPage } from '../pages/logged-in/agent/agent-view/agent-view';
 
+import { EmployerListPage } from '../pages/logged-in/employer/list/list';
+import { EmployerViewPage } from '../pages/logged-in/employer/view/view';
+
 import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/job-type-list';
 import { JobTypeViewPage } from '../pages/logged-in/job/job-type/job-type-view/job-type-view';
 import { JobTypeFormPage } from '../pages/logged-in/job/job-type/job-type-form/job-type-form';
@@ -76,12 +79,13 @@ import { StudentService } from '../providers/logged-in/student.service';
 import { TagService } from '../providers/logged-in/tag.service';
 import { UniversityService } from '../providers/logged-in/university.service';
 import { PaymentService } from '../providers/logged-in/payment.service';
-
+import { EmployerService } from '../providers/logged-in/employer.service';
 /**
  * Modules
  */
 import { EnvironmentsModule } from './environments/environments.module';
 import { SelectSearchModule } from '../components/select-search/select-search.module';
+
 
 @NgModule({
   declarations: [
@@ -103,6 +107,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     DegreeFormPage,
     AgentListPage,
     AgentViewPage,
+    EmployerListPage,
+    EmployerViewPage,
     JobTypeListPage,
     JobTypeViewPage,
     JobTypeFormPage,
@@ -154,6 +160,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     DegreeFormPage,
     AgentListPage,
     AgentViewPage,
+    EmployerListPage,
+    EmployerViewPage,
     JobTypeListPage,
     JobTypeViewPage,
     JobTypeFormPage,
@@ -195,7 +203,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     StudentService,
     TagService,
     UniversityService,
-    PaymentService
+    PaymentService,
+    EmployerService
   ]
 })
 export class AppModule {}

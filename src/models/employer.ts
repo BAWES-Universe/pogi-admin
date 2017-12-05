@@ -1,3 +1,7 @@
+import { Agent } from "./agent";
+import { City } from "./city";
+import { Job } from "./job";
+
 export class Employer {
     employer_id: number;
     industry_id: number;
@@ -15,4 +19,8 @@ export class Employer {
     employer_updated_by: string;
     employer_created_at: string;
     employer_updated_at: string;
+    adminAgent:Agent;
+    agents:Agent[];
+    city:City;
+    jobs:Job[];
 }

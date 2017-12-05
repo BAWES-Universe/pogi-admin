@@ -12,6 +12,7 @@ import { CityListPage } from '../pages/logged-in/city/city-list/city-list';
 import { MajorListPage } from '../pages/logged-in/major/major-list/major-list';
 import { DegreeListPage } from '../pages/logged-in/degree/degree-list/degree-list';
 import { AgentListPage } from '../pages/logged-in/agent/agent-list/agent-list';
+import { EmployerListPage } from '../pages/logged-in/employer/list/list';
 import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/job-type-list';
 import { JobListPage } from '../pages/logged-in/job/jobs/list/list';
 import { StudentListPage } from '../pages/logged-in/student/list/list';
@@ -21,6 +22,7 @@ import {PaymentListPage} from "../pages/logged-in/payment/list/list";
 
 //Service 
 import { AuthService } from '../providers/auth.service';
+
 
 
 @Component({
@@ -67,7 +69,7 @@ export class MyApp {
       { 
         title: 'Employer', 
         menu: [
-          { title: 'Employer', component: AgentListPage },
+          { title: 'Employer', component: EmployerListPage },
           { title: 'Agents', component: AgentListPage },
           { title: 'Job Type', component: JobTypeListPage },
           { title: 'Jobs', component: JobListPage },
