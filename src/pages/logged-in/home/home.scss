@@ -1,3 +1,15 @@
 page-home {
 
+    .card-content {
+        position: relative;
+    }
+
+    .card-content .icon {
+        font-size: 70px;
+        position: absolute;
+        top: 0px;
+        right: 10px;
+        opacity: 0.5;
+        color: gray;
+    }
 }

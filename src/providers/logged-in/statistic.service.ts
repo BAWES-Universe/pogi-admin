@@ -1,0 +1,26 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs/Observable';
+
+//services
+import { AuthHttpService } from './authhttp.service';
+
+/**
+ * Manages Statistic Functionality on the server
+ */
+@Injectable()
+export class StatisticService {
+    private _endpoint: string = "/statistics";
+
+    constructor(
+        private _authHttp: AuthHttpService,
+    ) { }
+
+    /**
+     * List Students
+     * @returns {Observable<any>}
+     */
+    list(): Observable<any> {
+       let url = this._endpoint;
+       return this._authHttp.get(url);
+    }
+}
