@@ -76,6 +76,7 @@ import { StudentService } from '../providers/logged-in/student.service';
 import { TagService } from '../providers/logged-in/tag.service';
 import { UniversityService } from '../providers/logged-in/university.service';
 import { PaymentService } from '../providers/logged-in/payment.service';
+import { StatisticService } from '../providers/logged-in/statistic.service';
 
 /**
  * Modules
@@ -195,7 +196,8 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     StudentService,
     TagService,
     UniversityService,
-    PaymentService
+    PaymentService,
+    StatisticService
   ]
 })
 export class AppModule {}
