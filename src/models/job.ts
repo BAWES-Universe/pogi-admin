@@ -1,6 +1,7 @@
 import { Employer } from './employer';
 import { City } from './city';
 import { JobType } from './job.type';
+import { Agent } from './agent';
 
 export class Job {
 	job_id: number;
@@ -25,7 +26,8 @@ export class Job {
 	employer: Employer;	
 	location: City;
 	jobType: JobType;
-	questions: Question[]    
+	questions: Question[];
+	agent: Agent;
 }
 
 export class Question {

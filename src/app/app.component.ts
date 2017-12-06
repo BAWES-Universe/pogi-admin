@@ -12,6 +12,7 @@ import { CityListPage } from '../pages/logged-in/city/city-list/city-list';
 import { MajorListPage } from '../pages/logged-in/major/major-list/major-list';
 import { DegreeListPage } from '../pages/logged-in/degree/degree-list/degree-list';
 import { AgentListPage } from '../pages/logged-in/agent/agent-list/agent-list';
+import { EmployerListPage } from '../pages/logged-in/employer/list/list';
 import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/job-type-list';
 import { JobListPage } from '../pages/logged-in/job/jobs/list/list';
 import { StudentListPage } from '../pages/logged-in/student/list/list';
@@ -23,6 +24,7 @@ import {PaymentListPage} from "../pages/logged-in/payment/list/list";
 import { AuthService } from '../providers/auth.service';
 
 
+
 @Component({
   templateUrl: 'app.html'
 })
@@ -31,7 +33,8 @@ export class MyApp {
 
   rootPage: any = HomePage;
 
-  pages: Array<{title: string, component: any}>;
+  // pages: Array<{title: string, component: any}>;
+  pages: any[];
 
   private isLogin = false; 
 
@@ -46,20 +49,41 @@ export class MyApp {
 
     // used for an example of ngFor and navigation
     this.pages = [
-      { title: 'Home', component: HomePage },
-      { title: 'Question', component: QuestionListPage },
-      { title: 'Agents', component: AgentListPage },
-      { title: 'Tag', component: TagListPage },
-      { title: 'Degree', component: DegreeListPage },
-      { title: 'Major', component: MajorListPage },
-      { title: 'Job Type', component: JobTypeListPage },
-      { title: 'Jobs', component: JobListPage },
-      { title: 'City', component: CityListPage },
-      { title: 'Country', component: CountryListPage },
-      { title: 'University', component: UniversityListPage },
-      { title: 'Student', component: StudentListPage },
-      { title: 'Payment', component: PaymentListPage },
-
+      { 
+        title: 'Dashboard', 
+        menu: [
+          { title: 'Stat', component: HomePage },
+        ]
+      },
+        {
+          title: 'Student', 
+          menu: [
+            { title: 'Student', component: StudentListPage },
+            { title: 'Question', component: QuestionListPage },
+            { title: 'Tag', component: TagListPage },
+            { title: 'Degree', component: DegreeListPage },
+            { title: 'Major', component: MajorListPage }
+          ]
+      },
+      
+      { 
+        title: 'Employer', 
+        menu: [
+          { title: 'Employer', component: EmployerListPage },
+          { title: 'Agents', component: AgentListPage },
+          { title: 'Job Type', component: JobTypeListPage },
+          { title: 'Jobs', component: JobListPage },
+          { title: 'Payment', component: PaymentListPage },
+        ]
+      },
+      {
+        title : 'Region',
+        menu: [
+          { title: 'City', component: CityListPage },
+          { title: 'Country', component: CountryListPage },
+          { title: 'University', component: UniversityListPage },
+        ]
+      }
     ];
 
   } 

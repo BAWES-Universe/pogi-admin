@@ -1,0 +1,57 @@
+<ion-header>
+    <ion-navbar>
+      <button ion-button menuToggle="left">
+        <ion-icon name="menu"></ion-icon>
+      </button>
+      <ion-title>{{ employer.employer_company_name }}</ion-title>
+    </ion-navbar>
+  </ion-header>
+  
+  <ion-content padding>
+    
+    <ion-avatar item-left *ngIf="employer.employer_logo_url">
+        <img [src]="employer.employer_logo_url">
+    </ion-avatar>
+
+    <h5>ID</h5>
+    <p>{{ employer.employer_id }}</p>
+  
+    <h5>Company Name</h5>
+    <p>{{ employer.employer_company_name }}</p>
+  
+    <h5>Owner</h5>
+    <p>{{ employer.adminAgent.first_name }} {{ employer.adminAgent.last_name }}</p>
+  
+    <h5>Website</h5>
+    <p>{{ employer.employer_website }}</p>
+  
+    <h5>Description</h5>
+    <p>{{ employer.employer_company_desc }}</p>
+    
+    <h5>employees</h5>
+    <p>{{ employer.employer_num_employees }}</p>
+  
+    <h5>Twitter</h5>
+    <p>{{ employer.employer_social_twitter }}</p>
+  
+    <h5>Facebook</h5>
+    <p>{{ employer.employer_social_facebook }}</p>
+  
+    <h5>Instagram</h5>
+    <p>{{ employer.employer_social_instagram }}</p>
+  
+    
+    <ion-item-divider color="light" *ngIf="employer.childAgentDetail && employer.childAgentDetail.length > 0">
+        Agents
+    </ion-item-divider>
+
+    <ion-list>
+        <ion-item (click)="rowSelected(agent)" tappable *ngFor="let agent of employer.childAgentDetail">
+            <!-- <ion-avatar item-start>
+                <img [src]="employer.employer_logo_url">
+            </ion-avatar> -->
+            <h2>{{ agent.first_name }} {{ agent.last_name }}</h2>
+        </ion-item>
+    </ion-list>
+  </ion-content>
+  
