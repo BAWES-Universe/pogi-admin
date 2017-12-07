@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavController, AlertController, LoadingController } from 'ionic-angular';
+import { NavController, NavParams, AlertController, LoadingController } from 'ionic-angular';
 
 // Pages
 import { JobViewPage } from '../view/view';
@@ -22,14 +22,19 @@ export class JobListPage {
 
   public jobs: Job[];
 
+  public job_status;
+
   private synchLoader = null;//loader for synchronization
 
   constructor(
     public navCtrl: NavController,
+    public navParams: NavParams,
     public jobService: JobService,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController
-  ) {}
+  ) {
+    this.job_status = this.navParams.get('job_status');
+  }
 
   ionViewDidLoad() {
     this.loadData(this.currentPage);
@@ -43,7 +48,8 @@ export class JobListPage {
     // Load list of major
     let loader = this._loadingCtrl.create();
     loader.present();
-    this.jobService.list(page).subscribe(response => {
+
+    this.jobService.list(page, this.urlParams()).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
       this.totalJobs = response.headers.get('X-Pagination-Total-Count');
@@ -52,6 +58,13 @@ export class JobListPage {
     error => {},
     () => {loader.dismiss();}
     );
+  }
+
+  /**
+   * Filter parameter for api endpoint
+   */
+  urlParams() {
+    return '&job_status=' + this.job_status;    
   }
 
   /**
@@ -67,7 +80,7 @@ export class JobListPage {
 
     this.currentPage++;
 
-    this.jobService.list(this.currentPage).subscribe(response => {
+    this.jobService.list(this.currentPage, this.urlParams()).subscribe(response => {
       for(let job of response) {
         this.jobs.push(job);
       }

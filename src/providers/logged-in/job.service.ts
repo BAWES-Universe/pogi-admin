@@ -22,8 +22,8 @@ export class JobService {
      * List jobs
      * @returns {Observable<any>}
      */
-    list(page: number): Observable<any> {
-        let url = this._endpoint + '?expand=studentInvitation,jobType,studentInvitation,jobType,employer,offices,questions,studentJobApplications,applicants,payments,location,agent&page=' + page;
+    list(page: number, urlParams: string = ''): Observable<any> {
+        let url = this._endpoint + '?expand=studentInvitation,jobType,studentInvitation,jobType,employer,offices,questions,studentJobApplications,applicants,payments,location,agent&page=' + page + urlParams;
         return this._authHttp.getResponse(url);
     }
 

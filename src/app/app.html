@@ -1,6 +1,6 @@
 <ion-split-pane>
   
-  <ion-menu [content]="content">
+  <ion-menu [content]="content" *ngIf="isLogin">
     <ion-header>
       <ion-toolbar>
         <ion-title>Menu</ion-title>
