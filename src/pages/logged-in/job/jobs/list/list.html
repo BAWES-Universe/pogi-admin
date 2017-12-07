@@ -8,6 +8,28 @@
 </ion-header>
 
 <ion-content>
+  
+  <!-- Filter -->
+  <ion-card>
+      <ion-list>
+        <ion-list-header>
+          Filter by
+        </ion-list-header>
+        
+        <!-- Filter by Status -->
+        <ion-item>
+          <ion-label color="primary" stacked>Job Status</ion-label>
+          <ion-select [(ngModel)]="job_status" (ionChange)="loadData(1)">
+            <ion-option value="">All</ion-option>
+            <ion-option value="0">Draft</ion-option>
+            <ion-option value="1">Open</ion-option>
+            <ion-option value="2">Closed</ion-option>
+            <ion-option value="3">Pending</ion-option>
+          </ion-select>
+        </ion-item>
+      </ion-list>
+    </ion-card>
+
   <ion-list>
     <ion-item-sliding *ngFor="let job of jobs">
       <button ion-item (click)="rowSelected(job)">
