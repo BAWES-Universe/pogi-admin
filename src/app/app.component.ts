@@ -1,4 +1,4 @@
-import { Component, ViewChild } from '@angular/core';
+import { Component,OnInit, ViewChild } from '@angular/core';
 import { Events, Nav, Platform } from 'ionic-angular';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
@@ -28,10 +28,10 @@ import { AuthService } from '../providers/auth.service';
 @Component({
   templateUrl: 'app.html'
 })
-export class MyApp {
+export class MyApp implements OnInit{
   @ViewChild(Nav) nav: Nav;
 
-  rootPage: any = HomePage;
+  rootPage;
 
   // pages: Array<{title: string, component: any}>;
   pages: any[];
@@ -109,13 +109,13 @@ export class MyApp {
   ngOnInit() {
     // On Login Event, set root to Internal app page
     this._events.subscribe('user:login', (userEventData) => {
-      this.nav.setRoot(HomePage); 
+      this.rootPage = HomePage; 
       this.isLogin = true;
     });
 
     // On Logout Event, set root to Login Page
     this._events.subscribe('user:logout', (logoutReason) => {
-      this.nav.setRoot(LoginPage); 
+      this.rootPage = LoginPage;
       this.isLogin = false; 
       // Show Message explaining logout reason if there's one set
       if(logoutReason){
