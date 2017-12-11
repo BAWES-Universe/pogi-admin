@@ -1,6 +1,6 @@
 // Core
-import { Component } from '@angular/core';
-import { NavController, AlertController } from 'ionic-angular';
+import { Component, OnInit } from '@angular/core';
+import { NavController, AlertController,MenuController } from 'ionic-angular';
 // Services
 import { AuthService } from '../../../providers/auth.service';
 
@@ -36,14 +36,19 @@ export class LoginPage {
     private _fb: FormBuilder,
     private _auth: AuthService,
     private _alertCtrl: AlertController,
+    private menuCtrl: MenuController,
     ){
       // Initialize the Login Form
       this.loginForm = this._fb.group({
         username: ["", [Validators.required]],
         password: ["", Validators.required]
       });
+      
   }
 
+  ionViewDidEnter() {
+    this.menuCtrl.enable(false);
+  }
   /**
    * Attempts to login with the provided username and password
    */
