@@ -16,8 +16,11 @@ export class CityListPage {
 
   public currentPage = 1;
   public totalPage = 0;
+  public totalCities = 0;
 
   public cities: City[];
+
+  private synchLoader = null;//loader for synchronization
 
   constructor(
     public navCtrl: NavController,
@@ -43,6 +46,7 @@ export class CityListPage {
     this.cityService.list(page).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalCities = response.headers.get('X-Pagination-Total-Count');
       this.cities = response.json();
     },
     error => {},
@@ -165,5 +169,51 @@ export class CityListPage {
       ]
     });
     confirm.present();
+  }
+
+   /**
+   * Synch city with algolia 
+   * @param offset 
+   */
+  synch(offset = 0) {
+    
+    let limit = 20;//update this based on server performance and no of cities 
+   
+    if(!this.synchLoader)
+    {
+      this.synchLoader = this._loadingCtrl.create({
+        'content': 'Progress: ' + offset + '/' + this.totalCities + ' Synchronized'
+      });
+      this.synchLoader.present();
+    }    
+
+    //call city service to synch 
+
+    this.cityService.synch(offset, limit).subscribe(result => {
+
+      offset += limit;
+
+      //if more cities there to synch call function recursively and update loading message 
+
+      if(result.operation == 'success' && offset < this.totalCities) {
+        this.synchLoader.setContent('Progress: ' + offset + '/' + this.totalCities + ' Synchronized');
+        this.synch(offset);
+      }
+  
+      //all cities synched 
+
+      if(offset >= this.totalCities)
+      {
+        this.synchLoader.dismiss();
+        this.synchLoader = null;
+
+        let alert = this._alertCtrl.create({
+          title: 'Success',
+          subTitle: this.totalCities + ' Cities got synchronized',
+          buttons: ['Okay']
+        });
+        alert.present();        
+      }
+    });
   }
 }
