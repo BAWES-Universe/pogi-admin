@@ -34,6 +34,8 @@ export class CityService {
         let params = {
             'name_en' : city.city_name_en,
             'name_ar' : city.city_name_ar,
+            'latitude': city.city_latitude,
+            'longitude': city.city_longitude,            
             'country_id': city.country_id
         };
         return this._authhttp.post(url, params);
@@ -47,7 +49,9 @@ export class CityService {
         const url = this._cityEndpoint + '/' + city.city_id;
         let params = {
             'name_en' : city.city_name_en,
-            'name_ar' : city.city_name_ar,
+            'name_ar' : city.city_name_ar,            
+            'latitude': city.city_latitude,
+            'longitude': city.city_longitude,
             'country_id': city.country_id
         };
         return this._authhttp.patch(url, params);

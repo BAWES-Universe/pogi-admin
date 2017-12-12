@@ -39,6 +39,8 @@ export class CityFormPage {
         name_en: ["", Validators.required],
         name_ar: ["", Validators.required],
         country_id: ["", Validators.required],
+        latitude: ["", Validators.required],
+        longitude: ["", Validators.required],
       });
     }else{ // Show Update Form
       this.operation = "Update";
@@ -46,6 +48,8 @@ export class CityFormPage {
         name_en: [this.model.city_name_en, Validators.required],
         name_ar: [this.model.city_name_en, Validators.required],
         country_id: [this.model.country_id, Validators.required],
+        latitude: [this.model.city_latitude, Validators.required],
+        longitude: [this.model.city_longitude, Validators.required],
       });
     }
 
@@ -65,6 +69,8 @@ export class CityFormPage {
     this.model.city_name_en = this.form.value.name_en;
     this.model.city_name_ar = this.form.value.name_ar;
     this.model.country_id = this.form.value.country_id;
+    this.model.city_latitude = this.form.value.latitude;
+    this.model.city_longitude = this.form.value.longitude;
   }
 
   /**
