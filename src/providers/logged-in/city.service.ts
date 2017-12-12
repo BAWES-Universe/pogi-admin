@@ -65,4 +65,14 @@ export class CityService {
         const url = this._cityEndpoint + '/' + city_id;
         return this._authhttp.delete(url);
     }
+
+    /**
+     * Synchronize cities with algolia 
+     * @param offset 
+     * @param limit 
+     */
+    synch(offset: number, limit: number): Observable<any> {
+        let url = this._cityEndpoint +'/synch?offset=' + offset + '&limit=' + limit;
+        return this._authhttp.get(url);
+    }
 }
