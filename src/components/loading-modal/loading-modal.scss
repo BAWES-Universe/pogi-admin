@@ -1,0 +1,69 @@
+loading-modal {
+  .thumb-text {
+    .animated-background{
+      height: 40px;
+    }
+    .background-masker.header-top,
+    .background-masker.header-bottom{
+        top: 0;
+        left: 40px;
+        right: 0;
+        height: 10px;
+    }
+    .background-masker.header-left,
+    .background-masker.subheader-left,
+    .background-masker.header-right{
+        top: 10px;
+        left: 40px;
+        height: 30px;
+        width: 10px;
+    }
+    .background-masker.header-bottom {
+        top: 33px;
+        height: 8px;
+    }
+    .background-masker.subheader-left{
+        top: 24px;
+        height: 6px;
+    }
+    .background-masker.header-right {
+        width: auto;
+        left: 300px;
+        right: 0;
+    }
+  }
+  
+  .simple-text {
+    .animated-background{
+      height: 40px;
+    }
+    .background-masker.header-top,
+    .background-masker.header-bottom{
+        top: 0;
+        left: 40px;
+        right: 0;
+        height: 10px;
+    }
+    .background-masker.header-left,
+    .background-masker.subheader-left,
+    .background-masker.header-right{
+        top: 10px;
+        left: 40px;
+        height: 30px;
+        width: 10px;
+    }
+    .background-masker.header-bottom {
+        top: 33px;
+        height: 8px;
+    }
+    .background-masker.subheader-left{
+        top: 24px;
+        height: 6px;
+    }
+    .background-masker.header-right {
+        width: auto;
+        left: 300px;
+        right: 0;
+    }
+  }
+}
