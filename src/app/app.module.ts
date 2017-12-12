@@ -87,6 +87,7 @@ import { EmployerService } from '../providers/logged-in/employer.service';
  */
 import { EnvironmentsModule } from './environments/environments.module';
 import { SelectSearchModule } from '../components/select-search/select-search.module';
+import { LoadingModalModule } from '../components/loading-modal/loading-modal.module';
 
 @NgModule({
   declarations: [
@@ -138,6 +139,7 @@ import { SelectSearchModule } from '../components/select-search/select-search.mo
     BrowserModule,
     EnvironmentsModule,
     SelectSearchModule,
+    LoadingModalModule,
     IonicModule.forRoot(MyApp),
     IonicStorageModule.forRoot(),
   ],

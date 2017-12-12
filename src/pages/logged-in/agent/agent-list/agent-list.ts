@@ -6,6 +6,7 @@ import { AgentViewPage } from '../agent-view/agent-view';
 import { AgentService } from '../../../../providers/logged-in/agent.service';
 // Models
 import { Agent } from '../../../../models/agent';
+import { LoadingModalComponent } from '../../../../components/loading-modal/loading-modal';
 
 @Component({
   selector: 'page-agent-list',
@@ -15,14 +16,17 @@ export class AgentListPage {
 
   public currentPage = 1;
   public totalPage = 0;
-
+  public loading : boolean = false;
   public agents: Agent[];
+  public type = 'type-1';
 
   constructor(
     public navCtrl: NavController,
     public agentService: AgentService,
     private _loadingCtrl: LoadingController,
-  ) {}
+  ) {
+    
+  }
 
   ionViewDidLoad() {
 
@@ -37,15 +41,14 @@ export class AgentListPage {
    */
   loadData(page: number) {
     // Load list of agent
-    let loader = this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
     this.agentService.list(page).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
       this.agents = response.json();
     },
     error => {},
-    () => {loader.dismiss();}
+    () => {this.loading = false;}
     );
   }
 
