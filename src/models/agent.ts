@@ -8,6 +8,7 @@ export class Agent {
     credit: number;
     email: string;
     email_verification: number;
+    status: number;
     email_preference: string;
     profile_photo: string;
     created_at: string;

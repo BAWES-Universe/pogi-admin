@@ -10,7 +10,8 @@
   <ion-content padding>
     
     <ion-avatar item-left *ngIf="agent.profile_photo_url">
-        <img [src]="agent.profile_photo_url">
+        <img *ngIf="agent.profile_photo"  [src]="agent.profile_photo_url">
+        <img *ngIf="!agent.profile_photo"  src="assets/images/profile-male.jpg">
     </ion-avatar>
 
     <h5>Agent ID</h5>
@@ -32,6 +33,10 @@
     <p *ngIf="agent.email_verification">Yes</p>
     <p *ngIf="!agent.email_verification">No</p>
     
+    <h5>Account Status</h5>
+    <p *ngIf="agent.status">Active</p>
+    <p *ngIf="!agent.status">In Active</p>
+
     <h5>Email preference</h5>
     <p>{{ agent.email_preference }}</p>
     
@@ -55,6 +60,8 @@
     </ion-list>
   </ion-content>
 <ion-footer>
-    <button ion-button (click)="addCredits()" full>Add Credits</button>
+    <button ion-button full (click)="addCredits()" full>Add Credits</button>
+    <button ion-button color="danger" *ngIf="agent.status"  full (click)="changeStatus(0)" full>Deactive Account</button>
+    <button ion-button color="secondary" *ngIf="!agent.status"  full (click)="changeStatus(1)" full>Activate Account</button>
 </ion-footer>
   
