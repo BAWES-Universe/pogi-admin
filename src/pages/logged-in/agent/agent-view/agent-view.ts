@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import { ToastController , AlertController, NavParams} from 'ionic-angular';
+import { ToastController , AlertController, NavParams, LoadingController} from 'ionic-angular';
 
 // Models
 import { Agent } from '../../../../models/agent';
 import {PaymentService} from "../../../../providers/logged-in/payment.service";
+import { AgentService } from '../../../../providers/logged-in/agent.service';
 
 @Component({
   selector: 'page-agent-view',
@@ -16,7 +17,9 @@ export class AgentViewPage {
   constructor(
     params: NavParams,
     public alertCtrl : AlertController,
+    public _loadingCtrl: LoadingController,
     public paymentService: PaymentService,
+    public agentService: AgentService,
     public toastCtrl: ToastController
   ) {
     this.agent = params.get('model');
@@ -70,5 +73,45 @@ export class AgentViewPage {
           ]
       });
       alert.present();
+  }
+
+
+  /**
+   * change agent status
+   * @param status 
+   */
+  changeStatus(status : number) {
+    let loader = this._loadingCtrl.create();
+    loader.present();
+    let confirm = this.alertCtrl.create({
+        title: 'Change Agent Status',
+        message: 'Are you sure you want to change agent status?',
+        buttons: [
+          {
+            text: 'Yes',
+            handler: () => {
+  
+              this.agentService.statusChange(this.agent.agent_id,status).subscribe(response => {
+                loader.dismiss();
+                if (response.operation == 'success') {
+                    this.agent.status =  status;
+                } else {
+                  this.alertCtrl.create({
+                    message: response.message,
+                    buttons: ["Ok"]
+                  }).present();
+                }
+              })
+            }
+          },
+          {
+            text: 'No',
+            handler: () => {
+              loader.dismiss();
+            }
+          }
+        ]
+      });
+      confirm.present();
   }
 }

@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, state } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
 //services
 import { AuthHttpService } from './authhttp.service';
@@ -22,4 +22,17 @@ export class AgentService {
        let url = this._agentEndpoint + '?expand=employers&page=' + page;
        return this._authhttp.getResponse(url);
    }
+
+   /**
+    * change agent status
+    * @param status 
+    * @param agent_id 
+    */
+   statusChange(agent_id:number,status:number): Observable<any> {
+        let url = this._agentEndpoint;
+        return this._authhttp.patch(url,{
+            'status':status,
+            'agent_id':agent_id
+        });
+    }
 }
