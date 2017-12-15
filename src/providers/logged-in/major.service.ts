@@ -59,4 +59,14 @@ export class MajorService {
         const url = this._majorEndpoint + '/' + major_id;
         return this._authhttp.delete(url);
     }
+
+    /**
+     * Synchronize majors with algolia 
+     * @param offset 
+     * @param limit 
+     */
+    synch(offset: number, limit: number): Observable<any> {
+        let url = this._majorEndpoint +'/synch?offset=' + offset + '&limit=' + limit;
+        return this._authhttp.get(url);
+    }
 }
