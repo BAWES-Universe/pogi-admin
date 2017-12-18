@@ -20,7 +20,7 @@ export class QuestionListPage {
 
   public currentPage = 1;
   public totalPage = 0;
-
+  public loading : boolean = false;
   public questions: Question[];
 
   //filter variable
@@ -46,8 +46,7 @@ export class QuestionListPage {
    */
   loadData(page: number) {
     // Load list of question
-    let loader = this._loadingCtrl.create();
-    loader.present();
+    this.loading= true;
 
     let urlParams = this.urlParams();
 
@@ -57,7 +56,7 @@ export class QuestionListPage {
       this.questions = response.json();
     },
     error => {},
-    () => {loader.dismiss();}
+    () => {this.loading= false;;}
     );
   }
 

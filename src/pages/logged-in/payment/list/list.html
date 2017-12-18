@@ -9,6 +9,7 @@
   
   <ion-content>
     <ion-list>
+        <loading-modal [loading]="loading" type="text"></loading-modal>
         <ion-item (click)="rowSelected(payment)" tappable *ngFor="let payment of payments">
             <h5>ID : {{ payment.payment_id }}</h5>
             <h3>Total : {{ payment.payment_total }}</h3>

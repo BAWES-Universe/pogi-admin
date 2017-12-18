@@ -8,6 +8,7 @@
   </ion-header>
   
   <ion-content>
+    <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
     <ion-list *ngIf="employers" >
         <ion-item (click)="rowSelected(employer)" tappable *ngFor="let employer of employers">
             <ion-avatar item-start>

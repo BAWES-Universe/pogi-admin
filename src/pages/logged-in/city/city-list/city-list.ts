@@ -17,7 +17,7 @@ export class CityListPage {
   public currentPage = 1;
   public totalPage = 0;
   public totalCities = 0;
-
+  public loading : boolean = false;
   public cities: City[];
 
   private synchLoader = null;//loader for synchronization
@@ -41,8 +41,7 @@ export class CityListPage {
    */
   loadData(page: number) {
     // Load list of city
-    let loader = this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
     this.cityService.list(page).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
@@ -50,7 +49,7 @@ export class CityListPage {
       this.cities = response.json();
     },
     error => {},
-    () => {loader.dismiss();}
+    () => {this.loading = false;}
     );
   }
 
@@ -127,8 +126,7 @@ export class CityListPage {
    * @param model 
    */
   delete(model) {
-    let loader = this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
     let confirm = this._alertCtrl.create({
       title: 'Delete City?',
       message: 'Are you sure you want to delete this City?',
@@ -137,7 +135,7 @@ export class CityListPage {
           text: 'Yes',
           handler: () => {
             this.cityService.delete(model.city_id).subscribe(jsonResp => {
-              loader.dismiss();
+              this.loading = false;
 
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -163,7 +161,7 @@ export class CityListPage {
           text: 'No',
           handler: () => {
             this.loadData(1);//load first page
-            loader.dismiss();
+            this.loading = false;
           }
         }
       ]

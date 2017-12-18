@@ -19,6 +19,7 @@ export class UniversityListPage {
 
   public currentPage = 1;
   public totalPage = 0;
+  public loading: boolean = false;
 
   public universities: University[];
 
@@ -40,15 +41,14 @@ export class UniversityListPage {
    * @param page 
    */
   loadData(page: number) {
-    let loader = this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
     this.universityService.list(page).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
       this.universities = response.json();
     },
     error => {},
-    () => {loader.dismiss();}
+    () => {this.loading = false;}
     );
   }
 
