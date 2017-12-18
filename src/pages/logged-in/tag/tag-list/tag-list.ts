@@ -16,6 +16,7 @@ export class TagListPage {
 
   public currentPage = 1;
   public totalPage = 0;
+  public loading : boolean = false;
 
   public tags: Tag[];
 
@@ -38,15 +39,14 @@ export class TagListPage {
    */
   loadData(page: number) {
     // Load list of tag
-    let loader = this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
     this.tagService.list(page).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
       this.tags = response.json();
     },
     error => {},
-    () => {loader.dismiss();}
+    () => {this.loading = false;}
     );
   }
 

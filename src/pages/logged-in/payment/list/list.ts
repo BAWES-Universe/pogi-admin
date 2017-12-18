@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavController, LoadingController } from 'ionic-angular';
+import { NavController } from 'ionic-angular';
 
 // Pages
 import { PaymentViewPage } from '../view/view';
@@ -18,13 +18,12 @@ export class PaymentListPage {
 
   public currentPage = 1;
   public totalPage = 0;
-
+  public loading:boolean = false;
   public payments: Payment[];
 
   constructor(
     public navCtrl: NavController,
-    public paymentService: PaymentService,
-    private _loadingCtrl: LoadingController,
+    public paymentService: PaymentService
   ) {}
 
   ionViewDidLoad() {
@@ -36,15 +35,14 @@ export class PaymentListPage {
    * @param page 
    */
   loadData(page: number) {
-    let loader = this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
     this.paymentService.list(page).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
       this.payments = response.json();
     },
     error => {},
-    () => {loader.dismiss();}
+    () => {this.loading = false;}
     );
   }
 

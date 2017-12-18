@@ -1,12 +1,11 @@
 import { Component } from '@angular/core';
-import { NavController, LoadingController } from 'ionic-angular';
+import { NavController } from 'ionic-angular';
 // Pages
 import { AgentViewPage } from '../agent-view/agent-view';
 // Providers
 import { AgentService } from '../../../../providers/logged-in/agent.service';
 // Models
 import { Agent } from '../../../../models/agent';
-import { LoadingModalComponent } from '../../../../components/loading-modal/loading-modal';
 
 @Component({
   selector: 'page-agent-list',
@@ -18,19 +17,12 @@ export class AgentListPage {
   public totalPage = 0;
   public loading : boolean = false;
   public agents: Agent[];
-  public type = 'type-1';
 
   constructor(
     public navCtrl: NavController,
-    public agentService: AgentService,
-    private _loadingCtrl: LoadingController,
-  ) {
-    
-  }
+    public agentService: AgentService
+  ) {}
 
-  ionViewDidLoad() {
-
-  }
   ionViewWillEnter() {
     this.loadData(this.currentPage);
   }
@@ -58,8 +50,7 @@ export class AgentListPage {
    */
   doInfinite(infiniteScroll) {    
     
-    if(this.currentPage == this.totalPage)
-    {
+    if (this.currentPage == this.totalPage) {
       return infiniteScroll.complete();
     }
     

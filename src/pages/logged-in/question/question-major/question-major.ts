@@ -13,6 +13,7 @@ export class QuestionMajorPage {
     private page: number = 1;
     private totalPage: number = 0;
     private query: string = '';
+    public loading:boolean = false;
 
     constructor(
         private majorService: MajorService,
@@ -40,7 +41,9 @@ export class QuestionMajorPage {
      * @param keyword 
      */
     loadData(keyword) {
+        this.loading = true;
         this.majorService.list(this.page, keyword).subscribe(response => {
+            this.loading = false;
             this.majorListData = response.json();
             this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
 		});

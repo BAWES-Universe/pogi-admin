@@ -17,6 +17,7 @@ export class MajorListPage {
   public currentPage = 1;
   public totalPage = 0;
   public totalMajors = 0;
+  public loading: boolean = false;
 
   private query: string = '';
 
@@ -54,8 +55,7 @@ export class MajorListPage {
    */
   loadData(page: number) {
     // Load list of major
-    let loader = this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
     this.majorService.list(page, this.query).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
@@ -63,7 +63,7 @@ export class MajorListPage {
       this.majors = response.json();
     },
     error => {},
-    () => {loader.dismiss();}
+    () => {this.loading = false;}
     );
   }
 

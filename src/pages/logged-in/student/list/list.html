@@ -9,6 +9,7 @@
 
 <ion-content>
   <ion-list>
+    <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
     <ion-item (click)="rowSelected(student)" tappable *ngFor="let student of students">
       <ion-avatar item-start>
         <img [src]="student.profile_photo_url">

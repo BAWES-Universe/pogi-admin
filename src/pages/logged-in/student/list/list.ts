@@ -16,6 +16,7 @@ export class StudentListPage {
   public currentPage = 1;
   public totalPage = 0;
   public totalStudents = 0;
+  public loading:boolean = false;
 
   public students: Student[];
 
@@ -39,8 +40,7 @@ export class StudentListPage {
    */
   loadData(page: number) {
     // Load list of agent
-    let loader = this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
     this.studentService.list(page).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
@@ -48,7 +48,7 @@ export class StudentListPage {
       this.students = response.json();
     },
     error => {},
-    () => {loader.dismiss();}
+    () => {this.loading = false;}
     );
   }
 

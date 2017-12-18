@@ -13,6 +13,7 @@ export class QuestionTagPage {
     private page: number = 1;
     private totalPage: number = 0;
     private query: string = '';
+    public loading:boolean = false;
 
     constructor(
         private tagService: TagService,
@@ -40,7 +41,9 @@ export class QuestionTagPage {
      * @param keyword 
      */
     loadData(keyword) {
+        this.loading = true;
         this.tagService.list(this.page, keyword).subscribe(response => {
+            this.loading = false;
             this.tagListData = response.json();
             this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
 		});

@@ -16,6 +16,7 @@ export class EmployerListPage {
 
   public currentPage = 1;
   public totalPage = 0;
+  public loading:boolean = false;
 
   public employers: Employer[];
 
@@ -25,9 +26,6 @@ export class EmployerListPage {
     private _loadingCtrl: LoadingController,
   ) {}
 
-  ionViewDidLoad() {
-
-  }
   ionViewWillEnter() {
     this.loadData(this.currentPage);
   }
@@ -38,15 +36,14 @@ export class EmployerListPage {
    */
   loadData(page: number) {
     // Load list of agent
-    let loader = this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
     this.employerService.list(page).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
       this.employers = response.json();
     },
     error => {},
-    () => {loader.dismiss();}
+    () => {this.loading = false;}
     );
   }
 

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavController, LoadingController } from 'ionic-angular';
+import { NavController } from 'ionic-angular';
 // Pages
 import { CountryViewPage } from '../country-view/country-view';
 // Providers
@@ -15,13 +15,13 @@ export class CountryListPage {
 
   public currentPage = 1;
   public totalPage = 0;
+  public loading: boolean = false;
 
   public countries: Country[];
 
   constructor(
     public navCtrl: NavController,
-    public countryService: CountryService,
-    private _loadingCtrl: LoadingController,
+    public countryService: CountryService
   ) {}
 
   ionViewDidLoad() {
@@ -34,14 +34,13 @@ export class CountryListPage {
    */
   loadData(page: number) {
     // Load list of country
-    let loader = this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
     this.countryService.list(page).subscribe(response => {
       this.countries = response.json();
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
     },
     error => {},
-    () => {loader.dismiss();}
+    () => {this.loading = false;}
     );
   }
 
