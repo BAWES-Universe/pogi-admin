@@ -35,7 +35,8 @@ export class CityService {
             'name_en' : city.city_name_en,
             'name_ar' : city.city_name_ar,
             'latitude': city.city_latitude,
-            'longitude': city.city_longitude,            
+            'longitude': city.city_longitude,   
+            'popularity': city.popularity,        
             'country_id': city.country_id
         };
         return this._authhttp.post(url, params);
@@ -52,6 +53,7 @@ export class CityService {
             'name_ar' : city.city_name_ar,            
             'latitude': city.city_latitude,
             'longitude': city.city_longitude,
+            'popularity': city.popularity,
             'country_id': city.country_id
         };
         return this._authhttp.patch(url, params);
