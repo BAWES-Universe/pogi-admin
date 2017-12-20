@@ -5,4 +5,5 @@ export class City {
     city_name_ar: string;    
     city_latitude: number;
     city_longitude: number;
+    popularity: number;
 }
