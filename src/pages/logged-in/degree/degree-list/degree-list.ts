@@ -16,6 +16,7 @@ export class DegreeListPage {
 
   public currentPage = 1;
   public totalPage = 0;
+  public loading:boolean = false;
 
   public degrees: Degree[];
 
@@ -38,15 +39,14 @@ export class DegreeListPage {
    */
   loadData(page: number) {
     // Load list of degree
-    let loader = this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
     this.degreeService.list(page).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
       this.degrees = response.json();
     },
     error => {},
-    () => {loader.dismiss();}
+    () => {this.loading = false;}
     );
   }
 

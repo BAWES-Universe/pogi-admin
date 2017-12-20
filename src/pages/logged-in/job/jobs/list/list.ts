@@ -19,9 +19,9 @@ export class JobListPage {
   public currentPage:number = 1;
   public totalPage = 0;
   public totalJobs = 0;
+  public loading:boolean = false;
 
   public jobs: Job[];
-
   public job_status;
 
   private synchLoader = null;//loader for synchronization
@@ -46,8 +46,7 @@ export class JobListPage {
    */
   loadData(page: number) {
     // Load list of major
-    let loader = this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     this.jobService.list(page, this.urlParams()).subscribe(response => {
       this.currentPage = page;
@@ -56,7 +55,7 @@ export class JobListPage {
       this.jobs = response.json();
     },
     error => {},
-    () => {loader.dismiss();}
+    () => {this.loading = false;}
     );
   }
 

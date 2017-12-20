@@ -35,6 +35,7 @@
     </ion-card>
 
     <ion-list>
+      <loading-modal [loading]="loading" type="text"></loading-modal>
       <ion-item-sliding *ngFor="let question of questions">
         <button ion-item (click)="rowSelected(question)">
           {{ question.question_text }}
