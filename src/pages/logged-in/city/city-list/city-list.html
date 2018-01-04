@@ -9,12 +9,15 @@
 </ion-header>
 
 <ion-content>
+
+  <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search City"></ion-searchbar>
+
   <loading-modal [loading]="loading" type="text"></loading-modal>
   <ion-list>
     <ion-item-sliding *ngFor="let city of cities">
       <button ion-item (click)="rowSelected(city)">
         {{ city.city_name_en }}
-      </button>  
+      </button>
 
       <ion-item-options side="right">
         <button ion-button color="primary" (click)="edit(city)">
@@ -39,10 +42,10 @@
   <ion-grid>
     <ion-row>
       <ion-col>
-          <button ion-button full color="secondary" (click)="synch()">Synch with Algolia</button>
+        <button ion-button full color="secondary" (click)="synch()">Synch with Algolia</button>
       </ion-col>
       <ion-col>
-          <button ion-button full (click)="create()"> Create</button>
+        <button ion-button full (click)="create()"> Create</button>
       </ion-col>
     </ion-row>
   </ion-grid>

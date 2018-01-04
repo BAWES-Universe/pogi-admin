@@ -17,8 +17,11 @@ export class CityListPage {
   public currentPage = 1;
   public totalPage = 0;
   public totalCities = 0;
-  public loading : boolean = false;
+  public loading: boolean = false;
   public cities: City[];
+
+  //Search keyword 
+  public keyword: string;
 
   private synchLoader = null;//loader for synchronization
 
@@ -29,10 +32,15 @@ export class CityListPage {
     private _alertCtrl: AlertController,
     private _toastCtrl: ToastController,
     private _modalCtrl: ModalController
-  ) {}
+  ) { }
 
   ionViewDidLoad() {
     this.loadData(this.currentPage);
+  }
+
+  onSearchInput(ev: any) {
+    this.cities = [];
+    this.loadData(1);
   }
 
   /**
@@ -42,14 +50,14 @@ export class CityListPage {
   loadData(page: number) {
     // Load list of city
     this.loading = true;
-    this.cityService.list(page).subscribe(response => {
+    this.cityService.list(page, { keyword: this.keyword }).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
       this.totalCities = response.headers.get('X-Pagination-Total-Count');
       this.cities = response.json();
     },
-    error => {},
-    () => {this.loading = false;}
+      error => { },
+      () => { this.loading = false; }
     );
   }
 
@@ -57,17 +65,16 @@ export class CityListPage {
    * Infinite scoll functionality
    * @param infiniteScroll 
    */
-  doInfinite(infiniteScroll) {  
-    
-    if(this.currentPage == this.totalPage)
-    {
+  doInfinite(infiniteScroll) {
+
+    if (this.currentPage == this.totalPage) {
       return infiniteScroll.complete();
     }
-  
+
     this.currentPage++;
 
-    this.cityService.list(this.currentPage).subscribe(response => {      
-      for(let city of response.json()) {
+    this.cityService.list(this.currentPage, { keyword: this.keyword }).subscribe(response => {
+      for (let city of response.json()) {
         this.cities.push(city);
       }
       infiniteScroll.complete();
@@ -77,7 +84,7 @@ export class CityListPage {
   /**
    * When its selected
    */
-  rowSelected(model){
+  rowSelected(model) {
     // Load Detail Page
     this.navCtrl.push(CityViewPage, {
       'model': model
@@ -169,21 +176,20 @@ export class CityListPage {
     confirm.present();
   }
 
-   /**
-   * Synch city with algolia 
-   * @param offset 
-   */
+  /**
+  * Synch city with algolia 
+  * @param offset 
+  */
   synch(offset = 0) {
-    
+
     let limit = 20;//update this based on server performance and no of cities 
-   
-    if(!this.synchLoader)
-    {
+
+    if (!this.synchLoader) {
       this.synchLoader = this._loadingCtrl.create({
         'content': 'Progress: ' + offset + '/' + this.totalCities + ' Synchronized'
       });
       this.synchLoader.present();
-    }    
+    }
 
     //call city service to synch 
 
@@ -193,15 +199,14 @@ export class CityListPage {
 
       //if more cities there to synch call function recursively and update loading message 
 
-      if(result.operation == 'success' && offset < this.totalCities) {
+      if (result.operation == 'success' && offset < this.totalCities) {
         this.synchLoader.setContent('Progress: ' + offset + '/' + this.totalCities + ' Synchronized');
         this.synch(offset);
       }
-  
+
       //all cities synched 
 
-      if(offset >= this.totalCities)
-      {
+      if (offset >= this.totalCities) {
         this.synchLoader.dismiss();
         this.synchLoader = null;
 
@@ -210,7 +215,7 @@ export class CityListPage {
           subTitle: this.totalCities + ' Cities got synchronized',
           buttons: ['Okay']
         });
-        alert.present();        
+        alert.present();
       }
     });
   }
