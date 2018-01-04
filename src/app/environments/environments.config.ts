@@ -29,7 +29,8 @@ export const environmentList = [
   },
   {
     envName: 'dev',
-    apiEndpoint: 'http://admin.dev.studenthub.co/v1',
+    apiEndpoint: 'http://localhost/studenthub-profile-builder/admin/web/v1',
+   // apiEndpoint: 'http://admin.dev.studenthub.co/v1',
     environmentName: 'Dev Server'
   }
 ]; 

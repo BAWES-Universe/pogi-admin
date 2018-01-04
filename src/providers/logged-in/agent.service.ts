@@ -18,8 +18,8 @@ export class AgentService {
      * List agents
      * @returns {Observable<any>}
      */
-   list(page: number): Observable<any> {
-       let url = this._agentEndpoint + '?expand=employers&page=' + page;
+   list(page: number, urlParams = ''): Observable<any> {
+       let url = this._agentEndpoint + '?expand=employers&page=' + page + urlParams;
        return this._authhttp.getResponse(url);
    }
 
