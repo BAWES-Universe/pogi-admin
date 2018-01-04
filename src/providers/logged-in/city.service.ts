@@ -20,8 +20,12 @@ export class CityService {
      * List cities
      * @returns {Observable<any>}
      */
-   list(page: number): Observable<any> {
+   list(page: number, filterParams): Observable<any> {
        let url = this._cityEndpoint + '?expand=country&page=' + page;
+
+       if(filterParams.keyword)
+        url += '&keyword=' + filterParams.keyword;
+
        return this._authhttp.getResponse(url);
    }
    

@@ -23,6 +23,8 @@ export class UniversityListPage {
 
   public universities: University[];
 
+  public keyword: string;
+
   constructor(
     public navCtrl: NavController,
     public universityService: UniversityService,
@@ -36,13 +38,18 @@ export class UniversityListPage {
     this.loadData(this.currentPage);
   }
 
+  onSearchInput(ev: any) {
+    this.universities = [];
+    this.loadData(1);
+  }
+
   /**
    * load Universities
    * @param page 
    */
   loadData(page: number) {
     this.loading = true;
-    this.universityService.list(page).subscribe(response => {
+    this.universityService.list(page, { keyword: this.keyword }).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
       this.universities = response.json();
@@ -65,7 +72,7 @@ export class UniversityListPage {
   
     this.currentPage++;
 
-    this.universityService.list(this.currentPage).subscribe(response => {
+    this.universityService.list(this.currentPage, { keyword: this.keyword }).subscribe(response => {
       for(let universities of response.json()) {
         this.universities.push(universities);
       }

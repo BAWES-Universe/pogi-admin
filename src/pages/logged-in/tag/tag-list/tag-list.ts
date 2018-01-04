@@ -20,6 +20,8 @@ export class TagListPage {
 
   public tags: Tag[];
 
+  public keyword: string;
+
   constructor(
     public navCtrl: NavController,
     public tagService: TagService,
@@ -32,6 +34,11 @@ export class TagListPage {
   ionViewDidLoad() {
     this.loadData(this.currentPage);
   }
+  
+  onSearchInput(ev: any) {
+    this.tags = [];
+    this.loadData(1);
+  }
 
   /**
    * load tag list
@@ -40,7 +47,7 @@ export class TagListPage {
   loadData(page: number) {
     // Load list of tag
     this.loading = true;
-    this.tagService.list(page).subscribe(response => {
+    this.tagService.list(page, this.keyword).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
       this.tags = response.json();
@@ -63,7 +70,7 @@ export class TagListPage {
    
     this.currentPage++;
 
-    this.tagService.list(this.currentPage).subscribe(response => {      
+    this.tagService.list(this.currentPage, this.keyword).subscribe(response => {      
       for(let tag of response.json()) {
         this.tags.push(tag);
       }

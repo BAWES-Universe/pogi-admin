@@ -20,8 +20,12 @@ export class UniversityService {
      * List Universities
      * @returns {Observable<any>}
      */
-   list(page: number): Observable<any> {
+   list(page: number, filterParams = null): Observable<any> {
        let url = this._urlEndpoint + '?page=' + page;
+       
+       if(filterParams.keyword)
+        url += '&keyword=' + filterParams.keyword;
+
        return this._authHttp.getResponse(url);
    }
    
