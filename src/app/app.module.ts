@@ -60,6 +60,8 @@ import { UniversityFormPage } from '../pages/logged-in/university/form/form';
 import { PaymentViewPage } from "../pages/logged-in/payment/view/view";
 import { PaymentListPage } from "../pages/logged-in/payment/list/list";
 
+import { CityPage } from '../pages/logged-in/filter/city/city';
+
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
@@ -133,6 +135,7 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     UniversityFormPage,
     PaymentListPage,
     PaymentViewPage,
+    CityPage
   ],
   imports: [
     HttpModule,
@@ -187,6 +190,7 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     UniversityFormPage,
     PaymentListPage,
     PaymentViewPage,
+    CityPage
   ],
   providers: [
     StatusBar,
