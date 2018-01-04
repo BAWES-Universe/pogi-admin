@@ -8,27 +8,70 @@
 </ion-header>
 
 <ion-content>
-  
+
   <!-- Filter -->
   <ion-card>
-      <ion-list>
-        <ion-list-header>
-          Filter by
-        </ion-list-header>
-        
-        <!-- Filter by Status -->
-        <ion-item>
-          <ion-label color="primary" stacked>Job Status</ion-label>
-          <ion-select [(ngModel)]="job_status" (ionChange)="loadData(1)">
-            <ion-option value="">All</ion-option>
-            <ion-option value="0">Draft</ion-option>
-            <ion-option value="1">Open</ion-option>
-            <ion-option value="2">Closed</ion-option>
-            <ion-option value="3">Pending</ion-option>
-          </ion-select>
-        </ion-item>
-      </ion-list>
-    </ion-card>
+    <ion-list> 
+      <ion-list-header>
+        Filter by
+      </ion-list-header>
+
+      <ion-grid>
+        <ion-row>
+          <ion-col col-lg-4 col-md-6 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary" floating>Job Title</ion-label>
+              <ion-input type="text" [(ngModel)]="filterParams.job_title"></ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col col-lg-4 col-md-4 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary" floating>Job Type</ion-label>
+              <ion-select [(ngModel)]="filterParams.job_type_id">
+                <ion-option>All</ion-option>
+                <ion-option value="{{ job_type.job_type_id }}" *ngFor="let job_type of jobTypeListData">
+                  {{ job_type.job_type_name_en }}
+                </ion-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          <ion-col col-lg-4 col-md-4 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary" floating>Job Status</ion-label>
+              <ion-select [(ngModel)]="filterParams.job_status">
+                <ion-option>All</ion-option>
+                <ion-option value="0">Draft</ion-option>
+                <ion-option value="1">Open</ion-option>
+                <ion-option value="2">Closed</ion-option>
+                <ion-option value="3">Pending</ion-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          <ion-col col-lg-4 col-md-4 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary">Remote Jobs</ion-label>
+              <ion-checkbox [(ngModel)]="filterParams.job_is_remote_work"></ion-checkbox>
+            </ion-item>
+          </ion-col>
+          <ion-col col-lg-4 col-md-4 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary">Job paying</ion-label>
+              <ion-checkbox [(ngModel)]="filterParams.job_pay"></ion-checkbox>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <!--job_location 
+      employer_id 
+      agent_id-->
+
+      <ion-item>
+        <button ion-button (click)="loadData(1);">Submit</button>
+        <button ion-button (click)="resetFilter();" color="secondary">Reset</button>
+      </ion-item>
+    </ion-list>
+  </ion-card>
 
   <ion-list>
     <loading-modal [loading]="loading" type="text"></loading-modal>
@@ -53,5 +96,5 @@
   </ion-infinite-scroll>
 </ion-content>
 <ion-footer>
-    <button ion-button full (click)="synch()">Synch with Algolia</button>
+  <button ion-button full (click)="synch()">Synch with Algolia</button>
 </ion-footer>

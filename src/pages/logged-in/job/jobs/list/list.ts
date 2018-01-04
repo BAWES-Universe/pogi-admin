@@ -1,12 +1,10 @@
 import { Component } from '@angular/core';
 import { NavController, NavParams, AlertController, LoadingController } from 'ionic-angular';
-
 // Pages
 import { JobViewPage } from '../view/view';
-
 // Providers
 import { JobService } from '../../../../../providers/logged-in/job.service';
-
+import { JobTypeService } from '../../../../../providers/logged-in/job.type.service';
 // Models
 import { Job } from '../../../../../models/job';
 
@@ -22,7 +20,21 @@ export class JobListPage {
   public loading:boolean = false;
 
   public jobs: Job[];
-  public job_status;
+  public jobTypeListData = [];
+
+  public filterParams: {
+    job_title: string,
+    job_type_id: any, 
+    job_is_remote_work: number, 
+    job_pay: number, 
+    job_status: any 
+  } = {
+    job_title: null,
+    job_type_id: null, 
+    job_is_remote_work: null, 
+    job_pay: null, 
+    job_status: null 
+  };
 
   private synchLoader = null;//loader for synchronization
 
@@ -30,14 +42,16 @@ export class JobListPage {
     public navCtrl: NavController,
     public navParams: NavParams,
     public jobService: JobService,
+    public jobTypeService: JobTypeService,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController
   ) {
-    this.job_status = this.navParams.get('job_status');
+    this.filterParams.job_status = this.navParams.get('job_status');
   }
 
   ionViewDidLoad() {
     this.loadData(this.currentPage);
+    this.loadJobTypes();
   }
 
   /**
@@ -45,6 +59,10 @@ export class JobListPage {
    * @param page 
    */
   loadData(page: number) {
+
+    if(page == 1)
+      this.jobs = [];
+      
     // Load list of major
     this.loading = true;
 
@@ -60,10 +78,50 @@ export class JobListPage {
   }
 
   /**
+   * Load job types 
+   */
+  loadJobTypes() {
+    this.jobTypeService.list(1).subscribe(result => {
+      this.jobTypeListData = result.json();
+    });
+  }
+
+  /**
    * Filter parameter for api endpoint
    */
   urlParams() {
-    return '&job_status=' + this.job_status;    
+    let url = '';
+    
+    if(this.filterParams.job_title)
+      url += '&job_title=' + this.filterParams.job_title;    
+    
+    if(this.filterParams.job_type_id && this.filterParams.job_type_id != 'All')
+      url += '&job_type_id=' + this.filterParams.job_type_id;    
+    
+    if(this.filterParams.job_is_remote_work)
+      url += '&job_is_remote_work=1';
+  
+    if(this.filterParams.job_pay)
+      url += '&job_pay=1';  
+        
+    if(this.filterParams.job_status && this.filterParams.job_status != 'All')
+      url += '&job_status=' + this.filterParams.job_status;    
+
+    return url;
+  }
+
+  /**
+   * Reset filter 
+   */
+  resetFilter() {
+    this.filterParams = {
+      job_title: null,
+      job_type_id: null, 
+      job_is_remote_work: null, 
+      job_pay: null, 
+      job_status: null 
+    };
+    this.loadData(1);
   }
 
   /**
