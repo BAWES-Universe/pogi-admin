@@ -22,8 +22,8 @@ export class StudentService {
      * List Students
      * @returns {Observable<any>}
      */
-   list(page: number): Observable<any> {
-       let url = this._endpoint + '?expand=city,studentEducations,studentExperiences,studentTags,questionAnswers&page=' + page;
+   list(page: number, urlParams = ''): Observable<any> {
+       let url = this._endpoint + '?expand=city,studentEducations,studentExperiences,studentTags,questionAnswers&page=' + page + urlParams;
        return this._authHttp.getResponse(url);
    }
 
