@@ -10,7 +10,7 @@ import { CityService } from '../../../../providers/logged-in/city.service';
 export class CityPage {
 
     public cityListData: any[] = [];
-    private page: number = 0;//0 based pagination 
+    private page: number = 1;
     public totalPage = 0;
     private query: string = '';
 

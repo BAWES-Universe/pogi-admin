@@ -16,8 +16,8 @@ export class EmployerService {
      * List Employer
      * @returns {Observable<any>}
      */
-   list(page: number): Observable<any> {
-       let url = this._agentEndpoint + '?expand=adminAgent,industry,city,jobs,office,childAgentDetail&page=' + page;
+   list(page: number, filterParams = ''): Observable<any> {
+       let url = this._agentEndpoint + '?expand=adminAgent,industry,city,jobs,office,childAgentDetail&page=' + page + filterParams;
        return this._authhttp.getResponse(url);
    }
     

@@ -61,6 +61,9 @@ import { PaymentViewPage } from "../pages/logged-in/payment/view/view";
 import { PaymentListPage } from "../pages/logged-in/payment/list/list";
 
 import { CityPage } from '../pages/logged-in/filter/city/city';
+import { AgentPage } from '../pages/logged-in/filter/agent/agent';
+import { EmployerPage } from '../pages/logged-in/filter/employer/employer';
+import { JobPage } from '../pages/logged-in/filter/job/job';
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
@@ -135,7 +138,10 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     UniversityFormPage,
     PaymentListPage,
     PaymentViewPage,
-    CityPage
+    CityPage,
+    AgentPage,
+    EmployerPage, 
+    JobPage
   ],
   imports: [
     HttpModule,
@@ -190,7 +196,10 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     UniversityFormPage,
     PaymentListPage,
     PaymentViewPage,
-    CityPage
+    CityPage,
+    AgentPage,
+    EmployerPage, 
+    JobPage
   ],
   providers: [
     StatusBar,
