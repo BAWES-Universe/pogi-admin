@@ -14,9 +14,6 @@
 <ion-content padding>
 
     <ion-list>
-        <ion-item *ngIf="noCityToList && query.length > 0" tappable (click)="isExist(query)">
-            Add "{{ query }}" to list
-        </ion-item>
         <ion-item *ngFor="let m of cityListData;let i= index" tappable (click)="rowSelected(m)">
             {{ m.city_name_en }}
         </ion-item>

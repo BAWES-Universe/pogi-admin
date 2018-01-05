@@ -18,8 +18,8 @@ export class PaymentService {
      * List payments
      * @returns {Observable<any>}
      */
-   list(page: number): Observable<any> {
-       let url = this._paymentEndpoint + '?expand=job,agent,employer,paymentType&page=' + page;
+   list(page: number, urlParams = ''): Observable<any> {
+       let url = this._paymentEndpoint + '?expand=job,agent,employer,paymentType&page=' + page + urlParams;
        return this._authHttp.getResponse(url);
    }
 
