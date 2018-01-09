@@ -17,6 +17,10 @@ import { CityListPage } from '../pages/logged-in/city/city-list/city-list';
 import { CityViewPage } from '../pages/logged-in/city/city-view/city-view';
 import { CityFormPage } from '../pages/logged-in/city/city-form/city-form';
 
+import { LanguageListPage } from '../pages/logged-in/language/language-list/language-list';
+import { LanguageViewPage } from '../pages/logged-in/language/language-view/language-view';
+import { LanguageFormPage } from '../pages/logged-in/language/language-form/language-form';
+
 import { MajorListPage } from '../pages/logged-in/major/major-list/major-list';
 import { MajorViewPage } from '../pages/logged-in/major/major-view/major-view';
 import { MajorFormPage } from '../pages/logged-in/major/major-form/major-form';
@@ -86,6 +90,7 @@ import { UniversityService } from '../providers/logged-in/university.service';
 import { PaymentService } from '../providers/logged-in/payment.service';
 import { StatisticService } from '../providers/logged-in/statistic.service';
 import { EmployerService } from '../providers/logged-in/employer.service';
+import { LanguageService } from '../providers/logged-in/language.service';
 
 /**
  * Modules
@@ -106,6 +111,9 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     CityListPage,
     CityViewPage,
     CityFormPage,
+    LanguageFormPage,
+    LanguageListPage,
+    LanguageViewPage,
     MajorListPage,
     MajorViewPage,
     MajorFormPage,
@@ -164,6 +172,9 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     CityListPage,
     CityViewPage,
     CityFormPage,
+    LanguageFormPage,
+    LanguageListPage,
+    LanguageViewPage,
     MajorListPage,
     MajorViewPage,
     MajorFormPage,
@@ -221,7 +232,8 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     UniversityService,
     PaymentService,
     StatisticService,
-    EmployerService
+    EmployerService,
+    LanguageService
   ]
 })
 export class AppModule {}
