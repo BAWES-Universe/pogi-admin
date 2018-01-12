@@ -14,7 +14,7 @@ export const environmentList = [
   },
   {
     envName: 'krushn',
-    apiEndpoint: 'http://localhost/studenthub-profile-builder/admin/web/v1',
+    apiEndpoint: 'http://localhost:8888/studenthub/admin/web/v1',
     environmentName: 'Krushn Local Machine'
   },
   {
