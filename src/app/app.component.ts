@@ -22,6 +22,7 @@ import {PaymentListPage} from "../pages/logged-in/payment/list/list";
 
 //Service 
 import { AuthService } from '../providers/auth.service';
+import {BenefitSuggestionListPage} from "../pages/logged-in/benefit-suggestion/list/list";
 
 
 
@@ -72,6 +73,7 @@ export class MyApp implements OnInit{
           { title: 'Employer', component: EmployerListPage },
           { title: 'Agents', component: AgentListPage },
           { title: 'Job Type', component: JobTypeListPage },
+          { title: 'Benefits Suggestion', component: BenefitSuggestionListPage },
           { title: 'Jobs', component: JobListPage },
           { title: 'Payment', component: PaymentListPage },
         ]

@@ -65,6 +65,10 @@ import { AgentPage } from '../pages/logged-in/filter/agent/agent';
 import { EmployerPage } from '../pages/logged-in/filter/employer/employer';
 import { JobPage } from '../pages/logged-in/filter/job/job';
 
+import { BenefitSuggestionListPage } from '../pages/logged-in/benefit-suggestion/list/list';
+import {BenefitSuggestionFormPage} from "../pages/logged-in/benefit-suggestion/form/form";
+import {BenefitSuggestionViewPage} from "../pages/logged-in/benefit-suggestion/view/view";
+
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
@@ -86,6 +90,8 @@ import { UniversityService } from '../providers/logged-in/university.service';
 import { PaymentService } from '../providers/logged-in/payment.service';
 import { StatisticService } from '../providers/logged-in/statistic.service';
 import { EmployerService } from '../providers/logged-in/employer.service';
+import { BenefitSuggestionService } from "../providers/logged-in/benefit.suggestion.service";
+
 
 /**
  * Modules
@@ -141,7 +147,10 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     CityPage,
     AgentPage,
     EmployerPage, 
-    JobPage
+    JobPage,
+    BenefitSuggestionListPage,
+    BenefitSuggestionViewPage,
+    BenefitSuggestionFormPage
   ],
   imports: [
     HttpModule,
@@ -199,7 +208,10 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     CityPage,
     AgentPage,
     EmployerPage, 
-    JobPage
+    JobPage,
+    BenefitSuggestionListPage,
+    BenefitSuggestionViewPage,
+    BenefitSuggestionFormPage
   ],
   providers: [
     StatusBar,
@@ -221,7 +233,8 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     UniversityService,
     PaymentService,
     StatisticService,
-    EmployerService
+    EmployerService,
+    BenefitSuggestionService
   ]
 })
 export class AppModule {}

@@ -1,0 +1,171 @@
+import { Component } from '@angular/core';
+import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
+// Pages
+import {BenefitSuggestionFormPage} from "../form/form";
+import {BenefitSuggestionViewPage} from "../view/view";
+
+// Providers
+import { BenefitSuggestionService } from '../../../../providers/logged-in/benefit.suggestion.service';
+// Models
+import { BenefitSuggestion } from '../../../../models/benefit.suggestion';
+
+
+
+@Component({
+  selector: 'page-benefit-suggestion-list',
+  templateUrl: 'list.html'
+})
+export class BenefitSuggestionListPage {
+
+  public currentPage = 1;
+  public totalPage = 0;
+  public loading:boolean = false;
+
+  public benefits: BenefitSuggestion[];
+
+  constructor(
+    public navCtrl: NavController,
+    public _benefitService: BenefitSuggestionService,
+    private _loadingCtrl: LoadingController,
+    private _alertCtrl: AlertController,
+    private _toastCtrl: ToastController,
+    private _modalCtrl: ModalController
+  ) {}
+
+  ionViewDidLoad() {
+    this.loadData(this.currentPage);
+  }
+
+  /**
+   * load list
+   * @param page 
+   */
+  loadData(page: number) {
+    this.loading = true;
+    this._benefitService.list(page).subscribe(response => {
+      this.currentPage = page;
+      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.benefits = response.json();
+    },
+    error => {},
+    () => {this.loading = false;}
+    );
+  }
+
+  /**
+   * Infinite scroll functionality
+   * @param infiniteScroll 
+   */
+  doInfinite(infiniteScroll) {    
+    
+    if(this.currentPage == this.totalPage)
+    {
+      return infiniteScroll.complete();
+    }
+    
+    this.currentPage++;
+
+    this._benefitService.list(this.currentPage).subscribe(response => {
+      for(let degree of response.json()) {
+        this.benefits.push(degree);
+      }
+      infiniteScroll.complete();
+    });
+  }
+
+  /**
+   * When its selected
+   */
+  rowSelected(model){
+    // Load Detail Page
+    this.navCtrl.push(BenefitSuggestionViewPage, {
+      'model': model
+    });
+  }
+
+  /**
+   * Loads the create page
+   */
+  create() {
+    let modal = this._modalCtrl.create(BenefitSuggestionFormPage, {
+      model: new BenefitSuggestion()
+    });
+    // Refresh List if required
+    modal.onDidDismiss(data => {
+      if (data) {
+        if (data.refresh) {
+          this.loadData(1);//load first page
+        }
+      }
+    });
+    modal.present();
+  }
+
+  /**
+   * Edit
+   * @param model 
+   */
+  edit(model) {
+    let modal = this._modalCtrl.create(BenefitSuggestionFormPage, {
+      model: model
+    });
+    // Refresh List if required
+    modal.onDidDismiss(data => {
+      if (data) {
+        if (data.refresh) {
+          this.loadData(1);//load first page
+        }
+      }
+    });
+    modal.present();
+  }
+
+  /**
+   * Delete degree
+   * @param model 
+   */
+  delete(model) {
+    let loader = this._loadingCtrl.create();
+    loader.present();
+    let confirm = this._alertCtrl.create({
+      title: 'Delete Degree?',
+      message: 'Are you sure you want to delete this Degree?',
+      buttons: [
+        {
+          text: 'Yes',
+          handler: () => {
+            this._benefitService.delete(model.benefit_suggestion_id).subscribe(jsonResp => {
+              loader.dismiss();
+
+              if (jsonResp.operation == 'error') {
+                let alert = this._alertCtrl.create({
+                  title: 'Deletion Error!',
+                  subTitle: jsonResp.message,
+                  buttons: ['OK']
+                });
+                alert.present();
+              }
+
+              if (jsonResp.operation == 'success') {
+                let toast = this._toastCtrl.create({
+                  message: jsonResp.message,
+                  duration: 3000
+                });
+                toast.present();
+              }
+              this.loadData(1);//load first page
+            });
+          }
+        },
+        {
+          text: 'No',
+          handler: () => {
+            this.loadData(1);//load first page
+            loader.dismiss();
+          }
+        }
+      ]
+    });
+    confirm.present();
+  }
+}
