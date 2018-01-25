@@ -41,6 +41,11 @@
   <h5>Responsibilities</h5>
   <p>{{ job.job_responsibilities }}</p>
 
+  <div *ngIf="job.jobBenefit">
+    <h5>Benefits</h5>
+    <p *ngFor="let benefit of job.jobBenefit" >{{benefit.benefit}}</p>
+  </div>
+
   <h5>Desired Skill</h5>
   <p>{{ job.job_desired_skill }}</p>
 
