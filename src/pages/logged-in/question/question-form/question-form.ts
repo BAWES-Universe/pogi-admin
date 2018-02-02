@@ -72,6 +72,10 @@ export class QuestionFormPage {
         let tagQuestion = new TagQuestion;
         tagQuestion.tag_id = data.tag.tag_id;
         tagQuestion.tag = data.tag;
+        
+        if(!this.model.tagQuestions)
+          this.model.tagQuestions = [];
+
         this.model.tagQuestions.push(tagQuestion);
 			}
 			console.log("Data =>", data);
@@ -102,6 +106,10 @@ export class QuestionFormPage {
         let majorQuestion = new MajorQuestion;
         majorQuestion.major_id = data.major.major_id;
         majorQuestion.major = data.major;
+        
+        if(!this.model.majorQuestions)
+          this.model.majorQuestions = [];
+
         this.model.majorQuestions.push(majorQuestion);
 			}
 			console.log("Data =>", data);
@@ -129,6 +137,10 @@ export class QuestionFormPage {
 		mdl.present();
 		mdl.onDidDismiss(data => {
 			if(data && data.questionChoice) {
+
+        if(!this.model.questionChoices)
+          this.model.questionChoices = [];
+
         this.model.questionChoices.push(data.questionChoice);
 			}
 			console.log("Data =>", data);
@@ -160,6 +172,10 @@ export class QuestionFormPage {
 		mdl.present();
 		mdl.onDidDismiss(data => {
 			if(data && data.rule) {
+
+        if(!this.model.rules)
+          this.model.rules = [];
+
         this.model.rules.push(data.rule);
 			}
 			console.log("Data =>", data);

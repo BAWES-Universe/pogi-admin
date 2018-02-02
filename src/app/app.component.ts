@@ -18,12 +18,12 @@ import { JobListPage } from '../pages/logged-in/job/jobs/list/list';
 import { StudentListPage } from '../pages/logged-in/student/list/list';
 import { TagListPage } from '../pages/logged-in/tag/tag-list/tag-list';
 import { UniversityListPage } from '../pages/logged-in/university/list/list';
-import {PaymentListPage} from "../pages/logged-in/payment/list/list";
+import { PaymentListPage } from "../pages/logged-in/payment/list/list";
+import { LanguageListPage } from "../pages/logged-in/language/language-list/language-list";
 
 //Service 
 import { AuthService } from '../providers/auth.service';
-
-
+import {BenefitSuggestionListPage} from "../pages/logged-in/benefit-suggestion/list/list";
 
 @Component({
   templateUrl: 'app.html'
@@ -72,6 +72,7 @@ export class MyApp implements OnInit{
           { title: 'Employer', component: EmployerListPage },
           { title: 'Agents', component: AgentListPage },
           { title: 'Job Type', component: JobTypeListPage },
+          { title: 'Benefits Suggestion', component: BenefitSuggestionListPage },
           { title: 'Jobs', component: JobListPage },
           { title: 'Payment', component: PaymentListPage },
         ]
@@ -81,6 +82,7 @@ export class MyApp implements OnInit{
         menu: [
           { title: 'City', component: CityListPage },
           { title: 'Country', component: CountryListPage },
+          { title: 'Language', component: LanguageListPage },
           { title: 'University', component: UniversityListPage },
         ]
       }
