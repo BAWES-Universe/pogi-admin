@@ -15,6 +15,10 @@
     <p *ngIf="question.question_required">Yes</p>
     <p *ngIf="!question.question_required">No</p>
 
+    <h5>Is common to all students?</h5>
+    <p *ngIf="question.question_common_to_all">Yes</p>
+    <p *ngIf="!question.question_common_to_all">No</p>
+
     <h5>Question Type</h5>
     <p>{{ question.question_type_name }}</p>
 

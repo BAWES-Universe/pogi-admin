@@ -33,6 +33,7 @@ export class QuestionService {
         const url = this._questionEndpoint;
         let params = {
             'required': question.question_required,
+            'common_to_all': question.question_common_to_all,
             'type': question.question_type, 
             'text': question.question_text,
             'sort_order': question.question_sort_order,
@@ -52,6 +53,7 @@ export class QuestionService {
         const url = this._questionEndpoint + '/' + question.question_id;
         let params = {
             'required': question.question_required,
+            'common_to_all': question.question_common_to_all,
             'type': question.question_type, 
             'text': question.question_text,
             'sort_order': question.question_sort_order,

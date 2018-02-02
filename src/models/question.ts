@@ -7,6 +7,7 @@ import { QuestionChoice } from './question.choice';
 export class Question {
     question_id: number;
     question_required: number;
+    question_common_to_all: number;
     question_type: string;
     question_text: string;    
     question_sort_order: number;
