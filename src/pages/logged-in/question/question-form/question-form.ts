@@ -44,6 +44,7 @@ export class QuestionFormPage {
       this.operation = "Create";
       this.form = this._fb.group({
         required: [""],
+        common_to_all: [false],
         type: ["", Validators.required],
         text: ["", Validators.required],
         sort_order: [""]
@@ -52,6 +53,7 @@ export class QuestionFormPage {
       this.operation = "Update";
       this.form = this._fb.group({
         required: [this.model.question_required],
+        common_to_all: [this.model.question_common_to_all],
         type: [this.model.question_type, Validators.required],
         text: [this.model.question_text, Validators.required],
         sort_order: [this.model.question_sort_order]
@@ -182,6 +184,7 @@ export class QuestionFormPage {
    */
   updateModelDataFromForm() {
     this.model.question_id = this.model.question_id;
+    this.model.question_common_to_all = this.form.value.common_to_all;
     this.model.question_required = this.form.value.required;
     this.model.question_type = this.form.value.type;
     this.model.question_text = this.form.value.text;
