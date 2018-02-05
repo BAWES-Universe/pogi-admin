@@ -1,0 +1,33 @@
+<ion-header>
+    <ion-navbar>
+        <button ion-button menuToggle="left">
+            <ion-icon name="menu"></ion-icon>
+        </button>
+        <ion-title>{{ model.job.job_title }}</ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+
+    <h5>Job</h5>
+    <p tappable (click)="openJobPage(model.job)">
+        {{ model.job.job_title }} 
+        #{{ model.job.job_id }}
+    </p>
+
+    <h5>Reported By</h5>
+    <p tappable (click)="openStudentPage(model.student)">
+        {{ model.student.firstname }} {{ model.student.lastname }} 
+        #{{ model.student.student_id }}
+    </p>
+
+    <h5>Note</h5>
+    <p>{{ model.Note }}</p>
+     
+    <h5>IP Address</h5>
+    <p>{{ model.ip_address }}</p>
+     
+    <h5>Reported At</h5>
+    <p>{{ model.job_reported_at }}</p>
+     
+</ion-content>

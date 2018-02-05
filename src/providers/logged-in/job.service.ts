@@ -42,11 +42,20 @@ export class JobService {
      * @param {number} status
      * @returns {Observable<any>}
      */
-    changeStatus(job:Job,status:number): Observable<any> {
+    changeStatus(job:Job, status:number): Observable<any> {
         let url = this._endpoint +'/status/'+job.job_id;
         return this._authHttp.patch(url, {
             'status': status
         });
+    }
+
+    /**
+     * List reported jobs 
+     * @param page 
+     */
+    listReported(page: number): Observable<any> {
+        let url = this._endpoint + '/reported?expand=job,student&page=' + page;
+        return this._authHttp.getResponse(url);
     }
 
     /**
