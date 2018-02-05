@@ -1,9 +1,9 @@
 /**
  * Be sure to set NODE_ENV to the envName configured below
  * to load its configuration on Ionic serve / build or any other command
- * 
+ *
  * eg: export NODE_ENV=prod && ionic serve
- * 
+ *
  * appUrl = webpage url
  */
 export const environmentList = [
@@ -29,7 +29,7 @@ export const environmentList = [
   },
   {
     envName: 'dev',
-    apiEndpoint: 'http://admin.dev.studenthub.co/v1',
+    apiEndpoint: 'https://admin.dev.studenthub.co/v1',
     environmentName: 'Dev Server'
   }
-]; 
+];
