@@ -20,10 +20,12 @@ import { TagListPage } from '../pages/logged-in/tag/tag-list/tag-list';
 import { UniversityListPage } from '../pages/logged-in/university/list/list';
 import { PaymentListPage } from "../pages/logged-in/payment/list/list";
 import { LanguageListPage } from "../pages/logged-in/language/language-list/language-list";
+import { BenefitSuggestionListPage } from "../pages/logged-in/benefit-suggestion/list/list";
+import { StudentReportedListPage } from '../pages/logged-in/student-reported/student-reported-list/student-reported-list';
+import { JobReportedListPage } from '../pages/logged-in/job-reported/job-reported-list/job-reported-list';
 
 //Service 
 import { AuthService } from '../providers/auth.service';
-import {BenefitSuggestionListPage} from "../pages/logged-in/benefit-suggestion/list/list";
 
 @Component({
   templateUrl: 'app.html'
@@ -55,7 +57,7 @@ export class MyApp implements OnInit{
           { title: 'Stat', component: HomePage },
         ]
       },
-        {
+      {
           title: 'Student', 
           menu: [
             { title: 'Student', component: StudentListPage },
@@ -64,8 +66,7 @@ export class MyApp implements OnInit{
             { title: 'Degree', component: DegreeListPage },
             { title: 'Major', component: MajorListPage }
           ]
-      },
-      
+      },      
       { 
         title: 'Employer', 
         menu: [
@@ -75,6 +76,13 @@ export class MyApp implements OnInit{
           { title: 'Benefits Suggestion', component: BenefitSuggestionListPage },
           { title: 'Jobs', component: JobListPage },
           { title: 'Payment', component: PaymentListPage },
+        ]
+      },      
+      {
+        title : 'Reported',
+        menu: [
+          { title: 'Student', component: StudentReportedListPage },
+          { title: 'Job', component: JobReportedListPage },
         ]
       },
       {
