@@ -8,25 +8,35 @@ import { AuthHttpService } from './authhttp.service';
  */
 @Injectable()
 export class EmployerService {
-    private _agentEndpoint: string = "/employers";
+    private _employerEndpoint: string = "/employers";
 
-    constructor( private _authhttp: AuthHttpService) { }
+    constructor(private _authhttp: AuthHttpService) { }
 
     /**
      * List Employer
      * @returns {Observable<any>}
      */
-   list(page: number, filterParams = ''): Observable<any> {
-       let url = this._agentEndpoint + '?expand=adminAgent,industry,city,jobs,office,childAgentDetail&page=' + page + filterParams;
-       return this._authhttp.getResponse(url);
-   }
-    
+    list(page: number, filterParams = ''): Observable<any> {
+        let url = this._employerEndpoint + '?expand=adminAgent,industry,city,jobs,office,childAgentDetail&page=' + page + filterParams;
+        return this._authhttp.getResponse(url);
+    }
+
     /**
      * Detail Employer
      * @returns {Observable<any>}
      */
-   detail(employer_id): Observable<any> {
-       let url = this._agentEndpoint + '/' + employer_id + '?+expand=adminAgent,childAgentDetail,industry,city,jobs,office';
-       return this._authhttp.getResponse(url);
-   }
+    detail(employer_id): Observable<any> {
+        let url = this._employerEndpoint + '/' + employer_id + '?+expand=adminAgent,childAgentDetail,industry,city,jobs,office';
+        return this._authhttp.getResponse(url);
+    }
+
+    /**
+     * Synchronize employers with algolia 
+     * @param offset 
+     * @param limit 
+     */
+    synch(offset: number, limit: number): Observable<any> {
+        let url = this._employerEndpoint + '/synch?offset=' + offset + '&limit=' + limit;
+        return this._authhttp.get(url);
+    }
 }
