@@ -1,0 +1,38 @@
+<ion-header>
+    <ion-navbar>
+        <button ion-button menuToggle="left">
+            <ion-icon name="menu"></ion-icon>
+        </button>
+        <ion-title>Students Reported </ion-title>
+    </ion-navbar>
+</ion-header>
+<ion-content>
+
+    <ion-list>
+        <ion-item-sliding #item *ngFor="let studentReported of studentReportedListData">
+            <ion-item (click)="rowSelected(studentReported)" tappable>
+                <ion-avatar item-start>
+                    <img [src]="studentReported.student.profile_photo_url">
+                </ion-avatar>
+                <h2>{{ studentReported.student.firstname }} {{ studentReported.student.lastname }}</h2>
+                <p *ngIf="studentReported.student.banned">Blocked</p>
+                <p *ngIf="!studentReported.student.banned">Unblocked</p>
+            </ion-item>
+            <ion-item-options side="right">
+                <button *ngIf="studentReported.student.banned" ion-button color="danger" (click)="unblock(studentReported)">
+                    Unblock
+                </button>
+                <button *ngIf="!studentReported.student.banned" ion-button color="danger" (click)="block(studentReported)">
+                    Block
+                </button>
+            </ion-item-options>
+        </ion-item-sliding>
+    </ion-list>
+
+    <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
+
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+
+</ion-content>

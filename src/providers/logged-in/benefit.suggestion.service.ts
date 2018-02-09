@@ -1,0 +1,62 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs/Observable';
+//services
+import { AuthHttpService } from './authhttp.service';
+//Models
+import { BenefitSuggestion } from '../../models/benefit.suggestion';
+
+/**
+ * Manages JobType Functionality on the server
+ */
+@Injectable()
+export class BenefitSuggestionService {
+    private _endpoint: string = "/benefit-suggestions";
+
+    constructor(
+        private _authhttp: AuthHttpService,
+    ) { }
+
+    /**
+     * List benefit suggestion
+     * @returns {Observable<any>}
+     */
+   list(page: number): Observable<any> {
+       let url = this._endpoint + '?page=' + page;
+       return this._authhttp.getResponse(url);
+   }
+   
+    /**
+    * Create BenefitSuggestion
+    * @returns {Observable<any>}
+    */
+    create(benefits: BenefitSuggestion): Observable<any> {
+        const url = this._endpoint;
+        let params = {
+            'benefit_name' : benefits.benefit_name,
+            'benefit_name_ar' : benefits.benefit_name_ar
+        };
+        return this._authhttp.post(url, params);
+    }
+
+    /**
+    * Update BenefitSuggestion
+    * @returns {Observable<any>}
+    */
+    update(benefits: BenefitSuggestion): Observable<any> {
+        const url = this._endpoint + '/' + benefits.benefit_suggestion_id;
+        let params = {
+            'benefit_name' : benefits.benefit_name,
+            'benefit_name_ar' : benefits.benefit_name_ar
+        };
+        return this._authhttp.patch(url, params);
+    }
+
+    /**
+    * Delete BenefitSuggestion
+    * @returns {Observable<any>}
+    */
+    delete(benefit_suggestion_id: number): Observable<any> {
+        const url = this._endpoint + '/' + benefit_suggestion_id;
+        return this._authhttp.delete(url);
+    }
+}

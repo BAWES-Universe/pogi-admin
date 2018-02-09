@@ -41,6 +41,8 @@ import { JobTypeFormPage } from '../pages/logged-in/job/job-type/job-type-form/j
 
 import { JobListPage } from '../pages/logged-in/job/jobs/list/list';
 import { JobViewPage } from '../pages/logged-in/job/jobs/view/view';
+import { JobReportedListPage } from '../pages/logged-in/job-reported/job-reported-list/job-reported-list';
+import { JobReportedViewPage } from '../pages/logged-in/job-reported/job-reported-view/job-reported-view';
 
 import { QuestionListPage } from '../pages/logged-in/question/question-list/question-list';
 import { QuestionViewPage } from '../pages/logged-in/question/question-view/question-view';
@@ -56,6 +58,8 @@ import { TagFormPage } from '../pages/logged-in/tag/tag-form/tag-form';
 
 import { StudentListPage } from '../pages/logged-in/student/list/list';
 import { StudentViewPage } from '../pages/logged-in/student/view/view';
+import { StudentReportedListPage } from '../pages/logged-in/student-reported/student-reported-list/student-reported-list';
+import { StudentReportedViewPage } from '../pages/logged-in/student-reported/student-reported-view/student-reported-view';
 
 import { UniversityListPage } from '../pages/logged-in/university/list/list';
 import { UniversityViewPage } from '../pages/logged-in/university/view/view';
@@ -68,6 +72,10 @@ import { CityPage } from '../pages/logged-in/filter/city/city';
 import { AgentPage } from '../pages/logged-in/filter/agent/agent';
 import { EmployerPage } from '../pages/logged-in/filter/employer/employer';
 import { JobPage } from '../pages/logged-in/filter/job/job';
+
+import { BenefitSuggestionListPage } from '../pages/logged-in/benefit-suggestion/list/list';
+import { BenefitSuggestionFormPage } from "../pages/logged-in/benefit-suggestion/form/form";
+import { BenefitSuggestionViewPage } from "../pages/logged-in/benefit-suggestion/view/view";
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
@@ -90,6 +98,7 @@ import { UniversityService } from '../providers/logged-in/university.service';
 import { PaymentService } from '../providers/logged-in/payment.service';
 import { StatisticService } from '../providers/logged-in/statistic.service';
 import { EmployerService } from '../providers/logged-in/employer.service';
+import { BenefitSuggestionService } from "../providers/logged-in/benefit.suggestion.service";
 import { LanguageService } from '../providers/logged-in/language.service';
 
 /**
@@ -134,6 +143,8 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     QuestionFormPage,
     StudentListPage,
     StudentViewPage,
+    StudentReportedListPage,
+    StudentReportedViewPage,
     TagListPage,
     TagViewPage,
     TagFormPage,
@@ -149,7 +160,12 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     CityPage,
     AgentPage,
     EmployerPage, 
-    JobPage
+    JobPage,
+    BenefitSuggestionListPage,
+    BenefitSuggestionViewPage,
+    BenefitSuggestionFormPage,
+    JobReportedListPage,
+    JobReportedViewPage
   ],
   imports: [
     HttpModule,
@@ -195,6 +211,8 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     QuestionFormPage,
     StudentListPage,
     StudentViewPage,    
+    StudentReportedListPage,
+    StudentReportedViewPage,
     TagListPage,
     TagViewPage,
     TagFormPage,
@@ -210,7 +228,12 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     CityPage,
     AgentPage,
     EmployerPage, 
-    JobPage
+    JobPage,
+    BenefitSuggestionListPage,
+    BenefitSuggestionViewPage,
+    BenefitSuggestionFormPage,
+    JobReportedListPage,
+    JobReportedViewPage
   ],
   providers: [
     StatusBar,
@@ -233,6 +256,7 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     PaymentService,
     StatisticService,
     EmployerService,
+    BenefitSuggestionService,
     LanguageService
   ]
 })
