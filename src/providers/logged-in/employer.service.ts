@@ -29,14 +29,4 @@ export class EmployerService {
         let url = this._employerEndpoint + '/' + employer_id + '?+expand=adminAgent,childAgentDetail,industry,city,jobs,office';
         return this._authhttp.getResponse(url);
     }
-
-    /**
-     * Synchronize employers with algolia 
-     * @param offset 
-     * @param limit 
-     */
-    synch(offset: number, limit: number): Observable<any> {
-        let url = this._employerEndpoint + '/synch?offset=' + offset + '&limit=' + limit;
-        return this._authhttp.get(url);
-    }
 }

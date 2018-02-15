@@ -69,14 +69,4 @@ export class UniversityService {
         const url = this._urlEndpoint + '/' + university.university_id;
         return this._authHttp.delete(url);
     }
-
-    /**
-     * Synchronize universities with algolia 
-     * @param offset 
-     * @param limit 
-     */
-    synch(offset: number, limit: number): Observable<any> {
-        let url = this._urlEndpoint +'/synch?offset=' + offset + '&limit=' + limit;
-        return this._authHttp.get(url);
-    }
 }
