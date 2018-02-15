@@ -57,14 +57,4 @@ export class JobService {
         let url = this._endpoint + '/reported?expand=job,student&page=' + page;
         return this._authHttp.getResponse(url);
     }
-
-    /**
-     * Synchronize jobs with algolia 
-     * @param offset 
-     * @param limit 
-     */
-    synch(offset: number, limit: number): Observable<any> {
-        let url = this._endpoint +'/synch?offset=' + offset + '&limit=' + limit;
-        return this._authHttp.get(url);
-    }
 }

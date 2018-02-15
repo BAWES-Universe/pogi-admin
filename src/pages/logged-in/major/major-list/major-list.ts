@@ -23,8 +23,6 @@ export class MajorListPage {
 
   public majors: Major[];
 
-  private synchLoader = null;//loader for synchronization
-
   constructor(
     public navCtrl: NavController,
     public majorService: MajorService,
@@ -182,52 +180,5 @@ export class MajorListPage {
       ]
     });
     confirm.present();
-  }
-
-
-  /**
-   * Synch city with algolia 
-   * @param offset 
-   */
-  synch(offset = 0) {
-    
-    let limit = 20;//update this based on server performance and no of cities 
-   
-    if(!this.synchLoader)
-    {
-      this.synchLoader = this._loadingCtrl.create({
-        'content': 'Progress: ' + offset + '/' + this.totalMajors + ' Synchronized'
-      });
-      this.synchLoader.present();
-    }    
-
-    //call major service to synch 
-
-    this.majorService.synch(offset, limit).subscribe(result => {
-
-      offset += limit;
-
-      //if more majors there to synch call function recursively and update loading message 
-
-      if(result.operation == 'success' && offset < this.totalMajors) {
-        this.synchLoader.setContent('Progress: ' + offset + '/' + this.totalMajors + ' Synchronized');
-        this.synch(offset);
-      }
-  
-      //all cities synched 
-
-      if(offset >= this.totalMajors)
-      {
-        this.synchLoader.dismiss();
-        this.synchLoader = null;
-
-        let alert = this._alertCtrl.create({
-          title: 'Success',
-          subTitle: this.totalMajors + ' Majors got synchronized',
-          buttons: ['Okay']
-        });
-        alert.present();        
-      }
-    });
   }
 }

@@ -26,8 +26,6 @@ export class UniversityListPage {
   
   public keyword: string;
 
-  private synchLoader;//loader for synchronization 
-
   constructor(
     public navCtrl: NavController,
     public universityService: UniversityService,
@@ -178,49 +176,5 @@ export class UniversityListPage {
       ]
     });
     confirm.present();
-  }
-
-  /**
-  * Synch city with algolia 
-  * @param offset 
-  */
-  synch(offset = 0) {
-
-    let limit = 100;//update this based on server performance and no of cities 
-
-    if (!this.synchLoader) {
-      this.synchLoader = this._loadingCtrl.create({
-        'content': 'Progress: ' + offset + '/' + this.totalUniversities + ' Synchronized'
-      });
-      this.synchLoader.present();
-    }
-
-    //call university service to synch 
-
-    this.universityService.synch(offset, limit).subscribe(result => {
-
-      offset += limit;
-
-      //if more Universities there to synch call function recursively and update loading message 
-
-      if (result.operation == 'success' && offset < this.totalUniversities) {
-        this.synchLoader.setContent('Progress: ' + offset + '/' + this.totalUniversities + ' Synchronized');
-        this.synch(offset);
-      }
-
-      //all cities synched 
-
-      if (offset >= this.totalUniversities) {
-        this.synchLoader.dismiss();
-        this.synchLoader = null;
-
-        let alert = this._alertCtrl.create({
-          title: 'Success',
-          subTitle: this.totalUniversities + ' Universities got synchronized',
-          buttons: ['Okay']
-        });
-        alert.present();
-      }
-    });
   }
 }

@@ -31,8 +31,6 @@ export class StudentListPage {
     city: null
   };
 
-  private synchLoader = null;//loader for synchronization
-
   constructor(
     public navCtrl: NavController,
     public studentService: StudentService,
@@ -158,51 +156,5 @@ export class StudentListPage {
     });
 
     modal.present();
-  }
-
-  /**
-   * Synch job with algolia 
-   * @param offset 
-   */
-  synch(offset = 0) {
-    
-    let limit = 100;//update this based on server performance and no of jobs 
-   
-    if(!this.synchLoader)
-    {
-      this.synchLoader = this._loadingCtrl.create({
-        'content': 'Progress: ' + offset + '/' + this.totalStudents + ' Synchronized'
-      });
-      this.synchLoader.present();
-    }    
-
-    //call job service to synch 
-
-    this.studentService.synch(offset, limit).subscribe(result => {
-
-      offset += limit;
-
-      //if more jobs there to synch call function recursively and update loading message 
-
-      if(result.operation == 'success' && offset < this.totalStudents) {
-        this.synchLoader.setContent('Progress: ' + offset + '/' + this.totalStudents + ' Synchronized');
-        this.synch(offset);
-      }
-  
-      //all job synched 
-
-      if(offset >= this.totalStudents)
-      {
-        this.synchLoader.dismiss();
-        this.synchLoader = null;
-
-        let alert = this._alertCtrl.create({
-          title: 'Success',
-          subTitle: this.totalStudents + ' Students got synchronized',
-          buttons: ['Okay']
-        });
-        alert.present();        
-      }
-    });
   }
 }

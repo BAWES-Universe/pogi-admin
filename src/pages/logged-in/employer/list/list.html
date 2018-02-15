@@ -1,29 +1,25 @@
 <ion-header>
-    <ion-navbar>
-      <button ion-button menuToggle="left">
-        <ion-icon name="menu"></ion-icon>
-      </button>
-      <ion-title>Employer</ion-title>
-    </ion-navbar>
-  </ion-header>
-  
-  <ion-content>
-    <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
-    <ion-list *ngIf="employers" >
-        <ion-item (click)="rowSelected(employer)" tappable *ngFor="let employer of employers">
-            <ion-avatar item-start>
-                <img [src]="employer.employer_logo_url">
-            </ion-avatar>
-            <h2>{{ employer.employer_company_name }}</h2>
-            <small *ngIf="employer.adminAgent" >Owner : {{ employer.adminAgent.first_name }} {{ employer.adminAgent.last_name }}</small>
-        </ion-item>
-    </ion-list>
-  
-    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-      <ion-infinite-scroll-content></ion-infinite-scroll-content>
-    </ion-infinite-scroll>
-  </ion-content>
-  
-<ion-footer>
-  <button ion-button full color="secondary" (click)="synch()">Synch with Algolia</button>
-</ion-footer>
+  <ion-navbar>
+    <button ion-button menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>Employer</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content>
+  <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
+  <ion-list *ngIf="employers">
+    <ion-item (click)="rowSelected(employer)" tappable *ngFor="let employer of employers">
+      <ion-avatar item-start>
+        <img [src]="employer.employer_logo_url">
+      </ion-avatar>
+      <h2>{{ employer.employer_company_name }}</h2>
+      <small *ngIf="employer.adminAgent">Owner : {{ employer.adminAgent.first_name }} {{ employer.adminAgent.last_name }}</small>
+    </ion-item>
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

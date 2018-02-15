@@ -16,7 +16,11 @@
   <ion-list>
     <ion-item-sliding *ngFor="let city of cities">
       <button ion-item (click)="rowSelected(city)">
-        {{ city.city_name_en }}
+        {{ city.city_name_en }} <br />
+        <span class="location">
+          <ion-icon name="pin"></ion-icon> 
+          {{ city.city_latitude }} - {{ city.city_longitude }}
+        </span>
       </button>
 
       <ion-item-options side="right">
@@ -39,14 +43,5 @@
 </ion-content>
 
 <ion-footer>
-  <ion-grid>
-    <ion-row>
-      <ion-col>
-        <button ion-button full color="secondary" (click)="synch()">Synch with Algolia</button>
-      </ion-col>
-      <ion-col>
-        <button ion-button full (click)="create()"> Create</button>
-      </ion-col>
-    </ion-row>
-  </ion-grid>
+  <button ion-button full (click)="create()"> Create</button>
 </ion-footer>
