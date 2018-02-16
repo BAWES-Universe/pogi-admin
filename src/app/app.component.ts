@@ -23,6 +23,7 @@ import { LanguageListPage } from "../pages/logged-in/language/language-list/lang
 import { BenefitSuggestionListPage } from "../pages/logged-in/benefit-suggestion/list/list";
 import { StudentReportedListPage } from '../pages/logged-in/student-reported/student-reported-list/student-reported-list';
 import { JobReportedListPage } from '../pages/logged-in/job-reported/job-reported-list/job-reported-list';
+import { IndustryListPage } from '../pages/logged-in/industry/industry-list/industry-list';
 
 //Service 
 import { AuthService } from '../providers/auth.service';
@@ -76,6 +77,7 @@ export class MyApp implements OnInit{
           { title: 'Benefits Suggestion', component: BenefitSuggestionListPage },
           { title: 'Jobs', component: JobListPage },
           { title: 'Payment', component: PaymentListPage },
+          { title: 'Industry', component: IndustryListPage },
         ]
       },      
       {

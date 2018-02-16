@@ -1,0 +1,24 @@
+<ion-header>
+    <ion-navbar>
+      <button ion-button menuToggle="left">
+        <ion-icon name="menu"></ion-icon>
+      </button>
+      <ion-title>{{ industry.industry_name_en }}</ion-title>
+    </ion-navbar>
+</ion-header>
+  
+<ion-content padding>
+    <h5>Industry ID</h5>
+    <p>{{ industry.industry_id }}</p>
+  
+    <h5>Industry Name</h5>
+    <p>{{ industry.industry_name_en }}</p>
+  
+    <h5>Industry Name - Arabic</h5>
+    <p>{{ industry.industry_name_ar }}</p>
+  
+    <h5>Industry Icon</h5>
+    <p>{{ industry.industry_icon }} - <ion-icon name="{{ industry.industry_icon }}"></ion-icon></p>
+
+</ion-content>
+  

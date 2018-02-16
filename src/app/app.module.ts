@@ -35,6 +35,10 @@ import { AgentViewPage } from '../pages/logged-in/agent/agent-view/agent-view';
 import { EmployerListPage } from '../pages/logged-in/employer/list/list';
 import { EmployerViewPage } from '../pages/logged-in/employer/view/view';
 
+import { IndustryListPage } from '../pages/logged-in/industry/industry-list/industry-list';
+import { IndustryViewPage } from '../pages/logged-in/industry/industry-view/industry-view';
+import { IndustryFormPage } from '../pages/logged-in/industry/industry-form/industry-form';
+
 import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/job-type-list';
 import { JobTypeViewPage } from '../pages/logged-in/job/job-type/job-type-view/job-type-view';
 import { JobTypeFormPage } from '../pages/logged-in/job/job-type/job-type-form/job-type-form';
@@ -100,6 +104,7 @@ import { StatisticService } from '../providers/logged-in/statistic.service';
 import { EmployerService } from '../providers/logged-in/employer.service';
 import { BenefitSuggestionService } from "../providers/logged-in/benefit.suggestion.service";
 import { LanguageService } from '../providers/logged-in/language.service';
+import { IndustryService } from '../providers/logged-in/industry.service';
 
 /**
  * Modules
@@ -161,6 +166,9 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     AgentPage,
     EmployerPage, 
     JobPage,
+    IndustryListPage,
+    IndustryViewPage,
+    IndustryFormPage,
     BenefitSuggestionListPage,
     BenefitSuggestionViewPage,
     BenefitSuggestionFormPage,
@@ -229,6 +237,9 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     AgentPage,
     EmployerPage, 
     JobPage,
+    IndustryListPage,
+    IndustryViewPage,
+    IndustryFormPage,
     BenefitSuggestionListPage,
     BenefitSuggestionViewPage,
     BenefitSuggestionFormPage,
@@ -257,7 +268,8 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     StatisticService,
     EmployerService,
     BenefitSuggestionService,
-    LanguageService
+    LanguageService,
+    IndustryService
   ]
 })
 export class AppModule {}
