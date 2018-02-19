@@ -29,7 +29,7 @@ export const environmentList = [
   },
   {
     envName: 'dev',
-    apiEndpoint: 'https://admin.dev.studenthub.co/v1',
+    apiEndpoint: 'https://admin.dev.studenthub.co/api/v1',
     environmentName: 'Dev Server'
   }
 ];
