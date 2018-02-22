@@ -68,6 +68,7 @@ import { StudentReportedViewPage } from '../pages/logged-in/student-reported/stu
 import { UniversityListPage } from '../pages/logged-in/university/list/list';
 import { UniversityViewPage } from '../pages/logged-in/university/view/view';
 import { UniversityFormPage } from '../pages/logged-in/university/form/form';
+import { UniversityGroupPage } from '../pages/logged-in/university/group/group';
 
 import { PaymentViewPage } from "../pages/logged-in/payment/view/view";
 import { PaymentListPage } from "../pages/logged-in/payment/list/list";
@@ -76,6 +77,7 @@ import { CityPage } from '../pages/logged-in/filter/city/city';
 import { AgentPage } from '../pages/logged-in/filter/agent/agent';
 import { EmployerPage } from '../pages/logged-in/filter/employer/employer';
 import { JobPage } from '../pages/logged-in/filter/job/job';
+import { UniversityPage } from '../pages/logged-in/filter/university/university';
 
 import { BenefitSuggestionListPage } from '../pages/logged-in/benefit-suggestion/list/list';
 import { BenefitSuggestionFormPage } from "../pages/logged-in/benefit-suggestion/form/form";
@@ -160,12 +162,14 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     UniversityListPage,
     UniversityViewPage,
     UniversityFormPage,
+    UniversityGroupPage,
     PaymentListPage,
     PaymentViewPage,
     CityPage,
     AgentPage,
     EmployerPage, 
     JobPage,
+    UniversityPage,
     IndustryListPage,
     IndustryViewPage,
     IndustryFormPage,
@@ -231,12 +235,14 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     UniversityListPage,
     UniversityViewPage,
     UniversityFormPage,
+    UniversityGroupPage,
     PaymentListPage,
     PaymentViewPage,
     CityPage,
     AgentPage,
     EmployerPage, 
     JobPage,
+    UniversityPage,
     IndustryListPage,
     IndustryViewPage,
     IndustryFormPage,

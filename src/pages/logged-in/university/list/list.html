@@ -3,14 +3,29 @@
     <button ion-button menuToggle="left">
       <ion-icon name="menu"></ion-icon>
     </button>
-
     <ion-title>University </ion-title>
+    <ion-buttons end>
+      <button ion-button icon-only (click)="group()">
+          Group
+      </button>
+    </ion-buttons>
   </ion-navbar>
 </ion-header>
 
 <ion-content>
   
-  <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search University"></ion-searchbar>
+  <ion-card>
+    <ion-card-header>
+      Filter
+    </ion-card-header>  
+    <ion-card-content>
+      <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search University"></ion-searchbar>
+      <ion-item>
+        <ion-label>Added by students</ion-label>
+        <ion-checkbox [(ngModel)]="data_source" (ionChange)="loadData(1)" value="1"></ion-checkbox>
+      </ion-item>
+    </ion-card-content>  
+  </ion-card>
 
   <loading-modal [loading]="loading" type="text"></loading-modal>
   <ion-list>
@@ -20,6 +35,10 @@
       </button>  
 
       <ion-item-options side="right">
+        <button ion-button color="secondary" (click)="publish(university)" *ngIf="university.university_data_source == 1">
+          <ion-icon name="globe"></ion-icon>
+          Publish
+        </button>
         <button ion-button color="primary" (click)="edit(university)">
           <ion-icon name="create"></ion-icon>
           Edit
