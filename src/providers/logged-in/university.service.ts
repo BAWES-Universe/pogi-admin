@@ -26,6 +26,9 @@ export class UniversityService {
        if(filterParams.keyword)
         url += '&keyword=' + filterParams.keyword;
 
+       if(filterParams.data_source)
+        url += '&data_source=1';
+
        return this._authHttp.getResponse(url);
    }
    
@@ -59,6 +62,35 @@ export class UniversityService {
             'university_country': university.university_country
         };
         return this._authHttp.patch(url, params);
+    }
+
+    /**
+     * Publish university 
+     * @param university 
+     */
+    publish(university): Observable<any> {
+        const url = this._urlEndpoint + '/publish/' + university.university_id;
+        return this._authHttp.patch(url, {});
+    }
+
+    /**
+     * Group universities 
+     * @param universities 
+     * @param newUniversity 
+     */
+    group(universities: University[], newUniversity: University): Observable<any> {
+        const url = this._urlEndpoint + '/group';
+        
+        let university_ids = []; 
+        for(let university of universities) {
+            university_ids.push(university.university_id);
+        }
+
+        let params = {
+            universities: university_ids,
+            newUniversity: newUniversity.university_id
+        }
+        return this._authHttp.post(url, params);
     }
 
     /**

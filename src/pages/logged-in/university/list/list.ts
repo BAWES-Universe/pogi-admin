@@ -9,6 +9,7 @@ import { UniversityFormPage } from '../form/form';
 import { UniversityService } from '../../../../providers/logged-in/university.service';
 // Models
 import { University } from '../../../../models/university';
+import { UniversityGroupPage } from '../group/group';
 
 @Component({
   selector: 'page-university-list',
@@ -25,6 +26,7 @@ export class UniversityListPage {
   public universities: University[];
   
   public keyword: string;
+  public data_source;
 
   constructor(
     public navCtrl: NavController,
@@ -50,7 +52,7 @@ export class UniversityListPage {
    */
   loadData(page: number) {
     this.loading = true;
-    this.universityService.list(page, { keyword: this.keyword }).subscribe(response => {
+    this.universityService.list(page, { data_source: this.data_source, keyword: this.keyword }).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
       this.totalUniversities = response.headers.get('X-Pagination-Total-Count');
@@ -74,7 +76,7 @@ export class UniversityListPage {
   
     this.currentPage++;
 
-    this.universityService.list(this.currentPage, { keyword: this.keyword }).subscribe(response => {
+    this.universityService.list(this.currentPage, { data_source: this.data_source, keyword: this.keyword }).subscribe(response => {
       for(let universities of response.json()) {
         this.universities.push(universities);
       }
@@ -111,6 +113,23 @@ export class UniversityListPage {
   }
 
   /**
+   * Group University
+   * @param model 
+   */
+  group() {
+    let modal = this._modalCtrl.create(UniversityGroupPage);
+    // Refresh List if required
+    modal.onDidDismiss(data => {
+      if (data) {
+        if (data.refresh) {
+          this.loadData(1);//load first page
+        }
+      }
+    });
+    modal.present();
+  }
+
+  /**
    * Edit University
    * @param model 
    */
@@ -127,6 +146,55 @@ export class UniversityListPage {
       }
     });
     modal.present();
+  }
+
+  /**
+   * Publish university 
+   * @param university 
+   */
+  publish(university) {
+    let loader = this._loadingCtrl.create();
+    loader.present();
+    let confirm = this._alertCtrl.create({
+      title: 'Publish University?',
+      message: 'Are you sure you want to delete this University?',
+      buttons: [
+        {
+          text: 'Yes',
+          handler: () => {
+            this.universityService.publish(university).subscribe(jsonResp => {
+              loader.dismiss();
+
+              if (jsonResp.operation == 'error') {
+                let alert = this._alertCtrl.create({
+                  title: 'Publish Error!',
+                  subTitle: jsonResp.message,
+                  buttons: ['OK']
+                });
+                alert.present();
+              }
+
+              if (jsonResp.operation == 'success') {
+                let toast = this._toastCtrl.create({
+                  message: jsonResp.message,
+                  duration: 3000
+                });
+                toast.present();
+              }
+              this.loadData(1);//load first page
+            });
+          }
+        },
+        {
+          text: 'No',
+          handler: () => {
+            this.loadData(1);//load first page
+            loader.dismiss();
+          }
+        }
+      ]
+    });
+    confirm.present();
   }
 
   /**
