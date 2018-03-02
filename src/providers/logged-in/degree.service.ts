@@ -43,7 +43,7 @@ export class DegreeService {
     * @returns {Observable<any>}
     */
     update(degree: Degree): Observable<any> {
-        const url = this._degreeEndpoint + '/' + degree.degree_id;
+        const url = this._degreeEndpoint + '/' + degree.degree_uuid;
         let params = {
             'name_en' : degree.degree_name_en,
             'name_ar' : degree.degree_name_ar
@@ -55,8 +55,8 @@ export class DegreeService {
     * Delete degree 
     * @returns {Observable<any>}
     */
-    delete(degree_id: number): Observable<any> {
-        const url = this._degreeEndpoint + '/' + degree_id;
+    delete(degree_uuid: number): Observable<any> {
+        const url = this._degreeEndpoint + '/' + degree_uuid;
         return this._authhttp.delete(url);
     }
 }

@@ -131,7 +131,7 @@ export class LanguageListPage {
         {
           text: 'Yes',
           handler: () => {
-            this.languageService.delete(model.language_id).subscribe(jsonResp => {
+            this.languageService.delete(model.language_uuid).subscribe(jsonResp => {
               this.loading = false;
 
               if (jsonResp.operation == 'error') {

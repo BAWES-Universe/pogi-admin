@@ -50,7 +50,7 @@ export class QuestionService {
     * @returns {Observable<any>}
     */
     update(question: Question): Observable<any> {
-        const url = this._questionEndpoint + '/' + question.question_id;
+        const url = this._questionEndpoint + '/' + question.question_uuid;
         let params = {
             'required': question.question_required,
             'common_to_all': question.question_common_to_all,
@@ -69,8 +69,8 @@ export class QuestionService {
     * Delete question 
     * @returns {Observable<any>}
     */
-    delete(question_id: number): Observable<any> {
-        const url = this._questionEndpoint + '/' + question_id;
+    delete(question_uuid: number): Observable<any> {
+        const url = this._questionEndpoint + '/' + question_uuid;
         return this._authhttp.delete(url);
     }
 }

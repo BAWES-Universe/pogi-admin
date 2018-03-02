@@ -43,7 +43,7 @@ export class LanguageService {
     * @returns {Observable<any>}
     */
     update(language: Language): Observable<any> {
-        const url = this._languageEndpoint + '/' + language.language_id;
+        const url = this._languageEndpoint + '/' + language.language_uuid;
         let params = {
             'name_en' : language.language_name_en,
             'name_ar' : language.language_name_ar
@@ -55,8 +55,8 @@ export class LanguageService {
     * Delete language 
     * @returns {Observable<any>}
     */
-    delete(language_id: number): Observable<any> {
-        const url = this._languageEndpoint + '/' + language_id;
+    delete(language_uuid: number): Observable<any> {
+        const url = this._languageEndpoint + '/' + language_uuid;
         return this._authhttp.delete(url);
     }
 }

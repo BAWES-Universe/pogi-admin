@@ -33,7 +33,7 @@ export class UniversityFormPage {
     this.model = params.get('model');
 
     // Init Form
-    if (!this.model.university_id) {
+    if (!this.model.university_uuid) {
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
@@ -91,7 +91,7 @@ export class UniversityFormPage {
     this.updateModelDataFromForm();
 
     let action;
-    if(!this.model.university_id){
+    if(!this.model.university_uuid){
       // Create
       action = this.universityService.create(this.model);
     }else{

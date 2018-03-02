@@ -134,7 +134,7 @@ export class BenefitSuggestionListPage {
         {
           text: 'Yes',
           handler: () => {
-            this._benefitService.delete(model.benefit_suggestion_id).subscribe(jsonResp => {
+            this._benefitService.delete(model.benefit_suggestion_uuid).subscribe(jsonResp => {
               loader.dismiss();
 
               if (jsonResp.operation == 'error') {

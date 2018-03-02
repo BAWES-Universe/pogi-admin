@@ -144,7 +144,7 @@ export class QuestionListPage {
         {
           text: 'Yes',
           handler: () => {
-            this.questionService.delete(model.question_id).subscribe(jsonResp => {
+            this.questionService.delete(model.question_uuid).subscribe(jsonResp => {
               loader.dismiss();
 
               if (jsonResp.operation == 'error') {
@@ -185,11 +185,11 @@ export class QuestionListPage {
   urlParams() {
     let urlParams = '';
     
-    if(this.major && this.major.major_id)
-      urlParams += '&major_id=' + this.major.major_id;
+    if(this.major && this.major.major_uuid)
+      urlParams += '&major_uuid=' + this.major.major_uuid;
       
-    if(this.tag && this.tag.tag_id)
-      urlParams += '&tag_id=' + this.tag.tag_id;
+    if(this.tag && this.tag.tag_uuid)
+      urlParams += '&tag_uuid=' + this.tag.tag_uuid;
 
     return urlParams;
   }
@@ -198,9 +198,9 @@ export class QuestionListPage {
    * Reset question filter 
    */
   resetFilter() {
-    this.major.major_id = null;
+    this.major.major_uuid = null;
     this.major.major_name_en = null;
-    this.tag.tag_id = null;
+    this.tag.tag_uuid = null;
     this.tag.tag_name_en = null;
     this.loadData(1);//reload all result
   }

@@ -24,14 +24,14 @@ export class PaymentListPage {
   public paymentTypeListData = [];
 
   public filterParams = {
-    payment_type_id: null,
+    payment_type_uuid: null,
     date: null,
     employer: null,
-    employer_id : null,
+    employer_uuid : null,
     agent: null,
-    agent_id : null,
+    agent_uuid : null,
     job : null,
-    job_id : null,
+    job_uuid : null,
   };
 
   constructor(
@@ -49,14 +49,14 @@ export class PaymentListPage {
    */
   resetFilter() {
     this.filterParams = {
-      payment_type_id: null,
+      payment_type_uuid: null,
       date: null,
       employer: null,
-      employer_id : null,
+      employer_uuid : null,
       agent: null,
-      agent_id : null,
+      agent_uuid : null,
       job : null,
-      job_id : null,
+      job_uuid : null,
     };
     this.loadData(1);    
   }
@@ -77,7 +77,7 @@ export class PaymentListPage {
     mdl.onDidDismiss(data => {
       if (data && data.employer) {
         this.filterParams.employer = data.employer.employer_company_name;
-        this.filterParams.employer_id = data.employer.employer_id;
+        this.filterParams.employer_uuid = data.employer.employer_uuid;
       }
     });
   }
@@ -91,7 +91,7 @@ export class PaymentListPage {
     mdl.onDidDismiss(data => {
       if (data && data.agent) {
         this.filterParams.agent = data.agent.first_name + ' ' + data.agent.last_name;
-        this.filterParams.agent_id = data.agent.agent_id;
+        this.filterParams.agent_uuid = data.agent.agent_uuid;
       }
     });
   }
@@ -105,7 +105,7 @@ export class PaymentListPage {
     mdl.onDidDismiss(data => {
       if (data && data.job) {
         this.filterParams.job = data.job.job_title;
-        this.filterParams.job_id = data.job.job_id;
+        this.filterParams.job_uuid = data.job.job_uuid;
       }
     });
   }
@@ -116,20 +116,20 @@ export class PaymentListPage {
   urlParams() {
     let url = '';
     
-    if(this.filterParams.payment_type_id)
-      url += '&payment_type_id=' + this.filterParams.payment_type_id;    
+    if(this.filterParams.payment_type_uuid)
+      url += '&payment_type_uuid=' + this.filterParams.payment_type_uuid;    
 
     if(this.filterParams.date)
       url += '&date=' + this.filterParams.date;    
       
-    if(this.filterParams.employer_id)
-      url += '&employer_id=' + this.filterParams.employer_id;    
+    if(this.filterParams.employer_uuid)
+      url += '&employer_uuid=' + this.filterParams.employer_uuid;    
 
-    if(this.filterParams.agent_id)
-      url += '&agent_id=' + this.filterParams.agent_id;    
+    if(this.filterParams.agent_uuid)
+      url += '&agent_uuid=' + this.filterParams.agent_uuid;    
     
-    if(this.filterParams.job_id)
-      url += '&job_id=' + this.filterParams.job_id;   
+    if(this.filterParams.job_uuid)
+      url += '&job_uuid=' + this.filterParams.job_uuid;   
 
     return url;
   }

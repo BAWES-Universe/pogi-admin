@@ -132,7 +132,7 @@ export class DegreeListPage {
         {
           text: 'Yes',
           handler: () => {
-            this.degreeService.delete(model.degree_id).subscribe(jsonResp => {
+            this.degreeService.delete(model.degree_uuid).subscribe(jsonResp => {
               loader.dismiss();
 
               if (jsonResp.operation == 'error') {

@@ -147,7 +147,7 @@ export class IndustryListPage {
         {
           text: 'Yes',
           handler: () => {
-            this.industryService.delete(model.industry_id).subscribe(jsonResp => {
+            this.industryService.delete(model.industry_uuid).subscribe(jsonResp => {
               loader.dismiss();
 
               if (jsonResp.operation == 'error') {

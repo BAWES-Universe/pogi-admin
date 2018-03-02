@@ -53,7 +53,7 @@ export class UniversityService {
     * @returns {Observable<any>}
     */
     update(university: University): Observable<any> {
-        const url = this._urlEndpoint + '/' + university.university_id;
+        const url = this._urlEndpoint + '/' + university.university_uuid;
         let params = {
             'university_name_en' : university.university_name_en,
             'university_name_ar' : university.university_name_ar,
@@ -69,7 +69,7 @@ export class UniversityService {
      * @param university 
      */
     publish(university): Observable<any> {
-        const url = this._urlEndpoint + '/publish/' + university.university_id;
+        const url = this._urlEndpoint + '/publish/' + university.university_uuid;
         return this._authHttp.patch(url, {});
     }
 
@@ -81,14 +81,14 @@ export class UniversityService {
     group(universities: University[], newUniversity: University): Observable<any> {
         const url = this._urlEndpoint + '/group';
         
-        let university_ids = []; 
+        let university_uuids = []; 
         for(let university of universities) {
-            university_ids.push(university.university_id);
+            university_uuids.push(university.university_uuid);
         }
 
         let params = {
-            universities: university_ids,
-            newUniversity: newUniversity.university_id
+            universities: university_uuids,
+            newUniversity: newUniversity.university_uuid
         }
         return this._authHttp.post(url, params);
     }
@@ -98,7 +98,7 @@ export class UniversityService {
     * @returns {Observable<any>}
     */
     remove(university: University): Observable<any> {
-        const url = this._urlEndpoint + '/' + university.university_id;
+        const url = this._urlEndpoint + '/' + university.university_uuid;
         return this._authHttp.delete(url);
     }
 }

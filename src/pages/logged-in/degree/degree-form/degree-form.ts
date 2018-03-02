@@ -30,7 +30,7 @@ export class DegreeFormPage {
     this.model = params.get('model');
 
     // Init Form
-    if(!this.model.degree_id){ // Show Create Form
+    if(!this.model.degree_uuid){ // Show Create Form
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
@@ -71,7 +71,7 @@ export class DegreeFormPage {
     this.updateModelDataFromForm();
 
     let action;
-    if(!this.model.degree_id){
+    if(!this.model.degree_uuid){
       // Create
       action = this.degreeService.create(this.model);
     }else{

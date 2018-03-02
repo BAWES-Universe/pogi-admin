@@ -43,7 +43,7 @@ export class JobTypeService {
     * @returns {Observable<any>}
     */
     update(jobType: JobType): Observable<any> {
-        const url = this._jobTypeEndpoint + '/' + jobType.job_type_id;
+        const url = this._jobTypeEndpoint + '/' + jobType.job_type_uuid;
         let params = {
             'name_en' : jobType.job_type_name_en,
             'name_ar' : jobType.job_type_name_ar
@@ -55,8 +55,8 @@ export class JobTypeService {
     * Delete JobType 
     * @returns {Observable<any>}
     */
-    delete(job_type_id: number): Observable<any> {
-        const url = this._jobTypeEndpoint + '/' + job_type_id;
+    delete(job_type_uuid: number): Observable<any> {
+        const url = this._jobTypeEndpoint + '/' + job_type_uuid;
         return this._authhttp.delete(url);
     }
 }

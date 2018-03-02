@@ -30,7 +30,7 @@ export class LanguageFormPage {
     this.model = params.get('model');
 
     // Init Form
-    if(!this.model.language_id){ // Show Create Form
+    if(!this.model.language_uuid){ // Show Create Form
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
@@ -71,7 +71,7 @@ export class LanguageFormPage {
     this.updateModelDataFromForm();
 
     let action;
-    if(!this.model.language_id){
+    if(!this.model.language_uuid){
       // Create
       action = this.languageService.create(this.model);
     }else{

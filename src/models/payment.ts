@@ -1,10 +1,10 @@
 import {Job} from "./job";
 
 export class Payment {
-    payment_id:number;
-    payment_type_id:null;
-    employer_id:number;
-    job_id:number
+    payment_uuid:number;
+    payment_type_uuid:null;
+    employer_uuid:number;
+    job_uuid:number
     payment_total:number;
     payment_note:string;
     payment_employer_credit_before:number

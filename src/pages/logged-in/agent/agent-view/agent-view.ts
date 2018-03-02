@@ -56,7 +56,7 @@ export class AgentViewPage {
                   text: 'add',
                   handler: data => {
                     if (data.credits) {
-                        this.paymentService.addCredits(this.agent.agent_id,data.credits).subscribe(response => {
+                        this.paymentService.addCredits(this.agent.agent_uuid,data.credits).subscribe(response => {
                           if (response.operation == 'success') {
                             this.agent = response.model;
                           }
@@ -91,7 +91,7 @@ export class AgentViewPage {
             text: 'Yes',
             handler: () => {
   
-              this.agentService.statusChange(this.agent.agent_id,status).subscribe(response => {
+              this.agentService.statusChange(this.agent.agent_uuid,status).subscribe(response => {
                 loader.dismiss();
                 if (response.operation == 'success') {
                     this.agent.status =  status;

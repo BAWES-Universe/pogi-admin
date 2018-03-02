@@ -27,7 +27,7 @@ export class StudentListPage {
     contact_number: null,
     gender: null,
     transportation: null,
-    city_id: null,
+    city_uuid: null,
     city: null
   };
 
@@ -94,7 +94,7 @@ export class StudentListPage {
     mdl.onDidDismiss(data => {
       if (data && data.city) {
         this.filterParams.city = data.city.city_name_en;
-        this.filterParams.city_id = data.city.city_id;
+        this.filterParams.city_uuid = data.city.city_uuid;
       }
     });
   }
@@ -109,7 +109,7 @@ export class StudentListPage {
       contact_number: null,
       gender: null,
       transportation: null,
-      city_id: null,
+      city_uuid: null,
       city: null
     };
     this.loadData(1);    
@@ -136,8 +136,8 @@ export class StudentListPage {
     if(this.filterParams.transportation)
       url += '&transportation=' + this.filterParams.transportation;    
 
-    if(this.filterParams.city_id)
-      url += '&city_id=' + this.filterParams.city_id;    
+    if(this.filterParams.city_uuid)
+      url += '&city_uuid=' + this.filterParams.city_uuid;    
 
     return url;
   }

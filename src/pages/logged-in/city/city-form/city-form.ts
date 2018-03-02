@@ -33,12 +33,12 @@ export class CityFormPage {
     this.model = params.get('model');
 
     // Init Form
-    if(!this.model.city_id){ // Show Create Form
+    if(!this.model.city_uuid){ // Show Create Form
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
         name_ar: ["", Validators.required],
-        country_id: ["", Validators.required],
+        country_uuid: ["", Validators.required],
         latitude: ["", Validators.required],
         longitude: ["", Validators.required],
         popularity: [""]
@@ -48,7 +48,7 @@ export class CityFormPage {
       this.form = this._fb.group({
         name_en: [this.model.city_name_en, Validators.required],
         name_ar: [this.model.city_name_en, Validators.required],
-        country_id: [this.model.country_id, Validators.required],
+        country_uuid: [this.model.country_uuid, Validators.required],
         latitude: [this.model.city_latitude, Validators.required],
         longitude: [this.model.city_longitude, Validators.required],
         popularity: [this.model.popularity]
@@ -70,7 +70,7 @@ export class CityFormPage {
   updateModelDataFromForm() {
     this.model.city_name_en = this.form.value.name_en;
     this.model.city_name_ar = this.form.value.name_ar;
-    this.model.country_id = this.form.value.country_id;
+    this.model.country_uuid = this.form.value.country_uuid;
     this.model.city_latitude = this.form.value.latitude;
     this.model.city_longitude = this.form.value.longitude;
     this.model.popularity = this.form.value.popularity;
@@ -94,7 +94,7 @@ export class CityFormPage {
     this.updateModelDataFromForm();
 
     let action;
-    if(!this.model.city_id){
+    if(!this.model.city_uuid){
       // Create
       action = this.cityService.create(this.model);
     }else{

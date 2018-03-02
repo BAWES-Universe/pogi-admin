@@ -12,13 +12,13 @@
     <h5>Job</h5>
     <p tappable (click)="openJobPage(model.job)">
         {{ model.job.job_title }} 
-        #{{ model.job.job_id }}
+        #{{ model.job.job_uuid }}
     </p>
 
     <h5>Reported By</h5>
     <p tappable (click)="openStudentPage(model.student)">
         {{ model.student.firstname }} {{ model.student.lastname }} 
-        #{{ model.student.student_id }}
+        #{{ model.student.student_uuid }}
     </p>
 
     <h5>Note</h5>

@@ -1,7 +1,7 @@
 import { Employer } from './employer';
 
 export class Agent {
-    agent_id: number;
+    agent_uuid: number;
     first_name: string;
     last_name: string;    
     contact_number: string;

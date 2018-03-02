@@ -147,7 +147,7 @@ export class MajorListPage {
         {
           text: 'Yes',
           handler: () => {
-            this.majorService.delete(model.major_id).subscribe(jsonResp => {
+            this.majorService.delete(model.major_uuid).subscribe(jsonResp => {
               loader.dismiss();
 
               if (jsonResp.operation == 'error') {

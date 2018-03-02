@@ -14,7 +14,7 @@
     </ion-avatar>
 
     <h5>ID</h5>
-    <p>{{ student.student_id }}</p>
+    <p>{{ student.student_uuid }}</p>
   
     <h5>Name</h5>
     <p>{{ student.firstname }} {{ student.lastname }}</p>
@@ -77,7 +77,7 @@
         </ion-list-header>
         <ion-list>
             <ion-item *ngFor="let education of student.studentEducations">
-                <p>degree_id:{{education.degree_id}}</p>
+                <p>degree_uuid:{{education.degree_uuid}}</p>
                 <p>description:{{education.description}}</p>
                 <p>gpa:{{education.gpa}}</p>
                 <p>month:{{education.graduation_month}}</p>
@@ -110,7 +110,7 @@
         </ion-list-header>
         <ion-list>
             <ion-item *ngFor="let tag of student.studentTags">
-                <p>student_tag_id:{{tag.student_tag_id}}</p>
+                <p>student_tag_uuid:{{tag.student_tag_uuid}}</p>
             </ion-item>
         </ion-list>
     </ion-item-divider>

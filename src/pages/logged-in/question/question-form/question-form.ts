@@ -40,7 +40,7 @@ export class QuestionFormPage {
     this.model = params.get('model');
 
     // Init Form
-    if(!this.model.question_id){ // Show Create Form
+    if(!this.model.question_uuid){ // Show Create Form
       this.operation = "Create";
       this.form = this._fb.group({
         required: [""],
@@ -70,7 +70,7 @@ export class QuestionFormPage {
 		mdl.onDidDismiss(data => {
 			if(data && data.tag) {
         let tagQuestion = new TagQuestion;
-        tagQuestion.tag_id = data.tag.tag_id;
+        tagQuestion.tag_uuid = data.tag.tag_uuid;
         tagQuestion.tag = data.tag;
         
         if(!this.model.tagQuestions)
@@ -84,12 +84,12 @@ export class QuestionFormPage {
 
   /**
    * Remove tag 
-   * @param tag_id number
+   * @param tag_uuid number
    */
-  removeTag(tag_id: number) {
+  removeTag(tag_uuid: number) {
     let tagQuestions: TagQuestion[] = [];
     for(let i of this.model.tagQuestions) {
-      if(i.tag_id != tag_id)
+      if(i.tag_uuid != tag_uuid)
         tagQuestions.push(i);
     }
     this.model.tagQuestions = tagQuestions;
@@ -104,7 +104,7 @@ export class QuestionFormPage {
 		mdl.onDidDismiss(data => {
 			if(data && data.major) {
         let majorQuestion = new MajorQuestion;
-        majorQuestion.major_id = data.major.major_id;
+        majorQuestion.major_uuid = data.major.major_uuid;
         majorQuestion.major = data.major;
         
         if(!this.model.majorQuestions)
@@ -118,12 +118,12 @@ export class QuestionFormPage {
 
   /**
    * Remove major 
-   * @param major_id number
+   * @param major_uuid number
    */
-  removeMajor(major_id: number) {
+  removeMajor(major_uuid: number) {
     let majorQuestions: MajorQuestion[] = [];
     for(let i of this.model.majorQuestions) {
-      if(i.major_id != major_id)
+      if(i.major_uuid != major_uuid)
         majorQuestions.push(i);
     }
     this.model.majorQuestions = majorQuestions;
@@ -166,7 +166,7 @@ export class QuestionFormPage {
    */
   addRule() {
     let rule = new Rule;
-    rule.question_id = this.model.question_id;
+    rule.question_uuid = this.model.question_uuid;
 
     let mdl = this._modalCtrl.create(QuestionRulePage, { rule: rule });
 		mdl.present();
@@ -199,7 +199,7 @@ export class QuestionFormPage {
    * Update Model Data based on Form Input
    */
   updateModelDataFromForm() {
-    this.model.question_id = this.model.question_id;
+    this.model.question_uuid = this.model.question_uuid;
     this.model.question_common_to_all = this.form.value.common_to_all;
     this.model.question_required = this.form.value.required;
     this.model.question_type = this.form.value.type;
@@ -225,7 +225,7 @@ export class QuestionFormPage {
     this.updateModelDataFromForm();
 
     let action;
-    if(!this.model.question_id){
+    if(!this.model.question_uuid){
       // Create
       action = this.questionService.create(this.model);
     }else{

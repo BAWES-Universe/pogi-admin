@@ -30,7 +30,7 @@ export class JobTypeFormPage {
     this.model = params.get('model');
 
     // Init Form
-    if(!this.model.job_type_id){ // Show Create Form
+    if(!this.model.job_type_uuid){ // Show Create Form
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
@@ -71,7 +71,7 @@ export class JobTypeFormPage {
     this.updateModelDataFromForm();
 
     let action;
-    if(!this.model.job_type_id){
+    if(!this.model.job_type_uuid){
       // Create
       action = this.jobTypeService.create(this.model);
     }else{

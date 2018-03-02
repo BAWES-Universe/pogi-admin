@@ -25,14 +25,14 @@ export class PaymentService {
 
     /**
      * add credits
-     * @param {number} agent_id
+     * @param {number} agent_uuid
      * @param {number} amount
      * @returns {Observable<any>}
      */
-   addCredits(agent_id:number, amount:number) :Observable<any>{
+   addCredits(agent_uuid:number, amount:number) :Observable<any>{
        let url = this._paymentEndpoint;
        return this._authHttp.post(url,{
-           'agent_id':agent_id,
+           'agent_uuid':agent_uuid,
            'amount':amount
        });
    }
