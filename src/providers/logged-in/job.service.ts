@@ -32,7 +32,7 @@ export class JobService {
      * @returns {Observable<any>}
      */
     detail(job:Job): Observable<any> {
-        let url = this._endpoint +'/'+job.job_id +'?expand=studentInvitation,jobType,studentInvitation,jobType,employer,offices,questions,studentJobApplications,applicants,payments,location,agent,jobBenefit';
+        let url = this._endpoint +'/'+job.job_uuid +'?expand=studentInvitation,jobType,studentInvitation,jobType,employer,offices,questions,studentJobApplications,applicants,payments,location,agent,jobBenefit';
         return this._authHttp.get(url);
     }
 
@@ -43,7 +43,7 @@ export class JobService {
      * @returns {Observable<any>}
      */
     changeStatus(job:Job, status:number): Observable<any> {
-        let url = this._endpoint +'/status/'+job.job_id;
+        let url = this._endpoint +'/status/'+job.job_uuid;
         return this._authHttp.patch(url, {
             'status': status
         });

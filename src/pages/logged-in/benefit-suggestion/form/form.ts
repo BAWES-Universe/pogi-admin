@@ -31,7 +31,7 @@ export class BenefitSuggestionFormPage {
     this.model = params.get('model');
 
     // Init Form
-    if(!this.model.benefit_suggestion_id){ // Show Create Form
+    if(!this.model.benefit_suggestion_uuid){ // Show Create Form
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
@@ -72,7 +72,7 @@ export class BenefitSuggestionFormPage {
     this.updateModelDataFromForm();
 
     let action;
-    if(!this.model.benefit_suggestion_id){
+    if(!this.model.benefit_suggestion_uuid){
       // Create
       action = this.benefitService.create(this.model);
     }else{

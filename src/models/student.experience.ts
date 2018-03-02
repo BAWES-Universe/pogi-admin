@@ -1,8 +1,8 @@
 import { Student } from './student';
 
 export class StudentExperience {
-	student_experience_id: number;
-    student_id: number;
+	student_experience_uuid: number;
+    student_uuid: number;
     title: string;
     description: string;
     company: string;

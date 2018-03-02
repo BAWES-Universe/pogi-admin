@@ -43,7 +43,7 @@ export class BenefitSuggestionService {
     * @returns {Observable<any>}
     */
     update(benefits: BenefitSuggestion): Observable<any> {
-        const url = this._endpoint + '/' + benefits.benefit_suggestion_id;
+        const url = this._endpoint + '/' + benefits.benefit_suggestion_uuid;
         let params = {
             'benefit_name' : benefits.benefit_name,
             'benefit_name_ar' : benefits.benefit_name_ar
@@ -55,8 +55,8 @@ export class BenefitSuggestionService {
     * Delete BenefitSuggestion
     * @returns {Observable<any>}
     */
-    delete(benefit_suggestion_id: number): Observable<any> {
-        const url = this._endpoint + '/' + benefit_suggestion_id;
+    delete(benefit_suggestion_uuid: number): Observable<any> {
+        const url = this._endpoint + '/' + benefit_suggestion_uuid;
         return this._authhttp.delete(url);
     }
 }

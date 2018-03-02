@@ -85,11 +85,6 @@ export class JobPage {
      * @param m 
      */
     rowSelected(m) {
-        
-        //if from algolia 
-        if(m.objectID)
-            m.job_id = m.objectID;
-
         this._viewCtrl.dismiss({ 'job': m });
     }
 

@@ -16,12 +16,12 @@
     <h5>Student</h5>
     <p tappable (click)="openStudentPage(model.student)">
         {{ model.student.firstname }} {{ model.student.lastname }} 
-        #{{ model.student.student_id }}
+        #{{ model.student.student_uuid }}
     </p>
 
     <h5>Reported By </h5>
     <p tappable (click)="openAgentPage(model.agent)">
-        {{ model.agent.first_name }} {{ model.agent.last_name }} #{{ model.agent.agent_id }}
+        {{ model.agent.first_name }} {{ model.agent.last_name }} #{{ model.agent.agent_uuid }}
     </p>
     
     <h5>Note</h5>

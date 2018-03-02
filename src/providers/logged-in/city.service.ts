@@ -41,7 +41,7 @@ export class CityService {
             'latitude': city.city_latitude,
             'longitude': city.city_longitude,   
             'popularity': city.popularity,        
-            'country_id': city.country_id
+            'country_uuid': city.country_uuid
         };
         return this._authhttp.post(url, params);
     }
@@ -51,14 +51,14 @@ export class CityService {
     * @returns {Observable<any>}
     */
     update(city: City): Observable<any> {
-        const url = this._cityEndpoint + '/' + city.city_id;
+        const url = this._cityEndpoint + '/' + city.city_uuid;
         let params = {
             'name_en' : city.city_name_en,
             'name_ar' : city.city_name_ar,            
             'latitude': city.city_latitude,
             'longitude': city.city_longitude,
             'popularity': city.popularity,
-            'country_id': city.country_id
+            'country_uuid': city.country_uuid
         };
         return this._authhttp.patch(url, params);
     }
@@ -67,8 +67,8 @@ export class CityService {
     * Delete city 
     * @returns {Observable<any>}
     */
-    delete(city_id: number): Observable<any> {
-        const url = this._cityEndpoint + '/' + city_id;
+    delete(city_uuid: number): Observable<any> {
+        const url = this._cityEndpoint + '/' + city_uuid;
         return this._authhttp.delete(url);
     }
 }

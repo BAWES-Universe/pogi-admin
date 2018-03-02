@@ -43,7 +43,7 @@ export class CountryService {
         let params = {
             'name_en': country.country_name_en,
             'name_ar': country.country_name_ar,
-            'country_id': country.country_id
+            'country_uuid': country.country_uuid
         };
         return this._authhttp.post(url, params);
     }
@@ -53,11 +53,11 @@ export class CountryService {
     * @returns {Observable<any>}
     */
     update(country: Country): Observable<any> {
-        const url = this._countryEndpoint + '/' + country.country_id;
+        const url = this._countryEndpoint + '/' + country.country_uuid;
         let params = {
             'name_en': country.country_name_en,
             'name_ar': country.country_name_ar,
-            'country_id': country.country_id
+            'country_uuid': country.country_uuid
         };
         return this._authhttp.patch(url, params);
     }
@@ -66,8 +66,8 @@ export class CountryService {
     * Delete country 
     * @returns {Observable<any>}
     */
-    delete(country_id: number): Observable<any> {
-        const url = this._countryEndpoint + '/' + country_id;
+    delete(country_uuid: number): Observable<any> {
+        const url = this._countryEndpoint + '/' + country_uuid;
         return this._authhttp.delete(url);
     }
 }

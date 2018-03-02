@@ -1,8 +1,8 @@
 import { Major } from './major';
 
 export class MajorQuestion {
-    major_question_id: number;
-    major_id: number;
-    question_id: number;
+    major_question_uuid: number;
+    major_uuid: number;
+    question_uuid: number;
     major: Major;
 }

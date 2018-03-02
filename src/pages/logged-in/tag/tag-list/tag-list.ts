@@ -139,7 +139,7 @@ export class TagListPage {
         {
           text: 'Yes',
           handler: () => {
-            this.tagService.delete(model.tag_id).subscribe(jsonResp => {
+            this.tagService.delete(model.tag_uuid).subscribe(jsonResp => {
               loader.dismiss();
 
               if (jsonResp.operation == 'error') {

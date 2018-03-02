@@ -132,7 +132,7 @@ export class JobTypeListPage {
         {
           text: 'Yes',
           handler: () => {
-            this.jobTypeService.delete(model.job_type_id).subscribe(jsonResp => {
+            this.jobTypeService.delete(model.job_type_uuid).subscribe(jsonResp => {
               loader.dismiss();
 
               if (jsonResp.operation == 'error') {

@@ -1,5 +1,5 @@
 export class Tag {
-    tag_id: number;
+    tag_uuid: number;
     tag_name_en: string;
     tag_name_ar: string;  
     tag_created_at: string;

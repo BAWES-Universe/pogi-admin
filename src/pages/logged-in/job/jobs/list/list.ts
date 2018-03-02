@@ -24,13 +24,13 @@ export class JobListPage {
 
   public filterParams: {
     job_title: string,
-    job_type_id: any, 
+    job_type_uuid: any, 
     job_is_remote_work: number, 
     job_pay: number, 
     job_status: any 
   } = {
     job_title: null,
-    job_type_id: null, 
+    job_type_uuid: null, 
     job_is_remote_work: null, 
     job_pay: null, 
     job_status: null 
@@ -93,8 +93,8 @@ export class JobListPage {
     if(this.filterParams.job_title)
       url += '&job_title=' + this.filterParams.job_title;    
     
-    if(this.filterParams.job_type_id && this.filterParams.job_type_id != 'All')
-      url += '&job_type_id=' + this.filterParams.job_type_id;    
+    if(this.filterParams.job_type_uuid && this.filterParams.job_type_uuid != 'All')
+      url += '&job_type_uuid=' + this.filterParams.job_type_uuid;    
     
     if(this.filterParams.job_is_remote_work)
       url += '&job_is_remote_work=1';
@@ -114,7 +114,7 @@ export class JobListPage {
   resetFilter() {
     this.filterParams = {
       job_title: null,
-      job_type_id: null, 
+      job_type_uuid: null, 
       job_is_remote_work: null, 
       job_pay: null, 
       job_status: null 

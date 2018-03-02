@@ -85,11 +85,6 @@ export class UniversityPage {
      * @param m 
      */
     rowSelected(m) {
-        
-        //if from algolia 
-        if(m.objectID)
-            m.university_id = m.objectID;
-
         this._viewCtrl.dismiss({ 'university': m });
     }
 

@@ -30,7 +30,7 @@ export class MajorFormPage {
     this.model = params.get('model');
 
     // Init Form
-    if(!this.model.major_id){ // Show Create Form
+    if(!this.model.major_uuid){ // Show Create Form
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
@@ -71,7 +71,7 @@ export class MajorFormPage {
     this.updateModelDataFromForm();
 
     let action;
-    if(!this.model.major_id){
+    if(!this.model.major_uuid){
       // Create
       action = this.majorService.create(this.model);
     }else{

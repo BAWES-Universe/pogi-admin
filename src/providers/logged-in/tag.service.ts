@@ -43,7 +43,7 @@ export class TagService {
     * @returns {Observable<any>}
     */
     update(tag: Tag): Observable<any> {
-        const url = this._tagEndpoint + '/' + tag.tag_id;
+        const url = this._tagEndpoint + '/' + tag.tag_uuid;
         let params = {
             'name_en' : tag.tag_name_en,
             'name_ar' : tag.tag_name_ar
@@ -55,8 +55,8 @@ export class TagService {
     * Delete tag 
     * @returns {Observable<any>}
     */
-    delete(tag_id: number): Observable<any> {
-        const url = this._tagEndpoint + '/' + tag_id;
+    delete(tag_uuid: number): Observable<any> {
+        const url = this._tagEndpoint + '/' + tag_uuid;
         return this._authhttp.delete(url);
     }
 }

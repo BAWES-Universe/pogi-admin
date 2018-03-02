@@ -30,7 +30,7 @@ export class IndustryFormPage {
     this.model = params.get('model');
 
     // Init Form
-    if(!this.model.industry_id){ // Show Create Form
+    if(!this.model.industry_uuid){ // Show Create Form
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
@@ -74,7 +74,7 @@ export class IndustryFormPage {
     this.updateModelDataFromForm();
 
     let action;
-    if(!this.model.industry_id){
+    if(!this.model.industry_uuid){
       // Create
       action = this.industryService.create(this.model);
     }else{

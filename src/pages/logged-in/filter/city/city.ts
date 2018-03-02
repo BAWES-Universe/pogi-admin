@@ -85,11 +85,6 @@ export class CityPage {
      * @param m 
      */
     rowSelected(m) {
-        
-        //if from algolia 
-        if(m.objectID)
-            m.city_id = m.objectID;
-
         this._viewCtrl.dismiss({ 'city': m });
     }
 

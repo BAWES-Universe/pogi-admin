@@ -30,7 +30,7 @@ export class TagFormPage {
     this.model = params.get('model');
 
     // Init Form
-    if(!this.model.tag_id){ // Show Create Form
+    if(!this.model.tag_uuid){ // Show Create Form
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
@@ -71,7 +71,7 @@ export class TagFormPage {
     this.updateModelDataFromForm();
 
     let action;
-    if(!this.model.tag_id){
+    if(!this.model.tag_uuid){
       // Create
       action = this.tagService.create(this.model);
     }else{

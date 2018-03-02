@@ -85,11 +85,6 @@ export class AgentPage {
      * @param m 
      */
     rowSelected(m) {
-        
-        //if from algolia 
-        if(m.objectID)
-            m.agent_id = m.objectID;
-
         this._viewCtrl.dismiss({ 'agent': m });
     }
 

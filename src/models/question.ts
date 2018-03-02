@@ -5,7 +5,7 @@ import { Rule } from './rule';
 import { QuestionChoice } from './question.choice';
 
 export class Question {
-    question_id: number;
+    question_uuid: number;
     question_required: number;
     question_common_to_all: number;
     question_type: string;

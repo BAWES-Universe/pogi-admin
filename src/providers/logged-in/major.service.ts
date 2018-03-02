@@ -43,7 +43,7 @@ export class MajorService {
     * @returns {Observable<any>}
     */
     update(major: Major): Observable<any> {
-        const url = this._majorEndpoint + '/' + major.major_id;
+        const url = this._majorEndpoint + '/' + major.major_uuid;
         let params = {
             'name_en' : major.major_name_en,
             'name_ar' : major.major_name_ar
@@ -55,8 +55,8 @@ export class MajorService {
     * Delete major 
     * @returns {Observable<any>}
     */
-    delete(major_id: number): Observable<any> {
-        const url = this._majorEndpoint + '/' + major_id;
+    delete(major_uuid: number): Observable<any> {
+        const url = this._majorEndpoint + '/' + major_uuid;
         return this._authhttp.delete(url);
     }
 }

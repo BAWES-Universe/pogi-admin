@@ -27,7 +27,7 @@ export class QuestionRulePage {
         this.model = navParams.get('rule');
 
         this.form = this._fb.group({
-            tag_id: ['', Validators.required],
+            tag_uuid: ['', Validators.required],
             tag: ['', Validators.required],//to display tag in form 
             comparison_operator: ['', Validators.required],
             comparison_value: ['', Validators.required]
@@ -38,7 +38,7 @@ export class QuestionRulePage {
      * Update Model Data based on Form Input
      */
     updateModelDataFromForm() {
-        this.model.tag_id = this.form.value.tag_id;
+        this.model.tag_uuid = this.form.value.tag_uuid;
         this.model.rule_comparison_operator = this.form.value.comparison_operator;
         this.model.rule_comparison_value = this.form.value.comparison_value;
     }
@@ -62,7 +62,7 @@ export class QuestionRulePage {
 		mdl.present();
 		mdl.onDidDismiss(data => {
 			if(data && data.tag) {
-                this.form.controls.tag_id.setValue(data.tag.tag_id);
+                this.form.controls.tag_uuid.setValue(data.tag.tag_uuid);
                 this.form.controls.tag.setValue(data.tag.tag_name_en);
                 this.model.tag = data.tag;
 			}

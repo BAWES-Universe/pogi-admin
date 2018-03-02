@@ -33,7 +33,7 @@ export class StudentService {
      * @returns {Observable<any>}
      */
     detail(student: Student): Observable<any> {
-        let url = this._endpoint + '/' + student.student_id + '?expand=city,studentEducations,studentExperiences,studentTags,questionAnswers';
+        let url = this._endpoint + '/' + student.student_uuid + '?expand=city,studentEducations,studentExperiences,studentTags,questionAnswers';
         return this._authHttp.get(url);
     }
 
@@ -43,7 +43,7 @@ export class StudentService {
      * @returns { Observable<any> }
      */
     unblock(student: Student): Observable<any> {
-        let url = this._endpoint + '/unblock/' + student.student_id;
+        let url = this._endpoint + '/unblock/' + student.student_uuid;
         return this._authHttp.get(url);
     }
     
@@ -53,7 +53,7 @@ export class StudentService {
      * @returns { Observable<any> }
      */
     block(student: Student): Observable<any> {
-        let url = this._endpoint + '/block/' + student.student_id;
+        let url = this._endpoint + '/block/' + student.student_uuid;
         return this._authHttp.get(url);
     }
 
@@ -74,7 +74,7 @@ export class StudentService {
      */
     changeStatus(student: Student, status: number): Observable<any> {
 
-        let url = this._endpoint + '/status-change/' + student.student_id;
+        let url = this._endpoint + '/status-change/' + student.student_uuid;
         return this._authHttp.patch(url, {
             'status': status
         });

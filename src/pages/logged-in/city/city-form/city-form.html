@@ -41,11 +41,11 @@
           <ion-label floating>Popularity Score</ion-label>
           <ion-input type="text" formControlName="popularity"></ion-input>
         </ion-item>
-        <select-search-input formControlName="country_id"
+        <select-search-input formControlName="country_uuid"
           placeholder="Select Country"
           label="Country"  
           [collection]="countrylistData" 
-          valueAttr="country_id" 
+          valueAttr="country_uuid" 
           labelAttr="country_nationality_name_en">
         </select-search-input>
     </ion-list>

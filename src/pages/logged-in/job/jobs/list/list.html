@@ -27,9 +27,9 @@
           <ion-col col-lg-4 col-md-4 col-sm-12 col-xs-12>
             <ion-item>
               <ion-label color="primary" floating>Job Type</ion-label>
-              <ion-select [(ngModel)]="filterParams.job_type_id">
+              <ion-select [(ngModel)]="filterParams.job_type_uuid">
                 <ion-option>All</ion-option>
-                <ion-option value="{{ job_type.job_type_id }}" *ngFor="let job_type of jobTypeListData">
+                <ion-option value="{{ job_type.job_type_uuid }}" *ngFor="let job_type of jobTypeListData">
                   {{ job_type.job_type_name_en }}
                 </ion-option>
               </ion-select>
@@ -63,8 +63,8 @@
       </ion-grid>
 
       <!--job_location 
-      employer_id 
-      agent_id-->
+      employer_uuid 
+      agent_uuid-->
 
       <ion-item>
         <button ion-button (click)="loadData(1);">Submit</button>

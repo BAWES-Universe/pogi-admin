@@ -20,9 +20,9 @@
           <ion-col col-lg-4 col-md-6 col-sm-12 col-xs-12>
             <ion-item>
               <ion-label color="primary" floating>Payment Type</ion-label>
-              <ion-select [(ngModel)]="filterParams.payment_type_id">
+              <ion-select [(ngModel)]="filterParams.payment_type_uuid">
                 <ion-option>All</ion-option>
-                <ion-option value="{{ type.payment_type_id }}" *ngFor="let type of paymentTypeListData">{{ type.payment_type_name_en }}</ion-option>
+                <ion-option value="{{ type.payment_type_uuid }}" *ngFor="let type of paymentTypeListData">{{ type.payment_type_name_en }}</ion-option>
               </ion-select>
             </ion-item>
           </ion-col>
@@ -64,7 +64,7 @@
   <ion-list>
     <loading-modal [loading]="loading" type="text"></loading-modal>
     <ion-item (click)="rowSelected(payment)" tappable *ngFor="let payment of payments">
-      <h5>ID : {{ payment.payment_id }}</h5>
+      <h5>ID : {{ payment.payment_uuid }}</h5>
       <h3>Total : {{ payment.payment_total }}</h3>
       <small>{{payment.payment_note}}</small>
       <br/>

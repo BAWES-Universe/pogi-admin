@@ -139,7 +139,7 @@ export class CityListPage {
         {
           text: 'Yes',
           handler: () => {
-            this.cityService.delete(model.city_id).subscribe(jsonResp => {
+            this.cityService.delete(model.city_uuid).subscribe(jsonResp => {
               this.loading = false;
 
               if (jsonResp.operation == 'error') {

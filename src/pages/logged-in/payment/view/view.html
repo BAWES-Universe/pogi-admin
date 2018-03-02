@@ -3,15 +3,15 @@
       <button ion-button menuToggle="left">
         <ion-icon name="menu"></ion-icon>
       </button>
-      <ion-title>{{ payment.payment_id }}</ion-title>
+      <ion-title>{{ payment.payment_uuid }}</ion-title>
     </ion-navbar>
   </ion-header>
   
   <ion-content padding>
 
-    <h5>ID : {{ payment.payment_id }}</h5>
+    <h5>ID : {{ payment.payment_uuid }}</h5>
   
-    <h5>Job ID : {{ payment.job_id }}</h5>
+    <h5>Job ID : {{ payment.job_uuid }}</h5>
 
     <h5>Job title</h5>
     <p>{{ payment.job.job_title }}</p>
