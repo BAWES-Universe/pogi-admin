@@ -66,7 +66,7 @@ export class CountryService {
     * Delete country 
     * @returns {Observable<any>}
     */
-    delete(country_uuid: number): Observable<any> {
+    delete(country_uuid: string): Observable<any> {
         const url = this._countryEndpoint + '/' + country_uuid;
         return this._authhttp.delete(url);
     }

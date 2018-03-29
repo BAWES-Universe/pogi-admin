@@ -56,7 +56,7 @@ export class QuestionListPage {
       this.questions = response.json();
     },
     error => {},
-    () => {this.loading= false;;}
+    () => {this.loading= false;}
     );
   }
 

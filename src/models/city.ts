@@ -1,5 +1,5 @@
 export class City {
-    city_uuid: number;
+    city_uuid: string;
     country_uuid: number;
     city_name_en: string;
     city_name_ar: string;    

@@ -19,9 +19,11 @@
     <h5>Company Name</h5>
     <p>{{ employer.employer_company_name }}</p>
   
-    <h5>Owner</h5>
-    <p>{{ employer.adminAgent.first_name }} {{ employer.adminAgent.last_name }}</p>
-  
+    <div *ngIf="employer.adminAgent">
+        <h5>Owner</h5>
+        <p>{{ employer.adminAgent.first_name }} {{ employer.adminAgent.last_name }}</p>
+    </div>
+
     <h5>Website</h5>
     <p>{{ employer.employer_website }}</p>
   
