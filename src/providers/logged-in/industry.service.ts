@@ -58,7 +58,7 @@ export class IndustryService {
     * Delete industry 
     * @returns {Observable<any>}
     */
-    delete(industry_uuid: number): Observable<any> {
+    delete(industry_uuid: string): Observable<any> {
         const url = this._industryEndpoint + '/' + industry_uuid;
         return this._authhttp.delete(url);
     }

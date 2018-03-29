@@ -28,7 +28,7 @@ export class AgentService {
     * @param status 
     * @param agent_uuid 
     */
-   statusChange(agent_uuid:number,status:number): Observable<any> {
+   statusChange(agent_uuid: string, status: number): Observable<any> {
         let url = this._agentEndpoint;
         return this._authhttp.patch(url,{
             'status':status,

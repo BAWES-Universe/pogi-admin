@@ -1,8 +1,8 @@
 import { Major } from './major';
 
 export class StudentEducationMajor {
-	major_uuid: number;
-    student_education_uuid: number;
-    student_education_major_uuid: number;
+	major_uuid: string;
+    student_education_uuid: string;
+    student_education_major_uuid: string;
     major: Major;
 }

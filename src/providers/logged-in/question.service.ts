@@ -4,6 +4,7 @@ import { Observable } from 'rxjs/Observable';
 import { AuthHttpService } from './authhttp.service';
 //Models
 import { Question } from '../../models/question';
+import { Rule } from '../../models/rule';
 
 /**
  * Manages Question Functionality on the server
@@ -20,11 +21,43 @@ export class QuestionService {
      * List questions
      * @returns {Observable<any>}
      */
-   list(page: number, urlParams: string): Observable<any> {
-       let url = this._questionEndpoint + '?expand=questionChoices,majorQuestions,tagQuestions,questionAnswers,rules&page=' + page + urlParams;
-       return this._authhttp.getResponse(url);
-   }
-   
+    list(page: number, urlParams: string): Observable<any> {
+        let url = this._questionEndpoint + '?expand=questionChoices,majorQuestions,tagQuestions,rules&page=' + page + urlParams;
+        return this._authhttp.getResponse(url);
+    }
+
+    /**
+     * List question answers 
+     * @returns {Observable<any>}
+     */
+    listAnswers(question_uuid: string, page: number): Observable<any> {
+        let url = this._questionEndpoint + '/answers/' + question_uuid + '?expand=student&page=' + page;
+        return this._authhttp.get(url);
+    }
+
+    /**
+     * Add rule to question 
+     * @param rule 
+     */
+    addRule(rule: Rule): Observable<any> {
+        const url = this._questionEndpoint + '/add-rule/' + rule.question_uuid;
+        let params = {
+            'tag_uuid': rule.tag_uuid,
+            'rule_comparison_operator': rule.rule_comparison_operator,
+            'rule_comparison_value': rule.rule_comparison_value
+        };
+        return this._authhttp.post(url, params);
+    }
+
+    /**
+     * remove rule from question 
+     * @param rule 
+     */
+    deleteRule(rule: Rule): Observable<any> {
+        const url = this._questionEndpoint + '/delete-rule/' + rule.rule_uuid;
+        return this._authhttp.delete(url);
+    }
+
     /**
     * Create question 
     * @returns {Observable<any>}
@@ -34,7 +67,7 @@ export class QuestionService {
         let params = {
             'required': question.question_required,
             'common_to_all': question.question_common_to_all,
-            'type': question.question_type, 
+            'type': question.question_type,
             'text': question.question_text,
             'sort_order': question.question_sort_order,
             'questionChoices': question.questionChoices,
@@ -54,7 +87,7 @@ export class QuestionService {
         let params = {
             'required': question.question_required,
             'common_to_all': question.question_common_to_all,
-            'type': question.question_type, 
+            'type': question.question_type,
             'text': question.question_text,
             'sort_order': question.question_sort_order,
             'questionChoices': question.questionChoices,
@@ -69,7 +102,7 @@ export class QuestionService {
     * Delete question 
     * @returns {Observable<any>}
     */
-    delete(question_uuid: number): Observable<any> {
+    delete(question_uuid: string): Observable<any> {
         const url = this._questionEndpoint + '/' + question_uuid;
         return this._authhttp.delete(url);
     }

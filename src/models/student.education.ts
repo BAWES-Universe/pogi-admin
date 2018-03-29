@@ -4,10 +4,10 @@ import { Student } from './student';
 import { University } from './university';
 
 export class StudentEducation {
-	student_education_uuid: number;
-    student_uuid: number;
-    university_uuid: number;
-    degree_uuid: number;
+	student_education_uuid: string;
+    student_uuid: string;
+    university_uuid: string;
+    degree_uuid: string;
     graduation_month: number;
     graduation_month_name: string;
     graduation_year: number;

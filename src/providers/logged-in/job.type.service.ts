@@ -55,7 +55,7 @@ export class JobTypeService {
     * Delete JobType 
     * @returns {Observable<any>}
     */
-    delete(job_type_uuid: number): Observable<any> {
+    delete(job_type_uuid: string): Observable<any> {
         const url = this._jobTypeEndpoint + '/' + job_type_uuid;
         return this._authhttp.delete(url);
     }

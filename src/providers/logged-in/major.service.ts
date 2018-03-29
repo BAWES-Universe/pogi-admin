@@ -55,7 +55,7 @@ export class MajorService {
     * Delete major 
     * @returns {Observable<any>}
     */
-    delete(major_uuid: number): Observable<any> {
+    delete(major_uuid: string): Observable<any> {
         const url = this._majorEndpoint + '/' + major_uuid;
         return this._authhttp.delete(url);
     }

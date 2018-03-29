@@ -6,8 +6,8 @@ import { StudentTag } from './student.tag';
 import {City} from "./city";
 
 export class Student {
-    student_uuid: number;
-    country_uuid: number;
+    student_uuid: string;
+    country_uuid: string;
     username: string;
     firstname: string;
     lastname: string;

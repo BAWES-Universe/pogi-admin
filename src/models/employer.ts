@@ -3,9 +3,9 @@ import { City } from "./city";
 import { Job } from "./job";
 
 export class Employer {
-    employer_uuid: number;
-    industry_uuid: number;
-    city_uuid: number;
+    employer_uuid: string;
+    industry_uuid: string;
+    city_uuid: string;
     employer_company_name: string;
     employer_logo: string;    
     employer_website: string;
@@ -14,13 +14,13 @@ export class Employer {
     employer_social_twitter: string;
     employer_social_facebook: string;
     employer_social_instagram: string;
-    employer_admin_agent_uuid: number;
+    employer_admin_agent_uuid: string;
     employer_created_by: string;
     employer_updated_by: string;
     employer_created_at: string;
     employer_updated_at: string;
-    adminAgent:Agent;
-    agents:Agent[];
-    city:City;
-    jobs:Job[];
+    adminAgent: Agent;
+    agents: Agent[];
+    city: City;
+    jobs: Job[];
 }

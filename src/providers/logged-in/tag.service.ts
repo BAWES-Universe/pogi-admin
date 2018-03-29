@@ -55,7 +55,7 @@ export class TagService {
     * Delete tag 
     * @returns {Observable<any>}
     */
-    delete(tag_uuid: number): Observable<any> {
+    delete(tag_uuid: string): Observable<any> {
         const url = this._tagEndpoint + '/' + tag_uuid;
         return this._authhttp.delete(url);
     }

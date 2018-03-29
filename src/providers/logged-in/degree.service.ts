@@ -55,7 +55,7 @@ export class DegreeService {
     * Delete degree 
     * @returns {Observable<any>}
     */
-    delete(degree_uuid: number): Observable<any> {
+    delete(degree_uuid: string): Observable<any> {
         const url = this._degreeEndpoint + '/' + degree_uuid;
         return this._authhttp.delete(url);
     }

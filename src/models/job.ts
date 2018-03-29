@@ -4,9 +4,9 @@ import { JobType } from './job.type';
 import { Agent } from './agent';
 
 export class Job {
-	job_uuid: number;
-	job_type_uuid: number;
-	employer_uuid: number;
+	job_uuid: string;
+	job_type_uuid: string;
+	employer_uuid: string;
 	job_title: string;
 	job_pay: number;
 	job_location: number;
@@ -31,7 +31,7 @@ export class Job {
 }
 
 export class Question {
-	job_uuid: number;
-	job_question_uuid: number;
+	job_uuid: string;
+	job_question_uuid: string;
 	question: string;
 }

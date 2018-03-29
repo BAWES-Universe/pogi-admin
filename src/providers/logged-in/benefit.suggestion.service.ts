@@ -55,7 +55,7 @@ export class BenefitSuggestionService {
     * Delete BenefitSuggestion
     * @returns {Observable<any>}
     */
-    delete(benefit_suggestion_uuid: number): Observable<any> {
+    delete(benefit_suggestion_uuid: string): Observable<any> {
         const url = this._endpoint + '/' + benefit_suggestion_uuid;
         return this._authhttp.delete(url);
     }

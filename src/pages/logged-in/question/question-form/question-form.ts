@@ -84,9 +84,9 @@ export class QuestionFormPage {
 
   /**
    * Remove tag 
-   * @param tag_uuid number
+   * @param tag_uuid string
    */
-  removeTag(tag_uuid: number) {
+  removeTag(tag_uuid: string) {
     let tagQuestions: TagQuestion[] = [];
     for(let i of this.model.tagQuestions) {
       if(i.tag_uuid != tag_uuid)
@@ -118,9 +118,9 @@ export class QuestionFormPage {
 
   /**
    * Remove major 
-   * @param major_uuid number
+   * @param major_uuid string
    */
-  removeMajor(major_uuid: number) {
+  removeMajor(major_uuid: string) {
     let majorQuestions: MajorQuestion[] = [];
     for(let i of this.model.majorQuestions) {
       if(i.major_uuid != major_uuid)
@@ -158,41 +158,6 @@ export class QuestionFormPage {
         questionChoices.push(this.model.questionChoices[i]);
     }
     this.model.questionChoices = questionChoices;
-  }
-
-  
-  /**
-   * Add rule to apply tag to question 
-   */
-  addRule() {
-    let rule = new Rule;
-    rule.question_uuid = this.model.question_uuid;
-
-    let mdl = this._modalCtrl.create(QuestionRulePage, { rule: rule });
-		mdl.present();
-		mdl.onDidDismiss(data => {
-			if(data && data.rule) {
-
-        if(!this.model.rules)
-          this.model.rules = [];
-
-        this.model.rules.push(data.rule);
-			}
-			console.log("Data =>", data);
-		});
-  }
-
-  /**
-   * Remove rule by index
-   * @param key number
-   */
-  removeRule(key: number) {
-    let rules: Rule[] = [];
-    for(let i in this.model.rules) {
-      if(parseInt(i) != key)
-        rules.push(this.model.rules[i]);
-    }
-    this.model.rules = rules;
   }
 
   /**
@@ -239,7 +204,7 @@ export class QuestionFormPage {
       // On Success
       if(jsonResponse.operation == "success"){
         // Close the page
-        let data = { 'refresh': true,'model':jsonResponse.detail };
+        let data = { 'refresh': true, 'model':jsonResponse.detail };
         this._viewCtrl.dismiss(data);
       }
 

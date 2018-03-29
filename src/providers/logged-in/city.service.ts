@@ -67,7 +67,7 @@ export class CityService {
     * Delete city 
     * @returns {Observable<any>}
     */
-    delete(city_uuid: number): Observable<any> {
+    delete(city_uuid: string): Observable<any> {
         const url = this._cityEndpoint + '/' + city_uuid;
         return this._authhttp.delete(url);
     }

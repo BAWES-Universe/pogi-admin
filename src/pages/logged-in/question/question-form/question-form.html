@@ -92,46 +92,6 @@
                 </div>
             </div>
 
-            <ion-item-divider color="light">
-                Rules <small>(Rules to apply tag based on students' answer)</small>
-            </ion-item-divider>
-        
-            <ion-grid>
-                <ion-row>
-                    <ion-col>
-                        Comparison Operator
-                    </ion-col>
-                    <ion-col>
-                        Comparison Value
-                    </ion-col>
-                    <ion-col>
-                        Tag 
-                    </ion-col>
-                    <ion-col text-center>
-                        Action
-                    </ion-col>
-                </ion-row>
-                <ion-row *ngFor="let rule of model.rules; let i = index;">
-                    <ion-col>
-                        {{ rule.rule_comparison_operator }}
-                    </ion-col>
-                    <ion-col>
-                        {{ rule.rule_comparison_value }}
-                    </ion-col>
-                    <ion-col>
-                        {{ rule.tag.tag_name_en }}
-                    </ion-col>
-                    <ion-col text-center>
-                        <ion-icon name="close" item-right (click)="removeRule(i)"></ion-icon>    
-                    </ion-col>                     
-                </ion-row>
-                <ion-row>
-                    <ion-col>
-                        <button ion-button (click)="addRule()">+ Add Rule</button>
-                    </ion-col>
-                </ion-row>
-            </ion-grid>
-
         </ion-list>
     </form>
 
