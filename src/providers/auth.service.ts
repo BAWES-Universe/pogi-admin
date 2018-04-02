@@ -51,7 +51,7 @@ export class AuthService {
     this._accessToken = token;
 
     // Save to Storage 
-    this._storage.set('studenthub-admin-bearer', token);
+    this._storage.set('pogi-admin-bearer', token);
 
     // Log User In by Triggering Event that Access Token has been Set
     this._events.publish('user:login');
@@ -68,7 +68,7 @@ export class AuthService {
       return this._accessToken;
     }
 
-    this._storage.get('studenthub-admin-bearer').then(results => {
+    this._storage.get('pogi-admin-bearer').then(results => {
       if(results)
         this.setAccessToken(results);
       else 
