@@ -81,8 +81,6 @@ export class AgentViewPage {
    * @param status 
    */
   changeStatus(status : number) {
-    let loader = this._loadingCtrl.create();
-    loader.present();
     let confirm = this.alertCtrl.create({
         title: 'Change Agent Status',
         message: 'Are you sure you want to change agent status?',
@@ -90,7 +88,8 @@ export class AgentViewPage {
           {
             text: 'Yes',
             handler: () => {
-  
+            let loader = this._loadingCtrl.create();
+            loader.present();
               this.agentService.statusChange(this.agent.agent_uuid,status).subscribe(response => {
                 loader.dismiss();
                 if (response.operation == 'success') {
@@ -106,9 +105,7 @@ export class AgentViewPage {
           },
           {
             text: 'No',
-            handler: () => {
-              loader.dismiss();
-            }
+            handler: () => {}
           }
         ]
       });
