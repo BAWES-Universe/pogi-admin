@@ -51,7 +51,13 @@
         <img *ngIf="agent.profile_photo" [src]="agent.profile_photo_url">
         <img *ngIf="!agent.profile_photo" src="assets/images/profile-male.jpg">
       </ion-avatar>
-      <h2>{{ agent.first_name }} {{ agent.last_name }}</h2>
+      <h2>
+        {{ agent.first_name }} {{ agent.last_name }}<br/>
+        <small>Status:
+          <span *ngIf="agent.status">Active</span>
+          <span *ngIf="!agent.status">In Active</span>
+        </small>
+      </h2>
     </ion-item>
   </ion-list>
   <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
