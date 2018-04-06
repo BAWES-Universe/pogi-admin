@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ModalController, AlertController, ToastController, ViewController } from 'ionic-angular';
+import {ModalController, AlertController, ToastController, ViewController} from 'ionic-angular';
 // Pages 
 import { UniversityPage } from '../../filter/university/university';
 // Services 
@@ -15,7 +15,7 @@ export class UniversityGroupPage {
 
     public newUniversity: University = new University;
     public universities: University[] = [];
-
+    public latestSelected:University[];
     constructor(
         public modalCtrl: ModalController,
         public viewCtrl: ViewController,
@@ -35,7 +35,15 @@ export class UniversityGroupPage {
         });
         modal.onDidDismiss(data => {
             if (data && data.university) {
-                this.universities.push(data.university);
+                let exist = false;
+                this.universities.forEach((value, index) => {
+                    if (value.university_uuid == data.university.university_uuid) {
+                        exist = true;
+                    }
+                });
+                if (!exist) {
+                    this.universities.push(data.university);
+                }
             }
         });
         modal.present();
