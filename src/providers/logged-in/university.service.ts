@@ -21,7 +21,7 @@ export class UniversityService {
      * @returns {Observable<any>}
      */
    list(page: number, filterParams = null): Observable<any> {
-       let url = this._urlEndpoint + '?page=' + page;
+       let url = this._urlEndpoint + '?expand=student&page=' + page;
        
        if(filterParams.keyword)
         url += '&keyword=' + filterParams.keyword;

@@ -23,4 +23,8 @@
   <h5>Country</h5>
   <p>{{ university.university_country }}</p>
 
+  <div *ngIf="university.created_by">
+    <h5>Created By</h5>
+    <p>{{ university.student.firstname }} {{ university.student.lastname }}</p>
+  </div>
 </ion-content>
