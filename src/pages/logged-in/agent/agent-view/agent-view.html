@@ -61,7 +61,7 @@
   </ion-content>
 <ion-footer>
     <button ion-button full (click)="addCredits()" full>Add Credits</button>
-    <button ion-button color="danger" *ngIf="agent.status"  full (click)="changeStatus(0)" full>De-Active Account</button>
-    <button ion-button color="secondary" *ngIf="!agent.status"  full (click)="changeStatus(1)" full>Activate Account</button>
+    <button ion-button color="danger" *ngIf="agent.status"  full (click)="changeStatus(0)" full>Ban Agent Temporary</button>
+    <button ion-button color="secondary" *ngIf="!agent.status"  full (click)="changeStatus(1)" full>Re Activate Agent</button>
 </ion-footer>
   
