@@ -8,4 +8,5 @@ export class University {
     university_website: string;
     university_country: string;
     student: Student;
+    studentEducationsCount: number;
 }

@@ -31,7 +31,8 @@
   <ion-list>
     <ion-item-sliding *ngFor="let university of universities">
       <button ion-item (click)="rowSelected(university)">
-        {{ university.university_name_en }}
+        <span>{{ university.university_name_en }}</span><br/>
+        <small>Total Students: {{ university.studentEducationsCount}}</small>
       </button>  
 
       <ion-item-options side="right">
