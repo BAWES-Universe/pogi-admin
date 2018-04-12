@@ -1,25 +1,25 @@
 import { Component } from '@angular/core';
 import { LoadingController, ViewController } from 'ionic-angular';
 //services
-import { UniversityService } from '../../../../providers/logged-in/university.service';
+import { SchoolService } from '../../../../providers/logged-in/school.service';
 
 @Component({
-    selector: 'page-university',
-    templateUrl: 'university.html'
+    selector: 'page-school',
+    templateUrl: 'school.html'
 })
-export class UniversityPage {
+export class SchoolPage {
 
-    public universityListData: any[] = [];
+    public schoolListData: any[] = [];
     private page: number = 1;
     public totalPage = 0;
     private query: string = '';
 
-    public noUniversityToList: boolean = false;
+    public noSchoolToList: boolean = false;
 
     public loading: boolean = false;
 
     constructor(
-        private universityService: UniversityService,
+        private schoolService: SchoolService,
         private _viewCtrl: ViewController,
         public loadingCtrl: LoadingController
     ) {
@@ -37,9 +37,9 @@ export class UniversityPage {
     onSearchInput(ev: any) {
         this.page = 1;
         //Hide add button on new search start
-        this.noUniversityToList = false;
+        this.noSchoolToList = false;
         // Load new set of items based on user input 
-        this.universityListData = [];
+        this.schoolListData = [];
         this.loadData(ev.target.value);
     }
 
@@ -49,15 +49,15 @@ export class UniversityPage {
      */
     loadData(keyword) {
         this.loading = true;
-        this.universityService.list(this.page, { keyword: keyword }).subscribe(response => {
+        this.schoolService.list(this.page, { keyword: keyword }).subscribe(response => {
             this.loading = false;
 
             //this.page = page;
             this.totalPage = response.headers.get('X-Pagination-Page-Count');
-            this.universityListData = response.json();
+            this.schoolListData = response.json();
       
-            if (this.universityListData.length == 0)
-                this.noUniversityToList = true;
+            if (this.schoolListData.length == 0)
+                this.noSchoolToList = true;
         });
     }
 
@@ -71,9 +71,9 @@ export class UniversityPage {
         }
 
         this.page += 1;
-        this.universityService.list(this.page, { keyword : this.query }).subscribe(items => {
+        this.schoolService.list(this.page, { keyword : this.query }).subscribe(items => {
             for (let item of items.json()) {
-                this.universityListData.push(item);
+                this.schoolListData.push(item);
             }
             infiniteScroll.complete();
         });
@@ -84,7 +84,7 @@ export class UniversityPage {
      * @param m 
      */
     rowSelected(m) {
-        this._viewCtrl.dismiss({ 'university': m });
+        this._viewCtrl.dismiss({ 'school': m });
     }
 
     /**
