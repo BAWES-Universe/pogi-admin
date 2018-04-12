@@ -65,10 +65,10 @@ import { StudentViewPage } from '../pages/logged-in/student/view/view';
 import { StudentReportedListPage } from '../pages/logged-in/student-reported/student-reported-list/student-reported-list';
 import { StudentReportedViewPage } from '../pages/logged-in/student-reported/student-reported-view/student-reported-view';
 
-import { UniversityListPage } from '../pages/logged-in/university/list/list';
-import { UniversityViewPage } from '../pages/logged-in/university/view/view';
-import { UniversityFormPage } from '../pages/logged-in/university/form/form';
-import { UniversityGroupPage } from '../pages/logged-in/university/group/group';
+import { SchoolListPage } from '../pages/logged-in/school/list/list';
+import { SchoolViewPage } from '../pages/logged-in/school/view/view';
+import { SchoolFormPage } from '../pages/logged-in/school/form/form';
+import { SchoolGroupPage } from '../pages/logged-in/school/group/group';
 
 import { PaymentViewPage } from "../pages/logged-in/payment/view/view";
 import { PaymentListPage } from "../pages/logged-in/payment/list/list";
@@ -77,7 +77,7 @@ import { CityPage } from '../pages/logged-in/filter/city/city';
 import { AgentPage } from '../pages/logged-in/filter/agent/agent';
 import { EmployerPage } from '../pages/logged-in/filter/employer/employer';
 import { JobPage } from '../pages/logged-in/filter/job/job';
-import { UniversityPage } from '../pages/logged-in/filter/university/university';
+import { SchoolPage } from '../pages/logged-in/filter/school/school';
 
 import { BenefitSuggestionListPage } from '../pages/logged-in/benefit-suggestion/list/list';
 import { BenefitSuggestionFormPage } from "../pages/logged-in/benefit-suggestion/form/form";
@@ -100,7 +100,7 @@ import { JobService } from '../providers/logged-in/job.service';
 import { QuestionService } from '../providers/logged-in/question.service';
 import { StudentService } from '../providers/logged-in/student.service';
 import { TagService } from '../providers/logged-in/tag.service';
-import { UniversityService } from '../providers/logged-in/university.service';
+import { SchoolService } from '../providers/logged-in/school.service';
 import { PaymentService } from '../providers/logged-in/payment.service';
 import { StatisticService } from '../providers/logged-in/statistic.service';
 import { EmployerService } from '../providers/logged-in/employer.service';
@@ -159,17 +159,17 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     QuestionMajorPage,
     QuestionChoicePage,
     QuestionRulePage,
-    UniversityListPage,
-    UniversityViewPage,
-    UniversityFormPage,
-    UniversityGroupPage,
+    SchoolListPage,
+    SchoolViewPage,
+    SchoolFormPage,
+    SchoolGroupPage,
     PaymentListPage,
     PaymentViewPage,
     CityPage,
     AgentPage,
     EmployerPage, 
     JobPage,
-    UniversityPage,
+    SchoolPage,
     IndustryListPage,
     IndustryViewPage,
     IndustryFormPage,
@@ -232,17 +232,17 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     QuestionMajorPage,
     QuestionChoicePage,
     QuestionRulePage,
-    UniversityListPage,
-    UniversityViewPage,
-    UniversityFormPage,
-    UniversityGroupPage,
+    SchoolListPage,
+    SchoolViewPage,
+    SchoolFormPage,
+    SchoolGroupPage,
     PaymentListPage,
     PaymentViewPage,
     CityPage,
     AgentPage,
     EmployerPage, 
     JobPage,
-    UniversityPage,
+    SchoolPage,
     IndustryListPage,
     IndustryViewPage,
     IndustryFormPage,
@@ -269,7 +269,7 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     QuestionService,
     StudentService,
     TagService,
-    UniversityService,
+    SchoolService,
     PaymentService,
     StatisticService,
     EmployerService,

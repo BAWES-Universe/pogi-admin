@@ -3,18 +3,18 @@ import { ViewController, LoadingController, AlertController, NavParams } from 'i
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
-import { UniversityService } from '../../../../providers/logged-in/university.service';
+import { SchoolService } from '../../../../providers/logged-in/school.service';
 import { CountryService } from '../../../../providers/logged-in/country.service';
 // Models
-import { University } from '../../../../models/university';
+import { School } from '../../../../models/school';
 
 @Component({
-  selector: 'page-city-form',
+  selector: 'page-school-form',
   templateUrl: 'form.html'
 })
-export class UniversityFormPage {
+export class SchoolFormPage {
 
-  public model: University;
+  public model: School;
   public operation:string;
   public countries;
   
@@ -22,7 +22,7 @@ export class UniversityFormPage {
 
   constructor(
     params: NavParams,
-    public universityService: UniversityService,
+    public schoolService: SchoolService,
     public countryService: CountryService,
     private _fb: FormBuilder,
     private _viewCtrl: ViewController,
@@ -33,7 +33,7 @@ export class UniversityFormPage {
     this.model = params.get('model');
 
     // Init Form
-    if (!this.model.university_uuid) {
+    if (!this.model.school_uuid) {
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
@@ -45,11 +45,11 @@ export class UniversityFormPage {
     } else {
       this.operation = "Update";
       this.form = this._fb.group({
-        name_en: [this.model.university_name_en, Validators.required],
-        name_ar: [this.model.university_name_ar, Validators.required],
-        domain: [this.model.university_domain],
-        website: [this.model.university_website],
-        country: [this.model.university_country, Validators.required]
+        name_en: [this.model.name_en, Validators.required],
+        name_ar: [this.model.name_ar, Validators.required],
+        domain: [this.model.domain],
+        website: [this.model.website],
+        country: [this.model.country, Validators.required]
       });
     }
 
@@ -66,11 +66,11 @@ export class UniversityFormPage {
    * Update Model Data based on Form Input
    */
   updateModelDataFromForm() {
-      this.model.university_name_en = this.form.value.name_en;
-      this.model.university_name_ar = this.form.value.name_ar;
-      this.model.university_domain  = this.form.value.domain;
-      this.model.university_website = this.form.value.website;
-      this.model.university_country = this.form.value.country;
+      this.model.name_en = this.form.value.name_en;
+      this.model.name_ar = this.form.value.name_ar;
+      this.model.domain  = this.form.value.domain;
+      this.model.website = this.form.value.website;
+      this.model.country = this.form.value.country;
   }
 
   /**
@@ -91,12 +91,12 @@ export class UniversityFormPage {
     this.updateModelDataFromForm();
 
     let action;
-    if(!this.model.university_uuid){
+    if(!this.model.school_uuid){
       // Create
-      action = this.universityService.create(this.model);
+      action = this.schoolService.create(this.model);
     }else{
       // Update
-      action = this.universityService.update(this.model);
+      action = this.schoolService.update(this.model);
     }
 
     action.subscribe(jsonResponse => {

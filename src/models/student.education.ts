@@ -1,7 +1,7 @@
 
 import { StudentEducationMajor } from './student.education.major';
 import { Student } from './student';
-import { University } from './university';
+import { School } from './school';
 
 export class StudentEducation {
 	student_education_uuid: string;
@@ -16,5 +16,5 @@ export class StudentEducation {
     description: string;
     studentEducationMajors: StudentEducationMajor[];
     student: Student;
-    university: University;
+    school: School;
 }

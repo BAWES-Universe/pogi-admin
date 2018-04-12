@@ -3,7 +3,7 @@
     <button ion-button menuToggle="left">
       <ion-icon name="menu"></ion-icon>
     </button>
-    <ion-title>University </ion-title>
+    <ion-title>School </ion-title>
     <ion-buttons end>
       <button ion-button icon-only (click)="group()">
           Group
@@ -19,7 +19,7 @@
       Filter
     </ion-card-header>  
     <ion-card-content>
-      <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search University"></ion-searchbar>
+      <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search School"></ion-searchbar>
       <ion-item>
         <ion-label>Added by students</ion-label>
         <ion-checkbox [(ngModel)]="data_source" (ionChange)="loadData(1)" value="1"></ion-checkbox>
@@ -29,22 +29,22 @@
 
   <loading-modal [loading]="loading" type="text"></loading-modal>
   <ion-list>
-    <ion-item-sliding *ngFor="let university of universities">
-      <button ion-item (click)="rowSelected(university)">
-        <span>{{ university.university_name_en }}</span><br/>
-        <small>Total Students: {{ university.studentEducationsCount}}</small>
+    <ion-item-sliding *ngFor="let school of schools">
+      <button ion-item (click)="rowSelected(school)">
+        <span>{{ school.name_en }}</span><br/>
+        <small>Total Students: {{ school.studentEducationsCount}}</small>
       </button>  
 
       <ion-item-options side="right">
-        <button ion-button color="secondary" (click)="publish(university)" *ngIf="university.university_data_source == 1">
+        <button ion-button color="secondary" (click)="publish(school)" *ngIf="school.data_source == 1">
           <ion-icon name="globe"></ion-icon>
           Publish
         </button>
-        <button ion-button color="primary" (click)="edit(university)">
+        <button ion-button color="primary" (click)="edit(school)">
           <ion-icon name="create"></ion-icon>
           Edit
         </button>
-        <button ion-button color="danger" (click)="remove(university)">
+        <button ion-button color="danger" (click)="remove(school)">
           <ion-icon name="trash"></ion-icon>
           Delete
         </button>
