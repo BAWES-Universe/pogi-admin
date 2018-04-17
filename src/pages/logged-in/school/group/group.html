@@ -6,11 +6,11 @@
             </button>
         </ion-buttons>
     
-        <ion-title>Group Universities</ion-title>
+        <ion-title>Group Schools</ion-title>
     
         <ion-buttons right>
             <button ion-button clear color="primary" 
-                [disabled]="universities.length == 0 || !newUniversity"
+                [disabled]="schools.length == 0 || !newSchool"
                 (click)="save()">
                 Save
             </button>
@@ -20,18 +20,18 @@
 
 <ion-content padding>
     <ion-list>
-        <ion-item-divider color="light">Universities to group</ion-item-divider>
-        <ion-item *ngFor="let university of universities">
-            {{ university.university_name_en }}
+        <ion-item-divider color="light">Schools to group</ion-item-divider>
+        <ion-item *ngFor="let school of schools">
+            {{ school.name_en }}
         </ion-item>
-        <ion-item tappable (click)="addUniversity()">
+        <ion-item tappable (click)="addSchool()">
             <ion-icon name="add"></ion-icon>
-            Add University
+            Add School
         </ion-item>
 
-        <ion-item-divider color="light">New University</ion-item-divider>
+        <ion-item-divider color="light">New School will take place of old</ion-item-divider>
         <ion-item>
-            <ion-input placeholder="Select University" type="text" (click)="pickNewUniversity()" [(ngModel)]="newUniversity.university_name_en"></ion-input>
+            <ion-input placeholder="Select School" type="text" (click)="pickNewSchool()" [(ngModel)]="newSchool.name_en"></ion-input>
         </ion-item> 
     </ion-list>
 </ion-content>

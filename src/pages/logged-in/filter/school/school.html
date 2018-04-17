@@ -6,16 +6,16 @@
             </button>
         </ion-buttons>
         <ion-title>
-            Choose University
+            Choose School
         </ion-title>
     </ion-toolbar>
-    <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="query" placeholder="Search University"></ion-searchbar>
+    <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="query" placeholder="Search School"></ion-searchbar>
 </ion-header>
 <ion-content padding>
 
     <ion-list>
-        <ion-item *ngFor="let m of universityListData;let i= index" tappable (click)="rowSelected(m)">
-            {{ m.university_name_en }}
+        <ion-item *ngFor="let m of schoolListData;let i= index" tappable (click)="rowSelected(m)">
+            {{ m.name_en }}
         </ion-item>
 
         <loading-modal [loading]="loading" type="text"></loading-modal>

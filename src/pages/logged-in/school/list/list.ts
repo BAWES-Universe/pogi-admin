@@ -2,35 +2,35 @@ import { Component } from '@angular/core';
 import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
 
 // Pages
-import { UniversityViewPage } from '../view/view';
-import { UniversityFormPage } from '../form/form';
+import { SchoolViewPage } from '../view/view';
+import { SchoolFormPage } from '../form/form';
 
 // Providers
-import { UniversityService } from '../../../../providers/logged-in/university.service';
+import { SchoolService } from '../../../../providers/logged-in/school.service';
 // Models
-import { University } from '../../../../models/university';
-import { UniversityGroupPage } from '../group/group';
+import { School } from '../../../../models/school';
+import { SchoolGroupPage } from '../group/group';
 
 @Component({
-  selector: 'page-university-list',
+  selector: 'page-school-list',
   templateUrl: 'list.html'
 })
 
-export class UniversityListPage {
+export class SchoolListPage {
 
   public currentPage = 1;
   public totalPage = 0;
-  public totalUniversities = 0;
+  public totalSchools = 0;
   public loading: boolean = false;
 
-  public universities: University[];
+  public schools: School[];
   
   public keyword: string;
   public data_source;
 
   constructor(
     public navCtrl: NavController,
-    public universityService: UniversityService,
+    public schoolService: SchoolService,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
     private _toastCtrl: ToastController,
@@ -42,7 +42,7 @@ export class UniversityListPage {
   }
 
   onSearchInput(ev: any) {
-    this.universities = [];
+    this.schools = [];
     this.loadData(1);
   }
 
@@ -52,11 +52,11 @@ export class UniversityListPage {
    */
   loadData(page: number) {
     this.loading = true;
-    this.universityService.list(page, { data_source: this.data_source, keyword: this.keyword }).subscribe(response => {
+    this.schoolService.list(page, { data_source: this.data_source, keyword: this.keyword }).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.totalUniversities = response.headers.get('X-Pagination-Total-Count');
-      this.universities = response.json();
+      this.totalSchools = response.headers.get('X-Pagination-Total-Count');
+      this.schools = response.json();
     },
     error => {},
     () => {this.loading = false;}
@@ -76,9 +76,9 @@ export class UniversityListPage {
   
     this.currentPage++;
 
-    this.universityService.list(this.currentPage, { data_source: this.data_source, keyword: this.keyword }).subscribe(response => {
+    this.schoolService.list(this.currentPage, { data_source: this.data_source, keyword: this.keyword }).subscribe(response => {
       for(let universities of response.json()) {
-        this.universities.push(universities);
+        this.schools.push(universities);
       }
       infiniteScroll.complete();
     });
@@ -89,7 +89,7 @@ export class UniversityListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(UniversityViewPage, {
+    this.navCtrl.push(SchoolViewPage, {
       'model': model
     });
   }
@@ -98,8 +98,8 @@ export class UniversityListPage {
    * create university
    */
   create() {
-    let modal = this._modalCtrl.create(UniversityFormPage, {
-      model: new University()
+    let modal = this._modalCtrl.create(SchoolFormPage, {
+      model: new School()
     });
     // Refresh List if required
     modal.onDidDismiss(data => {
@@ -113,11 +113,11 @@ export class UniversityListPage {
   }
 
   /**
-   * Group University
+   * Group School
    * @param model 
    */
   group() {
-    let modal = this._modalCtrl.create(UniversityGroupPage);
+    let modal = this._modalCtrl.create(SchoolGroupPage);
     // Refresh List if required
     modal.onDidDismiss(data => {
       if (data) {
@@ -134,7 +134,7 @@ export class UniversityListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(UniversityFormPage, {
+    let modal = this._modalCtrl.create(SchoolFormPage, {
       model: model
     });
     // Refresh List if required
@@ -149,20 +149,20 @@ export class UniversityListPage {
   }
 
   /**
-   * Publish university 
-   * @param university 
+   * Publish school
+   * @param school
    */
-  publish(university) {
+  publish(school) {
     let loader = this._loadingCtrl.create();
     loader.present();
     let confirm = this._alertCtrl.create({
-      title: 'Publish University?',
-      message: 'Are you sure you want to delete this University?',
+      title: 'Publish School?',
+      message: 'Are you sure you want to delete this School?',
       buttons: [
         {
           text: 'Yes',
           handler: () => {
-            this.universityService.publish(university).subscribe(jsonResp => {
+            this.schoolService.publish(school).subscribe(jsonResp => {
               loader.dismiss();
 
               if (jsonResp.operation == 'error') {
@@ -198,20 +198,20 @@ export class UniversityListPage {
   }
 
   /**
-   * Delete University
+   * Delete School
    * @param model 
    */
   remove(model) {
     let loader = this._loadingCtrl.create();
     loader.present();
     let confirm = this._alertCtrl.create({
-      title: 'Delete University?',
-      message: 'Are you sure you want to delete this University?',
+      title: 'Delete School?',
+      message: 'Are you sure you want to delete this School?',
       buttons: [
         {
           text: 'Yes',
           handler: () => {
-            this.universityService.remove(model).subscribe(jsonResp => {
+            this.schoolService.remove(model).subscribe(jsonResp => {
               loader.dismiss();
 
               if (jsonResp.operation == 'error') {

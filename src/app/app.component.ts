@@ -17,7 +17,7 @@ import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/j
 import { JobListPage } from '../pages/logged-in/job/jobs/list/list';
 import { StudentListPage } from '../pages/logged-in/student/list/list';
 import { TagListPage } from '../pages/logged-in/tag/tag-list/tag-list';
-import { UniversityListPage } from '../pages/logged-in/university/list/list';
+import { SchoolListPage } from '../pages/logged-in/school/list/list';
 import { PaymentListPage } from "../pages/logged-in/payment/list/list";
 import { LanguageListPage } from "../pages/logged-in/language/language-list/language-list";
 import { BenefitSuggestionListPage } from "../pages/logged-in/benefit-suggestion/list/list";
@@ -93,7 +93,7 @@ export class MyApp implements OnInit{
           { title: 'City', component: CityListPage },
           { title: 'Country', component: CountryListPage },
           { title: 'Language', component: LanguageListPage },
-          { title: 'University', component: UniversityListPage },
+          { title: 'School', component: SchoolListPage },
         ]
       }
     ];
