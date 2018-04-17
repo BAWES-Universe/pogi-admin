@@ -45,6 +45,11 @@
         <h5>Question</h5>
         <p>{{ question.question_text }}</p>
 
+        <div *ngIf="question.question_type == '4'">
+            <h5>File size</h5>
+            <p>{{ question.question_file_maxsize }}</p>
+        </div>
+
         <h5>Question Sort Order</h5>
         <p>{{ question.question_sort_order }}</p>
 
@@ -78,7 +83,7 @@
     <div *ngIf="tab=='majors'">
 
         <p>(Majors on which this question should be asked to student)</p>
-        
+
         <ion-list>
             <ion-item tappable *ngFor="let majorQuestion of question.majorQuestions">
                 {{ majorQuestion.major.major_name_en }}
