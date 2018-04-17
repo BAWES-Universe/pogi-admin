@@ -47,6 +47,7 @@ export class QuestionFormPage {
         common_to_all: [false],
         type: ["", Validators.required],
         text: ["", Validators.required],
+        file_maxsize: [""],
         sort_order: [""]
       });
     }else{ // Show Update Form
@@ -56,6 +57,7 @@ export class QuestionFormPage {
         common_to_all: [this.model.question_common_to_all],
         type: [this.model.question_type, Validators.required],
         text: [this.model.question_text, Validators.required],
+        file_maxsize: [this.model.question_file_maxsize],
         sort_order: [this.model.question_sort_order]
       });
     }
@@ -169,6 +171,7 @@ export class QuestionFormPage {
     this.model.question_required = this.form.value.required;
     this.model.question_type = this.form.value.type;
     this.model.question_text = this.form.value.text;
+    this.model.question_file_maxsize = this.form.value.file_maxsize;
     this.model.question_sort_order = this.form.value.sort_order;
   }
 

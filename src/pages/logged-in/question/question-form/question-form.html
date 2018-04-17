@@ -32,10 +32,17 @@
                 <ion-label floating>Question</ion-label>
                 <ion-input type="text" formControlName="text"></ion-input>
             </ion-item>
+
+            <ion-item *ngIf="form.value.type == 4">
+                <ion-label floating>File max size</ion-label>
+                <ion-input type="text" formControlName="file_maxsize"></ion-input>
+            </ion-item>
+            
             <ion-item>
                 <ion-label floating>Sort Order</ion-label>
                 <ion-input type="text" formControlName="sort_order"></ion-input>
             </ion-item>
+
             <ion-item>
                 <ion-label>Is required field?</ion-label>
                 <ion-checkbox formControlName="required"></ion-checkbox>
