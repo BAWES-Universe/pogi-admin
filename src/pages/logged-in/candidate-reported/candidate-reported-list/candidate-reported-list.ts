@@ -1,29 +1,29 @@
 import { Component } from '@angular/core';
 import { ToastController, NavController } from 'ionic-angular';
 // Providers
-import { StudentService } from '../../../../providers/logged-in/student.service';
+import { CandidateService } from '../../../../providers/logged-in/candidate.service';
 // Models
-import { StudentReported } from '../../../../models/student.reported';
+import { CandidateReported } from '../../../../models/candidate.reported';
 // Pages
-import { StudentReportedViewPage } from '../student-reported-view/student-reported-view';
+import { CandidateReportedViewPage } from '../candidate-reported-view/candidate-reported-view';
 
 @Component({
-  selector: 'page-student-reported-list',
-  templateUrl: 'student-reported-list.html'
+  selector: 'page-candidate-reported-list',
+  templateUrl: 'candidate-reported-list.html'
 })
-export class StudentReportedListPage {
+export class CandidateReportedListPage {
 
   public currentPage = 1;
   public totalPage = 0;
   public total = 0;
   public loading:boolean = false;
 
-  public studentReportedListData: StudentReported[];
+  public candidateReportedListData: CandidateReported[];
 
   constructor(
     public navCtrl: NavController,
     public toastCtrl: ToastController,
-    public studentService: StudentService
+    public candidateService: CandidateService
   ) {}
 
   ionViewDidLoad() {
@@ -36,15 +36,15 @@ export class StudentReportedListPage {
   loadData() {
 
     this.currentPage = 1;
-    this.studentReportedListData = [];
+    this.candidateReportedListData = [];
 
     // Load list of agent
     this.loading = true;
-    this.studentService.listReported(this.currentPage).subscribe(response => {
+    this.candidateService.listReported(this.currentPage).subscribe(response => {
       this.loading = false; 
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
       this.total = response.headers.get('X-Pagination-Total-Count');
-      this.studentReportedListData = response.json();
+      this.candidateReportedListData = response.json();
     },
     () => {
       this.loading = false;
@@ -64,9 +64,9 @@ export class StudentReportedListPage {
 
     this.currentPage++;
 
-    this.studentService.listReported(this.currentPage).subscribe(response => {
-      for(let student of response) {
-        this.studentReportedListData.push(student);
+    this.candidateService.listReported(this.currentPage).subscribe(response => {
+      for(let candidate of response) {
+        this.candidateReportedListData.push(candidate);
       }
       infiniteScroll.complete();
     });
@@ -74,11 +74,11 @@ export class StudentReportedListPage {
 
   
   /**
-   * Unblock student reported by agent 
-   * @param studentReported 
+   * Unblock candidate reported by agent 
+   * @param candidateReported 
    */
-  unblock(studentReported: StudentReported) {
-    this.studentService.unblock(studentReported.student).subscribe(result => {
+  unblock(candidateReported: CandidateReported) {
+    this.candidateService.unblock(candidateReported.candidate).subscribe(result => {
       if(result.operation == 'success') {
         let toast = this.toastCtrl.create({
           message: result.message,
@@ -92,11 +92,11 @@ export class StudentReportedListPage {
   }
 
   /**
-   * Block student reported by agent 
-   * @param studentReported 
+   * Block candidate reported by agent 
+   * @param candidateReported 
    */
-  block(studentReported: StudentReported) {
-    this.studentService.block(studentReported.student).subscribe(result => {
+  block(candidateReported: CandidateReported) {
+    this.candidateService.block(candidateReported.candidate).subscribe(result => {
       if(result.operation == 'success') {
         let toast = this.toastCtrl.create({
           message: result.message,
@@ -113,6 +113,6 @@ export class StudentReportedListPage {
    * When its selected
    */
   rowSelected(model){
-    this.navCtrl.push(StudentReportedViewPage, { 'model': model })
+    this.navCtrl.push(CandidateReportedViewPage, { 'model': model })
   }
 }

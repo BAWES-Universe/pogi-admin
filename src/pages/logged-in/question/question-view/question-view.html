@@ -35,7 +35,7 @@
         <p *ngIf="question.question_required">Yes</p>
         <p *ngIf="!question.question_required">No</p>
 
-        <h5>Is common to all students?</h5>
+        <h5>Is common to all candidates?</h5>
         <p *ngIf="question.question_common_to_all">Yes</p>
         <p *ngIf="!question.question_common_to_all">No</p>
 
@@ -71,7 +71,7 @@
     </div>
 
     <div *ngIf="tab=='tags'">
-        <p>(Tags on which this question should be asked to student)</p>
+        <p>(Tags on which this question should be asked to candidate)</p>
 
         <ion-list>
             <ion-item tappable *ngFor="let tagQuestion of question.tagQuestions">
@@ -82,7 +82,7 @@
 
     <div *ngIf="tab=='majors'">
 
-        <p>(Majors on which this question should be asked to student)</p>
+        <p>(Majors on which this question should be asked to candidate)</p>
 
         <ion-list>
             <ion-item tappable *ngFor="let majorQuestion of question.majorQuestions">
@@ -93,7 +93,7 @@
 
     <div *ngIf="tab=='rules'">
 
-        <p>(Rules to apply tag based on students' answer)</p>
+        <p>(Rules to apply tag based on candidates' answer)</p>
 
         <ion-grid>
             <ion-row>
@@ -137,7 +137,7 @@
             <ion-item *ngFor="let answer of question.questionAnswers">
                 {{ answer.answer_value }}
                 <div class="author">
-                    By {{ answer.student.firstname }} {{ answer.student.lastname }}
+                    By {{ answer.candidate.firstname }} {{ answer.candidate.lastname }}
                 </div>
             </ion-item>
         </ion-list>

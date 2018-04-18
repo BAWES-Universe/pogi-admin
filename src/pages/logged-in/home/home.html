@@ -12,12 +12,12 @@
     <ion-grid *ngIf="statistics">
         <ion-row>
 
-          <!-- students -->
-          <ion-col col-6 col-md-3 col-sm-6 col-xs-12 *ngIf="statistics.total_students">
-            <ion-card (click)="showStudents()">
+          <!-- candidates -->
+          <ion-col col-6 col-md-3 col-sm-6 col-xs-12 *ngIf="statistics.total_candidates">
+            <ion-card (click)="showCandidates()">
               <ion-card-content>
-                <h3>{{ statistics.total_students }}</h3>
-                <p>Students</p>
+                <h3>{{ statistics.total_candidates }}</h3>
+                <p>Candidates</p>
                 <ion-icon name="people"></ion-icon>
               </ion-card-content>
             </ion-card>

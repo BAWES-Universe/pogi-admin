@@ -31,7 +31,7 @@ export class QuestionService {
      * @returns {Observable<any>}
      */
     listAnswers(question_uuid: string, page: number): Observable<any> {
-        let url = this._questionEndpoint + '/answers/' + question_uuid + '?expand=student&page=' + page;
+        let url = this._questionEndpoint + '/answers/' + question_uuid + '?expand=candidate&page=' + page;
         return this._authhttp.get(url);
     }
 

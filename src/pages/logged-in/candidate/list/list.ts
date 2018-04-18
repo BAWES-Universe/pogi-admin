@@ -1,25 +1,25 @@
 import { Component } from '@angular/core';
 import { NavController, AlertController, LoadingController,ModalController } from 'ionic-angular';
 // Pages
-import { StudentViewPage } from '../view/view';
+import { CandidateViewPage } from '../view/view';
 import { CityPage } from '../../filter/city/city';
 // Providers
-import { StudentService } from '../../../../providers/logged-in/student.service';
+import { CandidateService } from '../../../../providers/logged-in/candidate.service';
 // Models
-import { Student } from '../../../../models/student';
+import { Candidate } from '../../../../models/candidate';
 
 @Component({
-  selector: 'page-student-list',
+  selector: 'page-candidate-list',
   templateUrl: 'list.html'
 })
-export class StudentListPage {
+export class CandidateListPage {
 
   public currentPage = 1;
   public totalPage = 0;
-  public totalStudents = 0;
+  public totalCandidates = 0;
   public loading:boolean = false;
 
-  public students: Student[];
+  public candidates: Candidate[];
 
   public filterParams = {
     name: null,
@@ -33,7 +33,7 @@ export class StudentListPage {
 
   constructor(
     public navCtrl: NavController,
-    public studentService: StudentService,
+    public candidateService: CandidateService,
     private _loadingCtrl: LoadingController,
     private _modalCtrl: ModalController,
     private _alertCtrl: AlertController
@@ -49,15 +49,15 @@ export class StudentListPage {
    */
   loadData(page: number) {
 
-    this.students = [];
+    this.candidates = [];
 
     // Load list of agent
     this.loading = true;
-    this.studentService.list(page, this.urlParams()).subscribe(response => {
+    this.candidateService.list(page, this.urlParams()).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.totalStudents = response.headers.get('X-Pagination-Total-Count');
-      this.students = response.json();
+      this.totalCandidates = response.headers.get('X-Pagination-Total-Count');
+      this.candidates = response.json();
     },
     error => {},
     () => {this.loading = false;}
@@ -77,9 +77,9 @@ export class StudentListPage {
 
     this.currentPage++;
 
-    this.studentService.list(this.currentPage, this.urlParams()).subscribe(response => {
-      for(let student of response) {
-        this.students.push(student);
+    this.candidateService.list(this.currentPage, this.urlParams()).subscribe(response => {
+      for(let candidate of response) {
+        this.candidates.push(candidate);
       }
       infiniteScroll.complete();
     });
@@ -147,7 +147,7 @@ export class StudentListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    var modal = this._modalCtrl.create(StudentViewPage, {
+    var modal = this._modalCtrl.create(CandidateViewPage, {
       'model': model
     });
 

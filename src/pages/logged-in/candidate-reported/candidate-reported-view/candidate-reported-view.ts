@@ -2,19 +2,19 @@ import { Component } from '@angular/core';
 import { NavParams, NavController } from 'ionic-angular';
 // Pages
 import { AgentViewPage } from '../../agent/agent-view/agent-view';
-import { StudentViewPage } from '../../student/view/view';
+import { CandidateViewPage } from '../../candidate/view/view';
 // Models
-import { StudentReported } from '../../../../models/student.reported';
-import { Student } from '../../../../models/student';
+import { CandidateReported } from '../../../../models/candidate.reported';
+import { Candidate } from '../../../../models/candidate';
 import { Agent } from '../../../../models/agent';
 
 @Component({
-  selector: 'page-student-reported-view',
-  templateUrl: 'student-reported-view.html'
+  selector: 'page-candidate-reported-view',
+  templateUrl: 'candidate-reported-view.html'
 })
-export class StudentReportedViewPage {
+export class CandidateReportedViewPage {
 
-    public model: StudentReported;
+    public model: CandidateReported;
 
     constructor(
         public navCtrl: NavController,
@@ -24,11 +24,11 @@ export class StudentReportedViewPage {
     }
 
     /**
-     * Open student page 
-     * @param student 
+     * Open candidate page 
+     * @param candidate 
      */
-    openStudentPage(student: Student) {
-        this.navCtrl.push(StudentViewPage, { model: student });
+    openCandidatePage(candidate: Candidate) {
+        this.navCtrl.push(CandidateViewPage, { model: candidate });
     }
 
     /**

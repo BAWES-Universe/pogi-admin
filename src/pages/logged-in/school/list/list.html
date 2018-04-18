@@ -21,7 +21,7 @@
     <ion-card-content>
       <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search School"></ion-searchbar>
       <ion-item>
-        <ion-label>Added by students</ion-label>
+        <ion-label>Added by candidates</ion-label>
         <ion-checkbox [(ngModel)]="data_source" (ionChange)="loadData(1)" value="1"></ion-checkbox>
       </ion-item>
     </ion-card-content>  
@@ -32,7 +32,7 @@
     <ion-item-sliding *ngFor="let school of schools">
       <button ion-item (click)="rowSelected(school)">
         <span>{{ school.name_en }}</span><br/>
-        <small>Total Students: {{ school.studentEducationsCount}}</small>
+        <small>Total Candidates: {{ school.candidateEducationsCount}}</small>
       </button>  
 
       <ion-item-options side="right">

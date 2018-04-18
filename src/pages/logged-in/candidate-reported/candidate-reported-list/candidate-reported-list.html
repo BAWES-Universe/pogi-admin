@@ -1,0 +1,38 @@
+<ion-header>
+    <ion-navbar>
+        <button ion-button menuToggle="left">
+            <ion-icon name="menu"></ion-icon>
+        </button>
+        <ion-title>Candidates Reported </ion-title>
+    </ion-navbar>
+</ion-header>
+<ion-content>
+
+    <ion-list>
+        <ion-item-sliding #item *ngFor="let candidateReported of candidateReportedListData">
+            <ion-item (click)="rowSelected(candidateReported)" tappable>
+                <ion-avatar item-start>
+                    <img [src]="candidateReported.candidate.profile_photo_url">
+                </ion-avatar>
+                <h2>{{ candidateReported.candidate.firstname }} {{ candidateReported.candidate.lastname }}</h2>
+                <p *ngIf="candidateReported.candidate.banned">Blocked</p>
+                <p *ngIf="!candidateReported.candidate.banned">Unblocked</p>
+            </ion-item>
+            <ion-item-options side="right">
+                <button *ngIf="candidateReported.candidate.banned" ion-button color="danger" (click)="unblock(candidateReported)">
+                    Unblock
+                </button>
+                <button *ngIf="!candidateReported.candidate.banned" ion-button color="danger" (click)="block(candidateReported)">
+                    Block
+                </button>
+            </ion-item-options>
+        </ion-item-sliding>
+    </ion-list>
+
+    <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
+
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+
+</ion-content>

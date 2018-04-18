@@ -1,4 +1,4 @@
-import {Student} from "./student";
+import {Candidate} from "./candidate";
 
 export class School {
 	school_uuid: string;
@@ -7,7 +7,7 @@ export class School {
     domain: string;
     website: string;
     country: string;
-    student: Student;
-    studentEducationsCount: number;
+    candidate: Candidate;
+    candidateEducationsCount: number;
     created_by: string;
 }

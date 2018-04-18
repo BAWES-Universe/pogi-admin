@@ -60,10 +60,10 @@ import { TagListPage } from '../pages/logged-in/tag/tag-list/tag-list';
 import { TagViewPage } from '../pages/logged-in/tag/tag-view/tag-view';
 import { TagFormPage } from '../pages/logged-in/tag/tag-form/tag-form';
 
-import { StudentListPage } from '../pages/logged-in/student/list/list';
-import { StudentViewPage } from '../pages/logged-in/student/view/view';
-import { StudentReportedListPage } from '../pages/logged-in/student-reported/student-reported-list/student-reported-list';
-import { StudentReportedViewPage } from '../pages/logged-in/student-reported/student-reported-view/student-reported-view';
+import { CandidateListPage } from '../pages/logged-in/candidate/list/list';
+import { CandidateViewPage } from '../pages/logged-in/candidate/view/view';
+import { CandidateReportedListPage } from '../pages/logged-in/candidate-reported/candidate-reported-list/candidate-reported-list';
+import { CandidateReportedViewPage } from '../pages/logged-in/candidate-reported/candidate-reported-view/candidate-reported-view';
 
 import { SchoolListPage } from '../pages/logged-in/school/list/list';
 import { SchoolViewPage } from '../pages/logged-in/school/view/view';
@@ -98,7 +98,7 @@ import { AgentService } from '../providers/logged-in/agent.service';
 import { JobTypeService } from '../providers/logged-in/job.type.service';
 import { JobService } from '../providers/logged-in/job.service';
 import { QuestionService } from '../providers/logged-in/question.service';
-import { StudentService } from '../providers/logged-in/student.service';
+import { CandidateService } from '../providers/logged-in/candidate.service';
 import { TagService } from '../providers/logged-in/tag.service';
 import { SchoolService } from '../providers/logged-in/school.service';
 import { PaymentService } from '../providers/logged-in/payment.service';
@@ -148,10 +148,10 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     QuestionListPage,
     QuestionViewPage,
     QuestionFormPage,
-    StudentListPage,
-    StudentViewPage,
-    StudentReportedListPage,
-    StudentReportedViewPage,
+    CandidateListPage,
+    CandidateViewPage,
+    CandidateReportedListPage,
+    CandidateReportedViewPage,
     TagListPage,
     TagViewPage,
     TagFormPage,
@@ -221,10 +221,10 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     QuestionListPage,
     QuestionViewPage,
     QuestionFormPage,
-    StudentListPage,
-    StudentViewPage,    
-    StudentReportedListPage,
-    StudentReportedViewPage,
+    CandidateListPage,
+    CandidateViewPage,    
+    CandidateReportedListPage,
+    CandidateReportedViewPage,
     TagListPage,
     TagViewPage,
     TagFormPage,
@@ -267,7 +267,7 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     JobTypeService,
     JobService,
     QuestionService,
-    StudentService,
+    CandidateService,
     TagService,
     SchoolService,
     PaymentService,

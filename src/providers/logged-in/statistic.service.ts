@@ -16,7 +16,7 @@ export class StatisticService {
     ) { }
 
     /**
-     * List Students
+     * List Candidates
      * @returns {Observable<any>}
      */
     list(): Observable<any> {

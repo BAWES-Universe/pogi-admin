@@ -49,13 +49,13 @@
             </ion-item>  
                     
             <ion-item>
-                <ion-label>Is common question? - to all students</ion-label>
+                <ion-label>Is common question? - to all candidates</ion-label>
                 <ion-checkbox formControlName="common_to_all"></ion-checkbox>
             </ion-item>  
             
             <div *ngIf="!form.value.common_to_all">
                 <ion-item-divider color="light">
-                    Tags <small>(Tags on which this question should be asked to student)</small>
+                    Tags <small>(Tags on which this question should be asked to candidate)</small>
                 </ion-item-divider>
 
                 <ion-list>
@@ -69,7 +69,7 @@
                 </ion-list>
 
                 <ion-item-divider color="light">
-                    Majors <small>(Majors on which this question should be asked to student)</small>
+                    Majors <small>(Majors on which this question should be asked to candidate)</small>
                 </ion-item-divider>
 
                 <ion-list>

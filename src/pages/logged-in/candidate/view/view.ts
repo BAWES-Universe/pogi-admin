@@ -1,18 +1,18 @@
 import { Component } from '@angular/core';
 import { NavParams, LoadingController, AlertController,ToastController,ViewController } from 'ionic-angular';
 // Models
-import { Student} from '../../../../models/student';
+import { Candidate} from '../../../../models/candidate';
 
 // Providers
-import { StudentService } from '../../../../providers/logged-in/student.service';
+import { CandidateService } from '../../../../providers/logged-in/candidate.service';
 
 @Component({
-  selector: 'page-student-view',
+  selector: 'page-candidate-view',
   templateUrl: 'view.html'
 })
-export class StudentViewPage {
+export class CandidateViewPage {
   
-  public student: Student;
+  public candidate: Candidate;
 
   constructor(
     params: NavParams,
@@ -20,9 +20,9 @@ export class StudentViewPage {
     public _alertCtrl : AlertController,
     public _toastCtrl : ToastController,
     public _viewCtrl : ViewController,
-    public studentService : StudentService
+    public candidateService : CandidateService
   ) {
-    this.student = params.get('model');
+    this.candidate = params.get('model');
   }
 
     /**
@@ -35,12 +35,12 @@ export class StudentViewPage {
       loader.present();
       let confirm = this._alertCtrl.create({
           title: 'Change Status?',
-          message: 'Are you sure you want to change Student Status?',
+          message: 'Are you sure you want to change Candidate Status?',
           buttons: [
               {
                   text: 'Yes',
                   handler: () => {
-                      this.studentService.changeStatus(this.student,status).subscribe(jsonResp => {
+                      this.candidateService.changeStatus(this.candidate,status).subscribe(jsonResp => {
                           loader.dismiss();
 
                           if (jsonResp.operation == 'error') {
