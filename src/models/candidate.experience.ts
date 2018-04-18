@@ -1,8 +1,8 @@
-import { Student } from './student';
+import { Candidate } from './candidate';
 
-export class StudentExperience {
-	student_experience_uuid: string;
-    student_uuid: string;
+export class CandidateExperience {
+	candidate_experience_uuid: string;
+    candidate_uuid: string;
     title: string;
     description: string;
     company: string;
@@ -13,5 +13,5 @@ export class StudentExperience {
     ended_at_month: number;
     ended_at_year: number;
     is_current: number;
-    student: Student;
+    candidate: Candidate;
 }

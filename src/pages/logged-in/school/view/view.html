@@ -25,7 +25,7 @@
 
   <div *ngIf="school.created_by">
     <h5>Created By</h5>
-    <p *ngIf="school.student.firstname">{{ school.student.firstname }} {{ school.student.lastname }}</p>
-    <p *ngIf="!school.student.firstname">Admin</p>
+    <p *ngIf="school.candidate.firstname">{{ school.candidate.firstname }} {{ school.candidate.lastname }}</p>
+    <p *ngIf="!school.candidate.firstname">Admin</p>
   </div>
 </ion-content>

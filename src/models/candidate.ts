@@ -1,12 +1,12 @@
 import { Country } from './country';
-import { StudentEducation } from './student.education';
-import { StudentExperience } from './student.experience';
-import { StudentJobApplication } from './student.job.application';
-import { StudentTag } from './student.tag';
+import { CandidateEducation } from './candidate.education';
+import { CandidateExperience } from './candidate.experience';
+import { CandidateJobApplication } from './candidate.job.application';
+import { CandidateTag } from './candidate.tag';
 import {City} from "./city";
 
-export class Student {
-    student_uuid: string;
+export class Candidate {
+    candidate_uuid: string;
     country_uuid: string;
     username: string;
     firstname: string;
@@ -26,12 +26,12 @@ export class Student {
     profile_photo: string;
     profile_video: string;
     status: number;
-    student_created_at: number;
-    student_updated_at: number;
+    candidate_created_at: number;
+    candidate_updated_at: number;
     country: Country;
     city: City;
-    studentEducation: StudentEducation[];
-    studentExperience: StudentExperience[];
-    studentJobApplication: StudentJobApplication[];
-    studentTag: StudentTag[];
+    candidateEducation: CandidateEducation[];
+    candidateExperience: CandidateExperience[];
+    candidateJobApplication: CandidateJobApplication[];
+    candidateTag: CandidateTag[];
 }

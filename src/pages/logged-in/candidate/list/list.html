@@ -3,7 +3,7 @@
     <button ion-button menuToggle="left">
       <ion-icon name="menu"></ion-icon>
     </button>
-    <ion-title>Students </ion-title>
+    <ion-title>Candidates </ion-title>
   </ion-navbar>
 </ion-header>
 
@@ -69,11 +69,11 @@
 
   <ion-list>
     <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
-    <ion-item (click)="rowSelected(student)" tappable *ngFor="let student of students">
+    <ion-item (click)="rowSelected(candidate)" tappable *ngFor="let candidate of candidates">
       <ion-avatar item-start>
-        <img [src]="student.profile_photo_url">
+        <img [src]="candidate.profile_photo_url">
       </ion-avatar>
-      <h2>{{ student.firstname }} {{ student.lastname }}</h2>
+      <h2>{{ candidate.firstname }} {{ candidate.lastname }}</h2>
     </ion-item>
   </ion-list>
 

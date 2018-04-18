@@ -15,13 +15,13 @@ import { AgentListPage } from '../pages/logged-in/agent/agent-list/agent-list';
 import { EmployerListPage } from '../pages/logged-in/employer/list/list';
 import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/job-type-list';
 import { JobListPage } from '../pages/logged-in/job/jobs/list/list';
-import { StudentListPage } from '../pages/logged-in/student/list/list';
+import { CandidateListPage } from '../pages/logged-in/candidate/list/list';
 import { TagListPage } from '../pages/logged-in/tag/tag-list/tag-list';
 import { SchoolListPage } from '../pages/logged-in/school/list/list';
 import { PaymentListPage } from "../pages/logged-in/payment/list/list";
 import { LanguageListPage } from "../pages/logged-in/language/language-list/language-list";
 import { BenefitSuggestionListPage } from "../pages/logged-in/benefit-suggestion/list/list";
-import { StudentReportedListPage } from '../pages/logged-in/student-reported/student-reported-list/student-reported-list';
+import { CandidateReportedListPage } from '../pages/logged-in/candidate-reported/candidate-reported-list/candidate-reported-list';
 import { JobReportedListPage } from '../pages/logged-in/job-reported/job-reported-list/job-reported-list';
 import { IndustryListPage } from '../pages/logged-in/industry/industry-list/industry-list';
 
@@ -59,9 +59,9 @@ export class MyApp implements OnInit{
         ]
       },
       {
-          title: 'Student', 
+          title: 'Candidate', 
           menu: [
-            { title: 'Student', component: StudentListPage },
+            { title: 'Candidate', component: CandidateListPage },
             { title: 'Question', component: QuestionListPage },
             { title: 'Tag', component: TagListPage },
             { title: 'Degree', component: DegreeListPage },
@@ -83,7 +83,7 @@ export class MyApp implements OnInit{
       {
         title : 'Reported',
         menu: [
-          { title: 'Student', component: StudentReportedListPage },
+          { title: 'Candidate', component: CandidateReportedListPage },
           { title: 'Job', component: JobReportedListPage },
         ]
       },

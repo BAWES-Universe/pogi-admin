@@ -21,7 +21,7 @@ export class SchoolService {
      * @returns {Observable<any>}
      */
    list(page: number, filterParams = null): Observable<any> {
-       let url = this._urlEndpoint + '?expand=student,studentEducationsCount&page=' + page;
+       let url = this._urlEndpoint + '?expand=candidate,candidateEducationsCount&page=' + page;
        
        if(filterParams.keyword)
         url += '&keyword=' + filterParams.keyword;
