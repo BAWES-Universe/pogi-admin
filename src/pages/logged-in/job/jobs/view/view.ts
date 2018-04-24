@@ -6,6 +6,7 @@ import { Job } from '../../../../../models/job';
 
 // Providers
 import { JobService } from '../../../../../providers/logged-in/job.service';
+import { PaymentService } from '../../../../../providers/logged-in/payment.service';
 
 
 @Component({
@@ -21,11 +22,12 @@ export class JobViewPage {
     private _jobService :JobService,
     private _loadingCtrl : LoadingController,
     private _alertCtrl : AlertController,
-    private _viewCtrl: ViewController
+    private _viewCtrl: ViewController,
+    private paymentService: PaymentService
   ) {
     this.job = params.get('model');
   }
-
+  
   closeJob (job:Job){
 
       let loader = this._loadingCtrl.create();

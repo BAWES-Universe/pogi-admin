@@ -1,0 +1,36 @@
+export class StripePayment {
+    stripe_payment_uuid: string;
+    agent_uuid: string;
+    job_uuid: string;
+    id: string;
+    object: string;
+    amount: number;
+    amount_refunded: number;
+    balance_transaction: string;
+    captured: number;
+    created: number;
+    currency: string;
+    customer: string;
+    description: string;
+    destination: string;
+    dispute: string;
+    failure_code: string;
+    failure_message: string;
+    fraud_details: string;
+    invoice: string;
+    livemode: number;
+    metadata: string;
+    on_behalf_of: string;
+    paid: number;
+    receipt_email : string;
+    receipt_number: string;
+    refunded: number;
+    review: string;
+    source_transfer: string;
+    statement_descriptor: string;
+    status: string;
+    transfer_group: string;
+    outcome: string;
+    refunds: string;
+    payment_datetime: string;
+}

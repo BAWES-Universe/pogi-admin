@@ -1,4 +1,6 @@
 import {Job} from "./job";
+import { StripeRefund } from "./stripe.refund";
+import { StripePayment } from "./stripe.payment";
 
 export class Payment {
     payment_uuid: string;
@@ -12,4 +14,6 @@ export class Payment {
     payment_employer_credit_after: string;
     payment_datetime: string;
     jobs: Job;
+    stripeRefund: StripeRefund;
+    stripePayment: StripePayment;
 }

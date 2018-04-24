@@ -2,6 +2,8 @@ import { Employer } from './employer';
 import { City } from './city';
 import { JobType } from './job.type';
 import { Agent } from './agent';
+import { StripePayment } from './stripe.payment';
+import { StripeRefund } from './stripe.refund';
 
 export class Job {
 	job_uuid: string;
@@ -28,6 +30,8 @@ export class Job {
 	jobType: JobType;
 	questions: Question[];
 	agent: Agent;
+	stripePayment: StripePayment[];
+	stripeRefund: StripeRefund[];
 }
 
 export class Question {
