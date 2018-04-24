@@ -11,10 +11,12 @@
 
     <h5>ID : {{ payment.payment_uuid }}</h5>
   
-    <h5>Job ID : {{ payment.job_uuid }}</h5>
+    <div *ngIf="payment.job">
+      <h5>Job ID : {{ payment.job_uuid }}</h5>
 
-    <h5>Job title</h5>
-    <p>{{ payment.job.job_title }}</p>
+      <h5>Job title</h5>
+      <p>{{ payment.job.job_title }}</p>
+    </div>
 
     <h5>Total : {{ payment.payment_total }}</h5>
 
@@ -30,14 +32,32 @@
     <h5>payment_employer_credit_after</h5>
     <p>{{ payment.payment_employer_credit_after }}</p>
 
+    <div *ngIf="payment.employer">
+      <h5>Employer Name</h5>
+      <p>{{ payment.employer.employer_company_name}}</p>
+    </div>
+    
     <h5>payment_datetime :{{ payment.payment_datetime }}</h5>
 
     <h5>Agent Name</h5>
     <p>{{ payment.agent.first_name}} {{ payment.agent.last_name}}</p>
 
-    <h5>Employer Name</h5>
-    <p>{{ payment.employer.employer_company_name}}</p>
-
     <h5>Payment Type : {{ payment.paymentType.payment_type_name_en}}</h5>
+
+    <div *ngIf="payment.stripePayment">
+      <h5>Stripe Payment </h5>
+      <p>{{ payment.stripePayment.id }} - {{ payment.stripePayment.amount/100 }} {{ payment.stripePayment.currency }} - {{ payment.stripePayment.status }}</p>
+    </div>
+    
+    <div *ngIf="payment.stripeRefund">
+      <h5>Stripe Refund</h5>
+      <p>{{ payment.stripeRefund.id }} - {{ payment.stripeRefund.status }} </p>
+    </div>
+    
   </ion-content>
+  <ion-footer *ngIf="payment.stripePayment && !payment.stripeRefund">
+    <button ion-button full (click)="refund()">
+      Refund {{ payment.stripePayment.amount/100 }} {{ payment.stripePayment.currency }}
+    </button>
+  </ion-footer>
   
