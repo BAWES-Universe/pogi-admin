@@ -42,7 +42,6 @@ export class IndustryFormPage {
       this.form = this._fb.group({
         name_en: [this.model.industry_name_en, Validators.required],
         name_ar: [this.model.industry_name_en, Validators.required],
-        icon: [this.model.industry_icon, Validators.required],
       });
     }
   }
@@ -53,7 +52,6 @@ export class IndustryFormPage {
   updateModelDataFromForm(){
     this.model.industry_name_en = this.form.value.name_en;
     this.model.industry_name_ar = this.form.value.name_ar;
-    this.model.industry_icon = this.form.value.icon;
   }
 
   /**
