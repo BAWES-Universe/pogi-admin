@@ -83,8 +83,12 @@ import { BenefitSuggestionListPage } from '../pages/logged-in/benefit-suggestion
 import { BenefitSuggestionFormPage } from "../pages/logged-in/benefit-suggestion/form/form";
 import { BenefitSuggestionViewPage } from "../pages/logged-in/benefit-suggestion/view/view";
 
+import { JobPlaceholderListPage } from '../pages/logged-in/job/job-placeholder/list/list';
+import { JobPlaceholderFormPage } from '../pages/logged-in/job/job-placeholder/form/form';
+
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
+
 
 // Providers / Services
 import { AuthService } from '../providers/auth.service';
@@ -107,7 +111,7 @@ import { EmployerService } from '../providers/logged-in/employer.service';
 import { BenefitSuggestionService } from "../providers/logged-in/benefit.suggestion.service";
 import { LanguageService } from '../providers/logged-in/language.service';
 import { IndustryService } from '../providers/logged-in/industry.service';
-
+import {JobPlaceholderService} from "../providers/logged-in/job.placeholder.service";
 /**
  * Modules
  */
@@ -177,7 +181,9 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     BenefitSuggestionViewPage,
     BenefitSuggestionFormPage,
     JobReportedListPage,
-    JobReportedViewPage
+    JobReportedViewPage,
+    JobPlaceholderListPage,
+    JobPlaceholderFormPage
   ],
   imports: [
     HttpModule,
@@ -250,7 +256,9 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     BenefitSuggestionViewPage,
     BenefitSuggestionFormPage,
     JobReportedListPage,
-    JobReportedViewPage
+    JobReportedViewPage,
+    JobPlaceholderListPage,
+    JobPlaceholderFormPage
   ],
   providers: [
     StatusBar,
@@ -275,7 +283,8 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     EmployerService,
     BenefitSuggestionService,
     LanguageService,
-    IndustryService
+    IndustryService,
+    JobPlaceholderService
   ]
 })
 export class AppModule {}
