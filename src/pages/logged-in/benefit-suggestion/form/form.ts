@@ -3,7 +3,7 @@ import { ViewController, LoadingController, AlertController, NavParams } from 'i
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
-import { DegreeService } from '../../../../providers/logged-in/degree.service';
+
 import { BenefitSuggestionService } from '../../../../providers/logged-in/benefit.suggestion.service';
 // Models
 import { BenefitSuggestion } from '../../../../models/benefit.suggestion';

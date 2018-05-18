@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
+import { NavController, ModalController, ToastController, AlertController} from 'ionic-angular';
 // Pages
 import { CityViewPage } from '../city-view/city-view';
 import { CityFormPage } from '../city-form/city-form';
@@ -26,7 +26,6 @@ export class CityListPage {
   constructor(
     public navCtrl: NavController,
     public cityService: CityService,
-    private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
     private _toastCtrl: ToastController,
     private _modalCtrl: ModalController

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AlertController, LoadingController, ViewController } from 'ionic-angular';
+import { LoadingController, ViewController } from 'ionic-angular';
 //services
 import { AgentService } from '../../../../providers/logged-in/agent.service';
 
@@ -21,7 +21,6 @@ export class AgentPage {
     constructor(
         private agentService: AgentService,
         private _viewCtrl: ViewController,
-        private _alertCtrl: AlertController,
         public loadingCtrl: LoadingController
     ) {
     }

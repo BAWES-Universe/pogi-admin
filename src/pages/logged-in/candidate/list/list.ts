@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavController, AlertController, LoadingController,ModalController } from 'ionic-angular';
+import { NavController, ModalController } from 'ionic-angular';
 // Pages
 import { CandidateViewPage } from '../view/view';
 import { CityPage } from '../../filter/city/city';
@@ -34,9 +34,7 @@ export class CandidateListPage {
   constructor(
     public navCtrl: NavController,
     public candidateService: CandidateService,
-    private _loadingCtrl: LoadingController,
-    private _modalCtrl: ModalController,
-    private _alertCtrl: AlertController
+    private _modalCtrl: ModalController
   ) {}
 
   ionViewDidLoad() {
