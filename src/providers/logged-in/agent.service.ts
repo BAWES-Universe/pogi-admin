@@ -1,4 +1,4 @@
-import { Injectable, state } from '@angular/core';
+import { Injectable} from '@angular/core';
 import { Observable } from 'rxjs/Observable';
 //services
 import { AuthHttpService } from './authhttp.service';

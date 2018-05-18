@@ -30,7 +30,7 @@ export class JobPlaceholderListPage {
     private _modalCtrl: ModalController
   ) {}
 
-  ionViewDidLoad() {
+  ionViewWillLoad() {
     this.loadData(this.currentPage);
   }
 
