@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ViewController, LoadingController, AlertController, NavParams } from 'ionic-angular';
+import {ViewController, LoadingController, AlertController, NavParams, ToastController} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
@@ -24,7 +24,8 @@ export class JobPlaceholderFormPage {
     private _fb: FormBuilder,
     private _viewCtrl: ViewController,
     private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController
+    private _alertCtrl: AlertController,
+    private _toastCtrl: ToastController
   ){
     // Load the passed model if available
     this.model = params.get('model');
@@ -85,8 +86,12 @@ export class JobPlaceholderFormPage {
       // On Success
       if(jsonResponse.operation == "success"){
         // Close the page
-        let data = { 'refresh': true,'model':jsonResponse.detail };
-        this._viewCtrl.dismiss(data);
+          let toast = this._toastCtrl.create({
+              message: jsonResponse.message,
+              duration: 3000
+          });
+          toast.present();
+          this._viewCtrl.dismiss();
       }
 
       // On Failure
