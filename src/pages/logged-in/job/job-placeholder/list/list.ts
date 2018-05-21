@@ -40,6 +40,7 @@ export class JobPlaceholderListPage {
    */
   loadData(page: number) {
     // Load list of major
+    this.jobPlaceholders = [];
     this.loading = true;
     this.jobPlaceholderService.list(page).subscribe(response => {
       this.currentPage = page;
