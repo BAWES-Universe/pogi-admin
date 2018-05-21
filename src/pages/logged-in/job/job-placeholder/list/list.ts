@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
+import { NavController, ToastController, AlertController, LoadingController } from 'ionic-angular';
 // Pages
 import { JobPlaceholderFormPage } from '../form/form';
 // Providers
@@ -26,11 +26,10 @@ export class JobPlaceholderListPage {
     public jobPlaceholderService: JobPlaceholderService,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
-    private _toastCtrl: ToastController,
-    private _modalCtrl: ModalController
+    private _toastCtrl: ToastController
   ) {}
 
-  ionViewWillLoad() {
+  ionViewWillEnter() {
     this.loadData(this.currentPage);
   }
 
@@ -77,18 +76,9 @@ export class JobPlaceholderListPage {
    * Loads the create page
    */
   create() {
-    let modal = this._modalCtrl.create(JobPlaceholderFormPage, {
+    this.navCtrl.push(JobPlaceholderFormPage, {
       model: new JobPlaceholder()
     });
-    // Refresh List if required
-    modal.onDidDismiss(data => {
-      if (data) {
-        if (data.refresh) {
-          this.loadData(1);//load first page
-        }
-      }
-    });
-    modal.present();
   }
 
   /**
@@ -96,18 +86,9 @@ export class JobPlaceholderListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(JobPlaceholderFormPage, {
+    this.navCtrl.push(JobPlaceholderFormPage, {
       model: model
     });
-    // Refresh List if required
-    modal.onDidDismiss(data => {
-      if (data) {
-        if (data.refresh) {
-          this.loadData(1);//load first page
-        }
-      }
-    });
-    modal.present();
   }
 
   /**
