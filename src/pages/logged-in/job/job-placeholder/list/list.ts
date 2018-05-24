@@ -30,6 +30,7 @@ export class JobPlaceholderListPage {
   ) {}
 
   ionViewWillEnter() {
+    console.log('load job placeholder');
     this.loadData(this.currentPage);
   }
 
