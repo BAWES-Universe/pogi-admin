@@ -4,13 +4,13 @@
       <ion-icon name="menu"></ion-icon>
     </button>
 
-    <ion-title>Job Placeholder </ion-title>
+    <ion-title *ngIf="jobPlaceholders">Job Placeholder {{jobPlaceholders.length}}</ion-title>
   </ion-navbar>
 </ion-header>
 
 <ion-content>
   <loading-modal [loading]="loading" type="text"></loading-modal>
-  <ion-list>
+  <ion-list *ngIf="jobPlaceholders">
     <ion-item-sliding *ngFor="let placeholder of jobPlaceholders">
       <button ion-item (click)="edit(placeholder)">
         {{ placeholder.keyword }}<br/>
