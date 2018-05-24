@@ -46,6 +46,7 @@ export class JobPlaceholderListPage {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
       this.jobPlaceholders = response.json();
+      console.log(this.jobPlaceholders);
     },
     error => {},
     () => {this.loading = false;}
