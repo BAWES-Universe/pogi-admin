@@ -28,9 +28,15 @@
                     <ion-option value="4">File Input</ion-option>
                 </ion-select>
             </ion-item>
+
             <ion-item>
                 <ion-label floating>Question</ion-label>
                 <ion-input type="text" formControlName="text"></ion-input>
+            </ion-item>
+
+            <ion-item>
+                <ion-label floating>Question - Arabic</ion-label>
+                <ion-input type="text" formControlName="text_ar"></ion-input>
             </ion-item>
 
             <ion-item *ngIf="form.value.type == 4">

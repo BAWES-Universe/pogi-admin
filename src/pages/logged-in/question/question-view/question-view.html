@@ -45,6 +45,9 @@
         <h5>Question</h5>
         <p>{{ question.question_text }}</p>
 
+        <h5>Question - Arabic</h5>
+        <p>{{ question.question_text_ar }}</p>
+
         <div *ngIf="question.question_type == '4'">
             <h5>File size</h5>
             <p>{{ question.question_file_maxsize }}</p>
