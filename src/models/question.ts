@@ -11,6 +11,7 @@ export class Question {
     question_common_to_all: number;
     question_type: string;
     question_text: string;    
+    question_text_ar: string;    
     question_file_maxsize: number;
     question_sort_order: number;
     question_created_at: string;

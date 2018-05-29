@@ -11,10 +11,10 @@ import { QuestionRulePage } from '../question-rule/question-rule';
 import { QuestionService } from '../../../../providers/logged-in/question.service';
 // Models
 import { Question } from '../../../../models/question';
-import {TagQuestion} from "../../../../models/tag.question";
-import {MajorQuestion} from "../../../../models/major.question";
-import {QuestionChoice} from "../../../../models/question.choice";
-import {Rule} from "../../../../models/rule";
+import { TagQuestion } from "../../../../models/tag.question";
+import { MajorQuestion } from "../../../../models/major.question";
+import { QuestionChoice } from "../../../../models/question.choice";
+import { Rule } from "../../../../models/rule";
 
 @Component({
   selector: 'page-question-form',
@@ -47,6 +47,7 @@ export class QuestionFormPage {
         common_to_all: [false],
         type: ["", Validators.required],
         text: ["", Validators.required],
+        text_ar: ["", Validators.required],
         file_maxsize: [""],
         sort_order: [""]
       });
@@ -57,6 +58,7 @@ export class QuestionFormPage {
         common_to_all: [this.model.question_common_to_all],
         type: [this.model.question_type, Validators.required],
         text: [this.model.question_text, Validators.required],
+        text_ar: [this.model.question_text_ar, Validators.required],
         file_maxsize: [this.model.question_file_maxsize],
         sort_order: [this.model.question_sort_order]
       });
@@ -80,7 +82,6 @@ export class QuestionFormPage {
 
         this.model.tagQuestions.push(tagQuestion);
 			}
-			console.log("Data =>", data);
 		});
   }
 
@@ -114,7 +115,6 @@ export class QuestionFormPage {
 
         this.model.majorQuestions.push(majorQuestion);
 			}
-			console.log("Data =>", data);
 		});
   }
 
@@ -145,7 +145,6 @@ export class QuestionFormPage {
 
         this.model.questionChoices.push(data.questionChoice);
 			}
-			console.log("Data =>", data);
 		});
   }
 
@@ -171,6 +170,7 @@ export class QuestionFormPage {
     this.model.question_required = this.form.value.required;
     this.model.question_type = this.form.value.type;
     this.model.question_text = this.form.value.text;
+    this.model.question_text_ar = this.form.value.text_ar;
     this.model.question_file_maxsize = this.form.value.file_maxsize;
     this.model.question_sort_order = this.form.value.sort_order;
   }
@@ -193,6 +193,7 @@ export class QuestionFormPage {
     this.updateModelDataFromForm();
 
     let action;
+    
     if(!this.model.question_uuid){
       // Create
       action = this.questionService.create(this.model);
