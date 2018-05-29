@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavController, NavParams, AlertController, LoadingController } from 'ionic-angular';
+import { NavController, NavParams} from 'ionic-angular';
 // Pages
 import { JobViewPage } from '../view/view';
 // Providers
@@ -40,9 +40,7 @@ export class JobListPage {
     public navCtrl: NavController,
     public navParams: NavParams,
     public jobService: JobService,
-    public jobTypeService: JobTypeService,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController
+    public jobTypeService: JobTypeService
   ) {
     this.filterParams.job_status = this.navParams.get('job_status');
   }

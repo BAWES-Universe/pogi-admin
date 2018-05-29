@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
+import { NavController, ModalController, ToastController, AlertController } from 'ionic-angular';
 // Pages
 import { LanguageViewPage } from '../language-view/language-view';
 import { LanguageFormPage } from '../language-form/language-form';
@@ -23,7 +23,6 @@ export class LanguageListPage {
   constructor(
     public navCtrl: NavController,
     public languageService: LanguageService,
-    private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
     private _toastCtrl: ToastController,
     private _modalCtrl: ModalController

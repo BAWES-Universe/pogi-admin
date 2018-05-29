@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavController, LoadingController, AlertController } from 'ionic-angular';
+import { NavController} from 'ionic-angular';
 // Pages
 import { EmployerViewPage } from '../view/view';
 // Providers
@@ -23,9 +23,7 @@ export class EmployerListPage {
 
   constructor(
     public navCtrl: NavController,
-    public employerService: EmployerService,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController
+    public employerService: EmployerService
   ) {}
 
   ionViewWillEnter() {
