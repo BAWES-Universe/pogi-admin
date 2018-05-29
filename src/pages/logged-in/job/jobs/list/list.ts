@@ -134,7 +134,7 @@ export class JobListPage {
     this.currentPage++;
 
     this.jobService.list(this.currentPage, this.urlParams()).subscribe(response => {
-      for(let job of response) {
+      for(let job of response.json()) {
         this.jobs.push(job);
       }
       infiniteScroll.complete();
