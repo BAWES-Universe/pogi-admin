@@ -33,7 +33,8 @@ export class DegreeService {
         const url = this._degreeEndpoint;
         let params = {
             'name_en' : degree.degree_name_en,
-            'name_ar' : degree.degree_name_ar
+            'name_ar' : degree.degree_name_ar,
+            'sort_order': degree.degree_sort_order
         };
         return this._authhttp.post(url, params);
     }
@@ -46,7 +47,8 @@ export class DegreeService {
         const url = this._degreeEndpoint + '/' + degree.degree_uuid;
         let params = {
             'name_en' : degree.degree_name_en,
-            'name_ar' : degree.degree_name_ar
+            'name_ar' : degree.degree_name_ar,
+            'sort_order': degree.degree_sort_order
         };
         return this._authhttp.patch(url, params);
     }

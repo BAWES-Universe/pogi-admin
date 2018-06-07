@@ -29,8 +29,8 @@ export class CountryService {
      * List countries with pagination
      * @returns {Observable<any>}
      */
-    list(page: number): Observable<any> {
-        let url = this._countryEndpoint + '?page=' + page + '&expand=country';
+    list(page: number, keyword: string = ''): Observable<any> {
+        let url = this._countryEndpoint + '?page=' + page + '&expand=country&query=' + keyword;
         return this._authhttp.getResponse(url);
     }
 

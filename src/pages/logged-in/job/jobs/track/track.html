@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-navbar primary>
+      <ion-title text-center>{{ type }}</ion-title>
+    </ion-navbar>
+</ion-header> 
+
+<ion-content>
+
+  <no-items *ngIf="noCandidates" message="~  No candidate(s) ~"></no-items>
+  
+  <ion-list>
+    <candidate [job_id]="job_uuid" [candidate]="candidate" *ngFor="let candidate of shorlisted"></candidate>
+
+    <loading-modal [loading]="loading" type="applicant-thumb-text"></loading-modal>
+
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>
+  

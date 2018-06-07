@@ -11,6 +11,7 @@ import { CountryListPage } from '../pages/logged-in/country/country-list/country
 import { CityListPage } from '../pages/logged-in/city/city-list/city-list';
 import { MajorListPage } from '../pages/logged-in/major/major-list/major-list';
 import { DegreeListPage } from '../pages/logged-in/degree/degree-list/degree-list';
+import { DegreeGroupListPage } from '../pages/logged-in/degree-group/degree-group-list/degree-group-list';
 import { AgentListPage } from '../pages/logged-in/agent/agent-list/agent-list';
 import { EmployerListPage } from '../pages/logged-in/employer/list/list';
 import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/job-type-list';
@@ -32,7 +33,8 @@ import { AuthService } from '../providers/auth.service';
 @Component({
   templateUrl: 'app.html'
 })
-export class MyApp implements OnInit{
+export class MyApp implements OnInit {
+  
   @ViewChild(Nav) nav: Nav;
 
   rootPage;
@@ -66,6 +68,7 @@ export class MyApp implements OnInit{
             { title: 'Question', component: QuestionListPage },
             { title: 'Tag', component: TagListPage },
             { title: 'Degree', component: DegreeListPage },
+            { title: 'Degree Group', component: DegreeGroupListPage },
             { title: 'Major', component: MajorListPage }
           ]
       },      

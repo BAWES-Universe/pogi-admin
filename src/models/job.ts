@@ -4,6 +4,7 @@ import { JobType } from './job.type';
 import { Agent } from './agent';
 import { StripePayment } from './stripe.payment';
 import { StripeRefund } from './stripe.refund';
+import { Candidate } from './candidate';
 
 export class Job {
 	job_uuid: string;
@@ -32,6 +33,7 @@ export class Job {
 	agent: Agent;
 	stripePayment: StripePayment[];
 	stripeRefund: StripeRefund[];
+	applicants: Candidate[];
 }
 
 export class Question {
