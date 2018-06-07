@@ -3,6 +3,7 @@ import { ErrorHandler, NgModule } from '@angular/core';
 import { IonicApp, IonicErrorHandler, IonicModule } from 'ionic-angular';
 import { HttpModule } from '@angular/http';
 import { IonicStorageModule } from '@ionic/storage';
+import { Geolocation } from '@ionic-native/geolocation';
 
 import { MyApp } from './app.component';
 import { HomePage } from '../pages/logged-in/home/home';
@@ -29,6 +30,10 @@ import { DegreeListPage } from '../pages/logged-in/degree/degree-list/degree-lis
 import { DegreeViewPage } from '../pages/logged-in/degree/degree-view/degree-view';
 import { DegreeFormPage } from '../pages/logged-in/degree/degree-form/degree-form';
 
+import { DegreeGroupFormPage } from '../pages/logged-in/degree-group/degree-group-form/degree-group-form';
+import { DegreeGroupListPage } from '../pages/logged-in/degree-group/degree-group-list/degree-group-list';
+import { DegreeGroupViewPage } from '../pages/logged-in/degree-group/degree-group-view/degree-group-view';
+
 import { AgentListPage } from '../pages/logged-in/agent/agent-list/agent-list';
 import { AgentViewPage } from '../pages/logged-in/agent/agent-view/agent-view';
 
@@ -44,7 +49,6 @@ import { JobTypeViewPage } from '../pages/logged-in/job/job-type/job-type-view/j
 import { JobTypeFormPage } from '../pages/logged-in/job/job-type/job-type-form/job-type-form';
 
 import { JobListPage } from '../pages/logged-in/job/jobs/list/list';
-import { JobViewPage } from '../pages/logged-in/job/jobs/view/view';
 import { JobReportedListPage } from '../pages/logged-in/job-reported/job-reported-list/job-reported-list';
 import { JobReportedViewPage } from '../pages/logged-in/job-reported/job-reported-view/job-reported-view';
 
@@ -111,19 +115,32 @@ import { EmployerService } from '../providers/logged-in/employer.service';
 import { BenefitSuggestionService } from "../providers/logged-in/benefit.suggestion.service";
 import { LanguageService } from '../providers/logged-in/language.service';
 import { IndustryService } from '../providers/logged-in/industry.service';
-import {JobPlaceholderService} from "../providers/logged-in/job.placeholder.service";
+import { JobPlaceholderService } from "../providers/logged-in/job.placeholder.service";
+import { DegreeGroupService } from '../providers/logged-in/degree.group.service';
+
 /**
  * Modules
  */
 import { EnvironmentsModule } from './environments/environments.module';
 import { SelectSearchModule } from '../components/select-search/select-search.module';
 import { LoadingModalModule } from '../components/loading-modal/loading-modal.module';
+import { MajorPageModule } from '../pages/logged-in/job/jobs/filters/pickers/major/major.module';
+import { TagPageModule } from '../pages/logged-in/job/jobs/filters/pickers/tag/tag.module';
+import { ApplicantFilterPageModule } from '../pages/logged-in/job/jobs/filters/filters.module';
+import { CountryPageModule } from '../pages/logged-in/job/jobs/filters/pickers/country/country.module';
+import { GenderPageModule } from '../pages/logged-in/job/jobs/filters/pickers/gender/gender.module';
+import { TrackPageModule } from '../pages/logged-in/job/jobs/track/track.module';
+import { JobViewPageModule } from '../pages/logged-in/job/jobs/view/view.module';
+import { LocationPageModule } from '../pages/logged-in/location/location.module';
 
 @NgModule({
   declarations: [
     MyApp,
     HomePage,
     LoginPage,
+    DegreeGroupFormPage,
+    DegreeGroupListPage,
+    DegreeGroupViewPage,
     ForgotPasswordPage,
     UpdatePasswordPage,
     CountryListPage,
@@ -148,7 +165,6 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     JobTypeViewPage,
     JobTypeFormPage,
     JobListPage,
-    JobViewPage,
     QuestionListPage,
     QuestionViewPage,
     QuestionFormPage,
@@ -191,6 +207,14 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     EnvironmentsModule,
     SelectSearchModule,
     LoadingModalModule,
+    MajorPageModule,
+    TagPageModule,
+    ApplicantFilterPageModule,
+    CountryPageModule,
+    GenderPageModule, 
+    TrackPageModule,
+    JobViewPageModule,
+    LocationPageModule,
     IonicModule.forRoot(MyApp),
     IonicStorageModule.forRoot(),
   ],
@@ -223,7 +247,9 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     JobTypeViewPage,
     JobTypeFormPage,
     JobListPage,
-    JobViewPage,
+    DegreeGroupFormPage,
+    DegreeGroupListPage,
+    DegreeGroupViewPage,
     QuestionListPage,
     QuestionViewPage,
     QuestionFormPage,
@@ -263,7 +289,8 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
   providers: [
     StatusBar,
     SplashScreen,
-    {provide: ErrorHandler, useClass: IonicErrorHandler},
+    Geolocation,
+    { provide: ErrorHandler, useClass: IonicErrorHandler },
     AuthService, // Handles all Authorization
     ConfigService, // Handles Environment-specific Variables
     CityService,
@@ -284,7 +311,8 @@ import { LoadingModalModule } from '../components/loading-modal/loading-modal.mo
     BenefitSuggestionService,
     LanguageService,
     IndustryService,
-    JobPlaceholderService
+    JobPlaceholderService,
+    DegreeGroupService
   ]
 })
 export class AppModule {}

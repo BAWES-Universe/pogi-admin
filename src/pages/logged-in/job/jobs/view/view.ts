@@ -1,77 +1,338 @@
-import { Component} from '@angular/core';
-import { NavParams, LoadingController, AlertController,ViewController  } from 'ionic-angular';
-
+import { Component } from '@angular/core';
+import { IonicPage, NavParams, LoadingController, AlertController, ViewController, ModalController, NavController } from 'ionic-angular';
+import { Storage } from '@ionic/storage';
 // Models
 import { Job } from '../../../../../models/job';
-
+import { CandidateTimeline } from '../../../../../models/candidate.timline';
+import { JobFilter } from '../../../../../models/job.filter';
 // Providers
 import { JobService } from '../../../../../providers/logged-in/job.service';
 
 
+@IonicPage({
+    name: 'job',
+    segment: 'job',
+    priority: 'low'
+})
 @Component({
-  selector: 'page-job-view',
-  templateUrl: 'view.html'
+    selector: 'page-job-view',
+    templateUrl: 'view.html'
 })
 export class JobViewPage {
-  
-  public job: Job;
 
-  constructor(
-    private params: NavParams,
-    private _jobService :JobService,
-    private _loadingCtrl : LoadingController,
-    private _alertCtrl : AlertController,
-    private _viewCtrl: ViewController
-  ) {
-    this.job = this.params.get('model');
-  }
-  
-  closeJob (job:Job){
+    public job: Job;
 
-      let loader = this._loadingCtrl.create();
-      loader.present();
-      let confirm = this._alertCtrl.create({
-          title: 'Close Job?',
-          message: 'Are you sure you want to Close this job?',
-          buttons: [
-              {
-                  text: 'Yes',
-                  handler: () => {
-                      this._jobService.changeStatus(this.job,2).subscribe(jsonResp => {
-                          loader.dismiss();
+    public applicantQuery: string = '';
+    public sections: string = 'description';
+    public candidateTimeline: CandidateTimeline[];
+    public loading: boolean = false;
+    public noAppliacntsToList: boolean = false;
+    public noActivity: boolean = false; 
 
-                          if (jsonResp.operation == 'error') {
-                              let alert = this._alertCtrl.create({
-                                  title: 'Error!',
-                                  subTitle: jsonResp.message,
-                                  buttons: ['OK']
-                              });
-                              alert.present();
-                          }
+    public loadingApplicants: boolean = false;
+    public currentPageApplicant: number = 0;//algolia use 0 based index 
+    public pageCountApplicant: number;
 
-                          if (jsonResp.operation == 'success') {
-                              this._alertCtrl.create({
-                                  title: 'Error!',
-                                  subTitle: jsonResp.message,
-                                  buttons: ['OK']
-                              }).present();
-                          }
-                          this.dismiss();
-                      });
-                  }
-              },
-              {
-                  text: 'No',
-                  handler: () => {
-                      loader.dismiss();
-                  }
-              }
-          ]
-      });
-      confirm.present();
-  }
+    public stats: any[];
 
-  dismiss() {
-    this._viewCtrl.dismiss();
-  }
+    public filterApplicants: JobFilter = new JobFilter;
+    public isFilterApplicantsUsed: boolean = false;
+
+    constructor(
+        private params: NavParams,
+        private jobService: JobService,
+        private _loadingCtrl: LoadingController,
+        private _alertCtrl: AlertController,
+        private _viewCtrl: ViewController,
+        private _modalCtrl: ModalController,
+        private navCtrl: NavController,
+        private storage: Storage
+    ) {
+        this.job = this.params.get('model');
+    }
+
+    ionViewDidLoad() {
+
+        this.storage.ready().then(_ => {
+            this.loadDetail(this.job);
+
+            if (this.sections == 'applicants') {
+                this.loadApplicants();
+            }
+        });
+    }
+
+    /**
+     * load data
+     * @param page 
+     * @param job_uuid 
+     */
+    loadDetail(job) {
+        this.jobService.detail(job).subscribe(response => {
+
+            this.job = response;
+            this.stats = response.trackStats;
+        });
+    }
+
+    /**
+     * Show filte rpage to select filter params for applicants 
+     */
+    showApplicantFilter() {
+        this.filterApplicants.title = 'Search applicants';
+
+        let model = this._modalCtrl.create('applicant-filter', this.filterApplicants);
+        model.onDidDismiss(response => {
+
+            if (!response)
+                return null;
+
+            //reset page on filter update 
+            this.currentPageApplicant = 0;
+            this.job.applicants = [];
+
+            this.filterApplicants = response;//set applicant's filter 
+
+            this.loadApplicants();
+        });
+        model.present();
+    }
+
+    /**
+     * Search applicants 
+     * @param ev 
+     */
+    onApplicantSearch(ev: any) {
+        this.noAppliacntsToList = false;
+        //reset page on filter update 
+        this.currentPageApplicant = 0;//algolia use 0 based pagination 
+        this.job.applicants = [];
+        this.filterApplicants.query = ev.target.value;
+        this.loadApplicants();
+    }
+
+    /**
+     * Load data based on segment selected
+     * @param event 
+     */
+    segmentChanged(event) {
+        if (this.sections == 'track') {
+            this.loadTrackStats();
+        } else if (this.sections == 'activity') {
+            this.listActivity();
+        }
+    }
+
+    /**
+     * List job activity 
+     */
+    listActivity() {
+        this.loading = true;
+        this.jobService.listActivity(this.job.job_uuid).subscribe(response => {
+            this.loading = false;
+            this.candidateTimeline = response;
+
+            if (this.candidateTimeline.length == 0) {
+                this.noActivity = true;
+            }
+        },
+            error => { this.loading = false; }
+        );
+    }
+
+    /**
+     * show track page
+     */
+    showTrackPage(page, total) {
+        if (parseInt(total) > 0) {
+            this.navCtrl.push('track', {
+                'job_uuid': this.job.job_uuid,
+                'type': page
+            });
+        }
+    }
+
+    /**
+     * track stats
+     * @param page 
+     */
+    loadTrackStats() {
+        let loader = this._loadingCtrl.create();
+        loader.present();
+
+        this.jobService.trackStats(this.job.job_uuid).subscribe(response => {
+            this.stats = response;
+        },
+            error => { },
+            () => {
+                loader.dismiss();
+            });
+    }
+
+    /**
+     * load applicants
+     */
+    loadApplicants() {
+
+        this.noAppliacntsToList = false;
+        
+        if (this.currentPageApplicant == 0)
+            this.job.applicants = [];
+
+        let params = this.urlParamsForApplicants();
+
+        this.loadingApplicants = true;
+
+        this.jobService.jobApplicationList(this.currentPageApplicant, this.job.job_uuid, params).subscribe(response => {
+
+            this.loadingApplicants = false;
+
+            for (let applicant of response.hits) {
+                this.job.applicants.push(applicant);
+            }
+
+            this.currentPageApplicant = response.page;
+            this.pageCountApplicant = response.nbPages;
+
+            if (this.job.applicants.length == 0) {
+                this.noAppliacntsToList = true;
+            }
+        },
+            error => {
+                this.loadingApplicants = false;
+            });
+    }
+
+    /**
+     * Filter params for applicants 
+     */
+    urlParamsForApplicants() {
+        let url = '';
+        this.isFilterApplicantsUsed = false;
+
+        if (this.filterApplicants.query) {
+            url += '&query=' + this.filterApplicants.query;
+            this.isFilterApplicantsUsed = true;
+        }
+
+        if (this.filterApplicants.gender) {
+            url += '&gender=' + this.filterApplicants.gender;
+            this.isFilterApplicantsUsed = true;
+        }
+
+        if (this.filterApplicants.latitude && this.filterApplicants.longitude) {
+            url += '&latitude=' + this.filterApplicants.latitude + '&longitude=' + this.filterApplicants.longitude;
+            this.isFilterApplicantsUsed = true;
+        }
+
+        if (this.filterApplicants.distanceFrom) {
+            url += '&distanceFrom=' + this.filterApplicants.distanceFrom;
+            this.isFilterApplicantsUsed = true;
+        }
+
+        if (this.filterApplicants.distanceTo) {
+            url += '&distanceTo=' + this.filterApplicants.distanceTo;
+            this.isFilterApplicantsUsed = true;
+        }
+
+        if (this.filterApplicants.majorSelected) {
+
+            for (let major of this.filterApplicants.majorSelected) {
+                url += '&majors[]=' + major.major_name_en;
+                this.isFilterApplicantsUsed = true;
+            }
+        }
+
+        if (this.filterApplicants.countrySelected) {
+
+            for (let country of this.filterApplicants.countrySelected) {
+                this.isFilterApplicantsUsed = true;
+                url += '&countries[]=' + country.country_uuid;
+            }
+        }
+
+        if (this.filterApplicants.tagSelected) {
+
+            for (let tag of this.filterApplicants.tagSelected) {
+                url += '&tags[]=' + tag.tag_name_en;
+                this.isFilterApplicantsUsed = true;
+            }
+        }
+        return url;
+    }
+
+    /**
+     * Load more applicants on scroll down 
+     * @param infiniteScroll 
+     */
+    doInfiniteApplicants(infiniteScroll) {
+
+        if (this.sections != 'applicants') {
+            return infiniteScroll.complete();
+        }
+
+        if (this.currentPageApplicant >= this.pageCountApplicant) {
+            return infiniteScroll.complete();
+        }
+
+        this.currentPageApplicant += 1;
+
+        this.loadApplicants();
+
+        infiniteScroll.complete();
+    }
+
+    /**
+     * Close job
+     * @param job 
+     */
+    closeJob(job: Job) {
+
+        let loader = this._loadingCtrl.create();
+        loader.present();
+        
+        let confirm = this._alertCtrl.create({
+            title: 'Close Job?',
+            message: 'Are you sure you want to Close this job?',
+            buttons: [
+                {
+                    text: 'Yes',
+                    handler: () => {
+                        this.jobService.changeStatus(this.job, 2).subscribe(jsonResp => {
+                            loader.dismiss();
+
+                            if (jsonResp.operation == 'error') {
+                                let alert = this._alertCtrl.create({
+                                    title: 'Error!',
+                                    subTitle: jsonResp.message,
+                                    buttons: ['OK']
+                                });
+                                alert.present();
+                            }
+
+                            if (jsonResp.operation == 'success') {
+                                this._alertCtrl.create({
+                                    title: 'Error!',
+                                    subTitle: jsonResp.message,
+                                    buttons: ['OK']
+                                }).present();
+                            }
+                            this.dismiss();
+                        });
+                    }
+                },
+                {
+                    text: 'No',
+                    handler: () => {
+                        loader.dismiss();
+                    }
+                }
+            ]
+        });
+        confirm.present();
+    }
+
+    dismiss() {
+        this._viewCtrl.dismiss();
+    }
 }
