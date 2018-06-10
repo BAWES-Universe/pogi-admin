@@ -132,6 +132,9 @@ import { GenderPageModule } from '../pages/logged-in/job/jobs/filters/pickers/ge
 import { TrackPageModule } from '../pages/logged-in/job/jobs/track/track.module';
 import { JobViewPageModule } from '../pages/logged-in/job/jobs/view/view.module';
 import { LocationPageModule } from '../pages/logged-in/location/location.module';
+import { EmployerPlaceholderListPage } from '../pages/logged-in/employer/employer-placeholder/list/list';
+import { EmployerPlaceholderFormPage } from '../pages/logged-in/employer/employer-placeholder/form/form';
+import { EmployerPlaceholderService } from '../providers/logged-in/employer.placeholder.service';
 
 @NgModule({
   declarations: [
@@ -199,7 +202,9 @@ import { LocationPageModule } from '../pages/logged-in/location/location.module'
     JobReportedListPage,
     JobReportedViewPage,
     JobPlaceholderListPage,
-    JobPlaceholderFormPage
+    JobPlaceholderFormPage,
+    EmployerPlaceholderListPage,
+    EmployerPlaceholderFormPage
   ],
   imports: [
     HttpModule,
@@ -284,7 +289,9 @@ import { LocationPageModule } from '../pages/logged-in/location/location.module'
     JobReportedListPage,
     JobReportedViewPage,
     JobPlaceholderListPage,
-    JobPlaceholderFormPage
+    JobPlaceholderFormPage,
+    EmployerPlaceholderListPage,
+    EmployerPlaceholderFormPage
   ],
   providers: [
     StatusBar,
@@ -312,6 +319,7 @@ import { LocationPageModule } from '../pages/logged-in/location/location.module'
     LanguageService,
     IndustryService,
     JobPlaceholderService,
+    EmployerPlaceholderService,
     DegreeGroupService
   ]
 })

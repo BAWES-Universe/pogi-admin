@@ -61,7 +61,7 @@ export class JobService {
      * @returns {Observable<any>}
      */
     getGeolocationByCity(city_name_en: string): Observable<any> {
-        let url = 'http://maps.googleapis.com/maps/api/geocode/json?address=' + city_name_en;
+        let url = 'https://maps.googleapis.com/maps/api/geocode/json?address=' + city_name_en;
         return this._http.get(url)
             .take(1)
             .map((res: Response) => res.json());
