@@ -25,6 +25,7 @@ import { BenefitSuggestionListPage } from "../pages/logged-in/benefit-suggestion
 import { CandidateReportedListPage } from '../pages/logged-in/candidate-reported/candidate-reported-list/candidate-reported-list';
 import { JobReportedListPage } from '../pages/logged-in/job-reported/job-reported-list/job-reported-list';
 import { JobPlaceholderListPage } from '../pages/logged-in/job/job-placeholder/list/list';
+import { EmployerPlaceholderListPage } from '../pages/logged-in/employer/employer-placeholder/list/list';
 import { IndustryListPage } from '../pages/logged-in/industry/industry-list/industry-list';
 
 //Service 
@@ -79,6 +80,7 @@ export class MyApp implements OnInit {
           { title: 'Agents', component: AgentListPage },
           { title: 'Job Type', component: JobTypeListPage },
           { title: 'Job Placeholder', component: JobPlaceholderListPage},
+          { title: 'Employer Placeholder', component: EmployerPlaceholderListPage},
           { title: 'Benefits Suggestion', component: BenefitSuggestionListPage },
           { title: 'Jobs', component: JobListPage },
           { title: 'Payment', component: PaymentListPage },
