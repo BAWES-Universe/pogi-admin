@@ -18,6 +18,10 @@
       </button>  
 
       <ion-item-options side="right">
+        <button ion-button color="secondary" (click)="publish(major)" *ngIf="major.data_source != 0">
+          <ion-icon name="globe"></ion-icon>
+          Publish
+        </button>        
         <button ion-button color="primary" (click)="edit(major)">
           <ion-icon name="create"></ion-icon>
           Edit

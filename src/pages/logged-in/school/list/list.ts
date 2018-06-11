@@ -157,7 +157,7 @@ export class SchoolListPage {
     loader.present();
     let confirm = this._alertCtrl.create({
       title: 'Publish School?',
-      message: 'Are you sure you want to delete this School?',
+      message: 'Are you sure you want to publish this School?',
       buttons: [
         {
           text: 'Yes',
