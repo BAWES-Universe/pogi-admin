@@ -7,7 +7,6 @@ import { MajorFormPage } from '../major-form/major-form';
 import { MajorService } from '../../../../providers/logged-in/major.service';
 // Models
 import { Major } from '../../../../models/major';
-import { LoginPage } from '../../../start-pages/login/login';
 
 @Component({
   selector: 'page-major-list',
@@ -58,7 +57,7 @@ export class MajorListPage {
   loadData(page: number) {
     // Load list of major
     this.loading = true;
-    this.majorService.list(page, { data_source: this.data_source, keyword: this.keyword }).subscribe(response => {
+    this.majorService.list(page, { data_source: this.data_source, keyword: this.query }).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
       this.totalMajors = response.headers.get('X-Pagination-Total-Count');
@@ -203,7 +202,6 @@ export class MajorListPage {
           text: 'Yes',
           handler: () => {
             this.majorService.delete(model.major_uuid).subscribe(jsonResp => {
-              loader.dismiss();
 
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -222,7 +220,10 @@ export class MajorListPage {
                 toast.present();
               }
               this.loadData(1);//load first page
-            });
+            },
+                error1 => {},
+                () =>{loader.dismiss();}
+                );
           }
         },
         {
