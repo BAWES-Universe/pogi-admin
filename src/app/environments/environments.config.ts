@@ -19,7 +19,7 @@ export const environmentList = [
   },
   {
     envName: 'anil',
-    apiEndpoint: 'http://localhost/~macbook/bewas/pogi/pogi/admin/web/v1',
+    apiEndpoint: 'http://localhost/bewas/pogi/pogi/admin/web/v1',
     environmentName: 'Anil Local Machine'
   },
   {
