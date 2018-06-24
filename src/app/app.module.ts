@@ -1,6 +1,6 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { ErrorHandler, NgModule } from '@angular/core';
-import { IonicApp, IonicErrorHandler, IonicModule } from 'ionic-angular';
+import { IonicApp, IonicModule } from 'ionic-angular';
 import { HttpModule } from '@angular/http';
 import { IonicStorageModule } from '@ionic/storage';
 import { Geolocation } from '@ionic-native/geolocation';
@@ -118,6 +118,9 @@ import { IndustryService } from '../providers/logged-in/industry.service';
 import { JobPlaceholderService } from "../providers/logged-in/job.placeholder.service";
 import { DegreeGroupService } from '../providers/logged-in/degree.group.service';
 
+// Error Handler using Sentry
+import { SentryErrorHandler } from '../providers/sentry.errorhandler';
+
 /**
  * Modules
  */
@@ -190,7 +193,7 @@ import { EmployerPlaceholderService } from '../providers/logged-in/employer.plac
     PaymentViewPage,
     CityPage,
     AgentPage,
-    EmployerPage, 
+    EmployerPage,
     JobPage,
     SchoolPage,
     IndustryListPage,
@@ -216,7 +219,7 @@ import { EmployerPlaceholderService } from '../providers/logged-in/employer.plac
     TagPageModule,
     ApplicantFilterPageModule,
     CountryPageModule,
-    GenderPageModule, 
+    GenderPageModule,
     TrackPageModule,
     JobViewPageModule,
     LocationPageModule,
@@ -259,7 +262,7 @@ import { EmployerPlaceholderService } from '../providers/logged-in/employer.plac
     QuestionViewPage,
     QuestionFormPage,
     CandidateListPage,
-    CandidateViewPage,    
+    CandidateViewPage,
     CandidateReportedListPage,
     CandidateReportedViewPage,
     TagListPage,
@@ -277,7 +280,7 @@ import { EmployerPlaceholderService } from '../providers/logged-in/employer.plac
     PaymentViewPage,
     CityPage,
     AgentPage,
-    EmployerPage, 
+    EmployerPage,
     JobPage,
     SchoolPage,
     IndustryListPage,
@@ -297,7 +300,8 @@ import { EmployerPlaceholderService } from '../providers/logged-in/employer.plac
     StatusBar,
     SplashScreen,
     Geolocation,
-    { provide: ErrorHandler, useClass: IonicErrorHandler },
+    // { provide: ErrorHandler, useClass: IonicErrorHandler },
+    { provide: ErrorHandler, useClass: SentryErrorHandler },
     AuthService, // Handles all Authorization
     ConfigService, // Handles Environment-specific Variables
     CityService,
