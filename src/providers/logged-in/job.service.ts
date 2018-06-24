@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
-
+import { Http, Response } from '@angular/http';
 //services
 import { AuthHttpService } from './authhttp.service';
 
@@ -15,6 +15,7 @@ export class JobService {
     private _endpoint: string = "/jobs";
 
     constructor(
+        private _http: Http,
         private _authHttp: AuthHttpService,
     ) { }
 
@@ -23,7 +24,7 @@ export class JobService {
      * @returns {Observable<any>}
      */
     list(page: number, urlParams: string = ''): Observable<any> {
-        let url = this._endpoint + '?expand=studentInvitation,jobType,studentInvitation,jobType,employer,offices,questions,studentJobApplications,applicants,payments,location,agent&page=' + page + urlParams;
+        let url = this._endpoint + '?expand=candidateInvitation,jobType,candidateInvitation,jobType,employer,offices,questions,candidateJobApplications,applicants,payments,location,agent&page=' + page + urlParams;
         return this._authHttp.getResponse(url);
     }
 
@@ -31,8 +32,73 @@ export class JobService {
      * job detail
      * @returns {Observable<any>}
      */
-    detail(job:Job): Observable<any> {
-        let url = this._endpoint +'/'+job.job_uuid +'?expand=studentInvitation,jobType,studentInvitation,jobType,employer,offices,questions,studentJobApplications,applicants,payments,location,agent,jobBenefit';
+    detail(job: Job): Observable<any> {
+        let url = this._endpoint + '/' + job.job_uuid + '?expand=candidateInvitation,jobType,candidateInvitation,jobType,employer,offices,questions,candidateJobApplications,applicants,payments,location,agent,jobBenefit';
+        return this._authHttp.get(url);
+    }
+
+    /**
+     * get short list profile
+     * @param job_uuid 
+     */
+    getShortlistedProfile(page: number, job_uuid: string, type: string): Observable<any> {
+        let url = this._endpoint + '/track/' + job_uuid + '?expand=city,country&type=' + type + '&page=' + page;
+        return this._authHttp.getResponse(url);
+    }
+
+    /**
+     * Get geolocation by ip address 
+     */
+    getLocationByIp(): Observable<any> {
+        let url = 'https://ipinfo.io/json';
+        return this._http.get(url)
+            .take(1)
+            .map((res: Response) => res.json());
+    }
+
+    /**
+     * Return geo location for given city name
+     * @returns {Observable<any>}
+     */
+    getGeolocationByCity(city_name_en: string): Observable<any> {
+        let url = 'https://maps.googleapis.com/maps/api/geocode/json?address=' + city_name_en;
+        return this._http.get(url)
+            .take(1)
+            .map((res: Response) => res.json());
+    }
+
+    /**
+     * get job application list
+     * @param page 
+     */
+    jobApplicationList(page: number, job_uuid: string, filterParams: string = '') {
+        let url = this._endpoint + '/application/' + job_uuid + '?page=' + page + filterParams;
+        return this._authHttp.get(url);
+    }
+
+    /**
+     * track stats
+     * @param job_uuid 
+     */
+    trackStats(job_uuid: string): Observable<any> {
+        return this._authHttp.get(this._endpoint + '/track-stats/' + job_uuid);
+    }
+
+    /**
+     * Return statistics data 
+     * @param employer_uuid 
+     */
+    stats(employer_uuid: string): Observable<any> {
+        let url = this._endpoint + '/stats?employer_uuid=' + employer_uuid;
+        return this._authHttp.get(url);
+    }
+
+    /**
+     * List activity
+     * @param job_uuid 
+     */
+    listActivity(job_uuid: string): Observable<any> {
+        let url = this._endpoint + '/activity?expand=agent,candidate&job_uuid=' + job_uuid;
         return this._authHttp.get(url);
     }
 
@@ -42,8 +108,8 @@ export class JobService {
      * @param {number} status
      * @returns {Observable<any>}
      */
-    changeStatus(job:Job, status:number): Observable<any> {
-        let url = this._endpoint +'/status/'+job.job_uuid;
+    changeStatus(job: Job, status: number): Observable<any> {
+        let url = this._endpoint + '/status/' + job.job_uuid;
         return this._authHttp.patch(url, {
             'status': status
         });
@@ -54,7 +120,7 @@ export class JobService {
      * @param page 
      */
     listReported(page: number): Observable<any> {
-        let url = this._endpoint + '/reported?expand=job,student&page=' + page;
+        let url = this._endpoint + '/reported?expand=job,candidate&page=' + page;
         return this._authHttp.getResponse(url);
     }
 }

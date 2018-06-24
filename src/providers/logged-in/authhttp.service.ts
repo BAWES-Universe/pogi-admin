@@ -1,15 +1,12 @@
 import { Injectable } from '@angular/core';
-
 import { Http, Headers, Response } from '@angular/http';
 import { Events } from 'ionic-angular';
-
 import { Observable } from 'rxjs/Observable';
 import 'rxjs/add/observable/empty';
 import 'rxjs/add/observable/throw';
 import 'rxjs/add/operator/catch';
 import 'rxjs/add/operator/take';
 import 'rxjs/add/operator/map';
-
 import { ConfigService } from '../config.service';
 import { AuthService } from '../auth.service';
 

@@ -1,5 +1,5 @@
 // Core
-import { Component, OnInit } from '@angular/core';
+import { Component} from '@angular/core';
 import { NavController, AlertController,MenuController } from 'ionic-angular';
 // Services
 import { AuthService } from '../../../providers/auth.service';

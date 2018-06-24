@@ -1,0 +1,65 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>School </ion-title>
+    <ion-buttons end>
+      <button ion-button icon-only (click)="group()">
+          Group
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+<ion-content>
+  
+  <ion-card>
+    <ion-card-header>
+      Filter
+    </ion-card-header>  
+    <ion-card-content>
+      <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search School"></ion-searchbar>
+      <ion-item>
+        <ion-label>Added by candidates</ion-label>
+        <ion-checkbox [(ngModel)]="data_source" (ionChange)="loadData(1)" value="1"></ion-checkbox>
+      </ion-item>
+    </ion-card-content>  
+  </ion-card>
+
+  <loading-modal [loading]="loading" type="text"></loading-modal>
+  <ion-list>
+    <ion-item-sliding *ngFor="let school of schools">
+      <button ion-item (click)="rowSelected(school)">
+        <span>{{ school.name_en }}</span><br/>
+        <small>Total Candidates: {{ school.candidateEducationsCount}}</small>
+      </button>  
+
+      <ion-item-options side="right">
+        <button ion-button color="secondary" (click)="publish(school)" *ngIf="school.data_source == 1">
+          <ion-icon name="globe"></ion-icon>
+          Publish
+        </button>
+        <button ion-button color="primary" (click)="edit(school)">
+          <ion-icon name="create"></ion-icon>
+          Edit
+        </button>
+        <button ion-button color="danger" (click)="remove(school)">
+          <ion-icon name="trash"></ion-icon>
+          Delete
+        </button>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>
+
+
+<ion-footer>
+  <button ion-button full (click)="create()"> Create</button>
+</ion-footer>

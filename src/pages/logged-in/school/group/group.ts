@@ -1,0 +1,98 @@
+import { Component } from '@angular/core';
+import {ModalController, AlertController, ToastController, ViewController} from 'ionic-angular';
+// Pages 
+import { SchoolPage } from '../../filter/school/school';
+// Services 
+import { SchoolService } from '../../../../providers/logged-in/school.service';
+// Models
+import { School } from "../../../../models/school";
+
+@Component({
+    selector: 'page-school-group',
+    templateUrl: 'group.html'
+})
+export class SchoolGroupPage {
+
+    public newSchool: School = new School;
+    public schools: School[] = [];
+    public latestSelected:School[];
+    constructor(
+        public modalCtrl: ModalController,
+        public viewCtrl: ViewController,
+        public toastCtrl: ToastController,
+        public alertCtrl: AlertController,
+        public schoolService: SchoolService
+    ) {
+
+    }
+
+    /** 
+     * Add School to School group
+     */
+    addSchool() {
+        let modal = this.modalCtrl.create(SchoolPage, {
+            model: new School()
+        });
+        modal.onDidDismiss(data => {
+            if (data && data.university) {
+                let exist = false;
+                this.schools.forEach((value, index) => {
+                    if (value.school_uuid == data.school.school_uuid) {
+                        exist = true;
+                    }
+                });
+                if (!exist) {
+                    this.schools.push(data.school);
+                }
+            }
+        });
+        modal.present();
+    }
+
+    /** 
+     * Select school to merge into
+     */
+    pickNewSchool() {
+        let modal = this.modalCtrl.create(SchoolPage, {
+            model: new School()
+        });
+        modal.onDidDismiss(data => {
+            if (data && data.school) {
+                this.newSchool = data.school;
+            }
+        });
+        modal.present();
+    }
+
+    /** 
+     * Merge schools
+     */
+    save() {
+        this.schoolService.group(this.schools, this.newSchool).subscribe(result => {
+            if(result.operation == 'success') {
+                let toast = this.toastCtrl.create({
+                    message: 'User was added successfully',
+                    duration: 3000
+                });
+                toast.present();
+                this.viewCtrl.dismiss({ 'refresh': true });
+            }
+
+            if(result.operation == 'error') {
+                let alert = this.alertCtrl.create({
+                    title: 'Error',
+                    message: result.message,
+                    buttons: ['OK']
+                });
+                alert.present();
+            }
+        });
+    }
+
+    /** 
+     * Close view 
+     */
+    close() {   
+        this.viewCtrl.dismiss()
+    }
+}

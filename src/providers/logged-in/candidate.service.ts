@@ -1,0 +1,82 @@
+import { Injectable } from '@angular/core';
+import { Observable } from 'rxjs/Observable';
+
+//services
+import { AuthHttpService } from './authhttp.service';
+
+//Models
+import { Candidate } from '../../models/candidate';
+
+/**
+ * Manages Candidate Functionality on the server
+ */
+@Injectable()
+export class CandidateService {
+    private _endpoint: string = "/candidates";
+
+    constructor(
+        private _authHttp: AuthHttpService,
+    ) { }
+
+    /**
+     * List Candidates
+     * @returns {Observable<any>}
+     */
+    list(page: number, urlParams = ''): Observable<any> {
+        let url = this._endpoint + '?expand=city,candidateEducations,candidateExperiences,candidateTags,questionAnswers&page=' + page + urlParams;
+        return this._authHttp.getResponse(url);
+    }
+
+    /**
+     * candidate detail
+     * @param {Candidate} candidate
+     * @returns {Observable<any>}
+     */
+    detail(candidate: Candidate): Observable<any> {
+        let url = this._endpoint + '/' + candidate.candidate_uuid + '?expand=city,candidateEducations,candidateExperiences,candidateTags,questionAnswers';
+        return this._authHttp.get(url);
+    }
+
+    /**
+     * unblock candidate
+     * @param { Candidate } candidate
+     * @returns { Observable<any> }
+     */
+    unblock(candidate: Candidate): Observable<any> {
+        let url = this._endpoint + '/unblock/' + candidate.candidate_uuid;
+        return this._authHttp.get(url);
+    }
+    
+    /**
+     * block candidate
+     * @param { Candidate } candidate
+     * @returns { Observable<any> }
+     */
+    block(candidate: Candidate): Observable<any> {
+        let url = this._endpoint + '/block/' + candidate.candidate_uuid;
+        return this._authHttp.get(url);
+    }
+
+    /**
+     * List reported candidates 
+     * @param page 
+     */
+    listReported(page: number): Observable<any> {
+        let url = this._endpoint + '/reported?expand=candidate,agent';
+        return this._authHttp.getResponse(url);
+    }
+
+    /**
+     * change candidate status
+     * @param {Candidate} candidate
+     * @param {number} status
+     * @returns {Observable<any>}
+     */
+    changeStatus(candidate: Candidate, status: number): Observable<any> {
+
+        let url = this._endpoint + '/status-change/' + candidate.candidate_uuid;
+        return this._authHttp.patch(url, {
+            'status': status
+        });
+    }
+}

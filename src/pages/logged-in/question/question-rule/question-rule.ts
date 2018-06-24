@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
-import { ViewController, ModalController, NavParams } from 'ionic-angular';
+import { ViewController, ModalController, NavParams, LoadingController, AlertController } from 'ionic-angular';
 //Pages 
 import { QuestionTagPage } from '../question-tag/question-tag';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 //models
 import { Rule } from "../../../../models/rule";
+//Services 
+import { QuestionService } from '../../../../providers/logged-in/question.service';
 
 
 @Component({
@@ -20,9 +22,12 @@ export class QuestionRulePage {
 
     constructor(
         private _fb: FormBuilder,
-        private _viewCtrl: ViewController,
         public navParams: NavParams,
-        public _modalCtrl: ModalController
+        private _alertCtrl: AlertController,
+        private _loadingCtrl: LoadingController,
+        private _viewCtrl: ViewController,
+        public _modalCtrl: ModalController,
+        public questionService: QuestionService
     ) {
         this.model = navParams.get('rule');
 
@@ -50,8 +55,36 @@ export class QuestionRulePage {
     save() {
         this.updateModelDataFromForm();
 
-        let data = { 'rule': this.model };
-        this._viewCtrl.dismiss(data);
+        let loader = this._loadingCtrl.create();
+        loader.present();
+
+        this.questionService.addRule(this.model).subscribe(result => {
+
+            if(result.operation == 'success') {
+                let data = { 'rule': result.rule };
+                this._viewCtrl.dismiss(data);
+            }
+
+            if(result.operation == 'error') {
+                var html = '';
+
+                for (let i in result.message) {
+                    for (let j of result.message[i]) {
+                        html += j + '<br />';
+                    }
+                }
+                
+                let prompt = this._alertCtrl.create({
+                    message: html,
+                    buttons: ["Ok"]
+                });
+                prompt.present();
+            }
+        },
+        err => {},
+        () => {
+            loader.dismiss();
+        });
     }
 
     /**

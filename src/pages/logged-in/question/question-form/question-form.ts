@@ -6,15 +6,15 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { QuestionTagPage } from '../question-tag/question-tag';
 import { QuestionMajorPage } from '../question-major/question-major';
 import { QuestionChoicePage } from '../question-choice/question-choice';
-import { QuestionRulePage } from '../question-rule/question-rule';
 // Providers
 import { QuestionService } from '../../../../providers/logged-in/question.service';
 // Models
 import { Question } from '../../../../models/question';
-import {TagQuestion} from "../../../../models/tag.question";
-import {MajorQuestion} from "../../../../models/major.question";
-import {QuestionChoice} from "../../../../models/question.choice";
-import {Rule} from "../../../../models/rule";
+import { TagQuestion } from "../../../../models/tag.question";
+import { MajorQuestion } from "../../../../models/major.question";
+import { QuestionChoice } from "../../../../models/question.choice";
+import { Rule } from "../../../../models/rule";
+
 
 @Component({
   selector: 'page-question-form',
@@ -47,6 +47,8 @@ export class QuestionFormPage {
         common_to_all: [false],
         type: ["", Validators.required],
         text: ["", Validators.required],
+        text_ar: ["", Validators.required],
+        file_maxsize: [""],
         sort_order: [""]
       });
     }else{ // Show Update Form
@@ -56,6 +58,8 @@ export class QuestionFormPage {
         common_to_all: [this.model.question_common_to_all],
         type: [this.model.question_type, Validators.required],
         text: [this.model.question_text, Validators.required],
+        text_ar: [this.model.question_text_ar, Validators.required],
+        file_maxsize: [this.model.question_file_maxsize],
         sort_order: [this.model.question_sort_order]
       });
     }
@@ -78,15 +82,14 @@ export class QuestionFormPage {
 
         this.model.tagQuestions.push(tagQuestion);
 			}
-			console.log("Data =>", data);
 		});
   }
 
   /**
    * Remove tag 
-   * @param tag_uuid number
+   * @param tag_uuid string
    */
-  removeTag(tag_uuid: number) {
+  removeTag(tag_uuid: string) {
     let tagQuestions: TagQuestion[] = [];
     for(let i of this.model.tagQuestions) {
       if(i.tag_uuid != tag_uuid)
@@ -112,15 +115,14 @@ export class QuestionFormPage {
 
         this.model.majorQuestions.push(majorQuestion);
 			}
-			console.log("Data =>", data);
 		});
   }
 
   /**
    * Remove major 
-   * @param major_uuid number
+   * @param major_uuid string
    */
-  removeMajor(major_uuid: number) {
+  removeMajor(major_uuid: string) {
     let majorQuestions: MajorQuestion[] = [];
     for(let i of this.model.majorQuestions) {
       if(i.major_uuid != major_uuid)
@@ -143,7 +145,6 @@ export class QuestionFormPage {
 
         this.model.questionChoices.push(data.questionChoice);
 			}
-			console.log("Data =>", data);
 		});
   }
 
@@ -160,41 +161,6 @@ export class QuestionFormPage {
     this.model.questionChoices = questionChoices;
   }
 
-  
-  /**
-   * Add rule to apply tag to question 
-   */
-  addRule() {
-    let rule = new Rule;
-    rule.question_uuid = this.model.question_uuid;
-
-    let mdl = this._modalCtrl.create(QuestionRulePage, { rule: rule });
-		mdl.present();
-		mdl.onDidDismiss(data => {
-			if(data && data.rule) {
-
-        if(!this.model.rules)
-          this.model.rules = [];
-
-        this.model.rules.push(data.rule);
-			}
-			console.log("Data =>", data);
-		});
-  }
-
-  /**
-   * Remove rule by index
-   * @param key number
-   */
-  removeRule(key: number) {
-    let rules: Rule[] = [];
-    for(let i in this.model.rules) {
-      if(parseInt(i) != key)
-        rules.push(this.model.rules[i]);
-    }
-    this.model.rules = rules;
-  }
-
   /**
    * Update Model Data based on Form Input
    */
@@ -204,6 +170,8 @@ export class QuestionFormPage {
     this.model.question_required = this.form.value.required;
     this.model.question_type = this.form.value.type;
     this.model.question_text = this.form.value.text;
+    this.model.question_text_ar = this.form.value.text_ar;
+    this.model.question_file_maxsize = this.form.value.file_maxsize;
     this.model.question_sort_order = this.form.value.sort_order;
   }
 
@@ -225,6 +193,7 @@ export class QuestionFormPage {
     this.updateModelDataFromForm();
 
     let action;
+    
     if(!this.model.question_uuid){
       // Create
       action = this.questionService.create(this.model);
@@ -239,7 +208,7 @@ export class QuestionFormPage {
       // On Success
       if(jsonResponse.operation == "success"){
         // Close the page
-        let data = { 'refresh': true,'model':jsonResponse.detail };
+        let data = { 'refresh': true, 'model':jsonResponse.detail };
         this._viewCtrl.dismiss(data);
       }
 

@@ -18,22 +18,33 @@ export class PaymentService {
      * List payments
      * @returns {Observable<any>}
      */
-   list(page: number, urlParams = ''): Observable<any> {
-       let url = this._paymentEndpoint + '?expand=job,agent,employer,paymentType&page=' + page + urlParams;
-       return this._authHttp.getResponse(url);
-   }
+    list(page: number, urlParams = ''): Observable<any> {
+        let url = this._paymentEndpoint + '?expand=stripePayment,stripeRefund,job,agent,employer,paymentType&page=' + page + urlParams;
+        return this._authHttp.getResponse(url);
+    }
+
+    /**
+     * refund
+     * @returns { Observable<any> }
+     */
+    refund(charge: string): Observable<any> {
+        let url = this._paymentEndpoint + '/refund';
+        return this._authHttp.post(url, {
+            'charge': charge
+        });
+    }
 
     /**
      * add credits
-     * @param {number} agent_uuid
-     * @param {number} amount
-     * @returns {Observable<any>}
+     * @param { string } agent_uuid
+     * @param { number } amount
+     * @returns { Observable<any> }
      */
-   addCredits(agent_uuid:number, amount:number) :Observable<any>{
-       let url = this._paymentEndpoint;
-       return this._authHttp.post(url,{
-           'agent_uuid':agent_uuid,
-           'amount':amount
-       });
-   }
+    addCredits(agent_uuid: string, amount: number): Observable<any> {
+        let url = this._paymentEndpoint;
+        return this._authHttp.post(url, {
+            'agent_uuid': agent_uuid,
+            'amount': amount
+        });
+    }
 }

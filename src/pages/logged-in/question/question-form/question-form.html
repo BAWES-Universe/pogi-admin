@@ -28,27 +28,40 @@
                     <ion-option value="4">File Input</ion-option>
                 </ion-select>
             </ion-item>
+
             <ion-item>
                 <ion-label floating>Question</ion-label>
                 <ion-input type="text" formControlName="text"></ion-input>
             </ion-item>
+
+            <ion-item>
+                <ion-label floating>Question - Arabic</ion-label>
+                <ion-input type="text" formControlName="text_ar"></ion-input>
+            </ion-item>
+
+            <ion-item *ngIf="form.value.type == 4">
+                <ion-label floating>File max size</ion-label>
+                <ion-input type="text" formControlName="file_maxsize"></ion-input>
+            </ion-item>
+            
             <ion-item>
                 <ion-label floating>Sort Order</ion-label>
                 <ion-input type="text" formControlName="sort_order"></ion-input>
             </ion-item>
+
             <ion-item>
                 <ion-label>Is required field?</ion-label>
                 <ion-checkbox formControlName="required"></ion-checkbox>
             </ion-item>  
                     
             <ion-item>
-                <ion-label>Is common question? - to all students</ion-label>
+                <ion-label>Is common question? - to all candidates</ion-label>
                 <ion-checkbox formControlName="common_to_all"></ion-checkbox>
             </ion-item>  
             
             <div *ngIf="!form.value.common_to_all">
                 <ion-item-divider color="light">
-                    Tags <small>(Tags on which this question should be asked to student)</small>
+                    Tags <small>(Tags on which this question should be asked to candidate)</small>
                 </ion-item-divider>
 
                 <ion-list>
@@ -62,7 +75,7 @@
                 </ion-list>
 
                 <ion-item-divider color="light">
-                    Majors <small>(Majors on which this question should be asked to student)</small>
+                    Majors <small>(Majors on which this question should be asked to candidate)</small>
                 </ion-item-divider>
 
                 <ion-list>
@@ -91,46 +104,6 @@
                     </ion-list>
                 </div>
             </div>
-
-            <ion-item-divider color="light">
-                Rules <small>(Rules to apply tag based on students' answer)</small>
-            </ion-item-divider>
-        
-            <ion-grid>
-                <ion-row>
-                    <ion-col>
-                        Comparison Operator
-                    </ion-col>
-                    <ion-col>
-                        Comparison Value
-                    </ion-col>
-                    <ion-col>
-                        Tag 
-                    </ion-col>
-                    <ion-col text-center>
-                        Action
-                    </ion-col>
-                </ion-row>
-                <ion-row *ngFor="let rule of model.rules; let i = index;">
-                    <ion-col>
-                        {{ rule.rule_comparison_operator }}
-                    </ion-col>
-                    <ion-col>
-                        {{ rule.rule_comparison_value }}
-                    </ion-col>
-                    <ion-col>
-                        {{ rule.tag.tag_name_en }}
-                    </ion-col>
-                    <ion-col text-center>
-                        <ion-icon name="close" item-right (click)="removeRule(i)"></ion-icon>    
-                    </ion-col>                     
-                </ion-row>
-                <ion-row>
-                    <ion-col>
-                        <button ion-button (click)="addRule()">+ Add Rule</button>
-                    </ion-col>
-                </ion-row>
-            </ion-grid>
 
         </ion-list>
     </form>

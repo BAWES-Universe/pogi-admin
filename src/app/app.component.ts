@@ -11,27 +11,31 @@ import { CountryListPage } from '../pages/logged-in/country/country-list/country
 import { CityListPage } from '../pages/logged-in/city/city-list/city-list';
 import { MajorListPage } from '../pages/logged-in/major/major-list/major-list';
 import { DegreeListPage } from '../pages/logged-in/degree/degree-list/degree-list';
+import { DegreeGroupListPage } from '../pages/logged-in/degree-group/degree-group-list/degree-group-list';
 import { AgentListPage } from '../pages/logged-in/agent/agent-list/agent-list';
 import { EmployerListPage } from '../pages/logged-in/employer/list/list';
 import { JobTypeListPage } from '../pages/logged-in/job/job-type/job-type-list/job-type-list';
 import { JobListPage } from '../pages/logged-in/job/jobs/list/list';
-import { StudentListPage } from '../pages/logged-in/student/list/list';
+import { CandidateListPage } from '../pages/logged-in/candidate/list/list';
 import { TagListPage } from '../pages/logged-in/tag/tag-list/tag-list';
-import { UniversityListPage } from '../pages/logged-in/university/list/list';
+import { SchoolListPage } from '../pages/logged-in/school/list/list';
 import { PaymentListPage } from "../pages/logged-in/payment/list/list";
 import { LanguageListPage } from "../pages/logged-in/language/language-list/language-list";
 import { BenefitSuggestionListPage } from "../pages/logged-in/benefit-suggestion/list/list";
-import { StudentReportedListPage } from '../pages/logged-in/student-reported/student-reported-list/student-reported-list';
+import { CandidateReportedListPage } from '../pages/logged-in/candidate-reported/candidate-reported-list/candidate-reported-list';
 import { JobReportedListPage } from '../pages/logged-in/job-reported/job-reported-list/job-reported-list';
+import { JobPlaceholderListPage } from '../pages/logged-in/job/job-placeholder/list/list';
+import { EmployerPlaceholderListPage } from '../pages/logged-in/employer/employer-placeholder/list/list';
 import { IndustryListPage } from '../pages/logged-in/industry/industry-list/industry-list';
 
-//Service 
+//Service
 import { AuthService } from '../providers/auth.service';
 
 @Component({
   templateUrl: 'app.html'
 })
-export class MyApp implements OnInit{
+export class MyApp implements OnInit {
+
   @ViewChild(Nav) nav: Nav;
 
   rootPage;
@@ -39,12 +43,12 @@ export class MyApp implements OnInit{
   // pages: Array<{title: string, component: any}>;
   pages: any[];
 
-  private isLogin = false; 
+  private isLogin = false;
 
   constructor(
-    public platform: Platform, 
+    public platform: Platform,
     private _events: Events,
-    public statusBar: StatusBar, 
+    public statusBar: StatusBar,
     public splashScreen: SplashScreen,
     private _auth: AuthService
   ) {
@@ -52,38 +56,41 @@ export class MyApp implements OnInit{
 
     // used for an example of ngFor and navigation
     this.pages = [
-      { 
-        title: 'Dashboard', 
+      {
+        title: 'Dashboard',
         menu: [
           { title: 'Stat', component: HomePage },
         ]
       },
       {
-          title: 'Student', 
+          title: 'Candidate',
           menu: [
-            { title: 'Student', component: StudentListPage },
+            { title: 'Candidate', component: CandidateListPage },
             { title: 'Question', component: QuestionListPage },
             { title: 'Tag', component: TagListPage },
             { title: 'Degree', component: DegreeListPage },
+            { title: 'Degree Group', component: DegreeGroupListPage },
             { title: 'Major', component: MajorListPage }
           ]
-      },      
-      { 
-        title: 'Employer', 
+      },
+      {
+        title: 'Employer',
         menu: [
           { title: 'Employer', component: EmployerListPage },
           { title: 'Agents', component: AgentListPage },
           { title: 'Job Type', component: JobTypeListPage },
+          { title: 'Job Placeholder', component: JobPlaceholderListPage},
+          { title: 'Employer Placeholder', component: EmployerPlaceholderListPage},
           { title: 'Benefits Suggestion', component: BenefitSuggestionListPage },
           { title: 'Jobs', component: JobListPage },
           { title: 'Payment', component: PaymentListPage },
           { title: 'Industry', component: IndustryListPage },
         ]
-      },      
+      },
       {
         title : 'Reported',
         menu: [
-          { title: 'Student', component: StudentReportedListPage },
+          { title: 'Candidate', component: CandidateReportedListPage },
           { title: 'Job', component: JobReportedListPage },
         ]
       },
@@ -93,12 +100,12 @@ export class MyApp implements OnInit{
           { title: 'City', component: CityListPage },
           { title: 'Country', component: CountryListPage },
           { title: 'Language', component: LanguageListPage },
-          { title: 'University', component: UniversityListPage },
+          { title: 'School', component: SchoolListPage },
         ]
       }
     ];
 
-  } 
+  }
 
   initializeApp() {
     this.platform.ready().then(() => {
@@ -108,7 +115,7 @@ export class MyApp implements OnInit{
       this.splashScreen.hide();
 
       // Initiate the access token request which determines login status.
-      this._auth.getAccessToken();    
+      this._auth.getAccessToken();
     });
   }
 
@@ -121,19 +128,19 @@ export class MyApp implements OnInit{
   ngOnInit() {
     // On Login Event, set root to Internal app page
     this._events.subscribe('user:login', (userEventData) => {
-      this.rootPage = HomePage; 
+      this.rootPage = HomePage;
       this.isLogin = true;
     });
 
     // On Logout Event, set root to Login Page
     this._events.subscribe('user:logout', (logoutReason) => {
       this.rootPage = LoginPage;
-      this.isLogin = false; 
+      this.isLogin = false;
       // Show Message explaining logout reason if there's one set
       if(logoutReason){
         console.log(logoutReason);
       }
-    }); 
+    });
   }
 
   /**

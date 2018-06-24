@@ -6,7 +6,11 @@
     <ion-title>Majors </ion-title>
   </ion-navbar>
   <ion-toolbar>
-      <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="query" [debounce]="1000" placeholder="Search Majors"></ion-searchbar>   
+    <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="query" [debounce]="1000" placeholder="Search Majors"></ion-searchbar>
+    <ion-item>
+      <ion-label>Added by candidates</ion-label>
+      <ion-checkbox [(ngModel)]="data_source" (ionChange)="loadData(1)" value="1"></ion-checkbox>
+    </ion-item>
   </ion-toolbar>
 </ion-header>
 <ion-content>
@@ -15,9 +19,13 @@
     <ion-item-sliding *ngFor="let major of majors">
       <button ion-item (click)="rowSelected(major)">
         {{ major.major_name_en }}
-      </button>  
+      </button>
 
       <ion-item-options side="right">
+        <button ion-button color="secondary" (click)="publish(major)" *ngIf="major.data_source != 0">
+          <ion-icon name="globe"></ion-icon>
+          Publish
+        </button>
         <button ion-button color="primary" (click)="edit(major)">
           <ion-icon name="create"></ion-icon>
           Edit

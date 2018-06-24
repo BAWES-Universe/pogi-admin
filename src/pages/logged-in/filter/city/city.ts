@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { AlertController, LoadingController, ViewController } from 'ionic-angular';
+import { LoadingController, ViewController } from 'ionic-angular';
 //services
 import { CityService } from '../../../../providers/logged-in/city.service';
 
@@ -21,7 +21,6 @@ export class CityPage {
     constructor(
         private cityService: CityService,
         private _viewCtrl: ViewController,
-        private _alertCtrl: AlertController,
         public loadingCtrl: LoadingController
     ) {
     }

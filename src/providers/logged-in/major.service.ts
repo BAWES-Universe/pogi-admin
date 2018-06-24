@@ -20,11 +20,28 @@ export class MajorService {
      * List majors
      * @returns {Observable<any>}
      */
-   list(page: number, keyword: string = ''): Observable<any> {
-       let url = this._majorEndpoint + '?page=' + page + '&keyword=' + keyword;
+   list(page: number,  filterParams = null): Observable<any> {
+       let url = this._majorEndpoint + '?page=' + page;
+       
+       if(filterParams.keyword)
+        url += '&keyword=' + filterParams.keyword;
+
+       if(filterParams.data_source)
+        url += '&data_source=1';
+
        return this._authhttp.getResponse(url);
    }
-   
+
+    /**
+     * Publish major
+     * @param major
+     */
+    publish(major): Observable<any> {
+        console.log(major);
+        
+        const url = this._majorEndpoint + '/publish/' + major.major_uuid;
+        return this._authhttp.patch(url, {});
+    }
     /**
     * Create major 
     * @returns {Observable<any>}
@@ -55,7 +72,7 @@ export class MajorService {
     * Delete major 
     * @returns {Observable<any>}
     */
-    delete(major_uuid: number): Observable<any> {
+    delete(major_uuid: string): Observable<any> {
         const url = this._majorEndpoint + '/' + major_uuid;
         return this._authhttp.delete(url);
     }

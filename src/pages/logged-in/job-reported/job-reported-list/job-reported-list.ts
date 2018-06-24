@@ -72,7 +72,7 @@ export class JobReportedListPage {
     }
 
     /**
-     * Close job reported by student 
+     * Close job reported by candidate 
      * @param jobReported 
      */
     close(jobReported: JobReported) {

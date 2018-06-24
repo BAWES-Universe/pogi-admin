@@ -2,11 +2,14 @@ import { Employer } from './employer';
 import { City } from './city';
 import { JobType } from './job.type';
 import { Agent } from './agent';
+import { StripePayment } from './stripe.payment';
+import { StripeRefund } from './stripe.refund';
+import { Candidate } from './candidate';
 
 export class Job {
-	job_uuid: number;
-	job_type_uuid: number;
-	employer_uuid: number;
+	job_uuid: string;
+	job_type_uuid: string;
+	employer_uuid: string;
 	job_title: string;
 	job_pay: number;
 	job_location: number;
@@ -28,10 +31,13 @@ export class Job {
 	jobType: JobType;
 	questions: Question[];
 	agent: Agent;
+	stripePayment: StripePayment[];
+	stripeRefund: StripeRefund[];
+	applicants: Candidate[];
 }
 
 export class Question {
-	job_uuid: number;
-	job_question_uuid: number;
+	job_uuid: string;
+	job_question_uuid: string;
 	question: string;
 }

@@ -35,12 +35,14 @@ export class DegreeFormPage {
       this.form = this._fb.group({
         name_en: ["", Validators.required],
         name_ar: ["", Validators.required],
+        sort_order: ["", Validators.required]
       });
     }else{ // Show Update Form
       this.operation = "Update";
       this.form = this._fb.group({
         name_en: [this.model.degree_name_en, Validators.required],
-        name_ar: [this.model.degree_name_en, Validators.required]
+        name_ar: [this.model.degree_name_en, Validators.required],
+        sort_order: [this.model.degree_sort_order, Validators.required]
       });
     }
   }
@@ -51,6 +53,7 @@ export class DegreeFormPage {
   updateModelDataFromForm(){
     this.model.degree_name_en = this.form.value.name_en;
     this.model.degree_name_ar = this.form.value.name_ar;
+    this.model.degree_sort_order = this.form.value.sort_order;
   }
 
   /**

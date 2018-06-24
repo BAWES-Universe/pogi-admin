@@ -9,57 +9,192 @@
 
 <ion-content padding>
 
-  <h5>Employer</h5>
-  <p>{{ job.employer.employer_company_name }}</p>
-  
-  <h5>Created By (Agent)</h5>
-  <p>{{ job.agent.first_name }} {{ job.agent.last_name }}</p>
-
-  <h5>Type</h5>
-  <p *ngIf="job.jobType">{{ job.jobType.job_type_name_en }}</p>
-
-  <h5>City</h5>
-  <p *ngIf="job.location">{{ job.location.city_name_ar }}</p>
-
-  <h5>Paid Job</h5>
-  <p *ngIf="job.job_pay">Yes</p>
-  <p *ngIf="!job.job_pay">No</p>
-
-  <h5>Compensation</h5>
-  <p>{{ job.job_compensation }}</p>
-
-  <h5>latitude</h5>
-  <p>{{ job.job_latitude }}</p>
-
-  <h5>longitude</h5>
-  <p>{{ job.job_longitude }}</p>
-
-  <h5>Is Remote work?</h5>
-  <p *ngIf="job.job_is_remote_work">Yes</p>
-  <p *ngIf="!job.job_is_remote_work">No</p>
-
-  <h5>Responsibilities</h5>
-  <p>{{ job.job_responsibilities }}</p>
-
-  <div *ngIf="job.jobBenefit">
-    <h5>Benefits</h5>
-    <p *ngFor="let benefit of job.jobBenefit" >{{benefit.benefit}}</p>
+  <div class="segment-wrapper" id="segment-wrapper">
+    <ion-segment [(ngModel)]="sections" (ionChange)="segmentChanged($event)">
+      <ion-segment-button value="description">
+        <span>{{ "Description" }}</span>
+      </ion-segment-button>
+      <ion-segment-button value="applicants" *ngIf="job.job_status" (click)="loadApplicants()">
+        <span>{{ "Applicants" }}</span>
+      </ion-segment-button>
+      <ion-segment-button value="activity" *ngIf="job.job_status">
+        <span>{{ "Activity" }}</span>
+      </ion-segment-button>
+      <ion-segment-button value="track" *ngIf="job.job_status">
+        <span>{{ "Track" }}</span>
+      </ion-segment-button>
+    </ion-segment>
   </div>
 
-  <h5>Desired Skill</h5>
-  <p>{{ job.job_desired_skill }}</p>
+  <br />
 
-  <h5>Current Number of Applicants</h5>
-  <p>{{ job.job_current_num_applicants }}</p>
+  <div [ngSwitch]="sections">
 
-  <h5>Status</h5>
-  <p *ngIf="job.job_status == 0">Draft</p>
-  <p *ngIf="job.job_status == 1">Open</p>
-  <p *ngIf="job.job_status == 2">Closed</p>
-  <p *ngIf="job.job_status == 3">Pending</p>
+    <!------------------------- description ---------------------------->
 
-  <h5>Created On</h5>
-  <p>{{ job.job_created_at }}</p>
+    <div *ngSwitchCase="'description'">
+      <h5>Employer</h5>
+      <p>{{ job.employer.employer_company_name }}</p>
+
+      <h5>Created By (Agent)</h5>
+      <p>{{ job.agent.first_name }} {{ job.agent.last_name }}</p>
+
+      <h5>Type</h5>
+      <p *ngIf="job.jobType">{{ job.jobType.job_type_name_en }}</p>
+
+      <h5>City</h5>
+      <p *ngIf="job.location">{{ job.location.city_name_ar }}</p>
+
+      <h5>Paid Job</h5>
+      <p *ngIf="job.job_pay">Yes</p>
+      <p *ngIf="!job.job_pay">No</p>
+
+      <h5>Compensation</h5>
+      <p>{{ job.job_compensation }}</p>
+
+      <h5>latitude</h5>
+      <p>{{ job.job_latitude }}</p>
+
+      <h5>longitude</h5>
+      <p>{{ job.job_longitude }}</p>
+
+      <h5>Is Remote work?</h5>
+      <p *ngIf="job.job_is_remote_work">Yes</p>
+      <p *ngIf="!job.job_is_remote_work">No</p>
+
+      <h5>Responsibilities</h5>
+      <p>{{ job.job_responsibilities }}</p>
+
+      <div *ngIf="job.jobBenefit">
+        <h5>Benefits</h5>
+        <p *ngFor="let benefit of job.jobBenefit">{{benefit.benefit}}</p>
+      </div>
+
+      <h5>Desired Skill</h5>
+      <p>{{ job.job_desired_skill }}</p>
+
+      <h5>Current Number of Applicants</h5>
+      <p>{{ job.job_current_num_applicants }}</p>
+
+      <h5>Status</h5>
+      <p *ngIf="job.job_status == 0">Draft</p>
+      <p *ngIf="job.job_status == 1">Open</p>
+      <p *ngIf="job.job_status == 2">Closed</p>
+      <p *ngIf="job.job_status == 3">Pending</p>
+
+      <h5>Created On</h5>
+      <p>{{ job.job_created_at }}</p>
+    </div>
+
+    <!------------------------- applicants ---------------------------->
+
+    <div *ngSwitchCase="'applicants'" class="applicants">
+
+      <ion-grid class="filter-btns">
+        <ion-row>
+          <ion-col col-10>
+            <ion-searchbar [(ngModel)]="applicantQuery" (ionInput)="onApplicantSearch($event)" placeholder="{{ 'Search Applicants' }}">
+            </ion-searchbar>
+          </ion-col>
+          <ion-col col-2>
+            <button class="filter_btn" full (click)="showApplicantFilter()">
+              <ion-icon class="font-20" name="funnel"></ion-icon>
+              <ion-icon *ngIf="isFilterApplicantsUsed" class="font-11" color="danger" name="disc"></ion-icon>
+            </button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <ion-list class="applicants-list">
+        <candidate [candidate]="candidate" selectable="1" *ngFor="let candidate of job.applicants" [job_id]="this.job.job_uuid"></candidate>
+
+        <loading-modal [loading]="loadingApplicants" type="applicant-thumb-text"></loading-modal>
+      </ion-list>
+
+      <no-items *ngIf="!loadingApplicants && (noAppliacntsToList || (job.applicants && job.applicants.length == 0))" message="~ No Applicant Found ~"></no-items>
+
+    </div>
+
+    <!------------------------- track ---------------------------->
+
+    <div *ngSwitchCase="'track'" class="track-cv">
+      <div *ngIf="stats">
+        <ion-card tappable [class.disabled]="!stats.shortlisted" (click)="showTrackPage('shortlisted',stats.shortlisted)">
+          <ion-item>
+            <h2 class="name">
+              <ion-icon name="eye"></ion-icon> &nbsp;&nbsp; {{ "ShortList" }}
+            </h2>
+            <div item-end class="navigation-btn">
+                {{ stats.shortlisted }} Total Applicants  &nbsp;&nbsp;
+              <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
+            </div>
+          </ion-item>
+        </ion-card>
+
+        <ion-card tappable [class.disabled]="!stats.hired" (click)="showTrackPage('hired',stats.hired)">
+          <ion-item>
+            <h2 class="name">
+              <ion-icon name="clipboard"></ion-icon> &nbsp;&nbsp; {{ "Hired" }}
+            </h2>
+            <div item-end class="navigation-btn">
+              {{ stats.hired }} Total Applicants &nbsp;&nbsp;
+              <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
+            </div>
+          </ion-item>
+        </ion-card>
+
+        <ion-card tappable [class.disabled]="!stats.rejected" (click)="showTrackPage('rejected', stats.rejected)">
+          <ion-item>
+            <h2 class="name">
+              <ion-icon name="clipboard"></ion-icon> &nbsp;&nbsp; {{ "Rejected" }}
+            </h2>
+            <div item-end class="navigation-btn">
+              {{ stats.rejected }} Total Applicants &nbsp;&nbsp;
+              <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
+            </div>
+          </ion-item>
+        </ion-card>
+
+        <ion-card tappable [class.disabled]="!stats.invited" (click)="showTrackPage('invited',stats.invited)">
+          <ion-item>
+            <h2 class="name">
+              <ion-icon name="mail"></ion-icon> &nbsp;&nbsp; {{ "Invited" }}
+            </h2>
+            <div item-end class="navigation-btn">
+              {{ stats.invited }} Total Applicants &nbsp;&nbsp;
+              <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
+            </div>
+          </ion-item>
+        </ion-card>
+      </div>
+
+    </div>
+
+    <!------------------------- activity ---------------------------->
+
+    <div *ngSwitchCase="'activity'">
+
+      <div id="tab-timeline">
+        <ul class="timeline">
+          <li *ngFor="let item of candidateTimeline">
+            <div class="title">
+              {{ item.candidate.firstname }} {{ item.candidate.lastname }} - {{ item.title }}
+            </div>
+            <div class="time">
+                {{ item.candidate_timeline_created_at }} by {{ item.agent.first_name + ' ' + item.agent.last_name }}
+            </div>
+            <div class="message" *ngIf="item.message">{{ item.message }}</div>
+          </li>
+
+          <loading-modal [loading]="loading" type="job-activity"></loading-modal>
+
+        </ul>
+      </div>
+
+      <no-items *ngIf="noActivity" message="~ {{ 'No Activity yet' }} ~"></no-items>
+    </div>
+
+  </div>
 
 </ion-content>
 <ion-footer *ngIf="job.job_status == 1">

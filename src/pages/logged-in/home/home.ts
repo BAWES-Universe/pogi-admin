@@ -3,7 +3,7 @@ import { NavController } from 'ionic-angular';
 //Services
 import { StatisticService } from '../../../providers/logged-in/statistic.service';
 import { JobListPage } from '../job/jobs/list/list';
-import { StudentListPage } from '../student/list/list';
+import { CandidateListPage } from '../candidate/list/list';
 import { AgentListPage } from '../agent/agent-list/agent-list';
 import { EmployerListPage } from '../employer/list/list';
 
@@ -70,9 +70,9 @@ export class HomePage {
   }
 
   /**
-   * Load Student list page 
+   * Load Candidate list page 
    */
-  showStudents() {
-    this.navCtrl.push(StudentListPage);
+  showCandidates() {
+    this.navCtrl.push(CandidateListPage);
   }
 }

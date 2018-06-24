@@ -1,12 +1,12 @@
 import { Component } from '@angular/core';
 import { NavParams, NavController } from 'ionic-angular';
 // Pages
-import { StudentViewPage } from '../../student/view/view';
+import { CandidateViewPage } from '../../candidate/view/view';
 import { JobViewPage } from '../../job/jobs/view/view';
 // Models
 import { JobReported } from '../../../../models/job.reported';
 import { Job } from '../../../../models/job';
-import { Student } from '../../../../models/student';
+import { Candidate } from '../../../../models/candidate';
 
 @Component({
   selector: 'page-job-reported-view',
@@ -25,17 +25,17 @@ export class JobReportedViewPage {
 
     /**
      * Open job page 
-     * @param student 
+     * @param candidate 
      */
     openJobPage(job: Job) {
         this.navCtrl.push(JobViewPage, { model: job });
     }
 
     /**
-     * Open student page 
-     * @param student 
+     * Open candidate page 
+     * @param candidate 
      */
-    openStudentPage(student: Student) {
-        this.navCtrl.push(StudentViewPage, { model: student });
+    openCandidatePage(candidate: Candidate) {
+        this.navCtrl.push(CandidateViewPage, { model: candidate });
     }
 }

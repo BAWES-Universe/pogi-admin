@@ -1,5 +1,5 @@
 export class Admin {
-    admin_uuid: number;
+    admin_uuid: string;
     username: string;
     auth_key: string;
     password_hash: string;    

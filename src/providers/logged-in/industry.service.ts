@@ -34,8 +34,7 @@ export class IndustryService {
         const url = this._industryEndpoint;
         let params = {
             'name_en' : industry.industry_name_en,
-            'name_ar' : industry.industry_name_ar,
-            'icon'    : industry.industry_icon
+            'name_ar' : industry.industry_name_ar
         };
         return this._authhttp.post(url, params);
     }
@@ -48,8 +47,7 @@ export class IndustryService {
         const url = this._industryEndpoint + '/' + industry.industry_uuid;
         let params = {
             'name_en' : industry.industry_name_en,
-            'name_ar' : industry.industry_name_ar,
-            'icon'    : industry.industry_icon
+            'name_ar' : industry.industry_name_ar
         };
         return this._authhttp.patch(url, params);
     }
@@ -58,7 +56,7 @@ export class IndustryService {
     * Delete industry 
     * @returns {Observable<any>}
     */
-    delete(industry_uuid: number): Observable<any> {
+    delete(industry_uuid: string): Observable<any> {
         const url = this._industryEndpoint + '/' + industry_uuid;
         return this._authhttp.delete(url);
     }
