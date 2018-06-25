@@ -1,7 +1,14 @@
 import { Component } from '@angular/core';
-import { NavParams } from 'ionic-angular';
+import {IonicPage, NavParams} from 'ionic-angular';
 // Models
 import { Country } from '../../../../models/country';
+
+@IonicPage({
+    name: 'country-view',
+    segment: 'country-view',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-country-view',

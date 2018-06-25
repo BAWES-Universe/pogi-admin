@@ -1,11 +1,18 @@
 import { Component } from '@angular/core';
-import { ViewController, LoadingController, AlertController, NavParams } from 'ionic-angular';
+import {ViewController, LoadingController, AlertController, NavParams, IonicPage} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
 import { DegreeGroupService } from '../../../../providers/logged-in/degree.group.service';
 // Models
 import { DegreeGroup } from '../../../../models/degree.group';
+
+@IonicPage({
+    name: 'degree-group-form',
+    segment: 'degree-group-form',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-degree-group-form',

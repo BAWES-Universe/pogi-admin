@@ -1,11 +1,13 @@
 import { Component } from '@angular/core';
-import { NavController } from 'ionic-angular';
+import {IonicPage, NavController } from 'ionic-angular';
 //Services
 import { StatisticService } from '../../../providers/logged-in/statistic.service';
-import { JobListPage } from '../job/jobs/list/list';
-import { CandidateListPage } from '../candidate/list/list';
-import { AgentListPage } from '../agent/agent-list/agent-list';
-import { EmployerListPage } from '../employer/list/list';
+@IonicPage({
+    name: 'home',
+    segment: 'home',
+    defaultHistory: [],
+    priority: 'high'
+})
 
 @Component({
   selector: 'page-home',
@@ -38,41 +40,41 @@ export class HomePage {
    * Load job list page to list active jobs 
    */
   showActiveJob() {
-    this.navCtrl.push(JobListPage, { 'job_status': 1 })
+    this.navCtrl.push('job-list', { 'job_status': 1 })
   }
 
   /**
    * Load job list page to list closed jobs  
    */
   showClosedJob() {
-    this.navCtrl.push(JobListPage, { 'job_status': 2 })
+    this.navCtrl.push('job-list', { 'job_status': 2 })
   }
 
   /**
    * Load job list page to list draft jobs  
    */
   showDraftJob() {
-    this.navCtrl.push(JobListPage, { 'job_status': 0 })
+    this.navCtrl.push('job-list', { 'job_status': 0 })
   }
 
   /**
    * Load Employer list page
    */
   showEmployer() {
-    this.navCtrl.push(EmployerListPage);
+    this.navCtrl.push('employer-list');
   }
 
   /**
    * Load Agent list page
    */
   showAgents() {
-    this.navCtrl.push(AgentListPage);
+    this.navCtrl.push('agent-list');
   }
 
   /**
    * Load Candidate list page 
    */
   showCandidates() {
-    this.navCtrl.push(CandidateListPage);
+    this.navCtrl.push('candidate-list');
   }
 }

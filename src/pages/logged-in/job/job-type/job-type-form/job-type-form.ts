@@ -1,11 +1,18 @@
 import { Component } from '@angular/core';
-import { ViewController, LoadingController, AlertController, NavParams } from 'ionic-angular';
+import {ViewController, LoadingController, AlertController, NavParams, IonicPage} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
 import { JobTypeService } from '../../../../../providers/logged-in/job.type.service';
 // Models
 import { JobType } from '../../../../../models/job.type';
+
+@IonicPage({
+    name: 'job-type-form',
+    segment: 'job-type-form',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-job-type-form',

@@ -1,9 +1,15 @@
 import { Component } from '@angular/core';
-import { NavController, NavParams} from 'ionic-angular';
+import {IonicPage, NavController, NavParams} from 'ionic-angular';
 
 // Models
 import { Employer } from '../../../../models/employer';
-import { AgentViewPage } from '../../agent/agent-view/agent-view';
+
+@IonicPage({
+    name: 'employer-view',
+    segment: 'employer-view',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-employer-view',
@@ -25,7 +31,7 @@ export class EmployerViewPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(AgentViewPage, {
+    this.navCtrl.push('agent-view', {
      'model': model
     });
   }

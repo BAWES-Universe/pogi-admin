@@ -1,12 +1,16 @@
 import { Component } from '@angular/core';
-import { NavParams, NavController } from 'ionic-angular';
-// Pages
-import { AgentViewPage } from '../../agent/agent-view/agent-view';
-import { CandidateViewPage } from '../../candidate/view/view';
+import {NavParams, NavController, IonicPage} from 'ionic-angular';
 // Models
 import { CandidateReported } from '../../../../models/candidate.reported';
 import { Candidate } from '../../../../models/candidate';
 import { Agent } from '../../../../models/agent';
+
+@IonicPage({
+    name: 'candidate-reported-view',
+    segment: 'candidate-reported-view',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-candidate-reported-view',
@@ -28,7 +32,7 @@ export class CandidateReportedViewPage {
      * @param candidate 
      */
     openCandidatePage(candidate: Candidate) {
-        this.navCtrl.push(CandidateViewPage, { model: candidate });
+        this.navCtrl.push('candidate-view', { model: candidate });
     }
 
     /**
@@ -36,6 +40,6 @@ export class CandidateReportedViewPage {
      * @param agent 
      */
     openAgentPage(agent: Agent) {
-        this.navCtrl.push(AgentViewPage, { model: agent });
+        this.navCtrl.push('agent-view', { model: agent });
     }
 }

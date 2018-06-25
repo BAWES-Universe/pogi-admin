@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavController, ToastController, AlertController, LoadingController } from 'ionic-angular';
+import {NavController, ToastController, AlertController, LoadingController, IonicPage} from 'ionic-angular';
 // Pages
 import { JobPlaceholderFormPage } from '../form/form';
 // Providers
@@ -7,8 +7,12 @@ import {JobPlaceholderService} from "../../../../../providers/logged-in/job.plac
 // Models
 import { JobPlaceholder } from '../../../../../models/job.placeholder';
 
-
-
+@IonicPage({
+    name: 'job-placeholder-list',
+    segment: 'job-placeholder-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 @Component({
   selector: 'page-job-placeholder-list',
   templateUrl: 'list.html'
@@ -76,7 +80,7 @@ export class JobPlaceholderListPage {
    * Loads the create page
    */
   create() {
-    this.navCtrl.push(JobPlaceholderFormPage, {
+    this.navCtrl.push('job-placeholder-form', {
       model: new JobPlaceholder()
     });
   }
@@ -86,7 +90,7 @@ export class JobPlaceholderListPage {
    * @param model 
    */
   edit(model) {
-    this.navCtrl.push(JobPlaceholderFormPage, {
+    this.navCtrl.push('job-placeholder-form', {
       model: model
     });
   }

@@ -1,11 +1,16 @@
 import { Component } from '@angular/core';
-import { ToastController, NavController } from 'ionic-angular';
+import {ToastController, NavController, IonicPage} from 'ionic-angular';
 // Providers
 import { CandidateService } from '../../../../providers/logged-in/candidate.service';
 // Models
 import { CandidateReported } from '../../../../models/candidate.reported';
-// Pages
-import { CandidateReportedViewPage } from '../candidate-reported-view/candidate-reported-view';
+
+@IonicPage({
+    name: 'candidate-reported-list',
+    segment: 'candidate-reported-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-candidate-reported-list',
@@ -113,6 +118,6 @@ export class CandidateReportedListPage {
    * When its selected
    */
   rowSelected(model){
-    this.navCtrl.push(CandidateReportedViewPage, { 'model': model })
+    this.navCtrl.push('candidate-reported-view', { 'model': model })
   }
 }

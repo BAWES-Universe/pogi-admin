@@ -1,10 +1,16 @@
 import { Component } from '@angular/core';
-import { ViewController } from 'ionic-angular';
+import {IonicPage, ViewController} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 //models
 import { QuestionChoice } from "../../../../models/question.choice";
 
+@IonicPage({
+    name: 'question-choice',
+    segment: 'question-choice',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
     selector: 'page-question-choice',

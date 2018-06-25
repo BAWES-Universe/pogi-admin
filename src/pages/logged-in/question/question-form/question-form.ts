@@ -1,11 +1,7 @@
 import { Component } from '@angular/core';
-import { ViewController, ModalController, LoadingController, AlertController, NavParams } from 'ionic-angular';
+import {ViewController, ModalController, LoadingController, AlertController, NavParams, IonicPage} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-// Pages
-import { QuestionTagPage } from '../question-tag/question-tag';
-import { QuestionMajorPage } from '../question-major/question-major';
-import { QuestionChoicePage } from '../question-choice/question-choice';
 // Providers
 import { QuestionService } from '../../../../providers/logged-in/question.service';
 // Models
@@ -13,8 +9,13 @@ import { Question } from '../../../../models/question';
 import { TagQuestion } from "../../../../models/tag.question";
 import { MajorQuestion } from "../../../../models/major.question";
 import { QuestionChoice } from "../../../../models/question.choice";
-import { Rule } from "../../../../models/rule";
 
+@IonicPage({
+    name: 'question-form',
+    segment: 'question-form',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-question-form',
@@ -69,7 +70,7 @@ export class QuestionFormPage {
    * Add tag to question 
    */
   addTag() {
-    let mdl = this._modalCtrl.create(QuestionTagPage);
+    let mdl = this._modalCtrl.create('question-tag');
 		mdl.present();
 		mdl.onDidDismiss(data => {
 			if(data && data.tag) {
@@ -102,7 +103,7 @@ export class QuestionFormPage {
    * Add major to question 
    */
   addMajor() {
-    let mdl = this._modalCtrl.create(QuestionMajorPage);
+    let mdl = this._modalCtrl.create('question-major');
 		mdl.present();
 		mdl.onDidDismiss(data => {
 			if(data && data.major) {
@@ -135,7 +136,7 @@ export class QuestionFormPage {
    * Add question choice to question 
    */
   addQuestionChoice() {
-    let mdl = this._modalCtrl.create(QuestionChoicePage);
+    let mdl = this._modalCtrl.create('question-choice');
 		mdl.present();
 		mdl.onDidDismiss(data => {
 			if(data && data.questionChoice) {

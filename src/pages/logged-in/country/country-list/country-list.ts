@@ -1,11 +1,16 @@
 import { Component } from '@angular/core';
-import { NavController } from 'ionic-angular';
-// Pages
-import { CountryViewPage } from '../country-view/country-view';
+import {IonicPage, NavController} from 'ionic-angular';
 // Providers
 import { CountryService } from '../../../../providers/logged-in/country.service';
 // Models
 import { Country } from '../../../../models/country';
+
+@IonicPage({
+    name: 'country-list',
+    segment: 'country-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-country-list',
@@ -70,7 +75,7 @@ export class CountryListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(CountryViewPage, {
+    this.navCtrl.push('country-view', {
       'model': model
     });
   }

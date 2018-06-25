@@ -1,12 +1,16 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController } from 'ionic-angular';
-// Pages
-import { CandidateViewPage } from '../view/view';
-import { CityPage } from '../../filter/city/city';
+import {NavController, ModalController, IonicPage} from 'ionic-angular';
 // Providers
 import { CandidateService } from '../../../../providers/logged-in/candidate.service';
 // Models
 import { Candidate } from '../../../../models/candidate';
+
+@IonicPage({
+    name: 'candidate-list',
+    segment: 'candidate-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-candidate-list',
@@ -87,7 +91,7 @@ export class CandidateListPage {
    * Pick city to filter 
    */
   pickCity() {
-    let mdl = this._modalCtrl.create(CityPage);
+    let mdl = this._modalCtrl.create('city');
     mdl.present();
     mdl.onDidDismiss(data => {
       if (data && data.city) {
@@ -145,7 +149,7 @@ export class CandidateListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    var modal = this._modalCtrl.create(CandidateViewPage, {
+    var modal = this._modalCtrl.create('candidate-view', {
       'model': model
     });
 

@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
-import { ViewController, ModalController, NavParams, LoadingController, AlertController } from 'ionic-angular';
-//Pages 
-import { QuestionTagPage } from '../question-tag/question-tag';
+import {ViewController, ModalController, NavParams, LoadingController, AlertController, IonicPage} from 'ionic-angular';
+
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 //models
@@ -9,6 +8,12 @@ import { Rule } from "../../../../models/rule";
 //Services 
 import { QuestionService } from '../../../../providers/logged-in/question.service';
 
+@IonicPage({
+    name: 'question-rule',
+    segment: 'question-rule',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
     selector: 'page-question-rule',
@@ -91,7 +96,7 @@ export class QuestionRulePage {
      * Select tag 
      */
     selectTag() {
-        let mdl = this._modalCtrl.create(QuestionTagPage);
+        let mdl = this._modalCtrl.create('question-tag');
 		mdl.present();
 		mdl.onDidDismiss(data => {
 			if(data && data.tag) {

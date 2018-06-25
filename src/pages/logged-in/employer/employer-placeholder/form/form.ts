@@ -1,11 +1,18 @@
 import { Component } from '@angular/core';
-import {ViewController, LoadingController, AlertController, NavParams, ToastController} from 'ionic-angular';
+import {ViewController, LoadingController, AlertController, NavParams, ToastController, IonicPage} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
 import {EmployerPlaceholderService} from "../../../../../providers/logged-in/employer.placeholder.service";
 // Models
 import { EmployerPlaceholder } from '../../../../../models/employer.placeholder';
+
+@IonicPage({
+    name: 'employer-placeholder-form',
+    segment: 'employer-placeholder-form',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-employer-placeholder-form',

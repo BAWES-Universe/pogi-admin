@@ -1,13 +1,22 @@
 import { Component } from '@angular/core';
-import { NavController, ViewController, LoadingController, AlertController } from 'ionic-angular';
+import {NavController, ViewController, LoadingController, AlertController, IonicPage} from 'ionic-angular';
 import { Validators, FormGroup, FormBuilder } from '@angular/forms';
 //Services
 import { AuthService } from '../../../providers/auth.service';
+
+
+@IonicPage({
+    name: 'update-password',
+    segment: 'update-password',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-update-password',
   templateUrl: 'update-password.html'
 })
+
 export class UpdatePasswordPage {
 
   updatePasswordForm : FormGroup;
