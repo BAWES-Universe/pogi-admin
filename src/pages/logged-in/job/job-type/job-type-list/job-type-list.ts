@@ -1,12 +1,23 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
-// Pages
-import { JobTypeViewPage } from '../job-type-view/job-type-view';
-import { JobTypeFormPage } from '../job-type-form/job-type-form';
+import {
+    NavController,
+    ModalController,
+    ToastController,
+    AlertController,
+    LoadingController,
+    IonicPage
+} from 'ionic-angular';
 // Providers
 import { JobTypeService } from '../../../../../providers/logged-in/job.type.service';
 // Models
 import { JobType } from '../../../../../models/job.type';
+
+@IonicPage({
+    name: 'job-type-list',
+    segment: 'job-type-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-job-type-list',
@@ -76,7 +87,7 @@ export class JobTypeListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(JobTypeViewPage, {
+    this.navCtrl.push('job-type-view', {
       'model': model
     });
   }
@@ -85,7 +96,7 @@ export class JobTypeListPage {
    * Loads the create page
    */
   create() {
-    let modal = this._modalCtrl.create(JobTypeFormPage, {
+    let modal = this._modalCtrl.create('job-type-form', {
       model: new JobType()
     });
     // Refresh List if required
@@ -104,7 +115,7 @@ export class JobTypeListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(JobTypeFormPage, {
+    let modal = this._modalCtrl.create('job-type-form', {
       model: model
     });
     // Refresh List if required

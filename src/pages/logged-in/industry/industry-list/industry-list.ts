@@ -1,12 +1,23 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
-// Pages
-import { IndustryViewPage } from '../industry-view/industry-view';
-import { IndustryFormPage } from '../industry-form/industry-form';
+import {
+    NavController,
+    ModalController,
+    ToastController,
+    AlertController,
+    LoadingController,
+    IonicPage
+} from 'ionic-angular';
 // Providers
 import { IndustryService } from '../../../../providers/logged-in/industry.service';
 // Models
 import { Industry } from '../../../../models/industry';
+
+@IonicPage({
+    name: 'industry-list',
+    segment: 'industry-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-industry-list',
@@ -91,7 +102,7 @@ export class IndustryListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(IndustryViewPage, {
+    this.navCtrl.push('industry-view', {
       'model': model
     });
   }
@@ -100,7 +111,7 @@ export class IndustryListPage {
    * Loads the create page
    */
   create() {
-    let modal = this._modalCtrl.create(IndustryFormPage, {
+    let modal = this._modalCtrl.create('industry-form', {
       model: new Industry()
     });
     // Refresh List if required
@@ -119,7 +130,7 @@ export class IndustryListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(IndustryFormPage, {
+    let modal = this._modalCtrl.create('industry-form', {
       model: model
     });
     // Refresh List if required

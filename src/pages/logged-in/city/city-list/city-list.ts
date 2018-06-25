@@ -1,12 +1,16 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController} from 'ionic-angular';
-// Pages
-import { CityViewPage } from '../city-view/city-view';
-import { CityFormPage } from '../city-form/city-form';
+import {NavController, ModalController, ToastController, AlertController, IonicPage} from 'ionic-angular';
 // Providers
 import { CityService } from '../../../../providers/logged-in/city.service';
 // Models
 import { City } from '../../../../models/city';
+
+@IonicPage({
+    name: 'city-list',
+    segment: 'city-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-city-list',
@@ -83,7 +87,7 @@ export class CityListPage {
    */
   rowSelected(model) {
     // Load Detail Page
-    this.navCtrl.push(CityViewPage, {
+    this.navCtrl.push('city-view', {
       'model': model
     });
   }
@@ -92,7 +96,7 @@ export class CityListPage {
    * Loads the create page
    */
   create() {
-    let modal = this._modalCtrl.create(CityFormPage, {
+    let modal = this._modalCtrl.create('city-form', {
       model: new City()
     });
     // Refresh List if required
@@ -111,7 +115,7 @@ export class CityListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(CityFormPage, {
+    let modal = this._modalCtrl.create('city-form', {
       model: model
     });
     // Refresh List if required

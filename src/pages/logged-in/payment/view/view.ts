@@ -1,9 +1,16 @@
 import { Component } from '@angular/core';
-import { NavParams, LoadingController, AlertController } from 'ionic-angular';
+import {NavParams, LoadingController, AlertController, IonicPage} from 'ionic-angular';
 //Models
 import {Payment} from "../../../../models/payment";
 //Services 
 import { PaymentService } from '../../../../providers/logged-in/payment.service';
+
+@IonicPage({
+    name: 'payment-view',
+    segment: 'payment-view',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-payment-view',

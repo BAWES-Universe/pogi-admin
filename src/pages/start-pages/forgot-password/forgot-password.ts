@@ -1,16 +1,23 @@
 import { Component } from '@angular/core';
-import { NavController, ViewController, LoadingController, AlertController } from 'ionic-angular';
+import { NavController, ViewController, LoadingController, AlertController, IonicPage } from 'ionic-angular';
 import { Validators, FormGroup, FormBuilder } from '@angular/forms';
 //Services
 import { AuthService } from '../../../providers/auth.service';
 //Validators
 import { CustomValidator } from '../../../validators/custom.validator';
-//page
-import { UpdatePasswordPage } from '../update-password/update-password'
+
+@IonicPage({
+    name: 'forgot-password',
+    segment: 'forgot-password',
+    defaultHistory: [],
+    priority: 'low'
+})
+
 @Component({
   selector: 'page-forgot-password',
   templateUrl: 'forgot-password.html'
 })
+
 export class ForgotPasswordPage {
 
   resetForm : FormGroup;
@@ -53,7 +60,7 @@ export class ForgotPasswordPage {
         loader.dismiss();
         
         if (data.operation == 'success') {
-          this._navCtrl.push(UpdatePasswordPage);
+          this._navCtrl.push('update-password');
         }
 
         let alert = this._alertCtrl.create({

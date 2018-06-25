@@ -1,12 +1,23 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
-// Pages
-import { TagViewPage } from '../tag-view/tag-view';
-import { TagFormPage } from '../tag-form/tag-form';
+import {
+    NavController,
+    ModalController,
+    ToastController,
+    AlertController,
+    LoadingController,
+    IonicPage
+} from 'ionic-angular';
 // Providers
 import { TagService } from '../../../../providers/logged-in/tag.service';
 // Models
 import { Tag } from '../../../../models/tag';
+
+@IonicPage({
+    name: 'tag-list',
+    segment: 'tag-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-tag-list',
@@ -83,7 +94,7 @@ export class TagListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(TagViewPage, {
+    this.navCtrl.push('tag-view', {
       'model': model
     });
   }
@@ -92,7 +103,7 @@ export class TagListPage {
    * Loads the create page
    */
   create() {
-    let modal = this._modalCtrl.create(TagFormPage, {
+    let modal = this._modalCtrl.create('tag-form', {
       model: new Tag()
     });
     // Refresh List if required
@@ -111,7 +122,7 @@ export class TagListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(TagFormPage, {
+    let modal = this._modalCtrl.create('tag-form', {
       model: model
     });
     // Refresh List if required

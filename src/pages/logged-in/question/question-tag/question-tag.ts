@@ -1,7 +1,14 @@
 import { Component } from '@angular/core';
-import { ViewController } from 'ionic-angular';
+import {IonicPage, ViewController} from 'ionic-angular';
 //Services
 import { TagService } from '../../../../providers/logged-in/tag.service';
+
+@IonicPage({
+    name: 'question-tag',
+    segment: 'question-tag',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-question-tag',

@@ -1,11 +1,18 @@
 import { Component } from '@angular/core';
-import { ViewController, LoadingController, AlertController, NavParams } from 'ionic-angular';
+import {ViewController, LoadingController, AlertController, NavParams, IonicPage} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
 import { TagService } from '../../../../providers/logged-in/tag.service';
 // Models
 import { Tag } from '../../../../models/tag';
+
+@IonicPage({
+    name: 'tag-form',
+    segment: 'tag-form',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-tag-form',

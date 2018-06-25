@@ -1,12 +1,23 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
-// Pages
-import { DegreeViewPage } from '../degree-view/degree-view';
-import { DegreeFormPage } from '../degree-form/degree-form';
+import {
+    NavController,
+    ModalController,
+    ToastController,
+    AlertController,
+    LoadingController,
+    IonicPage
+} from 'ionic-angular';
 // Providers
 import { DegreeService } from '../../../../providers/logged-in/degree.service';
 // Models
 import { Degree } from '../../../../models/degree';
+
+@IonicPage({
+    name: 'degree-list',
+    segment: 'degree-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-degree-list',
@@ -76,7 +87,7 @@ export class DegreeListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(DegreeViewPage, {
+    this.navCtrl.push('degree-view', {
       'model': model
     });
   }
@@ -85,7 +96,7 @@ export class DegreeListPage {
    * Loads the create page
    */
   create() {
-    let modal = this._modalCtrl.create(DegreeFormPage, {
+    let modal = this._modalCtrl.create('degree-form', {
       model: new Degree()
     });
     // Refresh List if required
@@ -104,7 +115,7 @@ export class DegreeListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(DegreeFormPage, {
+    let modal = this._modalCtrl.create('degree-form', {
       model: model
     });
     // Refresh List if required

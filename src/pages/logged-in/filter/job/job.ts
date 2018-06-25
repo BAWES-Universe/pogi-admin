@@ -1,7 +1,14 @@
 import { Component } from '@angular/core';
-import { LoadingController, ViewController } from 'ionic-angular';
+import {IonicPage, LoadingController, ViewController} from 'ionic-angular';
 //services
 import { JobService } from '../../../../providers/logged-in/job.service';
+
+@IonicPage({
+    name: 'job',
+    segment: 'job',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
     selector: 'page-job',

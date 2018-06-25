@@ -1,15 +1,25 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
-
-// Pages
-import { SchoolViewPage } from '../view/view';
-import { SchoolFormPage } from '../form/form';
+import {
+    NavController,
+    ModalController,
+    ToastController,
+    AlertController,
+    LoadingController,
+    IonicPage
+} from 'ionic-angular';
 
 // Providers
 import { SchoolService } from '../../../../providers/logged-in/school.service';
 // Models
 import { School } from '../../../../models/school';
 import { SchoolGroupPage } from '../group/group';
+
+@IonicPage({
+    name: 'school-list',
+    segment: 'school-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-school-list',
@@ -89,7 +99,7 @@ export class SchoolListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(SchoolViewPage, {
+    this.navCtrl.push('school-view', {
       'model': model
     });
   }
@@ -98,7 +108,7 @@ export class SchoolListPage {
    * create university
    */
   create() {
-    let modal = this._modalCtrl.create(SchoolFormPage, {
+    let modal = this._modalCtrl.create('school-form', {
       model: new School()
     });
     // Refresh List if required
@@ -117,7 +127,7 @@ export class SchoolListPage {
    * @param model 
    */
   group() {
-    let modal = this._modalCtrl.create(SchoolGroupPage);
+    let modal = this._modalCtrl.create('school-group');
     // Refresh List if required
     modal.onDidDismiss(data => {
       if (data) {
@@ -134,7 +144,7 @@ export class SchoolListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(SchoolFormPage, {
+    let modal = this._modalCtrl.create('school-form', {
       model: model
     });
     // Refresh List if required

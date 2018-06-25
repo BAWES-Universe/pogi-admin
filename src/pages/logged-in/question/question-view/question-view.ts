@@ -1,12 +1,17 @@
 import { Component } from '@angular/core';
-import { NavParams, ModalController, AlertController } from 'ionic-angular';
+import {NavParams, ModalController, AlertController, IonicPage} from 'ionic-angular';
 // Models
 import { Question } from '../../../../models/question';
 import { Rule } from '../../../../models/rule';
-//Pages 
-import { QuestionRulePage } from '../question-rule/question-rule';
-//Services 
+//Services
 import { QuestionService } from '../../../../providers/logged-in/question.service';
+
+@IonicPage({
+    name: 'question-view',
+    segment: 'question-view',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-question-view',
@@ -40,7 +45,7 @@ export class QuestionViewPage {
     let rule = new Rule;
     rule.question_uuid = this.question.question_uuid;
 
-    let mdl = this._modalCtrl.create(QuestionRulePage, { rule: rule });
+    let mdl = this._modalCtrl.create('question-rule', { rule: rule });
 		mdl.present();
 		mdl.onDidDismiss(data => {
     

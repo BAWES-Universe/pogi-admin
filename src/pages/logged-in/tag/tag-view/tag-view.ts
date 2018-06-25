@@ -1,7 +1,14 @@
 import { Component } from '@angular/core';
-import { NavParams } from 'ionic-angular';
+import {IonicPage, NavParams} from 'ionic-angular';
 // Models
 import { Tag } from '../../../../models/tag';
+
+@IonicPage({
+    name: 'tag-view',
+    segment: 'tag-view',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-tag-view',

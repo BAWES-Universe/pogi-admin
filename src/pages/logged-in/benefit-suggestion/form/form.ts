@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ViewController, LoadingController, AlertController, NavParams } from 'ionic-angular';
+import {ViewController, LoadingController, AlertController, NavParams, IonicPage} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
@@ -7,6 +7,13 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { BenefitSuggestionService } from '../../../../providers/logged-in/benefit.suggestion.service';
 // Models
 import { BenefitSuggestion } from '../../../../models/benefit.suggestion';
+
+@IonicPage({
+    name: 'benefit-suggestion-form',
+    segment: 'benefit-suggestion-form',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-benefit-suggestion-form',

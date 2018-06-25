@@ -1,18 +1,23 @@
 // Core
 import { Component} from '@angular/core';
-import { NavController, AlertController,MenuController } from 'ionic-angular';
+import { IonicPage,NavController, AlertController,MenuController } from 'ionic-angular';
 // Services
 import { AuthService } from '../../../providers/auth.service';
 
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 
-//pages
-import { ForgotPasswordPage } from '../forgot-password/forgot-password'
-
 /*
   Login Page
 */
+
+@IonicPage({
+    name: 'login',
+    segment: 'login',
+    defaultHistory: [],
+    priority: 'low'
+})
+
 @Component({
   selector: 'page-login',
   templateUrl: 'login.html'
@@ -115,6 +120,6 @@ export class LoginPage {
    * forget password page
    */
   forgetPasswordPage() {
-   this.navCtrl.push(ForgotPasswordPage);
+   this.navCtrl.push('forgot-password');
   }
 }

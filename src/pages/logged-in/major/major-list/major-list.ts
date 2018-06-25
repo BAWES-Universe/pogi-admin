@@ -1,12 +1,23 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
-// Pages
-import { MajorViewPage } from '../major-view/major-view';
-import { MajorFormPage } from '../major-form/major-form';
+import {
+    NavController,
+    ModalController,
+    ToastController,
+    AlertController,
+    LoadingController,
+    IonicPage
+} from 'ionic-angular';
 // Providers
 import { MajorService } from '../../../../providers/logged-in/major.service';
 // Models
 import { Major } from '../../../../models/major';
+
+@IonicPage({
+    name: 'major-list',
+    segment: 'major-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-major-list',
@@ -96,7 +107,7 @@ export class MajorListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(MajorViewPage, {
+    this.navCtrl.push('major-view', {
       'model': model
     });
   }
@@ -105,7 +116,7 @@ export class MajorListPage {
    * Loads the create page
    */
   create() {
-    let modal = this._modalCtrl.create(MajorFormPage, {
+    let modal = this._modalCtrl.create('major-form', {
       model: new Major()
     });
     // Refresh List if required
@@ -173,7 +184,7 @@ export class MajorListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(MajorFormPage, {
+    let modal = this._modalCtrl.create('major-form', {
       model: model
     });
     // Refresh List if required

@@ -1,7 +1,14 @@
 import { Component } from '@angular/core';
-import { LoadingController, ViewController } from 'ionic-angular';
+import {IonicPage, LoadingController, ViewController} from 'ionic-angular';
 //services
 import { AgentService } from '../../../../providers/logged-in/agent.service';
+
+@IonicPage({
+    name: 'agent',
+    segment: 'agent',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
     selector: 'page-agent',

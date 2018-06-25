@@ -1,7 +1,14 @@
 import { Component } from '@angular/core';
-import { ViewController } from 'ionic-angular';
+import {IonicPage, ViewController} from 'ionic-angular';
 //Services
 import { MajorService } from '../../../../providers/logged-in/major.service';
+
+@IonicPage({
+    name: 'question-major',
+    segment: 'question-major',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-question-major',
