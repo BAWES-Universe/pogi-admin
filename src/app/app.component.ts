@@ -3,14 +3,14 @@ import { Events, Nav, Platform } from 'ionic-angular';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
-//Service 
+//Service
 import { AuthService } from '../providers/auth.service';
 
 @Component({
   templateUrl: 'app.html'
 })
 export class MyApp implements OnInit {
-  
+
   @ViewChild(Nav) nav: Nav;
 
   rootPage;
@@ -18,12 +18,12 @@ export class MyApp implements OnInit {
   // pages: Array<{title: string, component: any}>;
   pages: any[];
 
-  private isLogin = false; 
+  private isLogin = false;
 
   constructor(
-    public platform: Platform, 
+    public platform: Platform,
     private _events: Events,
-    public statusBar: StatusBar, 
+    public statusBar: StatusBar,
     public splashScreen: SplashScreen,
     private _auth: AuthService
   ) {
@@ -31,14 +31,14 @@ export class MyApp implements OnInit {
 
     // used for an example of ngFor and navigation
     this.pages = [
-      { 
-        title: 'Dashboard', 
+      {
+        title: 'Dashboard',
         menu: [
           { title: 'Stat', component: 'home'},
         ]
       },
       {
-          title: 'Candidate', 
+          title: 'Candidate',
           menu: [
             { title: 'Candidate', component: 'candidate-list' },
             { title: 'Question', component: 'question-list' },
@@ -47,9 +47,9 @@ export class MyApp implements OnInit {
             { title: 'Degree Group', component: 'degree-group-list' },
             { title: 'Major', component: 'major-list' }
           ]
-      },      
-      { 
-        title: 'Employer', 
+      },
+      {
+        title: 'Employer',
         menu: [
           { title: 'Employer', component: 'employer-list' },
           { title: 'Agents', component: 'agent-list' },
@@ -61,7 +61,7 @@ export class MyApp implements OnInit {
           { title: 'Payment', component: 'payment-list' },
           { title: 'Industry', component: 'industry-list' },
         ]
-      },      
+      },
       {
         title : 'Reported',
         menu: [
@@ -80,7 +80,7 @@ export class MyApp implements OnInit {
       }
     ];
 
-  } 
+  }
 
   initializeApp() {
     this.platform.ready().then(() => {
@@ -90,7 +90,7 @@ export class MyApp implements OnInit {
       this.splashScreen.hide();
 
       // Initiate the access token request which determines login status.
-      this._auth.getAccessToken();    
+      this._auth.getAccessToken();
     });
   }
 
@@ -110,12 +110,12 @@ export class MyApp implements OnInit {
     // On Logout Event, set root to Login Page
     this._events.subscribe('user:logout', (logoutReason) => {
       this.rootPage = 'login';
-      this.isLogin = false; 
+      this.isLogin = false;
       // Show Message explaining logout reason if there's one set
       if(logoutReason){
         console.log(logoutReason);
       }
-    }); 
+    });
   }
 
   /**
