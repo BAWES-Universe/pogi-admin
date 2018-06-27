@@ -13,6 +13,11 @@ export const environmentList = [
     environmentName: 'Khalid Local Machine'
   },
   {
+    envName: 'saoud',
+    apiEndpoint: 'http://localhost/~Saoud/pogi/pogi-admin/web/v1',
+    environmentName: 'Saoud Local Machine'
+  },
+  {
     envName: 'krushn',
     apiEndpoint: 'http://localhost:8888/pogi/admin/web/v1',
     environmentName: 'Krushn Local Machine'
