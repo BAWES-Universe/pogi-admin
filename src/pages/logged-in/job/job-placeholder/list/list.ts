@@ -1,7 +1,5 @@
 import { Component } from '@angular/core';
 import {NavController, ToastController, AlertController, LoadingController, IonicPage} from 'ionic-angular';
-// Pages
-import { JobPlaceholderFormPage } from '../form/form';
 // Providers
 import {JobPlaceholderService} from "../../../../../providers/logged-in/job.placeholder.service";
 // Models

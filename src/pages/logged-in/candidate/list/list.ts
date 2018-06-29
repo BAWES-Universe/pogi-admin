@@ -154,7 +154,7 @@ export class CandidateListPage {
     });
 
     modal.onDidDismiss(data => {
-        this.loadData(this.currentPage);
+        // this.loadData(this.currentPage);
     });
 
     modal.present();

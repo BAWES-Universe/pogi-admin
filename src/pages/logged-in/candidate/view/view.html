@@ -1,8 +1,10 @@
 <ion-header>
     <ion-navbar>
-      <button ion-button menuToggle="left">
-        <ion-icon name="menu"></ion-icon>
-      </button>
+        <ion-buttons float-left>
+          <button icon-only class="bg-none" (click)="dismiss()" >
+              <ion-icon name="arrow-round-back"></ion-icon>
+          </button>
+        </ion-buttons>
       <ion-title>{{ candidate.firstname }} {{ candidate.lastname }}</ion-title>
     </ion-navbar>
   </ion-header>
