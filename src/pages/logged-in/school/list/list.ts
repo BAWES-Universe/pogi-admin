@@ -12,7 +12,6 @@ import {
 import { SchoolService } from '../../../../providers/logged-in/school.service';
 // Models
 import { School } from '../../../../models/school';
-import { SchoolGroupPage } from '../group/group';
 
 @IonicPage({
     name: 'school-list',
