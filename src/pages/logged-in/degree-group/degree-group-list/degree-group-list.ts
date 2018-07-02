@@ -2,9 +2,6 @@ import { Component } from '@angular/core';
 import {
     NavController,
     ModalController,
-    ToastController,
-    AlertController,
-    LoadingController,
     IonicPage
 } from 'ionic-angular';
 // Providers
@@ -34,9 +31,6 @@ export class DegreeGroupListPage {
   constructor(
     public navCtrl: NavController,
     public degreeGroupService: DegreeGroupService,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private _toastCtrl: ToastController,
     private _modalCtrl: ModalController
   ) {}
 
