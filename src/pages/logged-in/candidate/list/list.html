@@ -39,9 +39,9 @@
             <ion-item>
               <ion-label color="primary" floating>Gender</ion-label>
               <ion-select [(ngModel)]="filterParams.gender">
-                  <ion-option>All</ion-option>
-                  <ion-option value="0">Female</ion-option>
-                  <ion-option value="1">Male</ion-option>
+                <ion-option>All</ion-option>
+                <ion-option value="0">Female</ion-option>
+                <ion-option value="1">Male</ion-option>
               </ion-select>
             </ion-item>
           </ion-col>
@@ -69,13 +69,25 @@
 
   <ion-list>
     <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
-    <ion-item (click)="rowSelected(candidate)" tappable *ngFor="let candidate of candidates">
-      <ion-avatar item-start>
-        <img [src]="candidate.profile_photo_url">
-      </ion-avatar>
-      <h2>{{ candidate.firstname }} {{ candidate.lastname }}</h2>
-    </ion-item>
+    <ion-item-sliding *ngFor="let candidate of candidates">
+      <button ion-item (click)="rowSelected(candidate)">
+        <ion-avatar item-start>
+          <img [src]="candidate.profile_photo_url">
+        </ion-avatar>
+        <h2>{{ candidate.firstname }} {{ candidate.lastname }}</h2>
+      </button>
+
+      <ion-item-options side="right">
+        <button ion-button color="danger" (click)="deleteCandidate(candidate)">
+          <ion-icon name="trash"></ion-icon>
+          Delete
+        </button>
+      </ion-item-options>
+
+    </ion-item-sliding>
   </ion-list>
+
+
 
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
     <ion-infinite-scroll-content></ion-infinite-scroll-content>

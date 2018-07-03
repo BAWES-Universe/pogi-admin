@@ -79,4 +79,13 @@ export class CandidateService {
             'status': status
         });
     }
+    
+    /**
+    * Delete candidate 
+    * @returns {Observable<any>}
+    */
+   delete(candidate_uuid: Candidate): Observable<any> {
+    const url = this._endpoint + '/' + candidate_uuid;
+    return this._authHttp.delete(url);
+ }    
 }

@@ -14,7 +14,7 @@ export const environmentList = [
   },
   {
     envName: 'saoud',
-    apiEndpoint: 'http://localhost/~Saoud/pogi/pogi-admin/web/v1',
+    apiEndpoint: 'https://admin.dev.studenthub.co/api/v1',
     environmentName: 'Saoud Local Machine'
   },
   {
