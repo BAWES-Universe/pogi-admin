@@ -12,13 +12,4 @@ page-home {
         opacity: 0.5;
         color: gray;
     }
-    .menuToggle{
-        display: none;
-    }
-    @media only screen and (max-width : 768px) {
-        .menuToggle{
-            display: block;
-        }
-    }
-
 }

@@ -60,5 +60,13 @@ ion-list-header {
     .popover-viewport {
       height: 100%;
     }
-  }
+}
+.bar-buttons{
+    display: none;
+}
+@media only screen and (max-width : 768px) {
+    .bar-buttons{
+        display: block;
+    }
+}
   
