@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import {NavController, ModalController, IonicPage} from 'ionic-angular';
+import {NavController, ModalController, IonicPage, LoadingController, AlertController, ToastController} from 'ionic-angular';
 // Providers
 import { CandidateService } from '../../../../providers/logged-in/candidate.service';
 // Models
@@ -37,6 +37,9 @@ export class CandidateListPage {
 
   constructor(
     public navCtrl: NavController,
+    private _loadingCtrl: LoadingController,
+    private _toastCtrl: ToastController,
+    private _alertCtrl: AlertController,
     public candidateService: CandidateService,
     private _modalCtrl: ModalController
   ) {}
@@ -159,4 +162,55 @@ export class CandidateListPage {
 
     modal.present();
   }
+
+  /**
+   * Delete Candidate
+   * @param model 
+   */
+  deleteCandidate(model){
+  
+    let loader = this._loadingCtrl.create();
+    loader.present();
+    let confirm = this._alertCtrl.create({
+      title: 'Delete Candidate?',
+      message: 'Are you sure you want to delete this Candidate?',
+      buttons: [
+        {
+          text: 'Yes',
+          handler: () => {
+            this.candidateService.delete(model.candidate_uuid).subscribe(jsonResp => {
+              loader.dismiss();
+              
+              if (jsonResp.operation == 'error') {
+                let alert = this._alertCtrl.create({
+                  title: 'Deletion Error!',
+                  subTitle: jsonResp.message,
+                  buttons: ['OK']
+                });
+                alert.present();
+              }
+
+              if (jsonResp.operation == 'success') {
+                let toast = this._toastCtrl.create({
+                  message: jsonResp.message,
+                  duration: 3000
+                });
+                toast.present();
+              }
+              this.loadData(1);//load first page
+            });
+          }
+        },
+        {
+          text: 'No',
+          handler: () => {
+            this.loadData(1);//load first page
+            loader.dismiss();
+          }
+        }
+      ]
+    });
+    confirm.present();
+  }
 }
+
