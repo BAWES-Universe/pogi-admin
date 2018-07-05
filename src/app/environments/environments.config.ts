@@ -13,13 +13,18 @@ export const environmentList = [
     environmentName: 'Khalid Local Machine'
   },
   {
+    envName: 'saoud',
+    apiEndpoint: 'https://admin.dev.studenthub.co/api/v1',
+    environmentName: 'Saoud Local Machine'
+  },
+  {
     envName: 'krushn',
     apiEndpoint: 'http://localhost:8888/pogi/admin/web/v1',
     environmentName: 'Krushn Local Machine'
   },
   {
     envName: 'anil',
-    apiEndpoint: 'http://localhost/~macbook/bewas/pogi/pogi/admin/web/v1',
+    apiEndpoint: 'http://localhost/bewas/pogi/pogi/admin/web/v1',
     environmentName: 'Anil Local Machine'
   },
   {

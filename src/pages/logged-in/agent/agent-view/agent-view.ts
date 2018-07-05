@@ -1,10 +1,17 @@
 import { Component } from '@angular/core';
-import { ToastController , AlertController, NavParams, LoadingController} from 'ionic-angular';
+import {ToastController, AlertController, NavParams, LoadingController, IonicPage} from 'ionic-angular';
 
 // Models
 import { Agent } from '../../../../models/agent';
 import {PaymentService} from "../../../../providers/logged-in/payment.service";
 import { AgentService } from '../../../../providers/logged-in/agent.service';
+
+@IonicPage({
+    name: 'agent-view',
+    segment: 'agent-view',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-agent-view',

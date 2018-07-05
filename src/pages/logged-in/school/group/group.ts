@@ -1,11 +1,16 @@
 import { Component } from '@angular/core';
-import {ModalController, AlertController, ToastController, ViewController} from 'ionic-angular';
-// Pages 
-import { SchoolPage } from '../../filter/school/school';
-// Services 
+import {ModalController, AlertController, ToastController, ViewController, IonicPage} from 'ionic-angular';
+// Services
 import { SchoolService } from '../../../../providers/logged-in/school.service';
 // Models
 import { School } from "../../../../models/school";
+
+@IonicPage({
+    name: 'school-group',
+    segment: 'school-group',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
     selector: 'page-school-group',
@@ -30,7 +35,7 @@ export class SchoolGroupPage {
      * Add School to School group
      */
     addSchool() {
-        let modal = this.modalCtrl.create(SchoolPage, {
+        let modal = this.modalCtrl.create('school', {
             model: new School()
         });
         modal.onDidDismiss(data => {
@@ -53,7 +58,7 @@ export class SchoolGroupPage {
      * Select school to merge into
      */
     pickNewSchool() {
-        let modal = this.modalCtrl.create(SchoolPage, {
+        let modal = this.modalCtrl.create('school', {
             model: new School()
         });
         modal.onDidDismiss(data => {

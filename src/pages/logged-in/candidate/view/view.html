@@ -1,8 +1,10 @@
 <ion-header>
     <ion-navbar>
-      <button ion-button menuToggle="left">
-        <ion-icon name="menu"></ion-icon>
-      </button>
+        <ion-buttons float-left>
+          <button icon-only class="bg-none" (click)="dismiss()" >
+              <ion-icon name="arrow-round-back"></ion-icon>
+          </button>
+        </ion-buttons>
       <ion-title>{{ candidate.firstname }} {{ candidate.lastname }}</ion-title>
     </ion-navbar>
   </ion-header>
@@ -35,7 +37,8 @@
     <p>{{ candidate.contact_number }}</p>
 
     <h5>Gender</h5>
-    <p *ngIf="candidate.gender">Male</p>
+    <p *ngIf="candidate.gender == 1">Male</p>
+    <p *ngIf="candidate.gender == 2">Other</p>
     <p *ngIf="!candidate.gender">Female</p>
 
     <h5>English Level</h5>

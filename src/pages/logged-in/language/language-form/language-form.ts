@@ -1,11 +1,18 @@
 import { Component } from '@angular/core';
-import { ViewController, LoadingController, AlertController, NavParams } from 'ionic-angular';
+import {ViewController, LoadingController, AlertController, NavParams, IonicPage} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
 import { LanguageService } from '../../../../providers/logged-in/language.service';
 // Models
 import { Language } from '../../../../models/language';
+
+@IonicPage({
+    name: 'language-form',
+    segment: 'language-form',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-language-form',

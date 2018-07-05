@@ -1,12 +1,23 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
-// Pages
-import { MajorViewPage } from '../major-view/major-view';
-import { MajorFormPage } from '../major-form/major-form';
+import {
+    NavController,
+    ModalController,
+    ToastController,
+    AlertController,
+    LoadingController,
+    IonicPage
+} from 'ionic-angular';
 // Providers
 import { MajorService } from '../../../../providers/logged-in/major.service';
 // Models
 import { Major } from '../../../../models/major';
+
+@IonicPage({
+    name: 'major-list',
+    segment: 'major-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-major-list',
@@ -22,6 +33,9 @@ export class MajorListPage {
   private query: string = '';
 
   public majors: Major[];
+
+  public keyword: string;
+  public data_source;
 
   constructor(
     public navCtrl: NavController,
@@ -54,11 +68,13 @@ export class MajorListPage {
   loadData(page: number) {
     // Load list of major
     this.loading = true;
-    this.majorService.list(page, this.query).subscribe(response => {
+    this.majorService.list(page, { data_source: this.data_source, keyword: this.query }).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
       this.totalMajors = response.headers.get('X-Pagination-Total-Count');
       this.majors = response.json();
+      console.log(this.majors);
+      
     },
     error => {},
     () => {this.loading = false;}
@@ -91,7 +107,7 @@ export class MajorListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(MajorViewPage, {
+    this.navCtrl.push('major-view', {
       'model': model
     });
   }
@@ -100,7 +116,7 @@ export class MajorListPage {
    * Loads the create page
    */
   create() {
-    let modal = this._modalCtrl.create(MajorFormPage, {
+    let modal = this._modalCtrl.create('major-form', {
       model: new Major()
     });
     // Refresh List if required
@@ -115,11 +131,60 @@ export class MajorListPage {
   }
 
   /**
+   * Publish major
+   * @param major
+   */
+  publish(major) {
+    let loader = this._loadingCtrl.create();
+    loader.present();
+    let confirm = this._alertCtrl.create({
+      title: 'Publish Major?',
+      message: 'Are you sure you want to publish this School?',
+      buttons: [
+        {
+          text: 'Yes',
+          handler: () => {
+            this.majorService.publish(major).subscribe(jsonResp => {
+              loader.dismiss();
+
+              if (jsonResp.operation == 'error') {
+                let alert = this._alertCtrl.create({
+                  title: 'Publish Error!',
+                  subTitle: jsonResp.message,
+                  buttons: ['OK']
+                });
+                alert.present();
+              }
+
+              if (jsonResp.operation == 'success') {
+                let toast = this._toastCtrl.create({
+                  message: jsonResp.message,
+                  duration: 3000
+                });
+                toast.present();
+              }
+              this.loadData(1);//load first page
+            });
+          }
+        },
+        {
+          text: 'No',
+          handler: () => {
+            this.loadData(1);//load first page
+            loader.dismiss();
+          }
+        }
+      ]
+    });
+    confirm.present();
+  }
+
+  /**
    * Edit major 
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(MajorFormPage, {
+    let modal = this._modalCtrl.create('major-form', {
       model: model
     });
     // Refresh List if required
@@ -148,7 +213,6 @@ export class MajorListPage {
           text: 'Yes',
           handler: () => {
             this.majorService.delete(model.major_uuid).subscribe(jsonResp => {
-              loader.dismiss();
 
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -167,7 +231,10 @@ export class MajorListPage {
                 toast.present();
               }
               this.loadData(1);//load first page
-            });
+            },
+                error1 => {},
+                () =>{loader.dismiss();}
+                );
           }
         },
         {

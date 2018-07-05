@@ -10,8 +10,8 @@ import { JobService } from '../../../../../providers/logged-in/job.service';
 
 
 @IonicPage({
-    name: 'job',
-    segment: 'job',
+    name: 'job-view',
+    segment: 'job-view',
     priority: 'low'
 })
 @Component({

@@ -1,7 +1,14 @@
 import { Component } from '@angular/core';
-import { LoadingController, ViewController } from 'ionic-angular';
+import {IonicPage, LoadingController, ViewController} from 'ionic-angular';
 //services
 import { CityService } from '../../../../providers/logged-in/city.service';
+
+@IonicPage({
+    name: 'city',
+    segment: 'city',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
     selector: 'page-city',

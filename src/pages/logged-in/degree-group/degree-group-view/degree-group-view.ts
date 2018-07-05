@@ -1,7 +1,14 @@
 import { Component } from '@angular/core';
-import { NavParams } from 'ionic-angular';
+import {IonicPage, NavParams} from 'ionic-angular';
 // Models
 import { DegreeGroup } from '../../../../models/degree.group';
+
+@IonicPage({
+    name: 'degree-group-view',
+    segment: 'degree-group-view',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-degree-group-view',

@@ -1,16 +1,25 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
-// Pages
-import { QuestionViewPage } from '../question-view/question-view';
-import { QuestionFormPage } from '../question-form/question-form';
-import { QuestionMajorPage } from '../question-major/question-major';
-import { QuestionTagPage } from '../question-tag/question-tag';
+import {
+    NavController,
+    ModalController,
+    ToastController,
+    AlertController,
+    LoadingController,
+    IonicPage
+} from 'ionic-angular';
 // Providers
 import { QuestionService } from '../../../../providers/logged-in/question.service';
 // Models
 import { Question } from '../../../../models/question';
 import { Major } from '../../../../models/major';
 import { Tag } from '../../../../models/tag';
+
+@IonicPage({
+    name: 'question-list',
+    segment: 'question-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-question-list',
@@ -88,7 +97,7 @@ export class QuestionListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(QuestionViewPage, {
+    this.navCtrl.push('question-view', {
       'model': model
     });
   }
@@ -97,7 +106,7 @@ export class QuestionListPage {
    * Loads the create page
    */
   create() {
-    let modal = this._modalCtrl.create(QuestionFormPage, {
+    let modal = this._modalCtrl.create('question-form', {
       model: new Question()
     });
     // Refresh List if required
@@ -116,7 +125,7 @@ export class QuestionListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(QuestionFormPage, {
+    let modal = this._modalCtrl.create('question-form', {
       model: model
     });
     // Refresh List if required
@@ -209,7 +218,7 @@ export class QuestionListPage {
    * Select major to filter 
    */
   selectMajor() {
-    let mdl = this._modalCtrl.create(QuestionMajorPage);
+    let mdl = this._modalCtrl.create('question-major');
 		mdl.present();
 		mdl.onDidDismiss(data => {
 			if(data && data.major) {
@@ -223,7 +232,7 @@ export class QuestionListPage {
    * Select tag to filter
    */
   selectTag() {
-    let mdl = this._modalCtrl.create(QuestionTagPage);
+    let mdl = this._modalCtrl.create('question-tag');
 		mdl.present();
 		mdl.onDidDismiss(data => {
 			if(data && data.tag) {

@@ -1,12 +1,16 @@
 import { Component } from '@angular/core';
-import { NavController} from 'ionic-angular';
-// Pages
-import { EmployerViewPage } from '../view/view';
+import {IonicPage, NavController} from 'ionic-angular';
 // Providers
 import { EmployerService } from '../../../../providers/logged-in/employer.service';
 // Models
 import { Employer } from '../../../../models/employer';
 
+@IonicPage({
+    name: 'employer-list',
+    segment: 'employer-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-employer-list',
@@ -74,7 +78,7 @@ export class EmployerListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(EmployerViewPage, {
+    this.navCtrl.push('employer-view', {
       'model': model
     });
   }

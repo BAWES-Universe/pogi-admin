@@ -1,7 +1,14 @@
 import { Component } from '@angular/core';
-import { NavParams } from 'ionic-angular';
+import {IonicPage, NavParams} from 'ionic-angular';
 // Models
 import { Major } from '../../../../models/major';
+
+@IonicPage({
+    name: 'major-view',
+    segment: 'major-view',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-major-view',

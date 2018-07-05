@@ -1,11 +1,17 @@
 import { Component } from '@angular/core';
-import { NavParams, LoadingController, AlertController,ToastController,ViewController } from 'ionic-angular';
+import {NavParams, LoadingController, AlertController, ToastController, ViewController, IonicPage} from 'ionic-angular';
 // Models
 import { Candidate} from '../../../../models/candidate';
 
 // Providers
 import { CandidateService } from '../../../../providers/logged-in/candidate.service';
 
+@IonicPage({
+    name: 'candidate-view',
+    segment: 'candidate-view',
+    defaultHistory: [],
+    priority: 'low'
+})
 @Component({
   selector: 'page-candidate-view',
   templateUrl: 'view.html'

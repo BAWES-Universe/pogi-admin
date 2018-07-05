@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { NavParams, NavController } from 'ionic-angular';
+import {NavParams, NavController, IonicPage} from 'ionic-angular';
 // Pages
 import { CandidateViewPage } from '../../candidate/view/view';
 import { JobViewPage } from '../../job/jobs/view/view';
@@ -7,6 +7,13 @@ import { JobViewPage } from '../../job/jobs/view/view';
 import { JobReported } from '../../../../models/job.reported';
 import { Job } from '../../../../models/job';
 import { Candidate } from '../../../../models/candidate';
+
+@IonicPage({
+    name: 'job-reported-view',
+    segment: 'job-reported-view',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-job-reported-view',

@@ -1,12 +1,17 @@
 import { Component } from '@angular/core';
-import { NavController, NavParams} from 'ionic-angular';
-// Pages
-import { JobViewPage } from '../view/view';
+import {IonicPage, NavController, NavParams} from 'ionic-angular';
 // Providers
 import { JobService } from '../../../../../providers/logged-in/job.service';
 import { JobTypeService } from '../../../../../providers/logged-in/job.type.service';
 // Models
 import { Job } from '../../../../../models/job';
+
+@IonicPage({
+    name: 'job-list',
+    segment: 'job-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-job-list',
@@ -146,7 +151,7 @@ export class JobListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(JobViewPage, {
+    this.navCtrl.push('job-view', {
       'model': model
     });
   }
