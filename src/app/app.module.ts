@@ -14,6 +14,8 @@ import { UpdatePasswordPage } from '../pages/start-pages/update-password/update-
 import { CountryListPage } from '../pages/logged-in/country/country-list/country-list';
 import { CountryViewPage } from '../pages/logged-in/country/country-view/country-view';
 
+import { CityPopularPage } from '../pages/logged-in/city/city-popular/city-popular';
+
 import { CityListPage } from '../pages/logged-in/city/city-list/city-list';
 import { CityViewPage } from '../pages/logged-in/city/city-view/city-view';
 import { CityFormPage } from '../pages/logged-in/city/city-form/city-form';
@@ -145,6 +147,7 @@ import { LocationPageModule } from '../pages/logged-in/location/location.module'
     UpdatePasswordPage,
     CountryListPage,
     CountryViewPage,
+    CityPopularPage,
     CityListPage,
     CityViewPage,
     CityFormPage,
@@ -227,6 +230,7 @@ import { LocationPageModule } from '../pages/logged-in/location/location.module'
     UpdatePasswordPage,
     CountryListPage,
     CountryViewPage,
+    CityPopularPage,
     CityListPage,
     CityViewPage,
     CityFormPage,

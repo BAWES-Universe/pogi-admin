@@ -12,4 +12,13 @@ page-home {
         opacity: 0.5;
         color: gray;
     }
+    
+    #world-map {
+        height: 400px;
+    }
+
+    .btn-map-explore { 
+        float: right;
+        top: -5px;
+    }
 }

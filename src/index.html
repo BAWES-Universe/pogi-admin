@@ -18,14 +18,14 @@
   <!-- cordova.js required for cordova apps (remove if not needed) -->
   <script src="cordova.js"></script>
 
-  <!-- un-comment this code to enable service worker-->
+  <!-- un-comment this code to enable service worker
   <script>
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('service-worker.js')
         .then(() => console.log('service worker installed'))
         .catch(err => console.error('Error', err));
     }
-  </script>
+  </script>-->
 
   <link href="build/main.css" rel="stylesheet">
 
@@ -44,6 +44,13 @@
 
   <!-- The main bundle js is generated during the build process -->
   <script src="build/main.js"></script>
+  
+
+  <script type="text/javascript" src="assets/jquery/jquery-2.1.1.min.js"></script> 
+  
+  <link type="text/css" href="assets/jquery/jqvmap/jqvmap.css" rel="stylesheet" media="screen" />
+  <script type="text/javascript" src="assets/jquery/jqvmap/jquery.vmap.js"></script> 
+  <script type="text/javascript" src="assets/jquery/jqvmap/maps/jquery.vmap.world.js"></script> 
 
 </body>
 </html>
