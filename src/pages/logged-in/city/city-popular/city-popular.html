@@ -1,0 +1,27 @@
+<ion-header>
+    <ion-navbar>
+        <button ion-button menuToggle="left">
+            <ion-icon name="menu"></ion-icon>
+        </button>
+
+        <ion-title>Popular Cities </ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content>
+
+    <ion-list>
+        <ion-item *ngFor="let city of cities">
+            {{ city.city_name_en }}
+
+            <ion-badge item-right>{{ city.total }}</ion-badge>
+        </ion-item>
+    </ion-list>
+
+    <loading-modal [loading]="loading" type="text"></loading-modal>
+
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+
+</ion-content>

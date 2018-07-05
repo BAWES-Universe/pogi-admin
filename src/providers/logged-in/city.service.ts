@@ -17,6 +17,20 @@ export class CityService {
     ) { }
 
     /**
+     * List most searched locations 
+     * @param page 
+     * @param filterParams 
+     */
+    listMostSearched(page: number, filterParams): Observable<any> {
+        let url = this._cityEndpoint + '/most-searched?expand=country&page=' + page;
+ 
+        if(filterParams.keyword)
+         url += '&keyword=' + filterParams.keyword;
+ 
+        return this._authhttp.getResponse(url);
+    }
+
+    /**
      * List cities
      * @returns {Observable<any>}
      */

@@ -81,4 +81,16 @@
         </ion-row>
     </ion-grid>
 
+    <ion-card>
+      <ion-card-header>
+        Location Search 
+        <button (click)="showMostSearched()" ion-button small class="btn-map-explore">
+          Explore
+        </button>
+      </ion-card-header>
+      <ion-card-content>
+          <div id="world-map"></div>    
+      </ion-card-content>
+    </ion-card>
+
 </ion-content>
