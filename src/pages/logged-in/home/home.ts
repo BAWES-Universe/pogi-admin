@@ -51,7 +51,7 @@ export class HomePage {
           normalizeFunction: 'polynomial',
           onLabelShow: function(event, label, code) {
             if (json[code]) {
-              label.html('<strong>' + label.text() + '</strong><br />' + 'Total ' + json[code]['total']);
+              label.html('<strong>' + label.text() + '</strong><br />' + 'Total location search ' + json[code]['total']);
             }
           }
         });			
