@@ -8,8 +8,8 @@
 
         <ion-title>{{ operation }}</ion-title>
 
-        <ion-buttons right>
-            <button ion-button clear color="primary" [disabled]="!form.valid" (click)="save()">
+        <ion-buttons end>
+            <button ion-button color="primary" [disabled]="!form.valid" (click)="save()">
                 Save
             </button>
         </ion-buttons>
@@ -38,6 +38,22 @@
                 <ion-label floating>Question - Arabic</ion-label>
                 <ion-input type="text" formControlName="text_ar"></ion-input>
             </ion-item>
+
+            <div *ngIf="form.value.type == 2">
+                <ion-item-divider color="light">
+                    Question Answer Choices 
+                </ion-item-divider>
+    
+                <ion-list>
+                    <ion-item *ngFor="let questionChoice of model.questionChoices;let i = index">
+                        {{ questionChoice.question_choice_value}}
+                        <ion-icon name="close" item-right (click)="removeQuestionChoice(i)"></ion-icon>     
+                    </ion-item>
+                    <ion-item>
+                        <button ion-button (click)="addQuestionChoice()">+ Add Question Choice</button>
+                    </ion-item>
+                </ion-list>
+            </div>
 
             <ion-item *ngIf="form.value.type == 4">
                 <ion-label floating>File max size</ion-label>
@@ -87,27 +103,9 @@
                         <button ion-button (click)="addMajor()">+ Add Major</button>
                     </ion-item>
                 </ion-list>
-
-                <div *ngIf="form.value.type == 2">
-                    <ion-item-divider color="light">
-                        Question Answer Choices 
-                    </ion-item-divider>
-        
-                    <ion-list>
-                        <ion-item *ngFor="let questionChoice of model.questionChoices;let i = index">
-                            {{ questionChoice.question_choice_value}}
-                            <ion-icon name="close" item-right (click)="removeQuestionChoice(i)"></ion-icon>     
-                        </ion-item>
-                        <ion-item>
-                            <button ion-button (click)="addQuestionChoice()">+ Add Question Choice</button>
-                        </ion-item>
-                    </ion-list>
-                </div>
             </div>
 
         </ion-list>
     </form>
 
 </ion-content>
-
- 

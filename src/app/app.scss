@@ -61,11 +61,13 @@ ion-list-header {
       height: 100%;
     }
 }
-.bar-buttons{
+
+.bar-buttons ion-icon[name="close"] {
     display: none;
 }
+
 @media only screen and (max-width : 768px) {
-    .bar-buttons{
+    .bar-buttons ion-icon[name="close"] {
         display: block;
     }
 }
