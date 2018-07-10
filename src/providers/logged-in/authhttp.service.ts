@@ -144,7 +144,7 @@ export class AuthHttpService {
 
         // Handle Expired Session Error
         if (error.status === 401) {
-            this._auth.logout('Session expired, please log back in.');
+            // this._auth.logout('Session expired, please log back in.');
             return Observable.empty<Response>();
         }
 
