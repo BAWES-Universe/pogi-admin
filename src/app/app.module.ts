@@ -44,7 +44,6 @@ import { SentryErrorHandler } from '../providers/sentry.errorhandler';
  * Modules
  */
 import { EnvironmentsModule } from './environments/environments.module';
-import { SelectSearchModule } from '../components/select-search/select-search.module';
 import { LoadingModalModule } from '../components/loading-modal/loading-modal.module';
 import { MajorPageModule } from '../pages/logged-in/job/jobs/filters/pickers/major/major.module';
 import { TagPageModule } from '../pages/logged-in/job/jobs/filters/pickers/tag/tag.module';
@@ -64,7 +63,6 @@ import { EmployerPlaceholderService } from '../providers/logged-in/employer.plac
     HttpModule,
     BrowserModule,
     EnvironmentsModule,
-    SelectSearchModule,
     LoadingModalModule,
     MajorPageModule,
     TagPageModule,

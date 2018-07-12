@@ -7,6 +7,7 @@ import { LazyLoadImageModule } from 'ng-lazyload-image';
 import { LoadingModalModule } from '../components/loading-modal/loading-modal.module';
 import { NoItemsModule } from '../components/no-items/no-items.module';
 import { CandidateModule } from "../components/candidate/candidate.module";
+import { SelectSearchModule } from '../components/select-search/select-search.module';
 
 /**
  * Common module to import for ionic pages 
@@ -20,7 +21,8 @@ import { CandidateModule } from "../components/candidate/candidate.module";
     LoadingModalModule,
     NoItemsModule,
     LazyLoadImageModule,
-    CandidateModule
+    CandidateModule,
+    SelectSearchModule,
   ],
   exports: [
     LazyLoadImageModule,
@@ -28,7 +30,8 @@ import { CandidateModule } from "../components/candidate/candidate.module";
   //  TimeAgoPipe,
     LoadingModalModule,
     NoItemsModule,
-      CandidateModule
+    CandidateModule,
+    SelectSearchModule
   ]
 })
 export class CommonModule {}
