@@ -22,6 +22,8 @@ export class JobViewPage {
 
     public job: Job;
 
+    public jobLoaded: boolean = false;
+
     public applicantQuery: string = '';
     public sections: string = 'description';
     public candidateTimeline: CandidateTimeline[];
@@ -49,6 +51,8 @@ export class JobViewPage {
         private storage: Storage
     ) {
         this.job = this.params.get('model');
+        this.loadDetail(this.job);
+
     }
 
     ionViewDidLoad() {
@@ -68,10 +72,16 @@ export class JobViewPage {
      * @param job_uuid 
      */
     loadDetail(job) {
+
         this.jobService.detail(job).subscribe(response => {
 
             this.job = response;
+
+            console.log("emp: "+JSON.stringify(this.job.employer.employer_company_name ));
+
             this.stats = response.trackStats;
+
+            this.jobLoaded = true;
         });
     }
 
