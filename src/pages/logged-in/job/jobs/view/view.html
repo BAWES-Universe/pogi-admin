@@ -33,9 +33,10 @@
     <!------------------------- description ---------------------------->
 
     <div *ngSwitchCase="'description'">
+      <div *ngIf="jobLoaded">
       <h5>Employer</h5>
-      <p>{{ job.employer.employer_company_name }}</p>
-
+      <p>{{ job.employer.employer_company_name}}</p>
+            
       <h5>Created By (Agent)</h5>
       <p>{{ job.agent.first_name }} {{ job.agent.last_name }}</p>
 
@@ -84,6 +85,7 @@
 
       <h5>Created On</h5>
       <p>{{ job.job_created_at }}</p>
+    </div>
     </div>
 
     <!------------------------- applicants ---------------------------->
