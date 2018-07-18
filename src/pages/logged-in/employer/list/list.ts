@@ -23,6 +23,10 @@ export class EmployerListPage {
   public totalEmployers: number;
   public loading: boolean = false;
 
+  public filterParams = {
+    name: null
+  };
+
   public employers: Employer[];
 
   constructor(
@@ -34,14 +38,40 @@ export class EmployerListPage {
     this.loadData(this.currentPage);
   }
 
+
+  /**
+   * Reset filter
+   */
+  resetFilter() {
+    this.filterParams = {
+      name: null
+    };
+    this.loadData(1);    
+  }
+  
+  /**
+   * Filter parameter for api endpoint
+   */
+  urlParams() {
+    let url = '';
+    
+    if(this.filterParams.name)
+      url += '&name=' + this.filterParams.name;    
+
+    return url;
+  }
+
   /**
    * load agent list
    * @param page 
    */
   loadData(page: number) {
+
+    this.employers = [];
+ 
     // Load list of agent
     this.loading = true;
-    this.employerService.list(page).subscribe(response => {
+    this.employerService.list(page, this.urlParams()).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
       this.totalEmployers = response.headers.get('X-Pagination-Total-Count');

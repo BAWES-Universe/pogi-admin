@@ -8,6 +8,30 @@
 </ion-header>
 
 <ion-content>
+
+    <!-- Filter -->
+    <ion-card>
+        <ion-list>
+          <ion-list-header>
+            Filter by
+          </ion-list-header>
+          <ion-grid>
+            <ion-row>
+              <ion-col col-lg-4 col-md-6 col-sm-12 col-xs-12>
+                <ion-item>
+                  <ion-label color="primary" floating>Name</ion-label>
+                  <ion-input type="text" [(ngModel)]="filterParams.name"></ion-input>
+                </ion-item>
+              </ion-col>
+            </ion-row>
+          </ion-grid>
+          <ion-item>
+            <button ion-button (click)="loadData(1);">Submit</button>
+            <button ion-button (click)="resetFilter();" color="secondary">Reset</button>
+          </ion-item>
+        </ion-list>
+      </ion-card>
+      
   <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
   <ion-list *ngIf="employers">
     <ion-item (click)="rowSelected(employer)" tappable *ngFor="let employer of employers">
