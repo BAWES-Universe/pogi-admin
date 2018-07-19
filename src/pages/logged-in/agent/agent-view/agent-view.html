@@ -46,6 +46,24 @@
     <h5>Updated at</h5>
     <p>{{ agent.updated_at }}</p>
     
+
+
+    <ion-item-divider color="light" *ngIf="cardList">
+            Agent's Cards
+        </ion-item-divider>
+    
+        <ion-list  *ngIf="cardList">
+                <ion-item tappable (click)="cardSelected(card)" *ngFor="let card of cardList">
+                    <div tappble class="card-detail">
+                    <img src="assets/images/cards/{{ card.card_brand}}.png" lazyLoad="assets/images/cards/{{card.card_brand}}.png">
+                        <span class="card-number">
+                            <span>XXXX XXXX XXXX</span>
+                            {{ card.card_last4 }}
+                        </span>
+                      </div>
+                </ion-item>
+        </ion-list>
+
     <ion-item-divider color="light" *ngIf="agent.employers && agent.employers.length > 0">
         Employers
     </ion-item-divider>
