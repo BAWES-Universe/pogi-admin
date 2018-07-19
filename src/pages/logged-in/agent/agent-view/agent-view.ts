@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
-import {ToastController, AlertController, NavParams, LoadingController, IonicPage} from 'ionic-angular';
+import {ToastController, AlertController, NavParams, LoadingController, IonicPage, ModalController} from 'ionic-angular';
 
 // Models
 import { Agent } from '../../../../models/agent';
 import {PaymentService} from "../../../../providers/logged-in/payment.service";
 import { AgentService } from '../../../../providers/logged-in/agent.service';
+import { StripeSource } from '../../../../models/stripe.source';
 
 @IonicPage({
     name: 'agent-view',
@@ -20,6 +21,7 @@ import { AgentService } from '../../../../providers/logged-in/agent.service';
 export class AgentViewPage {
   
   public agent: Agent;
+  public cardList: StripeSource[];
 
   constructor(
     params: NavParams,
@@ -27,6 +29,7 @@ export class AgentViewPage {
     public _loadingCtrl: LoadingController,
     public paymentService: PaymentService,
     public agentService: AgentService,
+    private _modalCtrl: ModalController,
     public toastCtrl: ToastController
   ) {
     this.agent = params.get('model');
@@ -42,6 +45,34 @@ export class AgentViewPage {
     //});
   }
 
+
+  /**
+   * Card selected
+   */
+  cardSelected(card){
+    let modal = this._modalCtrl.create('card-detail', {
+      card:card
+    });
+    modal.present();
+  }
+
+
+  ionViewWillEnter(){
+    this.loadCardsData();
+  } 
+
+  /**
+   * Load All cards saved by agent
+   */
+  loadCardsData(){
+
+    this.paymentService.listAgentCard(this.agent.agent_uuid).subscribe(response => {
+      this.cardList = response.json();
+    });
+    
+  }  
+  
+  
   addCredits() {
       let alert = this.alertCtrl.create({
           title: 'Add Credits',
