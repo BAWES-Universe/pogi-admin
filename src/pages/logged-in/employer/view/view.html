@@ -54,10 +54,22 @@
 
     <ion-list>
         <ion-item (click)="rowSelected(agent)" tappable *ngFor="let agent of employer.childAgentDetail">
-            <!-- <ion-avatar item-start>
-                <img [src]="employer.employer_logo_url">
-            </ion-avatar> -->
             <h2>{{ agent.first_name }} {{ agent.last_name }}</h2>
+        </ion-item>
+    </ion-list>
+
+
+
+    <ion-item-divider color="light" *ngIf="employer.jobs && employer.jobs.length > 0">
+        Jobs
+    </ion-item-divider>
+
+    <ion-list>
+        <ion-item (click)="jobSelected(job)"  tappable *ngFor="let job of employer.jobs">
+            <ion-avatar item-start>
+                <img [src]="employer.employer_logo_url">
+            </ion-avatar>
+            <h2>{{ job.job_title }}</h2>
         </ion-item>
     </ion-list>
   </ion-content>

@@ -22,6 +22,14 @@ export class PaymentService {
         let url = this._paymentEndpoint + '?expand=stripePayment,stripeSource,stripeRefund,job,agent,employer,paymentType&page=' + page + urlParams;
         return this._authHttp.getResponse(url);
     }
+    /**
+     * List all cards saved by agent
+     * @returns {Observable<any>}
+     */
+    listAgentCard(agent_uuid): Observable<any> {
+        let url = this._paymentEndpoint + '/list-card/'+ agent_uuid;
+        return this._authHttp.getResponse(url);
+    }
 
     /**
      * View payment detail

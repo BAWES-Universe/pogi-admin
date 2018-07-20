@@ -35,4 +35,16 @@ export class EmployerViewPage {
      'model': model
     });
   }
+
+  /**
+   * Job selected
+   */
+  jobSelected(model){
+    // Load Detail Page
+    this.navCtrl.push('job-view', {
+     'model': model
+    });
+  }
+
+
 }

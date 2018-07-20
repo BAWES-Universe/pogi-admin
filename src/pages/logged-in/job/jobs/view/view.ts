@@ -23,6 +23,8 @@ export class JobViewPage {
     public job_uuid: string;
     public job: Job;
 
+    public jobLoaded: boolean = false;
+
     public applicantQuery: string = '';
     public sections: string = 'description';
     public candidateTimeline: CandidateTimeline[];
@@ -71,7 +73,10 @@ export class JobViewPage {
     loadDetail() {
         this.jobService.detail(this.job_uuid).subscribe(response => {
             this.job = response;
+
             this.stats = response.trackStats;
+
+            this.jobLoaded = true;
         });
     }
 
