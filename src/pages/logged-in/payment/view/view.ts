@@ -7,7 +7,7 @@ import { PaymentService } from '../../../../providers/logged-in/payment.service'
 
 @IonicPage({
     name: 'payment-view',
-    segment: 'payment-view',
+    segment: 'payment-view/:payment_uuid',
     defaultHistory: [],
     priority: 'low'
 })
@@ -18,15 +18,36 @@ import { PaymentService } from '../../../../providers/logged-in/payment.service'
 })
 export class PaymentViewPage {
   
+  public segment = 'detail'; 
+
+  public payment_uuid: string; 
   public payment: Payment;
 
   constructor(
     params: NavParams,
     public loadingCtrl: LoadingController,
     public alertCtrl: AlertController,
+    private _loadingCtrl: LoadingController,
     public paymentService: PaymentService
   ) {
-    this.payment = params.get('model');
+    this.payment_uuid = params.get('payment_uuid');
+  }
+
+  ionViewDidLoad() {
+    this.loadData();
+  }
+
+  /**
+   * View payment detail 
+   */
+  loadData() {
+    let loader = this._loadingCtrl.create();
+    loader.present();
+
+    this.paymentService.view(this.payment_uuid).subscribe(data => {
+      this.payment = data; 
+      loader.dismiss();
+    });
   }
 
   /**

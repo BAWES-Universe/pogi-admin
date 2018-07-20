@@ -19,8 +19,17 @@ export class PaymentService {
      * @returns {Observable<any>}
      */
     list(page: number, urlParams = ''): Observable<any> {
-        let url = this._paymentEndpoint + '?expand=stripePayment,stripeRefund,job,agent,employer,paymentType&page=' + page + urlParams;
+        let url = this._paymentEndpoint + '?expand=stripePayment,stripeSource,stripeRefund,job,agent,employer,paymentType&page=' + page + urlParams;
         return this._authHttp.getResponse(url);
+    }
+
+    /**
+     * View payment detail
+     * @returns {Observable<any>}
+     */
+    view(payment_uuid: string): Observable<any> {
+        let url = this._paymentEndpoint + '/view/' + payment_uuid + '?expand=stripePayment,stripeSource,stripeRefund,job,agent,employer,paymentType';
+        return this._authHttp.get(url);
     }
 
     /**

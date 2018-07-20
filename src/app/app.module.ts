@@ -1,5 +1,5 @@
 import { BrowserModule } from '@angular/platform-browser';
-import { ErrorHandler, NgModule } from '@angular/core';
+import { ErrorHandler, NgModule, APP_INITIALIZER } from '@angular/core';
 import { IonicApp, IonicModule, IonicErrorHandler } from 'ionic-angular';
 import { HttpModule } from '@angular/http';
 import { IonicStorageModule } from '@ionic/storage';
@@ -54,6 +54,10 @@ import { TrackPageModule } from '../pages/logged-in/job/jobs/track/track.module'
 import { LocationPageModule } from '../pages/logged-in/location/location.module';
 import { EmployerPlaceholderService } from '../providers/logged-in/employer.placeholder.service';
 
+export function startupServiceFactory(authService: AuthService): Function {
+  return () => authService.load();
+}
+
 @NgModule({
   declarations: [
     MyApp,
@@ -81,6 +85,13 @@ import { EmployerPlaceholderService } from '../providers/logged-in/employer.plac
     CityPopularPage
   ],
   providers: [
+    {
+      // Provider for APP_INITIALIZER
+      provide: APP_INITIALIZER,
+      useFactory: startupServiceFactory,
+      deps: [AuthService],
+      multi: true
+    },
     StatusBar,
     SplashScreen,
     Geolocation,

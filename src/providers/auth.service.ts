@@ -44,6 +44,27 @@ export class AuthService {
   }
 
   /**
+   * Set initial config 
+   */
+  load() {
+
+    const promises = [
+      this._storage.get('pogi-admin-bearer'),
+    ];
+
+    return Promise.all(promises)
+      .then(data => {
+
+        if (data[0]) {
+          return this.setAccessToken(data[0]);
+        }
+        else {
+          return this.logout('error with store variables');
+        }
+      });
+  }
+
+  /**
    * Set the access token
    */
   setAccessToken(token: string) {

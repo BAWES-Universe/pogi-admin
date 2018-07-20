@@ -182,7 +182,7 @@ export class PaymentListPage {
   rowSelected(model){
     // Load Detail Page
     this.navCtrl.push('payment-view', {
-      'model': model
+      'payment_uuid': model.payment_uuid
     });
   }
 }

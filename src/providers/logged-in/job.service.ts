@@ -32,8 +32,8 @@ export class JobService {
      * job detail
      * @returns {Observable<any>}
      */
-    detail(job: Job): Observable<any> {
-        let url = this._endpoint + '/' + job.job_uuid + '?expand=candidateInvitation,jobType,candidateInvitation,jobType,employer,offices,questions,candidateJobApplications,applicants,payments,location,agent,jobBenefit';
+    detail(job_uuid: string): Observable<any> {
+        let url = this._endpoint + '/' + job_uuid + '?expand=candidateInvitation,jobType,candidateInvitation,jobType,employer,questions,candidateJobApplications,applicants,payments,location,agent,jobBenefit';
         return this._authHttp.get(url);
     }
 
