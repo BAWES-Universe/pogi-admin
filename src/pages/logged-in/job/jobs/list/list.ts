@@ -149,10 +149,10 @@ export class JobListPage {
   /**
    * When its selected
    */
-  rowSelected(model){
-    // Load Detail Page
+  rowSelected(model) {
     this.navCtrl.push('job-view', {
-      'model': model
+      'model': model, 
+      'job_uuid': model.job_uuid
     });
   }
 }

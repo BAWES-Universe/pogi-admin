@@ -13,7 +13,7 @@ export class MyApp implements OnInit {
 
   @ViewChild(Nav) nav: Nav;
 
-  rootPage;
+  rootPage = 'home';
 
   // pages: Array<{title: string, component: any}>;
   pages: any[];
@@ -90,7 +90,7 @@ export class MyApp implements OnInit {
       this.splashScreen.hide();
 
       // Initiate the access token request which determines login status.
-      this._auth.getAccessToken();
+      this.isLogin = this._auth.getAccessToken();
     });
   }
 

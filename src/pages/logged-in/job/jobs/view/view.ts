@@ -11,7 +11,7 @@ import { JobService } from '../../../../../providers/logged-in/job.service';
 
 @IonicPage({
     name: 'job-view',
-    segment: 'job-view',
+    segment: 'job-view/:job_uuid',
     priority: 'low'
 })
 @Component({
@@ -20,6 +20,7 @@ import { JobService } from '../../../../../providers/logged-in/job.service';
 })
 export class JobViewPage {
 
+    public job_uuid: string;
     public job: Job;
 
     public applicantQuery: string = '';
@@ -49,12 +50,12 @@ export class JobViewPage {
         private storage: Storage
     ) {
         this.job = this.params.get('model');
+        this.job_uuid = this.params.get('job_uuid');
     }
 
     ionViewDidLoad() {
-
         this.storage.ready().then(_ => {
-            this.loadDetail(this.job);
+            this.loadDetail();
 
             if (this.sections == 'applicants') {
                 this.loadApplicants();
@@ -67,11 +68,20 @@ export class JobViewPage {
      * @param page 
      * @param job_uuid 
      */
-    loadDetail(job) {
-        this.jobService.detail(job).subscribe(response => {
-
+    loadDetail() {
+        this.jobService.detail(this.job_uuid).subscribe(response => {
             this.job = response;
             this.stats = response.trackStats;
+        });
+    }
+
+    /**
+     * View payment detail 
+     * @param payment 
+     */
+    viewPaymentDetail(payment) {
+        this.navCtrl.push('payment-view', { 
+            payment_uuid: payment.payment_uuid
         });
     }
 
