@@ -49,7 +49,7 @@ export class CandidateComponent {
      * @param application
      */
     candidateDetailPage(candidate) {
-        this.navCtrl.push(CandidateViewPage, {
+        this.navCtrl.push('candidate-view', {
             'model': candidate
         });
     }
