@@ -86,18 +86,10 @@
         <p *ngIf="job.job_status == 1">Open</p>
         <p *ngIf="job.job_status == 2">Closed</p>
         <p *ngIf="job.job_status == 3">Pending</p>
-
-<<<<<<< HEAD
-        <h5>Created On</h5>
-        <p>{{ job.job_created_at }}</p>
-      </div>
-=======
       <h5>Created On</h5>
       <p>{{ job.job_created_at }}</p>
     </div>
     </div>
->>>>>>> ab2652e4481ae04546908006739a836b5d0dd05f
-
       <!------------------------- applicants ---------------------------->
 
       <div *ngSwitchCase="'applicants'" class="applicants">

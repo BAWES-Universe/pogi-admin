@@ -42,7 +42,8 @@ export class EmployerViewPage {
   jobSelected(model){
     // Load Detail Page
     this.navCtrl.push('job-view', {
-     'model': model
+     'model': model,
+     'job_uuid': model.job_uuid
     });
   }
 
