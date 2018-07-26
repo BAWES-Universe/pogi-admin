@@ -16,7 +16,6 @@ import { QuestionChoice } from "../../../../models/question.choice";
     defaultHistory: [],
     priority: 'low'
 })
-
 @Component({
   selector: 'page-question-form',
   templateUrl: 'question-form.html'
@@ -50,6 +49,7 @@ export class QuestionFormPage {
         text: ["", Validators.required],
         text_ar: ["", Validators.required],
         file_maxsize: [""],
+        file_extensions: ['pdf,doc,docx,png,jpg'],
         sort_order: [""]
       });
     }else{ // Show Update Form
@@ -61,6 +61,7 @@ export class QuestionFormPage {
         text: [this.model.question_text, Validators.required],
         text_ar: [this.model.question_text_ar, Validators.required],
         file_maxsize: [this.model.question_file_maxsize],
+        file_extensions: [this.model.question_file_extensions?this.model.question_file_extensions:'pdf,doc,docx,png,jpg'],
         sort_order: [this.model.question_sort_order]
       });
     }
@@ -173,6 +174,7 @@ export class QuestionFormPage {
     this.model.question_text = this.form.value.text;
     this.model.question_text_ar = this.form.value.text_ar;
     this.model.question_file_maxsize = this.form.value.file_maxsize;
+    this.model.question_file_extensions = this.form.value.file_extensions;
     this.model.question_sort_order = this.form.value.sort_order;
   }
 

@@ -13,6 +13,7 @@ export class Question {
     question_text: string;    
     question_text_ar: string;    
     question_file_maxsize: number;
+    question_file_extensions: string;
     question_sort_order: number;
     question_created_at: string;
     question_updated_at: string;
