@@ -55,11 +55,27 @@
                 </ion-list>
             </div>
 
-            <ion-item *ngIf="form.value.type == 4">
-                <ion-label floating>File max size</ion-label>
-                <ion-input type="text" formControlName="file_maxsize"></ion-input>
-            </ion-item>
-            
+            <div *ngIf="form.value.type == 4">
+                <ion-item>
+                    <ion-label floating>File max size
+                        <small>1048576 == 1 MB</small>
+                    </ion-label>
+                    <ion-input [required]="form.value.type == 4" type="text" formControlName="file_maxsize"></ion-input>
+                </ion-item>
+
+                <ion-item>
+                    <ion-label floating>
+                        File extensions
+                        <small>Comma(,) separated</small>
+                    </ion-label>
+                    <ion-input [required]="form.value.type == 4" type="text" placeholder="E.g., pdf,doc,docx,png,jpg" formControlName="file_extensions"></ion-input>
+                </ion-item>
+                <p style="margin: 0 15px">
+                    You can check common extensions 
+                    <a target="_blank" href="https://www.computerhope.com/issues/ch001789.htm">here</a>.
+                </p>
+            </div>
+
             <ion-item>
                 <ion-label floating>Sort Order</ion-label>
                 <ion-input type="text" formControlName="sort_order"></ion-input>

@@ -53,6 +53,11 @@
             <p>{{ question.question_file_maxsize }}</p>
         </div>
 
+        <div *ngIf="question.question_type == '4'">
+            <h5>File extensions</h5>
+            <p>{{ question.question_file_extensions }}</p>
+        </div>
+
         <h5>Question Sort Order</h5>
         <p>{{ question.question_sort_order }}</p>
 
