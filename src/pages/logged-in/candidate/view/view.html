@@ -113,7 +113,8 @@
         </ion-list-header>
         <ion-list>
             <ion-item *ngFor="let tag of candidate.candidateTags">
-                <p>candidate_tag_uuid:{{tag.candidate_tag_uuid}}</p>
+               <p>candidate_tag_uuid:{{tag.candidate_tag_uuid}}</p>
+                <p>Name: {{tag.tag.tag_name_en}}</p>
             </ion-item>
         </ion-list>
     </ion-item-divider>

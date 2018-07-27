@@ -29,6 +29,8 @@ export class CandidateViewPage {
     public candidateService : CandidateService
   ) {
     this.candidate = params.get('model');
+    console.log("candi: "+JSON.stringify(this.candidate));
+    
   }
 
     /**
