@@ -12,7 +12,6 @@ export class Candidate {
     firstname: string;
     lastname: string;
     objective: string;
-    cv: string;
     dob: string;
     email: string;
     email_preferene: number;
