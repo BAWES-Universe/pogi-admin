@@ -41,13 +41,13 @@ export class TagFormPage {
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
-        name_ar: ["", Validators.required],
+        description: ["", Validators.required],
       });
     }else{ // Show Update Form
       this.operation = "Update";
       this.form = this._fb.group({
         name_en: [this.model.tag_name_en, Validators.required],
-        name_ar: [this.model.tag_name_en, Validators.required]
+        description: [this.model.tag_description, Validators.required]
       });
     }
   }
@@ -57,7 +57,7 @@ export class TagFormPage {
    */
   updateModelDataFromForm(){
     this.model.tag_name_en = this.form.value.name_en;
-    this.model.tag_name_ar = this.form.value.name_ar;
+    this.model.tag_description = this.form.value.description;
   }
 
   /**
