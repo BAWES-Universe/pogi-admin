@@ -1,21 +1,71 @@
 <ion-header>
-    <ion-navbar>
-      <button ion-button menuToggle="left">
-        <ion-icon name="menu"></ion-icon>
-      </button>
-      <ion-title>{{ tag.tag_name_en }}</ion-title>
-    </ion-navbar>
-  </ion-header>
-  
-  <ion-content padding>
-    <h5>Tag ID</h5>
-    <p>{{ tag.tag_uuid }}</p>
-  
-    <h5>Tag Name</h5>
-    <p>{{ tag.tag_name_en }}</p>
-  
-    <h5>Tag Description</h5>
-    <p>{{ tag.tag_description }}</p>
-  
-  </ion-content>
-  
+  <ion-navbar>
+    <button ion-button menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>{{ tag.tag_name_en }}</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+
+  <ion-segment [(ngModel)]="segment">
+    <ion-segment-button value="detail">
+      Detail
+    </ion-segment-button>
+    <ion-segment-button value="candidates">
+      Candidates
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-------------- detail -------------->
+
+  <div *ngIf="segment == 'detail'">
+    <ion-item>
+      <h5>Tag ID</h5>
+      <p>{{ tag.tag_uuid }}</p>
+    </ion-item>
+    <ion-item>
+      <h5>Tag Name</h5>
+      <p>{{ tag.tag_name_en }}</p>
+    </ion-item>
+    <ion-item>
+      <h5>Tag Description</h5>
+      <p>{{ tag.tag_description }}</p>
+    </ion-item>
+  </div>
+
+  <!-------------- candidates -------------->
+
+  <div *ngIf="segment == 'candidates'">
+    
+    <ion-list>
+      <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
+
+      <ion-item-sliding *ngFor="let candidate of candidates">
+
+        <button ion-item (click)="rowSelected(candidate)">
+          <ion-avatar item-start>
+            <img [src]="candidate.profile_photo_url">
+          </ion-avatar>
+          <h2>{{ candidate.firstname }} {{ candidate.lastname }}</h2>
+        </button>
+
+        <ion-item-options side="right">
+          <button ion-button color="danger" (click)="deleteCandidate(candidate)">
+            <ion-icon name="trash"></ion-icon>
+            Delete
+          </button>
+        </ion-item-options>
+
+      </ion-item-sliding>
+    </ion-list>
+
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+      <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+
+    <no-items message="~ No Candidates to list ~" *ngIf="noCandidates"></no-items>
+  </div>
+
+</ion-content>

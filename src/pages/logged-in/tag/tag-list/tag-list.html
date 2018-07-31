@@ -17,6 +17,7 @@
       <ion-item-sliding *ngFor="let tag of tags">
         <button ion-item (click)="rowSelected(tag)">
           {{ tag.tag_name_en }}
+          <ion-badge item-right>{{ tag.tag_candidate_count }}</ion-badge>
         </button>  
   
         <ion-item-options side="right">
