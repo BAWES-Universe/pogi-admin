@@ -1,10 +1,5 @@
 <ion-header>
     <ion-navbar>
-        <ion-buttons float-left>
-          <button icon-only class="bg-none" (click)="dismiss()" >
-              <ion-icon name="arrow-round-back"></ion-icon>
-          </button>
-        </ion-buttons>
       <ion-title>{{ candidate.firstname }} {{ candidate.lastname }}</ion-title>
     </ion-navbar>
   </ion-header>
@@ -23,9 +18,6 @@
   
     <h5>Objective</h5>
     <p>{{ candidate.objective }}</p>
-  
-    <h5>CV</h5>
-    <p>{{ candidate.cv }}</p>
     
     <h5>Date Of Birth</h5>
     <p>{{ candidate.dob }}</p>
@@ -113,7 +105,8 @@
         </ion-list-header>
         <ion-list>
             <ion-item *ngFor="let tag of candidate.candidateTags">
-                <p>candidate_tag_uuid:{{tag.candidate_tag_uuid}}</p>
+               <p>candidate_tag_uuid:{{tag.candidate_tag_uuid}}</p>
+                <p>Name: {{tag.tag.tag_name_en}}</p>
             </ion-item>
         </ion-list>
     </ion-item-divider>
