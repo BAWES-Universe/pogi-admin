@@ -95,7 +95,8 @@ export class TagListPage {
   rowSelected(model){
     // Load Detail Page
     this.navCtrl.push('tag-view', {
-      'model': model
+      'model': model,
+      'tag_uuid': model.tag_uuid
     });
   }
 

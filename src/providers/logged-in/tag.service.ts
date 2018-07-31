@@ -20,11 +20,20 @@ export class TagService {
      * List tags
      * @returns {Observable<any>}
      */
-   list(page: number, keyword: string = ''): Observable<any> {
-       let url = this._tagEndpoint + '?page=' + page + '&keyword=' + keyword;
-       return this._authhttp.getResponse(url);
-   }
-   
+    list(page: number, keyword: string = ''): Observable<any> {
+        let url = this._tagEndpoint + '?page=' + page + '&keyword=' + keyword;
+        return this._authhttp.getResponse(url);
+    }
+
+    /**
+     * Return tag details 
+     * @param tag_uuid 
+     */
+    view(tag_uuid: string): Observable<any> {
+        let url = this._tagEndpoint + '/' + tag_uuid;
+        return this._authhttp.get(url);
+    }
+
     /**
     * Create tag 
     * @returns {Observable<any>}
@@ -32,8 +41,8 @@ export class TagService {
     create(tag: Tag): Observable<any> {
         const url = this._tagEndpoint;
         let params = {
-            'name_en' : tag.tag_name_en,
-            'description' : tag.tag_description
+            'name_en': tag.tag_name_en,
+            'description': tag.tag_description
         };
         return this._authhttp.post(url, params);
     }
@@ -45,8 +54,8 @@ export class TagService {
     update(tag: Tag): Observable<any> {
         const url = this._tagEndpoint + '/' + tag.tag_uuid;
         let params = {
-            'name_en' : tag.tag_name_en,
-            'description' : tag.tag_description
+            'name_en': tag.tag_name_en,
+            'description': tag.tag_description
         };
         return this._authhttp.patch(url, params);
     }
