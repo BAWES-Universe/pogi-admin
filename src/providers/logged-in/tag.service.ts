@@ -33,7 +33,7 @@ export class TagService {
         const url = this._tagEndpoint;
         let params = {
             'name_en' : tag.tag_name_en,
-            'name_ar' : tag.tag_name_ar
+            'description' : tag.tag_description
         };
         return this._authhttp.post(url, params);
     }
@@ -46,7 +46,7 @@ export class TagService {
         const url = this._tagEndpoint + '/' + tag.tag_uuid;
         let params = {
             'name_en' : tag.tag_name_en,
-            'name_ar' : tag.tag_name_ar
+            'description' : tag.tag_description
         };
         return this._authhttp.patch(url, params);
     }
