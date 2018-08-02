@@ -1,10 +1,6 @@
 import { Component } from '@angular/core';
-import {NavParams, LoadingController, AlertController, IonicPage, ViewController} from 'ionic-angular';
-//Models
-import {Payment} from "../../../../models/payment";
-import { StripeSource } from '../../../../models/stripe.source';
-//Services 
-import { PaymentService } from '../../../../providers/logged-in/payment.service';
+import {NavParams, LoadingController, AlertController, IonicPage, ViewController, NavController} from 'ionic-angular';
+import { StripeSource } from '../../../../../models/stripe.source';
 
 @IonicPage({
     name: 'card-detail',
@@ -24,6 +20,7 @@ export class CardViewPage {
   constructor(
     params: NavParams,
     private _viewCtrl: ViewController,
+    public _navCtrl:NavController,
     public loadingCtrl: LoadingController,
     public alertCtrl: AlertController,
   ) {
@@ -33,5 +30,9 @@ export class CardViewPage {
   dismiss()
   {
     this._viewCtrl.dismiss();
+  }
+
+  paymentDetail(payment) {
+    this._navCtrl.push('payment-view',{'payment_uuid':payment.payment.payment_uuid});
   }
 }

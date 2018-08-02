@@ -59,8 +59,14 @@ export class MyApp implements OnInit {
           { title: 'Employer Placeholder', component: 'employer-placeholder-list'},
           { title: 'Benefits Suggestion', component: 'benefit-suggestion-list' },
           { title: 'Jobs', component: 'job-list' },
-          { title: 'Payment', component: 'payment-list' },
           { title: 'Industry', component: 'industry-list' },
+        ]
+      },
+      {
+        title: 'Payment',
+        menu: [
+           { title: 'Payment', component: 'payment-list' },
+           { title: 'Credit Cards', component: 'credit-card-list' },
         ]
       },
       {

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import {ToastController, AlertController, NavParams, LoadingController, IonicPage, ModalController} from 'ionic-angular';
+import {ToastController, AlertController, NavParams, LoadingController, IonicPage, ModalController, NavController} from 'ionic-angular';
 
 // Models
 import { Agent } from '../../../../models/agent';
@@ -27,6 +27,7 @@ export class AgentViewPage {
     params: NavParams,
     public alertCtrl : AlertController,
     public _loadingCtrl: LoadingController,
+    public _navCtrl : NavController,
     public paymentService: PaymentService,
     public agentService: AgentService,
     private _modalCtrl: ModalController,
@@ -45,18 +46,15 @@ export class AgentViewPage {
     //});
   }
 
-
   /**
    * Card selected
    */
   cardSelected(card){
-    let modal = this._modalCtrl.create('card-detail', {
+    this._navCtrl.push('card-detail', {
       card:card
     });
-    modal.present();
   }
-
-
+  
   ionViewWillEnter(){
     this.loadCardsData();
   } 
@@ -65,13 +63,10 @@ export class AgentViewPage {
    * Load All cards saved by agent
    */
   loadCardsData(){
-
     this.paymentService.listAgentCard(this.agent.agent_uuid).subscribe(response => {
       this.cardList = response.json();
-    });
-    
+    });  
   }  
-  
   
   addCredits() {
       let alert = this.alertCtrl.create({
@@ -112,7 +107,6 @@ export class AgentViewPage {
       });
       alert.present();
   }
-
 
   /**
    * change agent status
