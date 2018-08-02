@@ -2,18 +2,18 @@ import { NgModule } from '@angular/core';
 import { IonicPageModule } from 'ionic-angular';
 import { TranslateModule } from '@ngx-translate/core';
 //Pages
-import { CardViewPage } from './card-detail';
+import { CardListPage } from './list';
 //Module
-import { CommonModule } from '../../../../app/common.module';
+import { CommonModule } from '../../../../../app/common.module';
 
 @NgModule({
     declarations: [
-        CardViewPage
+        CardListPage
     ],
     imports: [
         CommonModule,
         TranslateModule.forChild(),
-        IonicPageModule.forChild(CardViewPage)
+        IonicPageModule.forChild(CardListPage)
     ],
 })
-export class CardViewPageModule {}
+export class CardListPageModule {}

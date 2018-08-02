@@ -94,10 +94,6 @@ page-agent-view{
         background: none;
     }
 
-    .fixed-content,.scroll-content {
-        margin-top: 188px !important;
-    }
-
     @media only screen and (orientation:landscape) and (max-device-width : 740px) {
         ion-header {
             background: $gradient;

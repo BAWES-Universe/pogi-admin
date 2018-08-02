@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>Cards</ion-title>
+  </ion-navbar>
+</ion-header>
+<ion-content>
+  <ion-card>
+    <ion-list>
+      <ion-list-header>
+        Filter by
+      </ion-list-header>
+      <ion-grid>
+        <ion-row>
+          <ion-col col-lg-12 col-md-12 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary" floating>Card Number (last 4 digit)</ion-label>
+              <ion-input [(ngModel)]="filterParams.card"></ion-input>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <ion-item>
+        <button ion-button (click)="loadData(1);">Submit</button>
+        <button ion-button (click)="resetFilter();" color="secondary">Reset</button>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+
+  <ion-list>
+    <loading-modal [loading]="loading" type="text"></loading-modal>
+    <ion-item (click)="rowSelected(card)" tappable *ngFor="let card of cards">
+      <h5>XXXX XXXX XXXX {{card.card_last4}}</h5><br>
+      <h3>Expiry Month/Year : {{ card.card_exp_month }}/{{ card.card_exp_year }}</h3><br/>
+      <small>First Time Used On : {{card.date_created | date}}</small>
+      <br/>
+      <small *ngIf="card.agent" > Fist Time Used By : {{card.agent.first_name}} {{card.agent.last_name}}</small>
+    </ion-item>
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>
