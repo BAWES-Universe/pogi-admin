@@ -1,9 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
-
 //services
 import { AuthHttpService } from './authhttp.service';
-
 //Models
 import { Candidate } from '../../models/candidate';
 
@@ -23,7 +21,7 @@ export class CandidateService {
      * @returns {Observable<any>}
      */
     list(page: number, urlParams = ''): Observable<any> {
-        let url = this._endpoint + '?expand=city,candidateEducations,candidateExperiences,candidateTags,questionAnswers&page=' + page + urlParams;
+        let url = this._endpoint + '?expand=city,nationality,candidateLanguages,candidateSkills,candidateEducations,candidateExperiences,candidateTags,candidateConclusions,questionAnswers&page=' + page + urlParams;
         return this._authHttp.getResponse(url);
     }
 
@@ -33,7 +31,7 @@ export class CandidateService {
      * @returns {Observable<any>}
      */
     detail(candidate: Candidate): Observable<any> {
-        let url = this._endpoint + '/' + candidate.candidate_uuid + '?expand=city,candidateEducations,candidateExperiences,candidateTags,questionAnswers';
+        let url = this._endpoint + '/' + candidate.candidate_uuid + '?expand=city,nationality,candidateLanguages,candidateSkills,candidateEducations,candidateExperiences,candidateTags,candidateConclusions,questionAnswers';
         return this._authHttp.get(url);
     }
 
@@ -46,7 +44,7 @@ export class CandidateService {
         let url = this._endpoint + '/unblock/' + candidate.candidate_uuid;
         return this._authHttp.get(url);
     }
-    
+
     /**
      * block candidate
      * @param { Candidate } candidate
@@ -79,13 +77,13 @@ export class CandidateService {
             'status': status
         });
     }
-    
+
     /**
     * Delete candidate 
     * @returns {Observable<any>}
     */
-   delete(candidate_uuid: Candidate): Observable<any> {
-    const url = this._endpoint + '/' + candidate_uuid;
-    return this._authHttp.delete(url);
- }    
+    delete(candidate_uuid: Candidate): Observable<any> {
+        const url = this._endpoint + '/' + candidate_uuid;
+        return this._authHttp.delete(url);
+    }
 }

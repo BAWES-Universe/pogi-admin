@@ -72,9 +72,20 @@
     <ion-item-sliding *ngFor="let candidate of candidates">
       <button ion-item (click)="rowSelected(candidate)">
         <ion-avatar item-start>
-          <img [src]="candidate.profile_photo_url">
+          <img *ngIf="candidate.gender" src="assets/images/profile-male.jpg" lazyLoad="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/{{ candidate.profile_photo }}"
+            class="circle" width="100">
+          <img *ngIf="!candidate.gender" src="assets/images/profile-female.jpg" lazyLoad="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/{{ candidate.profile_photo }}"
+            class="circle" width="100">
         </ion-avatar>
         <h2>{{ candidate.firstname }} {{ candidate.lastname }}</h2>
+        <h3 class="tag-line" *ngIf="candidate.objective">{{ candidate.objective }}</h3>
+        <small *ngIf="candidate.city" class="city">
+          <ion-icon name="pin"></ion-icon>
+          {{ candidate.city.city_name_en }}
+          <span *ngIf="candidate._rankingInfo && candidate._rankingInfo.geoDistance">
+            , {{ transform(candidate._rankingInfo.geoDistance) }}
+          </span>
+        </small>
       </button>
 
       <ion-item-options side="right">
@@ -86,8 +97,6 @@
 
     </ion-item-sliding>
   </ion-list>
-
-
 
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
     <ion-infinite-scroll-content></ion-infinite-scroll-content>

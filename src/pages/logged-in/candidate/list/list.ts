@@ -83,7 +83,7 @@ export class CandidateListPage {
     this.currentPage++;
 
     this.candidateService.list(this.currentPage, this.urlParams()).subscribe(response => {
-      for(let candidate of response) {
+      for(let candidate of response.json()) {
         this.candidates.push(candidate);
       }
       infiniteScroll.complete();
