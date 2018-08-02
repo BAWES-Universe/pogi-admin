@@ -36,6 +36,8 @@ import { LanguageService } from '../providers/logged-in/language.service';
 import { IndustryService } from '../providers/logged-in/industry.service';
 import { JobPlaceholderService } from "../providers/logged-in/job.placeholder.service";
 import { DegreeGroupService } from '../providers/logged-in/degree.group.service';
+import { EmployerPlaceholderService } from '../providers/logged-in/employer.placeholder.service';
+import { ConclusionService } from '../providers/logged-in/conclusion.service';
 
 // Error Handler using Sentry
 import { SentryErrorHandler } from '../providers/sentry.errorhandler';
@@ -52,7 +54,6 @@ import { CountryPageModule } from '../pages/logged-in/job/jobs/filters/pickers/c
 import { GenderPageModule } from '../pages/logged-in/job/jobs/filters/pickers/gender/gender.module';
 import { TrackPageModule } from '../pages/logged-in/job/jobs/track/track.module';
 import { LocationPageModule } from '../pages/logged-in/location/location.module';
-import { EmployerPlaceholderService } from '../providers/logged-in/employer.placeholder.service';
 
 export function startupServiceFactory(authService: AuthService): Function {
   return () => authService.load();
@@ -119,7 +120,8 @@ export function startupServiceFactory(authService: AuthService): Function {
     IndustryService,
     JobPlaceholderService,
     EmployerPlaceholderService,
-    DegreeGroupService
+    DegreeGroupService,
+    ConclusionService
   ]
 })
 export class AppModule {}
