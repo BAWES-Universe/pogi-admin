@@ -19,7 +19,7 @@
 <ion-content padding>
     <form [formGroup]="form">
         <ion-list>
-            <ion-item>
+            <ion-item *ngIf="this.question.question_type != '1'">
                 <ion-label floating>Comparison Operator</ion-label>
                 <ion-select formControlName="comparison_operator">
                     <ion-option value="contain">Contain</ion-option>
@@ -30,7 +30,14 @@
             </ion-item>
             <ion-item>
                 <ion-label floating>Comparison Value</ion-label>
-                <ion-input type="text" formControlName="comparison_value"></ion-input>
+
+                <ion-input *ngIf="this.question.question_type != '1'" type="text" 
+                    formControlName="comparison_value"></ion-input>
+                
+                <ion-select *ngIf="this.question.question_type == '1'" formControlName="comparison_value">
+                    <ion-option value="Yes">Yes</ion-option>
+                    <ion-option value="No">No</ion-option>
+                </ion-select>
             </ion-item>
             <ion-item>
                 <ion-label floating>Tag to Apply</ion-label>

@@ -151,16 +151,10 @@ export class CandidateListPage {
    * When its selected
    */
   rowSelected(model){
-    // Load Detail Page
-    var modal = this._modalCtrl.create('candidate-view', {
-      'model': model
+    this.navCtrl.push('candidate-view', {
+      'model': model,
+      'candidate_uuid': model.candidate_uuid
     });
-
-    modal.onDidDismiss(data => {
-        // this.loadData(this.currentPage);
-    });
-
-    modal.present();
   }
 
   /**

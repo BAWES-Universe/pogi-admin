@@ -1,12 +1,13 @@
 import { Component } from '@angular/core';
-import {ViewController, ModalController, NavParams, LoadingController, AlertController, IonicPage} from 'ionic-angular';
-
+import { ViewController, ModalController, NavParams, LoadingController, AlertController, IonicPage} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 //models
 import { Rule } from "../../../../models/rule";
+import { Question } from '../../../../models/question';
 //Services 
 import { QuestionService } from '../../../../providers/logged-in/question.service';
+
 
 @IonicPage({
     name: 'question-rule',
@@ -21,6 +22,9 @@ import { QuestionService } from '../../../../providers/logged-in/question.servic
 })
 export class QuestionRulePage {
 
+    public comparison_operators = [];
+
+    public question: Question;
     public model: Rule;
 
     public form: FormGroup;
@@ -35,6 +39,7 @@ export class QuestionRulePage {
         public questionService: QuestionService
     ) {
         this.model = navParams.get('rule');
+        this.question = navParams.get('question');
 
         this.form = this._fb.group({
             tag_uuid: ['', Validators.required],
@@ -42,6 +47,10 @@ export class QuestionRulePage {
             comparison_operator: ['', Validators.required],
             comparison_value: ['', Validators.required]
         });
+
+        if(this.question.question_type == '1') {
+            this.form.controls.comparison_operator.setValue('equals');
+        }
     }
 
     /**

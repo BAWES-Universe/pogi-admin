@@ -45,7 +45,10 @@ export class QuestionViewPage {
     let rule = new Rule;
     rule.question_uuid = this.question.question_uuid;
 
-    let mdl = this._modalCtrl.create('question-rule', { rule: rule });
+    let mdl = this._modalCtrl.create('question-rule', { 
+      rule: rule,
+      question: this.question
+    });
 		mdl.present();
 		mdl.onDidDismiss(data => {
     
