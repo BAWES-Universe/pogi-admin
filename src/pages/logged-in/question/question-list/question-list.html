@@ -38,7 +38,27 @@
       <loading-modal [loading]="loading" type="text"></loading-modal>
       <ion-item-sliding *ngFor="let question of questions">
         <button ion-item (click)="rowSelected(question)">
-          {{ question.question_text }}
+          <h4>{{ question.question_text }}</h4>
+
+          <p *ngIf="question.question_type == '4'">
+              File Max size : {{ question.question_file_maxsize/1024 }} KB<br />
+              File Extensions : {{ question.question_file_extensions }}
+            </p>
+  
+          <ion-badge color="dark" item-right>
+            <span *ngIf="question.question_type == '1'">Boolean</span>
+            <span *ngIf="question.question_type == '2'">Multiple Choice</span>
+            <span *ngIf="question.question_type == '3'">Text Input</span>
+            <span *ngIf="question.question_type == '4'">File</span>
+          </ion-badge>
+          
+          <ion-badge color="dark" item-right *ngIf="question.question_required">
+            Required Question 
+          </ion-badge>
+          
+          <ion-badge color="dark" item-right *ngIf="question.question_common_to_all">
+            Common Question
+          </ion-badge>
         </button>  
   
         <ion-item-options side="right">

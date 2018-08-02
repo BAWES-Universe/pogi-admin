@@ -72,11 +72,10 @@
     <ion-item-sliding *ngFor="let candidate of candidates">
       <button ion-item (click)="rowSelected(candidate)">
         <ion-avatar item-start>
-          <img *ngIf="candidate.gender" src="assets/images/profile-male.jpg" lazyLoad="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/{{ candidate.profile_photo }}"
+          <img [src]="candidate.gender?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'" 
+            [lazyLoad]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
             class="circle" width="100">
-          <img *ngIf="!candidate.gender" src="assets/images/profile-female.jpg" lazyLoad="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/{{ candidate.profile_photo }}"
-            class="circle" width="100">
-        </ion-avatar>
+        </ion-avatar> 
         <h2>{{ candidate.firstname }} {{ candidate.lastname }}</h2>
         <h3 class="tag-line" *ngIf="candidate.objective">{{ candidate.objective }}</h3>
         <small *ngIf="candidate.city" class="city">

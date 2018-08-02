@@ -14,7 +14,7 @@ export class CandidateService {
 
     constructor(
         private _authHttp: AuthHttpService,
-    ) { }
+    ) { }       
 
     /**
      * List Candidates
