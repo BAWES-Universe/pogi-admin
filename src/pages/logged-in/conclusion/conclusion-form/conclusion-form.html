@@ -1,0 +1,58 @@
+<ion-header>
+    <ion-navbar>
+        <ion-buttons left>
+            <button ion-button icon-only (click)="close()">
+                <ion-icon name="close"></ion-icon>
+            </button>
+        </ion-buttons>
+
+        <ion-title>{{ operation }}</ion-title>
+
+        <ion-buttons right>
+            <button ion-button clear color="primary" [disabled]="!form.valid" (click)="save()">
+                Save
+            </button>
+        </ion-buttons>
+    </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+    <form [formGroup]="form">
+        <ion-list>
+            <ion-item>
+                <ion-label floating>Title</ion-label>
+                <ion-input type="text" formControlName="title"></ion-input>
+            </ion-item>
+            <ion-item>
+                <ion-label floating>Description</ion-label>
+                <ion-textarea formControlName="description"></ion-textarea>
+            </ion-item>
+            <ion-item>
+                <ion-label floating>Operator</ion-label>
+                <ion-input type="text" formControlName="operator"></ion-input>
+            </ion-item>
+        </ion-list>
+
+        <br />
+
+        <ion-list>
+            <ion-list-header>
+                Tags 
+            </ion-list-header>
+            <ion-item *ngFor="let conclusionTag of model.conclusionTags">
+                
+                {{ conclusionTag.tag.tag_name_en }}
+
+                <button item-right (click)="removeTag(conclusionTag)">                    
+                    <ion-icon name="close"></ion-icon>
+                </button>
+            </ion-item>
+            <button ion-item (click)="pickTag()">
+                + Add Tag 
+            </button>
+        </ion-list>
+    </form>
+</ion-content>
+
+
+
