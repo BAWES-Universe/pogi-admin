@@ -49,7 +49,7 @@ export class QuestionMajorPage {
      */
     loadData(keyword) {
         this.loading = true;
-        this.majorService.list(this.page, keyword).subscribe(response => {
+        this.majorService.list(this.page, { keyword: keyword }).subscribe(response => {
             this.loading = false;
             this.majorListData = response.json();
             this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
@@ -68,7 +68,7 @@ export class QuestionMajorPage {
         }
 
         this.page += 1;
-        this.majorService.list(this.page, this.query).subscribe(items => {
+        this.majorService.list(this.page, { keyword: this.query }).subscribe(items => {
             for(let item of items.json()) {
                 this.majorListData.push(item);
             }
