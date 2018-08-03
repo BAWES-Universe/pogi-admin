@@ -230,7 +230,7 @@ export class JobViewPage {
             this.isFilterApplicantsUsed = true;
         }
 
-        if (this.filterApplicants.gender) {
+        if ([0, 1, 2].indexOf(this.filterApplicants.gender) > -1) {
             url += '&gender=' + this.filterApplicants.gender;
             this.isFilterApplicantsUsed = true;
         }
