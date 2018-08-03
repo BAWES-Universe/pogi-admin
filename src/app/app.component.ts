@@ -108,10 +108,34 @@ export class MyApp implements OnInit {
   }
 
   ngOnInit() {
+
+    /**
+     * Display error page on http 500 error
+     */
+    this._events.subscribe('error:500', (userEventData) => {
+      this.rootPage = 'error-500';
+    });
+
+    /**
+     * Display error page on http 404 error
+     */
+    this._events.subscribe('error:404', (userEventData) => {
+      this.rootPage = 'error-404';
+    });
+    
     // On Login Event, set root to Internal app page
     this._events.subscribe('user:login', (userEventData) => {
       this.rootPage = 'home';
       this.isLogin = true;
+    });
+
+    /**
+     * Display error page when app got offline
+     */
+    this._events.subscribe('internet:offline', TokenSet => {
+      this.rootPage = 'no-internet';
+      ///let popover = this.popoverCtrl.create(NoInternet);
+      //popover.present();
     });
 
     // On Logout Event, set root to Login Page

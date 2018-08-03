@@ -23,15 +23,11 @@ export class MajorService {
    list(page: number, filterParams = null): Observable<any> {
        let url = this._majorEndpoint + '?page=' + page;
        
-       console.log(filterParams);
-
        if(filterParams.keyword)
         url += '&keyword=' + filterParams.keyword;
 
        if(filterParams.data_source)
         url += '&data_source=1';
-
-        console.log(url);
 
        return this._authhttp.getResponse(url);
    }
