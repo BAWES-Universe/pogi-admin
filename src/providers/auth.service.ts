@@ -10,7 +10,7 @@ import { ConfigService } from './config.service';
 
 /*
   Handles all Auth functions
-*/ 
+*/
 @Injectable()
 export class AuthService {
 
@@ -27,17 +27,17 @@ export class AuthService {
     private _config: ConfigService,
     private _storage: Storage,
     private _events: Events,
-    ) { }
+  ) { }
 
   /**
    * Logs a user out by setting logged in to false and clearing token from storage
    * @param {string} [reason]
    */
-  logout(reason?: string){
+  logout(reason?: string) {
     // Remove from Storage then process logout
     this._accessToken = null;
     this._storage.clear().then(() => {
-       this._events.publish('user:logout', reason?reason:false);
+      this._events.publish('user:logout', reason ? reason : false);
     });
 
     localStorage.clear();
@@ -85,17 +85,17 @@ export class AuthService {
   getAccessToken() {
 
     // Return Access Token if set already
-    if(this._accessToken){
+    if (this._accessToken) {
       return this._accessToken;
     }
 
     this._storage.get('pogi-admin-bearer').then(results => {
-      if(results)
+      if (results)
         this.setAccessToken(results);
-      else 
+      else
         this.logout('token not found');
     });
-    
+
     // No Access Token Available
     return this._accessToken;
   }
@@ -106,16 +106,17 @@ export class AuthService {
    * @param  {string} email
    * @param  {string} password
    */
-  basicAuth(email: string, password: string): Observable<any>{
+  basicAuth(email: string, password: string): Observable<any> {
     // Add Basic Auth Header with Base64 encoded email and password
     const authHeader = new Headers();
-    authHeader.append("Authorization", "Basic "+ btoa(`${email}:${password}`));
+    authHeader.append("Authorization", "Basic " + btoa(`${email}:${password}`));
 
-    const url = this._config.apiBaseUrl+this._urlBasicAuth;
+    const url = this._config.apiBaseUrl + this._urlBasicAuth;
 
     return this._http.get(url, {
-        headers: authHeader
-      })
+      headers: authHeader
+    })
+      .catch((err) => this._handleError(err))
       .first()
       .map((res: Response) => res.json());
   }
@@ -126,13 +127,14 @@ export class AuthService {
    * @returns {Observable<any>}
    */
   requestResetPassword(email: string) {
-      const url = this._config.apiBaseUrl + this._urlRequestResetPassword;
-      const headers = new Headers({'Content-Type': 'application/json'});
-      return this._http.post(url, JSON.stringify({
-          'email': email
-      }), {headers: headers})
-          .first()
-          .map((res: Response) => res.json());
+    const url = this._config.apiBaseUrl + this._urlRequestResetPassword;
+    const headers = new Headers({ 'Content-Type': 'application/json' });
+    return this._http.post(url, JSON.stringify({
+      'email': email
+    }), { headers: headers })
+      .catch((err) => this._handleError(err))
+      .first()
+      .map((res: Response) => res.json());
   }
 
   /**
@@ -141,11 +143,59 @@ export class AuthService {
    * @returns {Observable<any>}
    */
   updatePassword(params) {
-      const url = this._config.apiBaseUrl + this._urlUpdatePassword;
-      const headers = new Headers({'Content-Type': 'application/json'});
-      return this._http.patch(url, params, { headers: headers })
-          .first()
-          .map((res: Response) => res.json());
+    const url = this._config.apiBaseUrl + this._urlUpdatePassword;
+    const headers = new Headers({ 'Content-Type': 'application/json' });
+    return this._http.patch(url, params, { headers: headers })
+      .catch((err) => this._handleError(err))
+      .first()
+      .map((res: Response) => res.json());
   }
 
+  /**
+   * Handles Caught Errors from All Authorized Requests Made to Server
+   * @returns {Observable} 
+   */
+  private _handleError(error: any): Observable<any> {
+    let errMsg = (error.message) ? error.message :
+      error.status ? `${error.status} - ${error.statusText}` : 'Server error';
+
+    // Handle Bad Requests
+    // This error usually appears when agent attempts to handle an 
+    // account that he's been removed from assigning
+    if (error.status === 400) {
+      this._events.publish("accountAssignment:removed");
+      return Observable.empty<Response>();
+    }
+
+    // Handle No Internet Connection Error
+    if (error.status == 0) {
+      this._events.publish("internet:offline");
+      //this._auth.logout("Unable to connect to Plugn servers. Please check your internet connection.");
+      return Observable.empty<Response>();
+    }
+
+    // Handle Expired Session Error
+    if (error.status === 401) {
+      this.logout('Session expired, please log back in.');
+      return Observable.empty<Response>();
+    }
+
+    // Handle internal server error - 500  
+    if (error.status === 500) {
+      this._events.publish("error:500");
+      return Observable.empty<Response>();
+    }
+
+    // Handle page not found - 404 error 
+    if (error.status === 404) {
+      this._events.publish("error:404")
+      return Observable.empty<Response>();
+    }
+
+    alert(JSON.stringify(error));
+
+    alert("Error: " + errMsg);
+
+    return Observable.throw(errMsg);
+  }
 }

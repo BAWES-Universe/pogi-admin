@@ -144,7 +144,19 @@ export class AuthHttpService {
 
         // Handle Expired Session Error
         if (error.status === 401) {
-            // this._auth.logout('Session expired, please log back in.');
+            this._auth.logout('Session expired, please log back in.');
+            return Observable.empty<Response>();
+        }
+
+        // Handle internal server error - 500  
+        if (error.status === 500) {
+            this._events.publish("error:500");
+            return Observable.empty<Response>();
+        }
+
+        // Handle page not found - 404 error 
+        if (error.status === 404) {
+            this._events.publish("error:404")
             return Observable.empty<Response>();
         }
 

@@ -1,0 +1,19 @@
+<ion-content padding>
+
+    <div class='brand'>
+        <img src="assets/logo.svg" />
+    </div>
+
+    <div class="error-msg">
+        
+        <h2>{{ "Server error" | translate }}</h2>
+    
+        <p>{{ "Sorry we had some technical problems during your last operation." | translate }}</p>
+    
+        <br />
+    
+        <button ion-button (click)="home()">
+            {{ "Home" | translate }}
+        </button>
+    </div>
+</ion-content>
