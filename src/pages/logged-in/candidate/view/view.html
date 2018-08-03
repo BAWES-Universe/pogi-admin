@@ -65,9 +65,9 @@
 
             <ion-item>
                 <h5>Gender</h5>
-                <p *ngIf="candidate.gender == 1">Male</p>
-                <p *ngIf="candidate.gender == 2">Other</p>
-                <p *ngIf="!candidate.gender">Female</p>
+                <p *ngIf="candidate.gender == 0">Male</p>
+                <p *ngIf="candidate.gender == 1">Female</p>
+                <p *ngIf="candidate.gender == 2">Other</p>                
             </ion-item>
 
             <ion-item>
