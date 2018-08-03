@@ -94,7 +94,7 @@ export class MajorListPage {
    
     this.currentPage++;
 
-    this.majorService.list(this.currentPage, this.query).subscribe(response => {      
+    this.majorService.list(this.currentPage, { keyword: this.query }).subscribe(response => {      
       for(let major of response.json()) {
         this.majors.push(major);
       }
