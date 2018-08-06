@@ -44,8 +44,7 @@ export class MyApp implements OnInit {
             { title: 'Question', component: 'question-list' },
             { title: 'Tag', component: 'tag-list' },
             { title: 'Conclusion', component: 'conclusion-list' },
-            { title: 'Degree', component: 'degree-list' },
-            { title: 'Degree Group', component: 'degree-group-list' },
+            { title: 'Degrees', component: 'degree-group-list' },
             { title: 'Major', component: 'major-list' }
           ]
       },
