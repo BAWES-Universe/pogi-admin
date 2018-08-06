@@ -65,7 +65,6 @@ export class QuestionService {
     create(question: Question): Observable<any> {
         const url = this._questionEndpoint;
         let params = {
-            'required': question.question_required,
             'common_to_all': question.question_common_to_all,
             'type': question.question_type,
             'text': question.question_text,
@@ -88,7 +87,6 @@ export class QuestionService {
     update(question: Question): Observable<any> {
         const url = this._questionEndpoint + '/' + question.question_uuid;
         let params = {
-            'required': question.question_required,
             'common_to_all': question.question_common_to_all,
             'type': question.question_type,
             'text': question.question_text,
