@@ -96,8 +96,8 @@ export function startupServiceFactory(authService: AuthService): Function {
     StatusBar,
     SplashScreen,
     Geolocation,
-    //{ provide: ErrorHandler, useClass: IonicErrorHandler },
-    { provide: ErrorHandler, useClass: SentryErrorHandler },
+    { provide: ErrorHandler, useClass: IonicErrorHandler },
+    //{ provide: ErrorHandler, useClass: SentryErrorHandler },
     AuthService, // Handles all Authorization
     ConfigService, // Handles Environment-specific Variables
     CityService,
