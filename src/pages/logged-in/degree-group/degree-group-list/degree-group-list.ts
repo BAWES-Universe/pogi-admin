@@ -51,8 +51,9 @@ export class DegreeGroupListPage {
       this.degreeGroups = response.json();
     },
     error => {},
-    () => {this.loading = false;}
-    );
+    () => {
+      this.loading = false;
+    });
   }
 
   /**
@@ -82,7 +83,8 @@ export class DegreeGroupListPage {
   rowSelected(model){
     // Load Detail Page
     this.navCtrl.push('degree-group-view', {
-      'model': model
+      'model': model,
+      'degree_group_uuid': model.degree_group_uuid
     });
   }
 
