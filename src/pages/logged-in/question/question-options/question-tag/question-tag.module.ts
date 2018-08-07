@@ -2,18 +2,18 @@ import { NgModule } from '@angular/core';
 import { IonicPageModule } from 'ionic-angular';
 import { TranslateModule } from '@ngx-translate/core';
 //Pages
-import { QuestionMajorPage } from './question-major';
+import { QuestionTagPage } from './question-tag';
 //Module
-import { CommonModule } from '../../../../app/common.module';
+import { CommonModule } from '../../../../../app/common.module';
 
 @NgModule({
     declarations: [
-        QuestionMajorPage
+        QuestionTagPage
     ],
     imports: [
         CommonModule,
         TranslateModule.forChild(),
-        IonicPageModule.forChild(QuestionMajorPage)
+        IonicPageModule.forChild(QuestionTagPage)
     ],
 })
-export class QuestionMajorPageModule {}
+export class QuestionTagPageModule {}

@@ -20,7 +20,7 @@ export class ConclusionService {
      * List conclusions with pagination
      * @returns {Observable<any>}
      */
-    list(page: number, keyword: string = ''): Observable<any> {
+    list(page: number, keyword = null): Observable<any> {
         let url = this._conclusionEndpoint + '?page=' + page + '&expand=conclusionTags&query=' + keyword;
         return this._authhttp.getResponse(url);
     }

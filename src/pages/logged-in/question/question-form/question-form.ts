@@ -9,6 +9,9 @@ import { Question } from '../../../../models/question';
 import { TagQuestion } from "../../../../models/tag.question";
 import { MajorQuestion } from "../../../../models/major.question";
 import { QuestionChoice } from "../../../../models/question.choice";
+import {QuestionConclusion} from "../../../../models/question.conclusion";
+import {QuestionGender} from "../../../../models/question.gender";
+import {QuestionNationality} from "../../../../models/question.nationality";
 
 @IonicPage({
     name: 'question-form',
@@ -103,24 +106,124 @@ export class QuestionFormPage {
    * Add major to question 
    */
   addMajor() {
-    let mdl = this._modalCtrl.create('question-major');
+      let mdl = this._modalCtrl.create('question-major');
+      mdl.present();
+      mdl.onDidDismiss(data => {
+          if(data && data.major) {
+      let majorQuestion = new MajorQuestion;
+      majorQuestion.major_uuid = data.major.major_uuid;
+      majorQuestion.major = data.major;
+
+      if(!this.model.majorQuestions)
+        this.model.majorQuestions = [];
+
+      this.model.majorQuestions.push(majorQuestion);
+          }
+      });
+  }
+
+  /**
+   * Add conclusion to question
+   */
+  addConclusion() {
+      let mdl = this._modalCtrl.create('question-conclusion');
+      mdl.present();
+      mdl.onDidDismiss(data => {
+          if(data && data.conclusion) {
+            let model = new QuestionConclusion();
+            model.conclusion_uuid = data.conclusion.conclusion_uuid;
+            model.conclusion = data.conclusion;
+
+            if(!this.model.questionConclusion)
+                this.model.questionConclusion = [];
+
+            this.model.questionConclusion.push(model);
+          }
+      });
+  }
+
+  /**
+   * Add gender to question
+   */
+  addGender() {
+      let mdl = this._modalCtrl.create('question-gender');
+      mdl.present();
+      mdl.onDidDismiss(data => {
+          if(data && data.gender_title) {
+              console.log(data);
+            let model = new QuestionGender();
+            model.gender = data.id;
+            model.gender_title = data.gender_title;
+
+            if(!this.model.questionGender)
+                this.model.questionGender = [];
+
+            this.model.questionGender.push(model);
+          }
+      });
+  }
+
+  /**
+   * Add nationality to question
+   */
+  addNationality() {
+    let mdl = this._modalCtrl.create('question-nationality');
 		mdl.present();
 		mdl.onDidDismiss(data => {
-			if(data && data.major) {
-        let majorQuestion = new MajorQuestion;
-        majorQuestion.major_uuid = data.major.major_uuid;
-        majorQuestion.major = data.major;
-        
-        if(!this.model.majorQuestions)
-          this.model.majorQuestions = [];
+			if(data && data.country) {
+              let model = new QuestionNationality();
+              model.country = data.country;
+              model.country_uuid = data.country.country_uuid;
 
-        this.model.majorQuestions.push(majorQuestion);
+              if(!this.model.questionNationality)
+                  this.model.questionNationality = [];
+
+              this.model.questionNationality.push(model);
 			}
 		});
   }
 
   /**
-   * Remove major 
+   * Remove nationality
+   * @param country_uuid string
+   */
+  removeNationality(country_uuid: string) {
+    let model: QuestionNationality[] = [];
+    for(let i of this.model.questionNationality) {
+      if(i.country_uuid != country_uuid)
+          model.push(i);
+    }
+    this.model.questionNationality = model;
+  }
+
+  /**
+   * Remove gender
+   * @param id string
+   */
+  removeGender(id: number) {
+    let model: QuestionGender[] = [];
+    for(let i of this.model.questionGender) {
+      if(i.gender != id)
+          model.push(i);
+    }
+    this.model.questionGender = model;
+  }
+
+  /**
+   * Remove conclusion
+   * @param uuid string
+   */
+  removeConclusion(uuid: string) {
+    let model: QuestionConclusion[] = [];
+    for(let i of this.model.questionConclusion) {
+      if(i.conclusion_uuid != uuid)
+        model.push(i);
+    }
+    this.model.questionConclusion = model;
+  }
+
+  /**
+   * Remove major
    * @param major_uuid string
    */
   removeMajor(major_uuid: string) {

@@ -1,29 +1,29 @@
 import { Component } from '@angular/core';
 import {IonicPage, ViewController} from 'ionic-angular';
 //Services
-import { TagService } from '../../../../providers/logged-in/tag.service';
+import { MajorService } from '../../../../../providers/logged-in/major.service';
 
 @IonicPage({
-    name: 'question-tag',
-    segment: 'question-tag',
+    name: 'question-major',
+    segment: 'question-major',
     defaultHistory: [],
     priority: 'low'
 })
 
 @Component({
-  selector: 'page-question-tag',
-  templateUrl: 'question-tag.html'
+  selector: 'page-question-major',
+  templateUrl: 'question-major.html'
 })
-export class QuestionTagPage {
+export class QuestionMajorPage {
 
-    public tagListData: any[] = [];
+    public majorListData: any[] = [];
     private page: number = 1;
     private totalPage: number = 0;
     private query: string = '';
     public loading:boolean = false;
 
     constructor(
-        private tagService: TagService,
+        private majorService: MajorService,
         private _viewCtrl: ViewController,
     ) {
     }
@@ -39,19 +39,19 @@ export class QuestionTagPage {
      */
     onSearchInput(ev: any) {
         // Load new set of items based on user input 
-        this.tagListData = [];
+        this.majorListData = [];
         this.loadData(ev.target.value);
     }
 
     /**
-     * Load tags
+     * Load majors
      * @param keyword 
      */
     loadData(keyword) {
         this.loading = true;
-        this.tagService.list(this.page, keyword).subscribe(response => {
+        this.majorService.list(this.page, { keyword: keyword }).subscribe(response => {
             this.loading = false;
-            this.tagListData = response.json();
+            this.majorListData = response.json();
             this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
 		});
 	}
@@ -68,20 +68,20 @@ export class QuestionTagPage {
         }
 
         this.page += 1;
-        this.tagService.list(this.page, this.query).subscribe(items => {
+        this.majorService.list(this.page, { keyword: this.query }).subscribe(items => {
             for(let item of items.json()) {
-                this.tagListData.push(item);
+                this.majorListData.push(item);
             }
             infiniteScroll.complete();
         });
     }
 
     /**
-     * Select tag
-     * @param tag 
+     * Select major
+     * @param major 
      */
-    rowSelected(tag) {
-        let data = { 'tag': tag };
+    rowSelected(major) {
+        let data = { 'major': major };
         this._viewCtrl.dismiss(data);
     }
 
