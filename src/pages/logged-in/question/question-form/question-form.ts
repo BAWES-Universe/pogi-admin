@@ -77,14 +77,21 @@ export class QuestionFormPage {
 		mdl.present();
 		mdl.onDidDismiss(data => {
 			if(data && data.tag) {
-        let tagQuestion = new TagQuestion;
-        tagQuestion.tag_uuid = data.tag.tag_uuid;
-        tagQuestion.tag = data.tag;
-        
-        if(!this.model.tagQuestions)
-          this.model.tagQuestions = [];
+			    let exist = false;
+                let tagQuestion = new TagQuestion;
+                tagQuestion.tag_uuid = data.tag.tag_uuid;
+                tagQuestion.tag = data.tag;
 
-        this.model.tagQuestions.push(tagQuestion);
+                if(!this.model.tagQuestions)
+                  this.model.tagQuestions = [];
+
+                for(let i of this.model.tagQuestions) {
+                    if(i.tag_uuid == data.tag.tag_uuid)
+                        exist = true;
+                }
+                if (!exist) {
+                    this.model.tagQuestions.push(tagQuestion);
+                }
 			}
 		});
   }
@@ -110,14 +117,21 @@ export class QuestionFormPage {
       mdl.present();
       mdl.onDidDismiss(data => {
           if(data && data.major) {
-      let majorQuestion = new MajorQuestion;
-      majorQuestion.major_uuid = data.major.major_uuid;
-      majorQuestion.major = data.major;
+              let exist = false;
+              let majorQuestion = new MajorQuestion;
+              majorQuestion.major_uuid = data.major.major_uuid;
+              majorQuestion.major = data.major;
 
-      if(!this.model.majorQuestions)
-        this.model.majorQuestions = [];
+          if(!this.model.majorQuestions)
+            this.model.majorQuestions = [];
 
-      this.model.majorQuestions.push(majorQuestion);
+              for(let i of this.model.majorQuestions) {
+                  if(i.major_uuid == data.major.major_uuid)
+                      exist = true;
+              }
+              if (!exist) {
+                  this.model.majorQuestions.push(majorQuestion);
+              }
           }
       });
   }
@@ -130,6 +144,7 @@ export class QuestionFormPage {
       mdl.present();
       mdl.onDidDismiss(data => {
           if(data && data.conclusion) {
+              let exist = false;
             let model = new QuestionConclusion();
             model.conclusion_uuid = data.conclusion.conclusion_uuid;
             model.conclusion = data.conclusion;
@@ -137,7 +152,14 @@ export class QuestionFormPage {
             if(!this.model.questionConclusion)
                 this.model.questionConclusion = [];
 
-            this.model.questionConclusion.push(model);
+              for(let i of this.model.questionConclusion) {
+                  if(i.conclusion_uuid == data.conclusion.conclusion_uuid)
+                      exist = true;
+              }
+              if (!exist) {
+                  this.model.questionConclusion.push(model);
+              }
+
           }
       });
   }
@@ -150,15 +172,21 @@ export class QuestionFormPage {
       mdl.present();
       mdl.onDidDismiss(data => {
           if(data && data.gender_title) {
-              console.log(data);
-            let model = new QuestionGender();
-            model.gender = data.id;
-            model.gender_title = data.gender_title;
+                let exist = false;
+                let model = new QuestionGender();
+                model.gender = data.id;
+                model.gender_title = data.gender_title;
 
-            if(!this.model.questionGender)
-                this.model.questionGender = [];
+                if(!this.model.questionGender)
+                    this.model.questionGender = [];
 
-            this.model.questionGender.push(model);
+              for(let i of this.model.questionGender) {
+                  if(i.gender == data.id)
+                      exist = true;
+              }
+              if (!exist) {
+                  this.model.questionGender.push(model);
+              }
           }
       });
   }
@@ -170,6 +198,7 @@ export class QuestionFormPage {
     let mdl = this._modalCtrl.create('question-nationality');
 		mdl.present();
 		mdl.onDidDismiss(data => {
+		    let exist = false;
 			if(data && data.country) {
               let model = new QuestionNationality();
               model.country = data.country;
@@ -178,7 +207,13 @@ export class QuestionFormPage {
               if(!this.model.questionNationality)
                   this.model.questionNationality = [];
 
-              this.model.questionNationality.push(model);
+                for(let i of this.model.questionNationality) {
+                    if(i.country_uuid == data.country.country_uuid)
+                        exist = true;
+                }
+                if (!exist) {
+                    this.model.questionNationality.push(model);
+                }
 			}
 		});
   }
