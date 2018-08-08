@@ -22,7 +22,7 @@ export class QuestionService {
      * @returns {Observable<any>}
      */
     list(page: number, urlParams: string): Observable<any> {
-        let url = this._questionEndpoint + '?expand=questionChoices,majorQuestions,tagQuestions,rules&page=' + page + urlParams;
+        let url = this._questionEndpoint + '?expand=questionGender,questionConclusion,questionNationality,questionChoices,majorQuestions,tagQuestions,rules&page=' + page + urlParams;
         return this._authhttp.getResponse(url);
     }
 
@@ -75,6 +75,9 @@ export class QuestionService {
             'questionChoices': question.questionChoices,
             'tagQuestions': question.tagQuestions,
             'majorQuestions': question.majorQuestions,
+            'genders': question.questionGender,
+            'conclusions': question.questionConclusion,
+            'nationalities': question.questionNationality,
             'rules': question.rules
         };
         return this._authhttp.post(url, params);
@@ -97,7 +100,10 @@ export class QuestionService {
             'questionChoices': question.questionChoices,
             'tagQuestions': question.tagQuestions,
             'majorQuestions': question.majorQuestions,
-            'rules': question.rules
+            'rules': question.rules,
+            'genders': question.questionGender,
+            'conclusions': question.questionConclusion,
+            'nationalities': question.questionNationality,
         };
         return this._authhttp.patch(url, params);
     }

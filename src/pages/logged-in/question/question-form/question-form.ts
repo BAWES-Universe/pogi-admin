@@ -307,7 +307,7 @@ export class QuestionFormPage {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
+
 
       // On Success
       if(jsonResponse.operation == "success"){
@@ -333,6 +333,8 @@ export class QuestionFormPage {
         });
         prompt.present();
       }
-    });
+    },error => {},
+    ()=>{loader.dismiss();}
+    );
   }
 }
