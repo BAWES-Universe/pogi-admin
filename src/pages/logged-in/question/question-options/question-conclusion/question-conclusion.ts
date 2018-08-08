@@ -1,7 +1,6 @@
 import { Component } from '@angular/core';
 import {IonicPage, ViewController} from 'ionic-angular';
 //Services
-import {CountryService} from "../../../../../providers/logged-in/country.service";
 import {ConclusionService} from "../../../../../providers/logged-in/conclusion.service";
 
 @IonicPage({

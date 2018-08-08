@@ -72,6 +72,36 @@
                 {{ questionChoice.question_choice_value}}
             </ion-item>
         </ion-list>
+
+        <ion-item-divider color="light" *ngIf="question.questionConclusion && question.questionConclusion.length > 0">
+            Conclusion
+        </ion-item-divider>
+
+        <ion-list>
+            <ion-item tappable *ngFor="let row of question.questionConclusion">
+                {{ row.conclusion.conclusion_title }}
+            </ion-item>
+        </ion-list>
+
+        <ion-item-divider color="light" *ngIf="question.questionNationality && question.questionNationality.length > 0">
+            Nationality
+        </ion-item-divider>
+
+        <ion-list>
+            <ion-item tappable *ngFor="let row of question.questionNationality">
+                {{ row.country.country_name_en }}
+            </ion-item>
+        </ion-list>
+
+        <ion-item-divider color="light" *ngIf="question.questionGender && question.questionGender.length > 0">
+            Gender
+        </ion-item-divider>
+
+        <ion-list>
+            <ion-item tappable *ngFor="let row of question.questionGender">
+                {{ row.gender_title }}
+            </ion-item>
+        </ion-list>
     </div>
 
     <div *ngIf="tab=='tags'">
