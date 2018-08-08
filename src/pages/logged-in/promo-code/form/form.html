@@ -1,0 +1,39 @@
+<ion-header>
+    <ion-navbar>
+      <ion-buttons left>
+        <button ion-button icon-only (click)="close()">
+          <ion-icon name="close"></ion-icon>
+        </button>
+      </ion-buttons>
+  
+      <ion-title>{{ operation }}</ion-title>
+  
+      <ion-buttons right>
+        <button ion-button clear color="primary" 
+          [disabled]="!form.valid"
+          (click)="save()">
+          Save
+        </button>
+      </ion-buttons>
+    </ion-navbar>
+  </ion-header>
+  
+  <ion-content padding>
+    <form [formGroup]="form">
+      <ion-list>
+          <ion-item>
+            <ion-label floating>Name</ion-label>
+            <ion-input type="text" formControlName="code_text"></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-label floating>Max Usage</ion-label>
+            <ion-input type="text" formControlName="code_max_usage"></ion-input>
+          </ion-item>
+          <ion-item>
+              <ion-label>Date</ion-label>
+              <ion-datetime displayFormat="YYYY/MM/DD" formControlName="code_expiry_date"></ion-datetime>
+          </ion-item>
+      </ion-list>
+    </form>
+  </ion-content>
+  

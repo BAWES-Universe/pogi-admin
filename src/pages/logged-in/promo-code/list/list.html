@@ -1,0 +1,48 @@
+<ion-header>
+    <ion-navbar>
+      <button ion-button menuToggle="left">
+        <ion-icon name="menu"></ion-icon>
+      </button>
+  
+      <ion-title>Promo Codes </ion-title>
+    </ion-navbar>
+  </ion-header>
+  
+  <ion-content>
+    
+    <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search Code"></ion-searchbar>
+
+    <loading-modal [loading]="loading" type="text"></loading-modal>
+    <ion-list>
+      <ion-item-sliding *ngFor="let row of promoCodes">
+        <button ion-item (click)="rowSelected(row)">
+          {{ row.code_text }}<br>
+          <small>{{ row.code_expiry_date | date }}</small>
+          <ion-badge item-right>{{ row.code_max_usage }}</ion-badge>
+        </button>  
+  
+        <ion-item-options side="right">
+          <button ion-button color="primary" (click)="edit(row)">
+            <ion-icon name="create"></ion-icon>
+            Edit
+          </button>
+          <button ion-button color="danger" (click)="delete(row)">
+            <ion-icon name="trash"></ion-icon>
+            Delete
+          </button>
+        </ion-item-options>
+  
+      </ion-item-sliding>
+    </ion-list>
+  
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+      <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  
+  </ion-content>
+  
+  <ion-footer>
+    <button ion-button full (click)="create()">
+      Create
+    </button>
+  </ion-footer>

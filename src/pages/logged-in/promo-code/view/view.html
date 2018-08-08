@@ -1,0 +1,29 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title *ngIf="promoCode">{{ promoCode.code_text }}</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+  <div *ngIf="promoCode">
+    <ion-item>
+      <h5>UUID</h5>
+      <p>{{ promoCode.code_uuid }}</p>
+    </ion-item>
+    <ion-item>
+      <h5>Code Text</h5>
+      <p>{{ promoCode.code_text }}</p>
+    </ion-item>
+    <ion-item>
+      <h5>Max Usage</h5>
+      <p>{{ promoCode.code_max_usage }}</p>
+    </ion-item>
+    <ion-item>
+      <h5>Expiry Date</h5>
+      <p>{{ promoCode.code_expiry_date | date }}</p>
+    </ion-item>
+  </div>
+</ion-content>
