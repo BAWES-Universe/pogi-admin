@@ -5,7 +5,6 @@ page-agent-view{
         color: #fff;
         text-align: center;
     }
-
     
     .txt-card-number-error{
         border-bottom: 2px solid red !important;
@@ -24,11 +23,11 @@ page-agent-view{
         }
     }
 
-    img {
-        width: 31.5px;
-        height: 21px;
-        position: relative;
-        top: 5px;
+    ion-avatar img {
+        width: 90px;
+        margin: 15px auto;
+        border: 1px solid #ccc;
+        border-radius: 100%;
     }
     
     .error-message p {
