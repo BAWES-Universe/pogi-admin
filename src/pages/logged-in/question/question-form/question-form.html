@@ -116,6 +116,50 @@
                         <button ion-button (click)="addMajor()">+ Add Major</button>
                     </ion-item>
                 </ion-list>
+
+                <ion-item-divider color="light">
+                    Conclusions <small>(Conclusions on which this question should be asked to candidate)</small>
+                </ion-item-divider>
+
+                <ion-list>
+                    <ion-item *ngFor="let row of model.questionConclusion">
+                        {{ row.conclusion.conclusion_title }}
+                        <ion-icon name="close" item-right (click)="removeConclusion(row.conclusion_uuid)"></ion-icon>
+                    </ion-item>
+                    <ion-item>
+                        <button ion-button (click)="addConclusion()">+ Add Conclusions</button>
+                    </ion-item>
+                </ion-list>
+
+                <ion-item-divider color="light">
+                    Nationality <small>(Nationality on which this question should be asked to candidate)</small>
+                </ion-item-divider>
+
+                <ion-list>
+                    <ion-item *ngFor="let country of model.questionNationality">
+                        {{ country.country.country_name_en }}
+                        <ion-icon name="close" item-right (click)="removeNationality(country.country_uuid)"></ion-icon>
+                    </ion-item>
+                    <ion-item>
+                        <button ion-button (click)="addNationality()">+ Add Nationality</button>
+                    </ion-item>
+                </ion-list>
+
+                 <ion-item-divider color="light">
+                    Gender <small>(Gender on which this question should be asked to candidate)</small>
+                </ion-item-divider>
+
+                <ion-list>
+                    <ion-item *ngFor="let row of model.questionGender">
+                        {{ row.gender_title }}
+                        <ion-icon name="close" item-right (click)="removeGender(row.gender)"></ion-icon>
+                    </ion-item>
+                    <ion-item>
+                        <button ion-button (click)="addGender()">+ Add Gender</button>
+                    </ion-item>
+                </ion-list>
+
+
             </div>
 
         </ion-list>

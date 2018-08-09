@@ -1,63 +1,63 @@
 import { Component } from '@angular/core';
 import {IonicPage, ViewController} from 'ionic-angular';
 //Services
-import { TagService } from '../../../../providers/logged-in/tag.service';
+import {ConclusionService} from "../../../../../providers/logged-in/conclusion.service";
 
 @IonicPage({
-    name: 'question-tag',
-    segment: 'question-tag',
+    name: 'question-conclusion',
+    segment: 'question-conclusion',
     defaultHistory: [],
     priority: 'low'
 })
 
 @Component({
-  selector: 'page-question-tag',
-  templateUrl: 'question-tag.html'
+    selector: 'page-question-conclusion',
+    templateUrl: 'question-conclusion.html'
 })
-export class QuestionTagPage {
+export class QuestionConclusionPage {
 
-    public tagListData: any[] = [];
+    public listData: any[] = [];
     private page: number = 1;
     private totalPage: number = 0;
     private query: string = '';
     public loading:boolean = false;
 
     constructor(
-        private tagService: TagService,
+        private _service: ConclusionService,
         private _viewCtrl: ViewController,
     ) {
     }
-    
-    ionViewDidEnter() {  
-        this.loadData('');  
+
+    ionViewDidEnter() {
+        this.loadData('');
     }
 
     /**
      * Load the items
-     * @param {*} ev 
+     * @param {*} ev
      * @memberof SearchItemPage
      */
     onSearchInput(ev: any) {
-        // Load new set of items based on user input 
-        this.tagListData = [];
+        // Load new set of items based on user input
+        this.listData = [];
         this.loadData(ev.target.value);
     }
 
     /**
-     * Load tags
-     * @param keyword 
+     * Load data
+     * @param keyword
      */
     loadData(keyword) {
         this.loading = true;
-        this.tagService.list(this.page, keyword).subscribe(response => {
+        this._service.list(this.page, { keyword: keyword }).subscribe(response => {
             this.loading = false;
-            this.tagListData = response.json();
-            this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
-		});
-	}
-    
+            this.listData = response.json();
+            this.totalPage = response.headers.get('X-Pagination-Page-Count');
+        });
+    }
+
     /*
-     * Method perform infinite scroll which 
+     * Method perform infinite scroll which
      * will load more data just like pagination
      */
     doInfinite(infiniteScroll) {
@@ -68,20 +68,21 @@ export class QuestionTagPage {
         }
 
         this.page += 1;
-        this.tagService.list(this.page, this.query).subscribe(items => {
+        this._service.list(this.page, { keyword: this.query }).subscribe(items => {
             for(let item of items.json()) {
-                this.tagListData.push(item);
+                this.listData.push(item);
             }
             infiniteScroll.complete();
         });
     }
 
     /**
-     * Select tag
-     * @param tag 
+     * Select country
+     * @param country
      */
-    rowSelected(tag) {
-        let data = { 'tag': tag };
+    rowSelected(country) {
+        let data = { 'conclusion': country };
+        console.log(data);
         this._viewCtrl.dismiss(data);
     }
 

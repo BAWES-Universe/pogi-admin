@@ -4,6 +4,9 @@ import { MajorQuestion } from './major.question';
 import { Rule } from './rule';
 import { QuestionChoice } from './question.choice';
 import { QuestionAnswer } from './question.answer';
+import {QuestionGender} from "./question.gender";
+import {QuestionNationality} from "./question.nationality";
+import {QuestionConclusion} from "./question.conclusion";
 
 export class Question {
     question_uuid: string;
@@ -21,4 +24,7 @@ export class Question {
     majorQuestions: MajorQuestion[];
     rules: Rule[];
     questionChoices: QuestionChoice[];
+    questionGender: QuestionGender[];
+    questionNationality: QuestionNationality[];
+    questionConclusion: QuestionConclusion[];
 }

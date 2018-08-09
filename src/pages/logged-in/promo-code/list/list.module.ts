@@ -1,17 +1,17 @@
 import { NgModule } from '@angular/core';
 import { IonicPageModule } from 'ionic-angular';
 //Pages
-import { QuestionMajorPage } from './question-major';
+import { PromoCodeListPage } from './list';
 //Module
 import { CommonModule } from '../../../../app/common.module';
 
 @NgModule({
     declarations: [
-        QuestionMajorPage
+        PromoCodeListPage
     ],
     imports: [
         CommonModule,
-        IonicPageModule.forChild(QuestionMajorPage)
+        IonicPageModule.forChild(PromoCodeListPage)
     ],
 })
-export class QuestionMajorPageModule {}
+export class PromoCodeListPageModule {}

@@ -3,7 +3,7 @@ import { IonicPageModule } from 'ionic-angular';
 //Pages
 import { QuestionTagPage } from './question-tag';
 //Module
-import { CommonModule } from '../../../../app/common.module';
+import { CommonModule } from '../../../../../app/common.module';
 
 @NgModule({
     declarations: [

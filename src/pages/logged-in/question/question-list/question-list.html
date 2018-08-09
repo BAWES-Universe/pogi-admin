@@ -50,6 +50,8 @@
             <span *ngIf="question.question_type == '2'">Multiple Choice</span>
             <span *ngIf="question.question_type == '3'">Text Input</span>
             <span *ngIf="question.question_type == '4'">File</span>
+            <span *ngIf="question.question_type == '5'">Integer</span>
+            <span *ngIf="question.question_type == '6'">Decimal</span>
           </ion-badge>
           
           <ion-badge color="dark" item-right *ngIf="question.question_required">
