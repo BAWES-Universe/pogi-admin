@@ -115,7 +115,8 @@ export class AgentListPage {
   rowSelected(model){
     // Load Detail Page
     this.navCtrl.push('agent-view', {
-      'model': model
+      'model': model,
+      'agent_uuid': model.agent_uuid
     });
   }
 }

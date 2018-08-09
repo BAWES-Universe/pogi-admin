@@ -1,4 +1,4 @@
-import { Injectable} from '@angular/core';
+import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs/Observable';
 //services
 import { AuthHttpService } from './authhttp.service';
@@ -15,24 +15,33 @@ export class AgentService {
     ) { }
 
     /**
-     * List agents
+     * Return agent list
      * @returns {Observable<any>}
      */
-   list(page: number, urlParams = ''): Observable<any> {
-       let url = this._agentEndpoint + '?expand=employers&page=' + page + urlParams;
-       return this._authhttp.getResponse(url);
-   }
+    list(page: number, urlParams = ''): Observable<any> {
+        let url = this._agentEndpoint + '?expand=employers&page=' + page + urlParams;
+        return this._authhttp.getResponse(url);
+    }
 
-   /**
-    * change agent status
-    * @param status 
-    * @param agent_uuid 
-    */
-   statusChange(agent_uuid: string, status: number): Observable<any> {
+    /**
+     * return agent detail
+     * @returns {Observable<any>}
+     */
+    view(agent_uuid: string): Observable<any> {
+        let url = this._agentEndpoint + '/' + agent_uuid + '?expand=employers';
+        return this._authhttp.get(url);
+    }
+
+    /**
+     * change agent status
+     * @param status 
+     * @param agent_uuid 
+     */
+    statusChange(agent_uuid: string, status: number): Observable<any> {
         let url = this._agentEndpoint;
-        return this._authhttp.patch(url,{
-            'status':status,
-            'agent_uuid':agent_uuid
+        return this._authhttp.patch(url, {
+            'status': status,
+            'agent_uuid': agent_uuid
         });
     }
 }

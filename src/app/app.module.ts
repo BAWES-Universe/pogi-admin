@@ -38,6 +38,7 @@ import { JobPlaceholderService } from "../providers/logged-in/job.placeholder.se
 import { DegreeGroupService } from '../providers/logged-in/degree.group.service';
 import { EmployerPlaceholderService } from '../providers/logged-in/employer.placeholder.service';
 import { ConclusionService } from '../providers/logged-in/conclusion.service';
+import { InvoiceService } from '../providers/logged-in/invoice.service';
 
 // Error Handler using Sentry
 import { SentryErrorHandler } from '../providers/sentry.errorhandler';
@@ -121,7 +122,8 @@ export function startupServiceFactory(authService: AuthService): Function {
     JobPlaceholderService,
     EmployerPlaceholderService,
     DegreeGroupService,
-    ConclusionService
+    ConclusionService,
+    InvoiceService
   ]
 })
 export class AppModule {}

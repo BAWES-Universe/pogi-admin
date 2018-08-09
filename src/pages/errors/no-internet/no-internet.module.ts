@@ -1,6 +1,5 @@
 import { NgModule } from '@angular/core';
 import { IonicPageModule } from 'ionic-angular';
-import { TranslateModule } from '@ngx-translate/core';
 //Page
 import { NoInternetPage } from './no-internet';
 
@@ -9,7 +8,6 @@ import { NoInternetPage } from './no-internet';
     NoInternetPage
   ],
   imports: [
-    TranslateModule.forChild(),
     IonicPageModule.forChild(NoInternetPage)
   ]
 })
