@@ -43,7 +43,8 @@ export class PromoCodeService {
         let params = {
             'code_text': promoCode.code_text,
             'code_max_usage': promoCode.code_max_usage,
-            'code_expiry_date': promoCode.code_expiry_date
+            'code_expiry_date': promoCode.code_expiry_date,
+            'code_credit': promoCode.code_credit
         };
         return this._authhttp.post(url, params);
     }
@@ -57,7 +58,8 @@ export class PromoCodeService {
         let params = {
             'code_text': promoCode.code_text,
             'code_max_usage': promoCode.code_max_usage,
-            'code_expiry_date': promoCode.code_expiry_date
+            'code_expiry_date': promoCode.code_expiry_date,
+            'code_credit': promoCode.code_credit
         };
         return this._authhttp.patch(url, params);
     }

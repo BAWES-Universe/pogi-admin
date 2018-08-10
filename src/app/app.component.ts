@@ -64,7 +64,7 @@ export class MyApp implements OnInit {
       {
         title: 'Payment',
         menu: [
-           { title: 'PromoCodes', component: 'promo-code-list' },
+           { title: 'Promo Codes', component: 'promo-code-list' },
            { title: 'Payment', component: 'payment-list' },
            { title: 'Credit Cards', component: 'credit-card-list' },
         ]
