@@ -22,7 +22,7 @@
     <form [formGroup]="form">
       <ion-list>
           <ion-item>
-            <ion-label floating>Name</ion-label>
+            <ion-label floating>Promo Code</ion-label>
             <ion-input type="text" formControlName="code_text"></ion-input>
           </ion-item>
           <ion-item>
@@ -30,7 +30,11 @@
             <ion-input type="text" formControlName="code_max_usage"></ion-input>
           </ion-item>
           <ion-item>
-              <ion-label>Date</ion-label>
+            <ion-label floating>Credit </ion-label>
+            <ion-input type="text" formControlName="code_credit"></ion-input>
+          </ion-item> 
+          <ion-item>
+              <ion-label floating>Expiry Date</ion-label>
               <ion-datetime displayFormat="YYYY/MM/DD" formControlName="code_expiry_date"></ion-datetime>
           </ion-item>
       </ion-list>

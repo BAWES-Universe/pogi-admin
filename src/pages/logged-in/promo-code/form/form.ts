@@ -43,6 +43,7 @@ export class PromoCodeFormPage {
           code_text: ["", Validators.required],
           code_max_usage: ["", Validators.required],
           code_expiry_date: ["", Validators.required],
+          code_credit: ["", Validators.required]
       });
     }else{ // Show Update Form
       this.operation = "Update";
@@ -50,6 +51,7 @@ export class PromoCodeFormPage {
           code_text: [this.model.code_text, Validators.required],
           code_max_usage: [this.model.code_max_usage, Validators.required],
           code_expiry_date: [this.model.code_expiry_date, Validators.required],
+          code_credit: [this.model.code_credit, Validators.required]
       });
     }
   }
@@ -61,6 +63,7 @@ export class PromoCodeFormPage {
     this.model.code_text = this.form.value.code_text;
     this.model.code_max_usage = this.form.value.code_max_usage;
     this.model.code_expiry_date = this.form.value.code_expiry_date;
+    this.model.code_credit = this.form.value.code_credit;
   }
 
   /**

@@ -17,8 +17,9 @@
       <ion-item-sliding *ngFor="let row of promoCodes">
         <button ion-item (click)="rowSelected(row)">
           {{ row.code_text }}<br>
-          <small>{{ row.code_expiry_date | date }}</small>
-          <ion-badge item-right>{{ row.code_max_usage }}</ion-badge>
+          <small><span>Credit</span> {{ row.code_credit }} USD</small><br>
+          <small><span>Expiry date</span> {{ row.code_expiry_date | date }}</small><br>
+          <small><span>Max Usage </span>{{ row.code_max_usage }}</small>
         </button>  
   
         <ion-item-options side="right">
