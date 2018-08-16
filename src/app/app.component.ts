@@ -1,5 +1,5 @@
 import { Component,OnInit, ViewChild } from '@angular/core';
-import { Events, Nav, Platform } from 'ionic-angular';
+import { Events, Nav, Platform, MenuController } from 'ionic-angular';
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 
@@ -25,6 +25,7 @@ export class MyApp implements OnInit {
     private _events: Events,
     public statusBar: StatusBar,
     public splashScreen: SplashScreen,
+    private menuCtrl: MenuController,
     private _auth: AuthService
   ) {
     this.initializeApp();
@@ -129,11 +130,18 @@ export class MyApp implements OnInit {
       this.isLogin = true;
     });
 
+    this._events.subscribe('internet:online', TokenSet => {
+      this.nav.setRoot('home');
+      this.menuCtrl.enable(true);
+    });
+
     /**
      * Display error page when app got offline
      */
     this._events.subscribe('internet:offline', TokenSet => {
-      this.rootPage = 'no-internet';
+      this.nav.setRoot('no-internet');
+      this.menuCtrl.enable(false);
+
       ///let popover = this.popoverCtrl.create(NoInternet);
       //popover.present();
     });

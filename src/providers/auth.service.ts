@@ -30,6 +30,26 @@ export class AuthService {
   ) { }
 
   /**
+   * Check internet connection 
+   */
+  onlineCheck() {
+    let url = 'https://ipinfo.io/json';
+
+    let xhr = new XMLHttpRequest();
+    return new Promise((resolve, reject) => {
+        xhr.onload = () => {
+            resolve(true);
+        };
+        xhr.onerror = (e) => {
+          console.log(e);
+            reject(false);
+        };
+        xhr.open('GET', url, true);
+        xhr.send();
+    });
+  }
+  
+  /**
    * Logs a user out by setting logged in to false and clearing token from storage
    * @param {string} [reason]
    */

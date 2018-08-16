@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
-import { IonicPage, NavController } from 'ionic-angular';
+import { IonicPage, NavController, Events, ToastController } from 'ionic-angular';
+import { AuthService } from '../../../providers/auth.service';
 
 /**
  * Page to display error message for internet connectivity  
@@ -16,14 +17,32 @@ import { IonicPage, NavController } from 'ionic-angular';
 export class NoInternetPage {
 
   constructor(
-    public navCtrl: NavController
-  ) { }
+    public navCtrl: NavController,
+    private toastCtrl: ToastController,
+    private _events: Events,
+    private _auth: AuthService
+  ) { 
+  }
 
   /**
    * Open navigation page to check internet connectivity 
    */
   refresh() {
-    this.navCtrl.setRoot('home');
+    this._auth.onlineCheck().then(_ => {
+      this._events.publish('internet:online')
+      
+      let toast = this.toastCtrl.create({
+        message: 'You are online.',
+        duration: 3000
+      });
+      toast.present();
+    }).catch(_ => {
+      let toast = this.toastCtrl.create({
+        message: 'You are still offline!',
+        duration: 3000
+      });
+      toast.present();
+    });
   }
 } 
 
