@@ -29,7 +29,6 @@ export class AuthHttpService {
      * @returns {Observable<any>}
      */
     get(endpointUrl: string): Observable<any> {
-
         const url = this._config.apiBaseUrl + endpointUrl;
 
         return this._http.get(url, { headers: this._buildAuthHeaders() })
@@ -115,7 +114,6 @@ export class AuthHttpService {
         const headers = new Headers();
         headers.append("Authorization", "Bearer " + bearerToken);
         headers.append("Content-Type", "application/json");
-
         return headers;
     }
 
@@ -124,6 +122,9 @@ export class AuthHttpService {
      * @returns {Observable} 
      */
     private _handleError(error: any): Observable<any> {
+
+        console.log(error);
+
         let errMsg = (error.message) ? error.message :
             error.status ? `${error.status} - ${error.statusText}` : 'Server error';
 
