@@ -26,8 +26,7 @@
 
     <div *ngIf="agent && segment == 'details'">
         <ion-avatar *ngIf="agent.profile_photo_url">
-            <img *ngIf="agent.profile_photo" [src]="agent.profile_photo_url">
-            <img *ngIf="!agent.profile_photo" src="assets/images/profile-male.jpg">
+            <img [src]="agent.profile_photo_url">
         </ion-avatar>
 
         <ion-list>

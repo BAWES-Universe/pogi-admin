@@ -3,13 +3,13 @@ import {IonicPage, ModalController, NavController} from 'ionic-angular';
 // Providers
 import { PaymentService } from '../../../../../providers/logged-in/payment.service';
 
+
 @IonicPage({
     name: 'credit-card-list',
     segment: 'credit-card-list',
     defaultHistory: [],
     priority: 'low'
 })
-
 @Component({
   selector: 'page-card-list',
   templateUrl: 'list.html'
@@ -73,7 +73,7 @@ export class CardListPage {
     error => {},
     () => {this.loading = false;}
     );
-  }
+  } 
 
   /**
    * Infinite scoll functionality

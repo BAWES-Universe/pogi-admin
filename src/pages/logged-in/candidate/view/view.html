@@ -133,7 +133,7 @@
 
         <div *ngIf="segment == 'education'">
             <ion-card *ngFor="let education of candidate.candidateEducations">
-                <ion-item>
+                <ion-item *ngIf="education.degree">
                     <h5>Degree</h5>
                     <p>{{ education.degree.degree_name_en }}</p>
                 </ion-item>
@@ -143,15 +143,15 @@
                         {{ candidateEducationMajor.major.major_name_en }}
                     </p>
                 </ion-item>
-                <ion-item>
+                <ion-item *ngIf="education.gpa || education.max_gpa">
                     <h5>Result</h5>
                     <p>{{ education.gpa }} / {{ education.max_gpa }}</p>
                 </ion-item>
-                <ion-item>
+                <ion-item *ngIf="education.school">
                     <h5>School</h5>
                     <p>{{ education.school.name_en }}</p>
                 </ion-item>
-                <ion-item>
+                <ion-item *ngIf="education.description">
                     <h5>Description</h5>
                     <p>{{ education.description }}</p>
                 </ion-item>
@@ -161,7 +161,7 @@
                 </ion-item>
                 <ion-item>
                     <h5>Completion Date</h5>
-                    <p>{{ education.graduation_month_end }} {{ education.graduation_year_end }}</p>
+                    <p>{{ education.graduation_month_end }} - {{ education.graduation_year_end }}</p>
                 </ion-item>
             </ion-card>
 
