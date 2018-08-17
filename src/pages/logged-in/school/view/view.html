@@ -3,41 +3,43 @@
     <button ion-button menuToggle="left">
       <ion-icon name="menu"></ion-icon>
     </button>
-    <ion-title>{{ school.name_en }}</ion-title>
+    <ion-title *ngIf="school">{{ school.name_en }}</ion-title>
   </ion-navbar>
 </ion-header>
 
 <ion-content padding>
 
-  <ion-item>
-    <h5>Name</h5>
-    <p>{{ school.name_en }}</p>
-  </ion-item>
+  <ion-list *ngIf="school">
+    <ion-item>
+      <h5>Name</h5>
+      <p>{{ school.name_en }}</p>
+    </ion-item>
 
-  <ion-item>
-    <h5>Name - Arabic</h5>
-    <p>{{ school.name_ar }}</p>
-  </ion-item>
+    <ion-item>
+      <h5>Name - Arabic</h5>
+      <p>{{ school.name_ar }}</p>
+    </ion-item>
 
-  <ion-item>
-    <h5>Domain</h5>
-    <p>{{ school.domain }}</p>
-  </ion-item>
+    <ion-item>
+      <h5>Domain</h5>
+      <p>{{ school.domain }}</p>
+    </ion-item>
 
-  <ion-item>
-    <h5>Website</h5>
-    <p>{{ school.website }}</p>
-  </ion-item>
+    <ion-item>
+      <h5>Website</h5>
+      <p>{{ school.website }}</p>
+    </ion-item>
 
-  <ion-item>
-    <h5>Country</h5>
-    <p>{{ school.country }}</p>
-  </ion-item>
+    <ion-item>
+      <h5>Country</h5>
+      <p>{{ school.country }}</p>
+    </ion-item>
 
-  <ion-item *ngIf="school.created_by">
-    <h5>Created By</h5>
-    <p *ngIf="school.candidate.firstname">{{ school.candidate.firstname }} {{ school.candidate.lastname }}</p>
-    <p *ngIf="!school.candidate.firstname">Admin</p>
-  </ion-item>
+    <ion-item *ngIf="school.created_by">
+      <h5>Created By</h5>
+      <p *ngIf="school.candidate.firstname">{{ school.candidate.firstname }} {{ school.candidate.lastname }}</p>
+      <p *ngIf="!school.candidate.firstname">Admin</p>
+    </ion-item>
+  </ion-list>
 
 </ion-content>

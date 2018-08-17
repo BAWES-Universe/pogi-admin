@@ -6,7 +6,7 @@ import { AuthHttpService } from './authhttp.service';
 import { School } from '../../models/school';
 
 /**
- * Manages University Functionality on the server
+ * Manages School Functionality on the server
  */
 @Injectable()
 export class SchoolService {
@@ -17,21 +17,30 @@ export class SchoolService {
     ) { }
 
     /**
-     * List Universities
+     * List Schools
      * @returns {Observable<any>}
      */
-   list(page: number, filterParams = null): Observable<any> {
-       let url = this._urlEndpoint + '?expand=candidate,candidateEducationsCount&page=' + page;
-       
-       if(filterParams.keyword)
-        url += '&keyword=' + filterParams.keyword;
+    list(page: number, filterParams = null): Observable<any> {
+        let url = this._urlEndpoint + '?expand=candidate,candidateEducationsCount&page=' + page;
 
-       if(filterParams.data_source)
-        url += '&data_source=1';
+        if (filterParams.keyword)
+            url += '&keyword=' + filterParams.keyword;
 
-       return this._authHttp.getResponse(url);
-   }
-   
+        if (filterParams.data_source)
+            url += '&data_source=1';
+
+        return this._authHttp.getResponse(url);
+    }
+
+    /**
+    * View School detail 
+    * @returns {Observable<any>}
+    */
+    view(school_uuid: string): Observable<any> {
+        let url = this._urlEndpoint + '/' + school_uuid + '?expand=candidate,candidateEducationsCount';
+        return this._authHttp.get(url);
+    }
+
     /**
     * Create University
     * @returns {Observable<any>}
@@ -39,10 +48,10 @@ export class SchoolService {
     create(school: School): Observable<any> {
         const url = this._urlEndpoint;
         let params = {
-            'name_en' : school.name_en,
-            'name_ar' : school.name_ar,
-            'domain' : school.domain,
-            'website' : school.website,
+            'name_en': school.name_en,
+            'name_ar': school.name_ar,
+            'domain': school.domain,
+            'website': school.website,
             'country': school.country
         };
         return this._authHttp.post(url, params);
@@ -55,10 +64,10 @@ export class SchoolService {
     update(school: School): Observable<any> {
         const url = this._urlEndpoint + '/' + school.school_uuid;
         let params = {
-            'name_en' : school.name_en,
-            'name_ar' : school.name_ar,
-            'domain' : school.domain,
-            'website' : school.website,
+            'name_en': school.name_en,
+            'name_ar': school.name_ar,
+            'domain': school.domain,
+            'website': school.website,
             'country': school.country
         };
         return this._authHttp.patch(url, params);
@@ -81,9 +90,9 @@ export class SchoolService {
      */
     group(schools: School[], newSchool: School): Observable<any> {
         const url = this._urlEndpoint + '/group';
-        
+
         let school_uuids = [];
-        for(let school of schools) {
+        for (let school of schools) {
             school_uuids.push(school.school_uuid);
         }
 

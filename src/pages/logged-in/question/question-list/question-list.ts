@@ -98,7 +98,8 @@ export class QuestionListPage {
   rowSelected(model){
     // Load Detail Page
     this.navCtrl.push('question-view', {
-      'model': model
+      'model': model,
+      'question_uuid': model.question_uuid
     });
   }
 
