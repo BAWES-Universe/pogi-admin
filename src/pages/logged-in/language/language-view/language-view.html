@@ -1,21 +1,27 @@
 <ion-header>
-    <ion-navbar>
-      <button ion-button menuToggle="left">
-        <ion-icon name="menu"></ion-icon>
-      </button>
-      <ion-title>{{ language.language_name_en }}</ion-title>
-    </ion-navbar>
-  </ion-header>
-  
-  <ion-content padding>
+  <ion-navbar>
+    <button ion-button menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>{{ language.language_name_en }}</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+
+  <ion-item>
     <h5>Language ID</h5>
     <p>{{ language.language_uuid }}</p>
-  
+  </ion-item>
+
+  <ion-item>
     <h5>Language Name</h5>
     <p>{{ language.language_name_en }}</p>
-  
+  </ion-item>
+
+  <ion-item>
     <h5>Language Name - Arabic</h5>
     <p>{{ language.language_name_ar }}</p>
+  </ion-item>
 
-  </ion-content>
-  
+</ion-content>

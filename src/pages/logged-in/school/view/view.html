@@ -8,24 +8,36 @@
 </ion-header>
 
 <ion-content padding>
-  <h5>Name</h5>
-  <p>{{ school.name_en }}</p>
 
-  <h5>Name - Arabic</h5>
-  <p>{{ school.name_ar }}</p>
+  <ion-item>
+    <h5>Name</h5>
+    <p>{{ school.name_en }}</p>
+  </ion-item>
 
-  <h5>Domain</h5>
-  <p>{{ school.domain }}</p>
+  <ion-item>
+    <h5>Name - Arabic</h5>
+    <p>{{ school.name_ar }}</p>
+  </ion-item>
 
-  <h5>Website</h5>
-  <p>{{ school.website }}</p>
+  <ion-item>
+    <h5>Domain</h5>
+    <p>{{ school.domain }}</p>
+  </ion-item>
 
-  <h5>Country</h5>
-  <p>{{ school.country }}</p>
+  <ion-item>
+    <h5>Website</h5>
+    <p>{{ school.website }}</p>
+  </ion-item>
 
-  <div *ngIf="school.created_by">
+  <ion-item>
+    <h5>Country</h5>
+    <p>{{ school.country }}</p>
+  </ion-item>
+
+  <ion-item *ngIf="school.created_by">
     <h5>Created By</h5>
     <p *ngIf="school.candidate.firstname">{{ school.candidate.firstname }} {{ school.candidate.lastname }}</p>
     <p *ngIf="!school.candidate.firstname">Admin</p>
-  </div>
+  </ion-item>
+
 </ion-content>
