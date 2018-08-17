@@ -84,12 +84,12 @@ export class BenefitSuggestionListPage {
   }
 
   /**
-   * When its selected
+   * When its selected, Load Detail Page
    */
-  rowSelected(model){
-    // Load Detail Page
+  rowSelected(model) {
     this.navCtrl.push('benefit-suggestion-view', {
-      'model': model
+      'model': model, 
+      'benefit_suggestion_uuid': model.benefit_suggestion_uuid
     });
   }
 
