@@ -1,16 +1,13 @@
 page-error-404 {
 
-    .scroll-content {
-        background: $gradient;
-        color: #fff;
-    }
-    .button-md{
+    .button {
         background: #fff;
         color: #000;
     }
 
     .error-msg {
         text-align: center;
+
         @include margin(80px, null, null, null);
     
         h2 {
