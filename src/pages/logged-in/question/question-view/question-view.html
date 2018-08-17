@@ -28,40 +28,57 @@
     </ion-segment>
 
     <div *ngIf="tab=='detail' && question">
-        <h5>Question ID</h5>
-        <p>{{ question.question_uuid }}</p>
 
-         <h5>Is common to all candidates?</h5>
-        <p *ngIf="question.question_common_to_all">Yes</p>
-        <p *ngIf="!question.question_common_to_all">No</p>
+        <ion-item>
+            <h5>Question ID</h5>
+            <p>{{ question.question_uuid }}</p>
+        </ion-item>
 
-        <h5>Question Type</h5>
-        <p>{{ question.question_type_name }}</p>
+        <ion-item>
+            <h5>Is common to all candidates?</h5>
+            <p *ngIf="question.question_common_to_all">Yes</p>
+            <p *ngIf="!question.question_common_to_all">No</p>
+        </ion-item>
 
-        <h5>Question</h5>
-        <p>{{ question.question_text }}</p>
+        <ion-item>
+            <h5>Question Type</h5>
+            <p>{{ question.question_type_name }}</p>
+        </ion-item>
 
-        <h5>Question - Arabic</h5>
-        <p>{{ question.question_text_ar }}</p>
+        <ion-item>
+            <h5>Question</h5>
+            <p>{{ question.question_text }}</p>
+        </ion-item>
 
-        <div *ngIf="question.question_type == '4'">
+        <ion-item>
+            <h5>Question - Arabic</h5>
+            <p>{{ question.question_text_ar }}</p>
+        </ion-item>
+
+        <ion-item *ngIf="question.question_type == '4'">
             <h5>File size</h5>
             <p>{{ question.question_file_maxsize }}</p>
-        </div>
+        </ion-item>
 
-        <div *ngIf="question.question_type == '4'">
+        <ion-item *ngIf="question.question_type == '4'">
             <h5>File extensions</h5>
             <p>{{ question.question_file_extensions }}</p>
-        </div>
+        </ion-item>
 
-        <h5>Question Sort Order</h5>
-        <p>{{ question.question_sort_order }}</p>
+        <ion-item>
+            <h5>Question Sort Order</h5>
+            <p>{{ question.question_sort_order }}</p>
+        </ion-item>
 
-        <h5>Question Created At</h5>
-        <p>{{ question.question_created_at }}</p>
+        <ion-item>
+            <h5>Question Created At</h5>
+            <p>{{ question.question_created_at }}</p>
+        </ion-item>
 
-        <h5>Question Updated At</h5>
-        <p>{{ question.question_updated_at }}</p>
+        <ion-item>
+            <h5>Question Updated At</h5>
+            <p>{{ question.question_updated_at }}</p>
+        </ion-item>
 
         <ion-item-divider color="light" *ngIf="question.questionChoices && question.questionChoices.length > 0">
             Question Answer Choices
