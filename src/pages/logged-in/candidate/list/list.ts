@@ -145,7 +145,7 @@ export class CandidateListPage {
       url += '&city_uuid=' + this.filterParams.city_uuid;    
 
     return url;
-  }
+  } 
 
   /**
    * When its selected
