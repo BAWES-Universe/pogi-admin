@@ -25,6 +25,15 @@ export class QuestionService {
         let url = this._questionEndpoint + '?expand=questionGender,questionConclusion,questionNationality,questionChoices,majorQuestions,tagQuestions,rules&page=' + page + urlParams;
         return this._authhttp.getResponse(url);
     }
+    
+    /**
+     * return question detail 
+     * @returns {Observable<any>}
+     */
+    view(question_uuid: string): Observable<any> {
+        let url = this._questionEndpoint + '/' + question_uuid + '?expand=questionGender,questionConclusion,questionNationality,questionChoices,majorQuestions,tagQuestions,rules';
+        return this._authhttp.get(url);
+    }
 
     /**
      * List question answers 

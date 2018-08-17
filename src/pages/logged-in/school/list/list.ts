@@ -99,7 +99,8 @@ export class SchoolListPage {
   rowSelected(model){
     // Load Detail Page
     this.navCtrl.push('school-view', {
-      'model': model
+      'model': model,
+      'school_uuid': model.school_uuid
     });
   }
 
