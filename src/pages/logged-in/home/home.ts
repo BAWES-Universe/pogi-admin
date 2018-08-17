@@ -49,6 +49,9 @@ export class HomePage {
           showTooltip: true,
           values: data,
           normalizeFunction: 'polynomial',
+          onRegionClick: function(event, label, code) {
+            console.log(event, label, code);
+          }, 
           onLabelShow: function(event, label, code) {
             if (json[code]) {
               label.html('<strong>' + label.text() + '</strong><br />' + 'Total location search ' + json[code]['total']);
