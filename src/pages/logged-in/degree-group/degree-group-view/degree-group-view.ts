@@ -55,6 +55,24 @@ export class DegreeGroupViewPage {
   }
 
   /**
+   * Open degree detail page 
+   */
+  rowSelected(degree) {
+    let modal = this._modalCtrl.create('degree-form', {
+      model: degree
+    });
+    // Refresh List if required
+    modal.onDidDismiss(data => {
+      if (data) {
+        if (data.refresh) {
+          this.loadData();//load first page
+        }
+      }
+    });
+    modal.present();
+  }
+
+  /**
    * Loads the create page
    */
   create() {
