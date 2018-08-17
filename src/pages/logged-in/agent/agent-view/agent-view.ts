@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import {ToastController, AlertController, NavParams, LoadingController, IonicPage, ModalController, NavController} from 'ionic-angular';
 // Models
 import { Agent } from '../../../../models/agent';
-import {PaymentService} from "../../../../providers/logged-in/payment.service";
-import { AgentService } from '../../../../providers/logged-in/agent.service';
-import { StripeSource } from '../../../../models/stripe.source';
-import { InvoiceService } from '../../../../providers/logged-in/invoice.service';
 import { Invoice } from '../../../../models/invoice';
+import { StripeSource } from '../../../../models/stripe.source';
+// Services 
+import { PaymentService } from "../../../../providers/logged-in/payment.service";
+import { AgentService } from '../../../../providers/logged-in/agent.service';
+import { InvoiceService } from '../../../../providers/logged-in/invoice.service';
 
 
 @IonicPage({

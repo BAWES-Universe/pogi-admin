@@ -38,7 +38,6 @@ export class EmployerListPage {
     this.loadData(this.currentPage);
   }
 
-
   /**
    * Reset filter
    */
@@ -104,12 +103,12 @@ export class EmployerListPage {
   }
 
   /**
-   * When its selected
+   * When its selected, Load Detail Page
    */
-  rowSelected(model){
-    // Load Detail Page
+  rowSelected(model) {
     this.navCtrl.push('employer-view', {
-      'model': model
+      'model': model,
+      'employer_uuid': model.employer_uuid
     });
   }
 }

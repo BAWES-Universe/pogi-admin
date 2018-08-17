@@ -11,7 +11,6 @@ import { Agent } from '../../../../models/agent';
     defaultHistory: [],
     priority: 'low'
 })
-
 @Component({
   selector: 'page-candidate-reported-view',
   templateUrl: 'candidate-reported-view.html'

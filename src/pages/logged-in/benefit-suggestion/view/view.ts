@@ -10,7 +10,6 @@ import { BenefitSuggestion } from '../../../../models/benefit.suggestion';
     defaultHistory: [],
     priority: 'low'
 })
-
 @Component({
   selector: 'page-benefit-suggestion-view',
   templateUrl: 'view.html'

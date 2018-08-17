@@ -11,7 +11,6 @@ import { CandidateReported } from '../../../../models/candidate.reported';
     defaultHistory: [],
     priority: 'low'
 })
-
 @Component({
   selector: 'page-candidate-reported-list',
   templateUrl: 'candidate-reported-list.html'
