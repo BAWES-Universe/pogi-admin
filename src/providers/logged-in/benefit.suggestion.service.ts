@@ -20,11 +20,20 @@ export class BenefitSuggestionService {
      * List benefit suggestion
      * @returns {Observable<any>}
      */
-   list(page: number): Observable<any> {
-       let url = this._endpoint + '?page=' + page;
-       return this._authhttp.getResponse(url);
-   }
-   
+    list(page: number): Observable<any> {
+        let url = this._endpoint + '?page=' + page;
+        return this._authhttp.getResponse(url);
+    }
+
+    /**
+     * Return benefit details 
+     * @param benefit_suggestion_uuid 
+     */
+    view(benefit_suggestion_uuid: string): Observable<any> {
+        let url = this._endpoint + '/' + benefit_suggestion_uuid;
+        return this._authhttp.get(url);
+    }
+
     /**
     * Create BenefitSuggestion
     * @returns {Observable<any>}
@@ -32,8 +41,8 @@ export class BenefitSuggestionService {
     create(benefits: BenefitSuggestion): Observable<any> {
         const url = this._endpoint;
         let params = {
-            'benefit_name' : benefits.benefit_name,
-            'benefit_name_ar' : benefits.benefit_name_ar
+            'benefit_name': benefits.benefit_name,
+            'benefit_name_ar': benefits.benefit_name_ar
         };
         return this._authhttp.post(url, params);
     }
@@ -45,8 +54,8 @@ export class BenefitSuggestionService {
     update(benefits: BenefitSuggestion): Observable<any> {
         const url = this._endpoint + '/' + benefits.benefit_suggestion_uuid;
         let params = {
-            'benefit_name' : benefits.benefit_name,
-            'benefit_name_ar' : benefits.benefit_name_ar
+            'benefit_name': benefits.benefit_name,
+            'benefit_name_ar': benefits.benefit_name_ar
         };
         return this._authhttp.patch(url, params);
     }
