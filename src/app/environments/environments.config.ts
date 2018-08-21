@@ -2,7 +2,7 @@
  * Be sure to set NODE_ENV to the envName configured below
  * to load its configuration on Ionic serve / build or any other command
  *
- * eg: export NODE_ENV=prod && ionic serve
+ * eg: export NODE_ENV=krushn && ionic serve
  *
  * appUrl = webpage url
  */

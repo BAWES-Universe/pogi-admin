@@ -12,13 +12,13 @@ import { MajorService } from '../../../../providers/logged-in/major.service';
 // Models
 import { Major } from '../../../../models/major';
 
+
 @IonicPage({
     name: 'major-list',
     segment: 'major-list',
     defaultHistory: [],
     priority: 'low'
 })
-
 @Component({
   selector: 'page-major-list',
   templateUrl: 'major-list.html'
@@ -73,12 +73,11 @@ export class MajorListPage {
       this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
       this.totalMajors = response.headers.get('X-Pagination-Total-Count');
       this.majors = response.json();
-      console.log(this.majors);
-      
-    },
-    error => {},
-    () => {this.loading = false;}
-    );
+
+      this.loading = false;
+    },_ => {
+      this.loading = false;
+    });
   }
 
   /**
@@ -108,7 +107,8 @@ export class MajorListPage {
   rowSelected(model){
     // Load Detail Page
     this.navCtrl.push('major-view', {
-      'model': model
+      'model': model,
+      'major_uuid': model.major_uuid
     });
   }
 

@@ -20,11 +20,20 @@ export class LanguageService {
      * List languages
      * @returns {Observable<any>}
      */
-   list(page: number, keyword: string = ''): Observable<any> {
-       let url = this._languageEndpoint + '?page=' + page + '&keyword=' + keyword;
-       return this._authhttp.getResponse(url);
-   }
-   
+    list(page: number, keyword: string = ''): Observable<any> {
+        let url = this._languageEndpoint + '?page=' + page + '&keyword=' + keyword;
+        return this._authhttp.getResponse(url);
+    }
+
+    /**
+     * Return language detail 
+     * @param language_uuid 
+     */
+    view(language_uuid): Observable<any> {
+        let url = this._languageEndpoint + '/' + language_uuid;
+        return this._authhttp.get(url);
+    }
+
     /**
     * Create language 
     * @returns {Observable<any>}
@@ -32,8 +41,8 @@ export class LanguageService {
     create(language: Language): Observable<any> {
         const url = this._languageEndpoint;
         let params = {
-            'name_en' : language.language_name_en,
-            'name_ar' : language.language_name_ar
+            'name_en': language.language_name_en,
+            'name_ar': language.language_name_ar
         };
         return this._authhttp.post(url, params);
     }
@@ -45,8 +54,8 @@ export class LanguageService {
     update(language: Language): Observable<any> {
         const url = this._languageEndpoint + '/' + language.language_uuid;
         let params = {
-            'name_en' : language.language_name_en,
-            'name_ar' : language.language_name_ar
+            'name_en': language.language_name_en,
+            'name_ar': language.language_name_ar
         };
         return this._authhttp.patch(url, params);
     }
