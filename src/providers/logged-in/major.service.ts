@@ -20,7 +20,7 @@ export class MajorService {
      * List majors
      * @returns {Observable<any>}
      */
-   list(page: number, filterParams = null): Observable<any> {
+    list(page: number, filterParams = null): Observable<any> {
        let url = this._majorEndpoint + '?page=' + page;
        
        if(filterParams.keyword)
@@ -30,7 +30,16 @@ export class MajorService {
         url += '&data_source=1';
 
        return this._authhttp.getResponse(url);
-   }
+    }
+
+    /**
+     * View major details 
+     * @param major_uuid 
+     */
+    view(major_uuid): Observable<any> {
+        const url = this._majorEndpoint + '/' + major_uuid;
+        return this._authhttp.get(url);
+    }
 
     /**
      * Publish major

@@ -80,10 +80,11 @@ export class LanguageListPage {
   rowSelected(model) {
     // Load Detail Page
     this.navCtrl.push('language-view', {
-      'model': model
+      'model': model,
+      'language_uuid': model.language_uuid
     });
   }
-
+ 
   /**
    * Loads the create page
    */

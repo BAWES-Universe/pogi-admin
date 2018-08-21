@@ -1,14 +1,16 @@
 import { Component } from '@angular/core';
-import { IonicPage, NavParams} from 'ionic-angular';
+import { IonicPage, NavParams, LoadingController} from 'ionic-angular';
 // Models
-import {PromoCode} from "../../../../models/promo.code";
+import { PromoCode } from "../../../../models/promo.code";
+// Services 
+import { PromoCodeService } from '../../../../providers/logged-in/promo.code.service';
 
 
 @IonicPage({
-    name: 'promo-code-view',
-    segment: 'promo-code/:code_uuid',
-    defaultHistory: [],
-    priority: 'low'
+  name: 'promo-code-view',
+  segment: 'promo-code/:code_uuid',
+  defaultHistory: [],
+  priority: 'low'
 })
 @Component({
   selector: 'page-promo-code-view',
@@ -23,16 +25,34 @@ export class PromoCodeViewPage {
 
   public currentPage = 1;
   public totalPage = 0;
-  public loading:boolean = false;
+  public loading: boolean = false;
 
   constructor(
     params: NavParams,
+    private loadingCtrl: LoadingController,
+    private promoCodeService: PromoCodeService,
   ) {
     this.promoCode = params.get('model');
     this.code_uuid = params.get('code_uuid');
   }
 
   ionViewDidLoad() {
-    // this.loadData();
+    if(!this.promoCode)
+      this.loadData();
+  }
+
+  /**
+   * Load promo code details
+   */
+  loadData() {
+    let loader = this.loadingCtrl.create(); 
+    loader.present(); 
+
+    this.promoCodeService.view(this.code_uuid).subscribe(data => {
+      loader.dismiss();
+      this.promoCode = data; 
+    }, _ => {      
+      loader.dismiss();
+    })
   }
 }
