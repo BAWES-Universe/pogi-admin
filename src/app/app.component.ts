@@ -39,12 +39,25 @@ export class MyApp implements OnInit {
         ]
       },
       {
+        title: 'Profile Builder',
+        menu: [
+            { title: 'Question', component: 'question-list' },
+            { title: 'Tag', component: 'tag-list' },
+            { title: 'Conclusion', component: 'conclusion-list' }
+        ]
+      },
+      {
+        title : 'Recommendations from us',
+        menu: [
+            { title: 'Job Search Placeholder', component: 'job-placeholder-list'},
+            { title: 'Employer Search Placeholder', component: 'employer-placeholder-list'},
+            { title: 'Job Benefits Suggestions', component: 'benefit-suggestion-list' },
+        ]
+      },
+      {
           title: 'Candidate',
           menu: [
             { title: 'Candidate', component: 'candidate-list' },
-            { title: 'Question', component: 'question-list' },
-            { title: 'Tag', component: 'tag-list' },
-            { title: 'Conclusion', component: 'conclusion-list' },
             { title: 'Degrees', component: 'degree-group-list' },
             { title: 'Major', component: 'major-list' }
           ]
@@ -55,9 +68,7 @@ export class MyApp implements OnInit {
           { title: 'Employer', component: 'employer-list' },
           { title: 'Agents', component: 'agent-list' },
           { title: 'Job Type', component: 'job-type-list' },
-          { title: 'Job Placeholder', component: 'job-placeholder-list'},
-          { title: 'Employer Placeholder', component: 'employer-placeholder-list'},
-          { title: 'Benefits Suggestion', component: 'benefit-suggestion-list' },
+
           { title: 'Jobs', component: 'job-list' },
           { title: 'Industry', component: 'industry-list' },
         ]
@@ -123,7 +134,7 @@ export class MyApp implements OnInit {
     this._events.subscribe('error:404', (userEventData) => {
       this.rootPage = 'error-404';
     });
-    
+
     // On Login Event, set root to Internal app page
     this._events.subscribe('user:login', (userEventData) => {
       this.rootPage = 'home';

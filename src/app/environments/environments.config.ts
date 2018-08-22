@@ -8,9 +8,14 @@
  */
 export const environmentList = [
   {
-    envName: 'khalid',
+    envName: 'localkhalid',
     apiEndpoint: 'http://localhost/~BAWES/payroll/admin/web/v1',
     environmentName: 'Khalid Local Machine'
+  },
+  {
+    envName: 'khalid',
+    apiEndpoint: 'https://admin.dev.studenthub.co/api/v1',
+    environmentName: 'Khalid Dev Server on Local Machine'
   },
   {
     envName: 'saoud',
