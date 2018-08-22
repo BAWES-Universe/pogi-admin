@@ -103,7 +103,8 @@ export class IndustryListPage {
   rowSelected(model){
     // Load Detail Page
     this.navCtrl.push('industry-view', {
-      'model': model
+      'model': model, 
+      'industry_uuid': model.industry_uuid
     });
   }
 

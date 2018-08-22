@@ -76,7 +76,8 @@ export class CountryListPage {
   rowSelected(model){
     // Load Detail Page
     this.navCtrl.push('country-view', {
-      'model': model
+      'model': model, 
+      'country_uuid': model.country_uuid
     });
   }
 }

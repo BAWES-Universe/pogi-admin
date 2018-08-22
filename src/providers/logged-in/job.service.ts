@@ -117,6 +117,15 @@ export class JobService {
 
     /**
      * List reported jobs 
+     * @param job_reported_uuid 
+     */
+    viewReported(job_reported_uuid: string): Observable<any> {
+        let url = this._endpoint + '/view-reported/' + job_reported_uuid + '?expand=job,candidate';
+        return this._authHttp.get(url);
+    }
+    
+    /**
+     * List reported jobs 
      * @param page 
      */
     listReported(page: number): Observable<any> {
