@@ -31,6 +31,15 @@ export class CityService {
     }
 
     /**
+     * city detail page
+     * @param id
+     * @returns {Observable<any>}
+     */
+    detail(id): Observable<any> {
+        return this._authhttp.get(this._cityEndpoint + '/'+id+ '?expand=country');
+    }
+
+    /**
      * List cities
      * @returns {Observable<any>}
      */

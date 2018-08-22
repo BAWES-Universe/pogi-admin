@@ -1,6 +1,7 @@
 import { BrowserModule } from '@angular/platform-browser';
 import { ErrorHandler, NgModule, APP_INITIALIZER } from '@angular/core';
 import { IonicApp, IonicModule, IonicErrorHandler } from 'ionic-angular';
+import { PathLocationStrategy, LocationStrategy } from '@angular/common';
 import { HttpModule } from '@angular/http';
 import { IonicStorageModule } from '@ionic/storage';
 import { Geolocation } from '@ionic-native/geolocation';
@@ -98,6 +99,7 @@ export function startupServiceFactory(authService: AuthService): Function {
     StatusBar,
     SplashScreen,
     Geolocation,
+    { provide: LocationStrategy, useClass: PathLocationStrategy },
     //{ provide: ErrorHandler, useClass: IonicErrorHandler },
     { provide: ErrorHandler, useClass: SentryErrorHandler },
     AuthService, // Handles all Authorization

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import {NavController, ModalController, ToastController, AlertController, IonicPage} from 'ionic-angular';
+import {NavController, ModalController, ToastController, AlertController, IonicPage, Platform} from 'ionic-angular';
 // Providers
 import { CityService } from '../../../../providers/logged-in/city.service';
 // Models
@@ -22,6 +22,7 @@ export class CityListPage {
   public totalPage = 0;
   public totalCities = 0;
   public loading: boolean = false;
+  public isMobile: boolean = false;
   public cities: City[];
 
   //Search keyword 
@@ -32,8 +33,16 @@ export class CityListPage {
     public cityService: CityService,
     private _alertCtrl: AlertController,
     private _toastCtrl: ToastController,
-    private _modalCtrl: ModalController
-  ) { }
+    private _modalCtrl: ModalController,
+    private platform: Platform
+  ) {
+
+      this.platform.ready().then(() => {
+          if (this.platform.is('mobile')) {
+              this.isMobile = true;
+          }
+      });
+  }
 
   ionViewDidLoad() {
     this.loadData(this.currentPage);
@@ -44,14 +53,22 @@ export class CityListPage {
     this.loadData(1);
   }
 
+  doRefresh(refresher) {
+      this.loadData(this.currentPage,refresher);
+  }
   /**
    * load city list
    * @param page 
    */
-  loadData(page: number) {
+  loadData(page: number,refresher = null) {
     // Load list of city
-    this.loading = true;
+    if (!refresher)
+        this.loading = true;
+
     this.cityService.list(page, { keyword: this.keyword }).subscribe(response => {
+      if (refresher) {
+          refresher.complete();
+      }
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
       this.totalCities = response.headers.get('X-Pagination-Total-Count');
@@ -88,7 +105,8 @@ export class CityListPage {
   rowSelected(model) {
     // Load Detail Page
     this.navCtrl.push('city-view', {
-      'model': model
+      'model': model,
+      'city_uuid': model.city_uuid
     });
   }
 

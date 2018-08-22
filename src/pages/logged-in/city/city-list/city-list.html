@@ -9,6 +9,15 @@
 </ion-header>
 
 <ion-content>
+  <ion-refresher  *ngIf="isMobile" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+            pullingIcon="arrow-dropdown"
+            pullingText="Pull to refresh"
+            refreshingSpinner="circles"
+            refreshingText="Refreshing..."
+    >
+    </ion-refresher-content>
+  </ion-refresher>
 
   <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search City"></ion-searchbar>
 
