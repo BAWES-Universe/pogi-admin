@@ -3,34 +3,37 @@
     <button ion-button menuToggle="left">
       <ion-icon name="menu"></ion-icon>
     </button>
-    <ion-title>{{ country.country_name_en }}</ion-title>
+    <ion-title *ngIf="country">{{ country.country_name_en }}</ion-title>
   </ion-navbar>
 </ion-header>
 
 <ion-content padding>
-  <ion-item>
-    <h5>Country ID</h5>
-    <p>{{ country.country_uuid }}</p>
-  </ion-item>
 
-  <ion-item>
-    <h5>Country Name</h5>
-    <p>{{ country.country_name_en }}</p>
-  </ion-item>
+  <ion-list *ngIf="country">
+    <ion-item>
+      <h5>Country ID</h5>
+      <p>{{ country.country_uuid }}</p>
+    </ion-item>
 
-  <ion-item>
-    <h5>Country Name - Arabic</h5>
-    <p>{{ country.country_name_ar }}</p>
-  </ion-item>
+    <ion-item>
+      <h5>Country Name</h5>
+      <p>{{ country.country_name_en }}</p>
+    </ion-item>
 
-  <ion-item>
-    <h5>Country Nationality</h5>
-    <p>{{ country.country_nationality_name_en }}</p>
-  </ion-item>
+    <ion-item>
+      <h5>Country Name - Arabic</h5>
+      <p>{{ country.country_name_ar }}</p>
+    </ion-item>
 
-  <ion-item>
-    <h5>Country Nationality - Arabic</h5>
-    <p>{{ country.country_nationality_name_ar }}</p>
-  </ion-item>
+    <ion-item>
+      <h5>Country Nationality</h5>
+      <p>{{ country.country_nationality_name_en }}</p>
+    </ion-item>
+
+    <ion-item>
+      <h5>Country Nationality - Arabic</h5>
+      <p>{{ country.country_nationality_name_ar }}</p>
+    </ion-item>
+  </ion-list>
 
 </ion-content>

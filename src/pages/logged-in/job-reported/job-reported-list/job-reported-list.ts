@@ -5,13 +5,13 @@ import { JobService } from '../../../../providers/logged-in/job.service';
 // Models
 import { JobReported } from '../../../../models/job.reported';
 
+
 @IonicPage({
     name: 'job-reported-list',
     segment: 'job-reported-list',
     defaultHistory: [],
     priority: 'low'
 })
-
 @Component({
     selector: 'page-job-reported-list',
     templateUrl: 'job-reported-list.html'
@@ -92,12 +92,15 @@ export class JobReportedListPage {
                 this.loadData();
             }
         });
-    }
+    } 
 
     /**
      * When its selected
      */
     rowSelected(model) {
-        this.navCtrl.push('job-reported-view', { 'model': model })
+        this.navCtrl.push('job-reported-view', { 
+            'model': model,
+            'job_reported_uuid': model.job_reported_uuid 
+        })
     }
 }
