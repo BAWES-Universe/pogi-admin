@@ -43,10 +43,6 @@
                 <p>{{ agent.contact_number }}</p>
             </ion-item>
             <ion-item>
-                <h5>Credit</h5>
-                <p>{{ agent.credit }}</p>
-            </ion-item>
-            <ion-item>
                 <h5>Email</h5>
                 <p>{{ agent.email }}</p>
             </ion-item>
@@ -170,7 +166,6 @@
     </div>
 </ion-content>
 <ion-footer>
-    <button ion-button full (click)="addCredits()" full>Add Credits</button>
     <button ion-button color="danger" *ngIf="agent && agent.status" full (click)="changeStatus(0)" full>Ban Agent Temporary</button>
     <button ion-button color="secondary" *ngIf="agent && !agent.status" full (click)="changeStatus(1)" full>Re Activate Agent</button>
 </ion-footer>
