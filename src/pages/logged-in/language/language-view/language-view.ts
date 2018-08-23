@@ -43,10 +43,10 @@ export class LanguageViewPage {
     loader.present(); 
 
     this.languageService.view(this.language_uuid).subscribe(data => {
-      loader.dismiss();
+      loader.dismissAll();
       this.language = data; 
     },_ => {
-      loader.dismiss();
+      loader.dismissAll();
     });
   }
 }

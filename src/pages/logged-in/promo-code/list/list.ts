@@ -153,7 +153,7 @@ export class PromoCodeListPage {
           text: 'Yes',
           handler: () => {
             this.promoService.delete(model.code_uuid).subscribe(jsonResp => {
-              loader.dismiss();
+              loader.dismissAll();
 
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -179,7 +179,7 @@ export class PromoCodeListPage {
           text: 'No',
           handler: () => {
             this.loadData(1);//load first page
-            loader.dismiss();
+            loader.dismissAll();
           }
         }
       ]

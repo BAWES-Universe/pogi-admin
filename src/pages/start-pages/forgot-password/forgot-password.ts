@@ -57,7 +57,7 @@ export class ForgotPasswordPage {
       this._authService.requestResetPassword(this.resetForm.value.email)
       .subscribe(data => {
 
-        loader.dismiss();
+        loader.dismissAll();
         
         if (data.operation == 'success') {
           this._navCtrl.push('update-password');

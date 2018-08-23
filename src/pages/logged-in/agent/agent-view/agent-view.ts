@@ -69,10 +69,10 @@ export class AgentViewPage {
     loader.present();
 
     this.agentService.view(this.agent_uuid).subscribe(data => {
-      loader.dismiss();
-
       this.agent = data; 
-    });
+    },error1 => {},
+    ()=>{loader.dismissAll();}
+    );
   }
 
   /**
@@ -108,7 +108,7 @@ export class AgentViewPage {
             let loader = this._loadingCtrl.create();
             loader.present();
               this.agentService.statusChange(this.agent.agent_uuid,status).subscribe(response => {
-                loader.dismiss();
+
                 if (response.operation == 'success') {
                     this.agent.status =  status;
                 } else {
@@ -117,6 +117,8 @@ export class AgentViewPage {
                     buttons: ["Ok"]
                   }).present();
                 }
+              },error1 => {},
+                ()=>{loader.dismissAll();
               })
             }
           },

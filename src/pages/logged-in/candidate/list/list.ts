@@ -173,8 +173,6 @@ export class CandidateListPage {
           text: 'Yes',
           handler: () => {
             this.candidateService.delete(model.candidate_uuid).subscribe(jsonResp => {
-              loader.dismiss();
-              
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
@@ -192,6 +190,8 @@ export class CandidateListPage {
                 toast.present();
               }
               this.loadData(1);//load first page
+            },error1 => {},
+                ()=> {loader.dismissAll();
             });
           }
         },
@@ -199,7 +199,7 @@ export class CandidateListPage {
           text: 'No',
           handler: () => {
             this.loadData(1);//load first page
-            loader.dismiss();
+            loader.dismissAll();
           }
         }
       ]

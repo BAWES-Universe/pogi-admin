@@ -22,7 +22,7 @@ export class IndustryViewPage {
   public industry: Industry;
 
   constructor(
-    private loadingCtrl: LoadingController,
+    private _loadingCtrl: LoadingController,
     private industryService: IndustryService,
     params: NavParams
   ) {
@@ -39,12 +39,14 @@ export class IndustryViewPage {
    * Load industry detail 
    */
   loadData() {
-    let loader = this.loadingCtrl.create(); 
+    let loader = this._loadingCtrl.create();
     loader.present(); 
     
     this.industryService.view(this.industry_uuid).subscribe(data => {
-      this.industry = data; 
-      loader.dismiss(); 
-    });
+      this.industry = data;
+    },
+        error1 => {},
+        ()=>{loader.dismissAll();}
+        );
   }
 }

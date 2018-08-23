@@ -110,7 +110,6 @@ export class CityFormPage {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
 
       // On Success
       if(jsonResponse.operation == "success"){
@@ -136,6 +135,9 @@ export class CityFormPage {
         });
         prompt.present();
       }
-    });
+    },
+        error => {},
+        ()=>{loader.dismissAll();}
+        );
   }
 }

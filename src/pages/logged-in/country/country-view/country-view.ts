@@ -22,7 +22,7 @@ export class CountryViewPage {
   public country: Country;
 
   constructor(
-    private loadingCtrl: LoadingController,
+    private _loadingCtrl: LoadingController,
     private countryService: CountryService,
     params: NavParams
   ) {
@@ -39,12 +39,13 @@ export class CountryViewPage {
    * Load data 
    */
   loadData() {
-    let loader = this.loadingCtrl.create(); 
+    let loader = this._loadingCtrl.create();
     loader.present(); 
     
     this.countryService.view(this.country_uuid).subscribe(data => {
-      this.country = data; 
-      loader.dismiss(); 
+      this.country = data;
+    },error1 => {},
+        ()=>{loader.dismissAll();
     });
   }
 }

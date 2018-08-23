@@ -145,7 +145,6 @@ export class BenefitSuggestionListPage {
           text: 'Yes',
           handler: () => {
             this._benefitService.delete(model.benefit_suggestion_uuid).subscribe(jsonResp => {
-              loader.dismiss();
 
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -164,6 +163,8 @@ export class BenefitSuggestionListPage {
                 toast.present();
               }
               this.loadData(1);//load first page
+            },error1 => {},
+                ()=>{loader.dismissAll();
             });
           }
         },
@@ -171,7 +172,7 @@ export class BenefitSuggestionListPage {
           text: 'No',
           handler: () => {
             this.loadData(1);//load first page
-            loader.dismiss();
+            loader.dismissAll();
           }
         }
       ]

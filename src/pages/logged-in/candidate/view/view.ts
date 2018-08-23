@@ -50,9 +50,11 @@ export class CandidateViewPage {
         candidate.candidate_uuid = this.candidate_uuid;
 
         this.candidateService.detail(candidate).subscribe(data => {
-            loader.dismiss();
 
             this.candidate = data; 
+        },error1 => {},
+            ()=>{
+            loader.dismissAll();
         })
     }
 
@@ -73,7 +75,6 @@ export class CandidateViewPage {
                     text: 'Yes',
                     handler: () => {
                         this.candidateService.changeStatus(this.candidate, status).subscribe(jsonResp => {
-                            loader.dismiss();
 
                             if (jsonResp.operation == 'error') {
                                 let alert = this._alertCtrl.create({
@@ -92,13 +93,16 @@ export class CandidateViewPage {
                                 toast.present();
                             }
                             this.dismiss();
-                        });
+                        },
+                            error1 => {},
+                            ()=>{ loader.dismissAll();}
+                            );
                     }
                 },
                 {
                     text: 'No',
                     handler: () => {
-                        loader.dismiss();
+                        loader.dismissAll();
                         this.dismiss();
                     }
                 }

@@ -42,8 +42,11 @@ export class ConclusionViewPage {
         loader.present();
 
         this.conclusionService.view(this.conclusion_uuid).subscribe(data => {
-            loader.dismiss();
             this.conclusion = data; 
+        },
+            error1 => {},
+            ()=>{
+            loader.dismissAll();
         });
     }
 }

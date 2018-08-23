@@ -124,7 +124,6 @@ export class DegreeGroupViewPage {
           text: 'Yes',
           handler: () => {
             this.degreeService.delete(model.degree_uuid).subscribe(jsonResp => {
-              loader.dismiss();
 
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -143,14 +142,17 @@ export class DegreeGroupViewPage {
                 toast.present();
               }
               this.loadData();//load first page
-            });
+            },
+                error1 => {},
+                ()=>{loader.dismissAll();}
+                );
           }
         },
         {
           text: 'No',
           handler: () => {
             this.loadData();//load first page
-            loader.dismiss();
+            loader.dismissAll();
           }
         }
       ]

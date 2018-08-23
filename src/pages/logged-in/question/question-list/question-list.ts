@@ -155,7 +155,7 @@ export class QuestionListPage {
           text: 'Yes',
           handler: () => {
             this.questionService.delete(model.question_uuid).subscribe(jsonResp => {
-              loader.dismiss();
+              loader.dismissAll();
 
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -181,7 +181,7 @@ export class QuestionListPage {
           text: 'No',
           handler: () => {
             this.loadData(1);//load first page
-            loader.dismiss();
+            loader.dismissAll();
           }
         }
       ]

@@ -131,7 +131,6 @@ export class ConclusionFormPage {
         }
 
         action.subscribe(jsonResponse => {
-            loader.dismiss();
 
             // On Success
             if (jsonResponse.operation == "success") {
@@ -157,6 +156,9 @@ export class ConclusionFormPage {
                 });
                 prompt.present();
             }
-        });
+        },
+            error=>{},
+            ()=>{loader.dismissAll();}
+        );
     }
 }

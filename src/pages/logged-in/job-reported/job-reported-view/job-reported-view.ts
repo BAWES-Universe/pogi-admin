@@ -50,7 +50,7 @@ export class JobReportedViewPage {
 
         this.jobService.viewReported(this.job_reported_uuid).subscribe(data => {
             this.model = data;
-            loader.dismiss();
+            loader.dismissAll();
         });
     }
 
