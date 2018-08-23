@@ -107,7 +107,7 @@ export class SchoolFormPage {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
+      loader.dismissAll();
 
       // On Success
       if(jsonResponse.operation == "success"){

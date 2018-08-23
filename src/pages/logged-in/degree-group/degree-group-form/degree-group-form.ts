@@ -90,7 +90,6 @@ export class DegreeGroupFormPage {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
 
       // On Success
       if(jsonResponse.operation == "success"){
@@ -116,6 +115,9 @@ export class DegreeGroupFormPage {
         });
         prompt.present();
       }
-    });
+    },
+        error => {},
+        ()=>{loader.dismissAll();}
+        );
   }
 }

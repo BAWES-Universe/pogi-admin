@@ -88,7 +88,6 @@ export class BenefitSuggestionFormPage {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
 
       // On Success
       if(jsonResponse.operation == "success"){
@@ -114,6 +113,6 @@ export class BenefitSuggestionFormPage {
         });
         prompt.present();
       }
-    });
+    },error=>{},()=>{loader.dismissAll();});
   }
 }

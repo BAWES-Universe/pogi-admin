@@ -173,7 +173,7 @@ export class SchoolListPage {
           text: 'Yes',
           handler: () => {
             this.schoolService.publish(school).subscribe(jsonResp => {
-              loader.dismiss();
+              loader.dismissAll();
 
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -199,7 +199,7 @@ export class SchoolListPage {
           text: 'No',
           handler: () => {
             this.loadData(1);//load first page
-            loader.dismiss();
+            loader.dismissAll();
           }
         }
       ]
@@ -222,7 +222,7 @@ export class SchoolListPage {
           text: 'Yes',
           handler: () => {
             this.schoolService.remove(model).subscribe(jsonResp => {
-              loader.dismiss();
+              loader.dismissAll();
 
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -248,7 +248,7 @@ export class SchoolListPage {
           text: 'No',
           handler: () => {
             this.loadData(1);//load first page
-            loader.dismiss();
+            loader.dismissAll();
           }
         }
       ]

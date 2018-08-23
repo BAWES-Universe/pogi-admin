@@ -46,7 +46,7 @@ export class PaymentViewPage {
 
     this.paymentService.view(this.payment_uuid).subscribe(data => {
       this.payment = data; 
-      loader.dismiss();
+      loader.dismissAll();
     });
   }
 

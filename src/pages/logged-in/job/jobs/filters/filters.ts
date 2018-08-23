@@ -182,7 +182,7 @@ export class ApplicantFilterPage {
 
     this.geolocation.getCurrentPosition(locationOptions).then((resp) => {
 
-      loading.dismiss();
+      loading.dismissAll();
 
       if(resp && resp.coords) {
           
@@ -200,7 +200,7 @@ export class ApplicantFilterPage {
 
     }).catch((error) => {    
       this.storage.set('location-permission', false).then(value => {
-        loading.dismiss();
+        loading.dismissAll();
         this.getLocationByIp();
       });
     });
@@ -218,7 +218,7 @@ export class ApplicantFilterPage {
 
     this._jobService.getLocationByIp().subscribe(result => {
       
-      loading.dismiss();
+      loading.dismissAll();
 
       if(result.loc) {
           

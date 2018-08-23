@@ -47,9 +47,11 @@ export class InvoiceViewPage {
     loader.present();
 
     this.invoiceService.view(this.invoice_uuid).subscribe(data => {
-      this.invoice = data; 
-      loader.dismiss();
-    });
+      this.invoice = data;
+    },
+        error1 => {},
+        ()=>{loader.dismissAll();}
+        );
   }
 
   /**

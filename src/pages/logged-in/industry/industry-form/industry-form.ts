@@ -88,7 +88,7 @@ export class IndustryFormPage {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
+      loader.dismissAll();
 
       // On Success
       if(jsonResponse.operation == "success"){
@@ -114,6 +114,10 @@ export class IndustryFormPage {
         });
         prompt.present();
       }
-    });
+        },
+        error1 => {},
+        ()=>{loader.dismissAll();}
+    );
+
   }
 }

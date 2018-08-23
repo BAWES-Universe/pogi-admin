@@ -108,7 +108,6 @@ export class JobPlaceholderListPage {
           text: 'Yes',
           handler: () => {
             this.jobPlaceholderService.delete(model.job_placeholder_uuid).subscribe(jsonResp => {
-              loader.dismiss();
 
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -127,14 +126,17 @@ export class JobPlaceholderListPage {
                 toast.present();
               }
               this.loadData(1);//load first page
-            });
+                },
+                error1 => {},
+                ()=>{loader.dismissAll();}
+            );
           }
         },
         {
           text: 'No',
           handler: () => {
             this.loadData(1);//load first page
-            loader.dismiss();
+            loader.dismissAll();
           }
         }
       ]

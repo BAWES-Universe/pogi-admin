@@ -88,7 +88,6 @@ export class JobPlaceholderFormPage {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
 
       // On Success
       if(jsonResponse.operation == "success"){
@@ -118,6 +117,9 @@ export class JobPlaceholderFormPage {
         });
         prompt.present();
       }
-    });
+        },
+        error1 => {},
+        ()=>{loader.dismissAll();}
+    );
   }
 }

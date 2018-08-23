@@ -160,7 +160,6 @@ export class IndustryListPage {
           text: 'Yes',
           handler: () => {
             this.industryService.delete(model.industry_uuid).subscribe(jsonResp => {
-              loader.dismiss();
 
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -179,14 +178,17 @@ export class IndustryListPage {
                 toast.present();
               }
               this.loadData(1);//load first page
-            });
+                },
+                error1 => {},
+                ()=>{loader.dismissAll();}
+            );
           }
         },
         {
           text: 'No',
           handler: () => {
             this.loadData(1);//load first page
-            loader.dismiss();
+            loader.dismissAll();
           }
         }
       ]

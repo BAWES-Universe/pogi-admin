@@ -58,7 +58,7 @@ export class UpdatePasswordPage {
       this._authService.updatePassword(this.updatePasswordForm.value)
       .subscribe(data => {
 
-        loader.dismiss();
+        loader.dismissAll();
         
         this._navCtrl.popToRoot();
 
@@ -69,7 +69,7 @@ export class UpdatePasswordPage {
         alert.present();
       }, 
       err => {
-        loader.dismiss();			
+        loader.dismissAll();
       });
     } else {
       let alert = this._alertCtrl.create({

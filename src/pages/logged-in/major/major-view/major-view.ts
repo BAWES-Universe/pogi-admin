@@ -43,10 +43,10 @@ export class MajorViewPage {
     loader.present(); 
 
     this.majorService.view(this.major_uuid).subscribe(data => {
-      loader.dismiss();
+      loader.dismissAll();
       this.major = data; 
     },_ => {
-      loader.dismiss();
+      loader.dismissAll();
     });
   }
 }

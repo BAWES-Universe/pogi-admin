@@ -152,7 +152,7 @@ export class TagListPage {
           text: 'Yes',
           handler: () => {
             this.tagService.delete(model.tag_uuid).subscribe(jsonResp => {
-              loader.dismiss();
+              loader.dismissAll();
 
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -178,7 +178,7 @@ export class TagListPage {
           text: 'No',
           handler: () => {
             this.loadData(1);//load first page
-            loader.dismiss();
+            loader.dismissAll();
           }
         }
       ]

@@ -63,14 +63,14 @@ export class TagViewPage {
     loader.present();
 
     this.tagService.view(this.tag_uuid).subscribe(response => {
-      loader.dismiss();
+      loader.dismissAll();
       
       this.tag = response;
 
       this.loadCandidates(1);
     },
     error => {
-      loader.dismiss();
+      loader.dismissAll();
     });
   }
 
@@ -157,7 +157,7 @@ export class TagViewPage {
           text: 'Yes',
           handler: () => {
             this.candidateService.delete(model.candidate_uuid).subscribe(jsonResp => {
-              loader.dismiss();
+              loader.dismissAll();
               
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -183,7 +183,7 @@ export class TagViewPage {
           text: 'No',
           handler: () => {
             this.loadCandidates(1);//load first page
-            loader.dismiss();
+            loader.dismissAll();
           }
         }
       ]

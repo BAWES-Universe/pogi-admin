@@ -369,7 +369,7 @@ export class QuestionFormPage {
         prompt.present();
       }
     },error => {},
-    ()=>{loader.dismiss();}
+    ()=>{loader.dismissAll();}
     );
   }
 }

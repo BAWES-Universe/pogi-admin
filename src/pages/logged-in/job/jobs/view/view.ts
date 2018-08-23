@@ -180,7 +180,7 @@ export class JobViewPage {
         },
             error => { },
             () => {
-                loader.dismiss();
+                loader.dismissAll();
             });
     }
 
@@ -314,7 +314,6 @@ export class JobViewPage {
                     text: 'Yes',
                     handler: () => {
                         this.jobService.changeStatus(this.job, 2).subscribe(jsonResp => {
-                            loader.dismiss();
 
                             if (jsonResp.operation == 'error') {
                                 let alert = this._alertCtrl.create({
@@ -333,13 +332,16 @@ export class JobViewPage {
                                 }).present();
                             }
                             this.dismiss();
-                        });
+                        },
+                            error1 => {},
+                            ()=>{loader.dismissAll();}
+                        );
                     }
                 },
                 {
                     text: 'No',
                     handler: () => {
-                        loader.dismiss();
+                        loader.dismissAll();
                     }
                 }
             ]

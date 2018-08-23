@@ -97,7 +97,7 @@ export class QuestionRulePage {
         },
         err => {},
         () => {
-            loader.dismiss();
+            loader.dismissAll();
         });
     }
 

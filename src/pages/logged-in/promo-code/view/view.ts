@@ -49,10 +49,10 @@ export class PromoCodeViewPage {
     loader.present(); 
 
     this.promoCodeService.view(this.code_uuid).subscribe(data => {
-      loader.dismiss();
+      loader.dismissAll();
       this.promoCode = data; 
     }, _ => {      
-      loader.dismiss();
+      loader.dismissAll();
     })
   }
 }
