@@ -57,6 +57,11 @@
             </ion-item>
 
             <ion-item>
+                <h5>Credit</h5>
+                <p>{{ employer.credit }}</p>
+            </ion-item>
+
+            <ion-item>
                 <h5>Website</h5>
                 <p>{{ employer.employer_website }}</p>
             </ion-item>
@@ -112,3 +117,6 @@
     <!-- END of jobs -->
 
 </ion-content>
+<ion-footer>
+    <button ion-button full (click)="addCredits()" full>Add Credits</button>
+</ion-footer>

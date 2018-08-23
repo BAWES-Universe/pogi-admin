@@ -63,14 +63,14 @@ export class PaymentService {
 
     /**
      * add credits
-     * @param { string } agent_uuid
+     * @param { string } employer_uuid
      * @param { number } amount
      * @returns { Observable<any> }
      */
-    addCredits(agent_uuid: string, amount: number): Observable<any> {
+    addCredits(employer_uuid: string, amount: number): Observable<any> {
         let url = this._paymentEndpoint;
         return this._authHttp.post(url, {
-            'agent_uuid': agent_uuid,
+            'employer_uuid': employer_uuid,
             'amount': amount
         });
     }

@@ -92,46 +92,6 @@ export class AgentViewPage {
       this.cardList = response.json();
     });  
   }  
-  
-  addCredits() {
-      let alert = this.alertCtrl.create({
-          title: 'Add Credits',
-          inputs: [
-              {
-                  name: 'credits',
-                  placeholder: 'Credits'
-              },
-          ],
-          buttons: [
-              {
-                  text: 'Cancel',
-                  role: 'cancel',
-                  handler: data => {
-                      console.log('Cancel clicked');
-                  }
-              },
-              {
-                  text: 'add',
-                  handler: data => {
-                    if (data.credits) {
-                        this.paymentService.addCredits(this.agent.agent_uuid,data.credits).subscribe(response => {
-                          if (response.operation == 'success') {
-                            this.agent = response.model;
-                          }
-                          this.toastCtrl.create({
-                              message: response.message,
-                              duration: 3000
-                          }).present();
-                        });
-                    } else {
-                      return false;
-                    }
-                  }
-              }
-          ]
-      });
-      alert.present();
-  }
 
   /**
    * change agent status
