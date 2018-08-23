@@ -65,6 +65,17 @@ export class CandidateService {
     }
 
     /**
+     * detail of reported candidate
+     * @param uuid
+     * @returns {Observable<any>}
+     * @constructor
+     */
+    detailReported(uuid): Observable<any> {
+        let url = this._endpoint + '/reported/'+uuid+'?expand=candidate,agent';
+        return this._authHttp.get(url);
+    }
+
+    /**
      * change candidate status
      * @param {Candidate} candidate
      * @param {number} status
