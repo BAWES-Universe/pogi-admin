@@ -23,7 +23,7 @@ export class Error500Page {
    * Open homepage 
    */
   home() {
-    this.navCtrl.setRoot('view');
+      this.navCtrl.setRoot('home');
   }
 }
 

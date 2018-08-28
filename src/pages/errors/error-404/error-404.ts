@@ -23,7 +23,7 @@ export class Error404Page {
    * Open homepage
    */
   home() {
-    this.navCtrl.setRoot('view', { segment: 'all' });
+    this.navCtrl.setRoot('home');
   }
 }
 
