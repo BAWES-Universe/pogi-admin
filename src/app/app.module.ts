@@ -48,7 +48,6 @@ import { SentryErrorHandler } from '../providers/sentry.errorhandler';
 /**
  * Modules
  */
-import { EnvironmentsModule } from './environments/environments.module';
 import { LoadingModalModule } from '../components/loading-modal/loading-modal.module';
 import { MajorPageModule } from '../pages/logged-in/job/jobs/filters/pickers/major/major.module';
 import { TagPageModule } from '../pages/logged-in/job/jobs/filters/pickers/tag/tag.module';
@@ -70,7 +69,6 @@ export function startupServiceFactory(authService: AuthService): Function {
   imports: [
     HttpModule,
     BrowserModule,
-    EnvironmentsModule,
     LoadingModalModule,
     MajorPageModule,
     TagPageModule,

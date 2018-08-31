@@ -1,7 +1,4 @@
-import { Inject } from '@angular/core';
-import { EnvConfig } from '../app/environments/environments.token';
 import { IonicErrorHandler } from 'ionic-angular';
-
 import Raven from 'raven-js';
 
 export class SentryErrorHandler extends IonicErrorHandler {
@@ -10,20 +7,21 @@ export class SentryErrorHandler extends IonicErrorHandler {
 	public sentryLoggingEnabled = false;
 
 	// Array of environments to log
-	public environmentsLogged: string[] = ["Dev Server"];
+	public environmentsLogged: string[] = ["dev", "prod"];
 
-	constructor(@Inject(EnvConfig) public envConfig) {
+	constructor() {
 		super();
 
 		// Enable sentry logging if current environment is in list of environments to log
-		if(this.environmentsLogged.indexOf(this.envConfig.environmentName) > -1) {
+		if(this.environmentsLogged.indexOf(process.env.NODE_ENV) > -1) {
 			// Enable sentry logging
 			this.sentryLoggingEnabled = true;
+			console.log("Logging enabled");
 
 			// Initialize error logger with this environment name
 			Raven
 			    .config('https://f7b4cbcb8d6346239db93142416e9f4b@sentry.io/1231725', {
-					environment: this.envConfig.environmentName
+					environment: process.env.NODE_ENV
 				}).install();
 		}
 	}
