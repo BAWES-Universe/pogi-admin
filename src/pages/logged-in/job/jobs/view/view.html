@@ -86,6 +86,10 @@
             <p *ngIf="!job.job_is_remote_work">No</p>
           </ion-item>
 
+          <ion-item *ngIf="job.job_salary_currency && job.job_salary_min">
+            <p>{{job.job_salary_currency}} {{job.job_salary_min}} - {{job.job_salary_currency}} {{job.job_salary_max}}</p>
+          </ion-item>
+
           <ion-item>
             <h5>Responsibilities</h5>
             <p>{{ job.job_responsibilities }}</p>
