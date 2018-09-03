@@ -50,6 +50,9 @@ jobs:
             - run:
                 name: Deploy to S3
                 command: aws s3 sync ~/completed-build/www/ s3://pogi-admin-dev-build/ --delete
+            - run:
+                name: Invalidate Cloudfront Cache
+                command: aws cloudfront create-invalidation --distribution-id E3GKQ8I9FRXRB1 --paths '/*'
 
 
 # Define Workflows
@@ -64,4 +67,3 @@ workflows:
                 context: org-global
                 requires:
                     - build
-
