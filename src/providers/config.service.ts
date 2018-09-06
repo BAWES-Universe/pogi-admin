@@ -46,12 +46,12 @@ export class ConfigService {
       },
       {
         envName: 'dev',
-        apiEndpoint: 'https://admin.dev.api.pogi.io/v1',
+        apiEndpoint: 'https://admin.api.dev.pogi.io/v1',
         environmentName: 'Dev Server'
       },
       {
         envName: 'dev-withoutsentry',
-        apiEndpoint: 'https://admin.dev.api.pogi.io/v1',
+        apiEndpoint: 'https://admin.api.dev.pogi.io/v1',
         environmentName: 'Dev Server without sentry'
       }
   ];
