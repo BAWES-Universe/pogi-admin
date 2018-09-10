@@ -19,6 +19,8 @@ export class MyApp implements OnInit {
   pages: any[];
 
   private isLogin = false;
+  
+  public serviceWorker;
 
   constructor(
     public platform: Platform,
@@ -99,6 +101,44 @@ export class MyApp implements OnInit {
       }
     ];
 
+    if (!this.platform.is('cordova')) { 
+      // listen to the service worker promise in index.html to see if there has been a new update.
+      // condition: the service-worker.js needs to have some kind of change - e.g. increment CACHE_VERSION.
+      if (window['isUpdateAvailable']) {
+
+        window['isUpdateAvailable']
+          .then(reg => {
+
+            if (reg) {
+              this.serviceWorker = reg;
+              // this.serviceWorker = reg; 
+              //reg.waiting.postMessage('skipWaiting');
+            }
+          });
+      }
+    }
+  }
+
+  /**
+   * When user select refresh on udpate available prompt 
+   */
+  onUpdateAlertRefresh() {
+
+    if (!this.serviceWorker || !this.serviceWorker.waiting) {
+      return this.serviceWorker = null; 
+    }
+      
+    this.serviceWorker.waiting.postMessage('skipWaiting');
+
+    // reload once when the new Service Worker starts activating
+    window.location.reload();
+  }
+
+  /**
+   * When user select close on udpate available prompt 
+   */
+  onUpdateAlertClose() {
+    this.serviceWorker = false;
   }
 
   initializeApp() {
