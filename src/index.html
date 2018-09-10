@@ -18,15 +18,48 @@
   <!-- cordova.js required for cordova apps (remove if not needed) -->
   <script src="cordova.js"></script>
 
-  <!-- un-comment this code to enable service worker
+  <!-- un-comment this code to enable service worker -->
+  
   <script>
     if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('service-worker.js')
-        .then(() => console.log('service worker installed'))
-        .catch(err => console.error('Error', err));
-    }
-  </script>-->
+      window.isUpdateAvailable = new Promise(function(resolve, reject) {
+      // lazy way of disabling service workers while developing
+      //&& ['localhost', '127'].indexOf(location.hostname) === -1
 
+        // register service worker file
+        navigator.serviceWorker.register('service-worker.js')
+          .then(reg => {
+            reg.onupdatefound = () => {
+              console.log('update found');
+
+              const installingWorker = reg.installing;
+              installingWorker.onstatechange = () => {
+
+                console.log(installingWorker.state);
+                
+                switch (installingWorker.state) {
+                  case 'installed':
+                    if (navigator.serviceWorker.controller) {
+                      // new update available
+                      resolve(reg);
+                    } else {
+                      // no update available
+                      resolve(false);
+                    }
+                    break;
+                }
+              };
+            };
+          })
+          .catch(err => {
+            throw new Error('service worker error' + JSON.stringify(err));
+          });
+      });
+    } else {
+      //throw new Error('service worker not supported');
+    }   
+  </script>
+  
   <link href="build/main.css" rel="stylesheet">
 
 </head>

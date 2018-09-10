@@ -20,4 +20,10 @@
     </ion-content>
   </ion-menu>
   <ion-nav [root]="rootPage" #content swipeBackEnabled="false" main></ion-nav>
+
+  <!-- service worker update message -->
+
+  <update-alert *ngIf="serviceWorker && serviceWorker.waiting" (onRefresh)="onUpdateAlertRefresh()" (onClose)="onUpdateAlertClose()"></update-alert>
+ 
 </ion-split-pane>
+ 
