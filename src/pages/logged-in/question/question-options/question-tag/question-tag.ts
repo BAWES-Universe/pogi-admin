@@ -1,7 +1,8 @@
 import { Component } from '@angular/core';
-import {IonicPage, ViewController} from 'ionic-angular';
+import {IonicPage, ModalController, ViewController} from 'ionic-angular';
 //Services
 import { TagService } from '../../../../../providers/logged-in/tag.service';
+import {Tag} from "../../../../../models/tag";
 
 @IonicPage({
     name: 'question-tag',
@@ -25,6 +26,7 @@ export class QuestionTagPage {
     constructor(
         private tagService: TagService,
         private _viewCtrl: ViewController,
+        private _modalCtrl: ModalController,
     ) {
     }
     
@@ -91,5 +93,20 @@ export class QuestionTagPage {
     dismiss() {
         let data = {};
         this._viewCtrl.dismiss(data);
+    }
+
+    /**
+     * open tag page
+     * @param text
+     */
+    showAddTag(text) {
+        let mdl = this._modalCtrl.create('tag-form', {
+            text: text,
+            model: new Tag()
+        });
+        mdl.present();
+        mdl.onDidDismiss(data => {
+            this.loadData('');
+        });
     }
 }
