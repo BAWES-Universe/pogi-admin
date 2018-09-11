@@ -40,7 +40,7 @@ import { DegreeGroupService } from '../providers/logged-in/degree.group.service'
 import { EmployerPlaceholderService } from '../providers/logged-in/employer.placeholder.service';
 import { ConclusionService } from '../providers/logged-in/conclusion.service';
 import { InvoiceService } from '../providers/logged-in/invoice.service';
-import {PromoCodeService} from "../providers/logged-in/promo.code.service";
+import { PromoCodeService } from "../providers/logged-in/promo.code.service";
 
 // Error Handler using Sentry
 import { SentryErrorHandler } from '../providers/sentry.errorhandler';
@@ -56,6 +56,7 @@ import { CountryPageModule } from '../pages/logged-in/job/jobs/filters/pickers/c
 import { GenderPageModule } from '../pages/logged-in/job/jobs/filters/pickers/gender/gender.module';
 import { TrackPageModule } from '../pages/logged-in/job/jobs/track/track.module';
 import { LocationPageModule } from '../pages/logged-in/location/location.module';
+import { UpdateAlertModule } from '../components/update-alert/update-alert.module';
 
 export function startupServiceFactory(authService: AuthService): Function {
   return () => authService.load();
@@ -76,6 +77,7 @@ export function startupServiceFactory(authService: AuthService): Function {
     CountryPageModule,
     GenderPageModule,
     TrackPageModule,
+    UpdateAlertModule,
     // JobViewPageModule,
     LocationPageModule,
     IonicModule.forRoot(MyApp),
@@ -97,9 +99,9 @@ export function startupServiceFactory(authService: AuthService): Function {
     StatusBar,
     SplashScreen,
     Geolocation,
-    // { provide: LocationStrategy, useClass: PathLocationStrategy },
-    //{ provide: ErrorHandler, useClass: IonicErrorHandler },
-    { provide: ErrorHandler, useClass: SentryErrorHandler },
+    //{ provide: LocationStrategy, useClass: PathLocationStrategy },
+    { provide: ErrorHandler, useClass: IonicErrorHandler },
+    //{ provide: ErrorHandler, useClass: SentryErrorHandler },
     AuthService, // Handles all Authorization
     ConfigService, // Handles Environment-specific Variables
     CityService,
