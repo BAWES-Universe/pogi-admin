@@ -22,6 +22,7 @@ export class TagFormPage {
 
   public model: Tag;
   public operation:string;
+  public suggestedTag:string = '';
 
   public form: FormGroup;
 
@@ -35,13 +36,14 @@ export class TagFormPage {
   ){
     // Load the passed model if available
     this.model = params.get('model');
+    this.suggestedTag = params.get('text');
 
     // Init Form
-    if(!this.model.tag_uuid){ // Show Create Form
+    if(this.model && !this.model.tag_uuid){ // Show Create Form
       this.operation = "Create";
       this.form = this._fb.group({
-        name_en: ["", Validators.required],
-        description: ["", Validators.required],
+        name_en: [this.suggestedTag, Validators.required],
+        description: [this.suggestedTag, Validators.required],
       });
     }else{ // Show Update Form
       this.operation = "Update";
