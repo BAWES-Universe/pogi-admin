@@ -70,8 +70,8 @@ export class MyApp implements OnInit {
           { title: 'Employer', component: 'employer-list' },
           { title: 'Agents', component: 'agent-list' },
           { title: 'Job Type', component: 'job-type-list' },
-
           { title: 'Jobs', component: 'job-list' },
+          { title: 'Role', component: 'role-group-list' },
           { title: 'Industry', component: 'industry-list' },
         ]
       },
