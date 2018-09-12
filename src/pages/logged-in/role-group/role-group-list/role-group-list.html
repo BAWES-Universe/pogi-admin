@@ -1,10 +1,16 @@
 <ion-header>
   <ion-navbar>
-    <button ion-button menuToggle="left">
-      <ion-icon name="menu"></ion-icon>
-    </button>
-
+    <ion-buttons left>
+      <button ion-button menuToggle="left">
+        <ion-icon name="menu"></ion-icon>
+      </button>
+    </ion-buttons>
     <ion-title>Role Groups </ion-title>
+    <ion-buttons right>
+      <button ion-button clear color="primary" (click)="roleListPage()">
+        All Roles
+      </button>
+    </ion-buttons>
   </ion-navbar>
 </ion-header>
 

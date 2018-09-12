@@ -4,8 +4,10 @@ import {ViewController, LoadingController, AlertController, NavParams, IonicPage
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
 import { RoleService } from '../../../../providers/logged-in/role.service';
+import {RoleGroupService} from "../../../../providers/logged-in/role.group.service";
 // Models
 import { Role } from '../../../../models/role';
+import {RoleGroup} from "../../../../models/role.group";
 
 @IonicPage({
     name: 'role-form',
@@ -21,6 +23,7 @@ import { Role } from '../../../../models/role';
 export class RoleFormPage {
 
   public model: Role;
+  public roleGroups: RoleGroup[];
   public operation:string;
 
   public form: FormGroup;
@@ -28,6 +31,7 @@ export class RoleFormPage {
   constructor(
     params: NavParams,
     public roleService: RoleService,
+    public roleGroupService: RoleGroupService,
     private _fb: FormBuilder,
     private _viewCtrl: ViewController,
     private _loadingCtrl: LoadingController,
@@ -47,6 +51,7 @@ export class RoleFormPage {
         name_ar: ["", Validators.required],
         desc_en: ["", Validators.required],
         desc_ar: ["", Validators.required],
+        group_id: ["", Validators.required],
       });
     }else{ // Show Update Form
       this.operation = "Update";
@@ -55,7 +60,12 @@ export class RoleFormPage {
         name_ar: [this.model.role_name_en, Validators.required],
         desc_en: [this.model.role_name_en, Validators.required],
         desc_ar: [this.model.role_name_en, Validators.required],
+        group_id: [this.model.role_group_uuid, Validators.required],
       });
+    }
+
+    if (!this.model.role_group_uuid) {
+        this.loadGroupData(1);
     }
   }
 
@@ -67,6 +77,7 @@ export class RoleFormPage {
     this.model.role_name_ar = this.form.value.name_ar;
     this.model.role_desc_en = this.form.value.desc_en;
     this.model.role_desc_ar = this.form.value.desc_ar;
+    this.model.role_group_uuid = this.form.value.group_id;
   }
 
   /**
@@ -126,4 +137,15 @@ export class RoleFormPage {
         ()=> {loader.dismissAll();}
         );
   }
+
+    /**
+     * load role list
+     * @param page
+     */
+    loadGroupData(page: number) {
+        // Load list of role
+      this.roleGroupService.list(page).subscribe(response => {
+          this.roleGroups = response.json();
+      });
+    }
 }

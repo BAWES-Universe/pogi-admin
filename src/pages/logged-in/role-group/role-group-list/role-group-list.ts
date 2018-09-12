@@ -89,6 +89,14 @@ export class RoleGroupListPage {
   }
 
   /**
+   * When its selected
+   */
+  roleListPage(){
+    // Load Detail Page
+    this.navCtrl.push('role-list');
+  }
+
+  /**
    * Loads the create page
    */
   create() {
