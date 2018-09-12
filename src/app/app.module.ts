@@ -37,6 +37,8 @@ import { LanguageService } from '../providers/logged-in/language.service';
 import { IndustryService } from '../providers/logged-in/industry.service';
 import { JobPlaceholderService } from "../providers/logged-in/job.placeholder.service";
 import { DegreeGroupService } from '../providers/logged-in/degree.group.service';
+import { RoleService } from '../providers/logged-in/role.service';
+import { RoleGroupService } from '../providers/logged-in/role.group.service';
 import { EmployerPlaceholderService } from '../providers/logged-in/employer.placeholder.service';
 import { ConclusionService } from '../providers/logged-in/conclusion.service';
 import { InvoiceService } from '../providers/logged-in/invoice.service';
@@ -109,6 +111,8 @@ export function startupServiceFactory(authService: AuthService): Function {
     AuthHttpService,
     MajorService,
     DegreeService,
+    RoleService,
+    RoleGroupService,
     AgentService,
     JobTypeService,
     JobService,
