@@ -20,11 +20,18 @@ export class RoleService {
      * List roles
      * @returns {Observable<any>}
      */
-   list(page: number): Observable<any> {
-       let url = this._roleEndpoint + '?page=' + page;
-       return this._authhttp.getResponse(url);
-   }
-   
+    list(page: number, filterParams = null): Observable<any> {
+        let url = this._roleEndpoint + '?expand=roleGroup&page=' + page;
+
+        if(filterParams.keyword)
+            url += '&keyword=' + filterParams.keyword;
+
+        if(filterParams.data_source)
+            url += '&data_source=1';
+
+        return this._authhttp.getResponse(url);
+    }
+
     /**
     * Create role 
     * @returns {Observable<any>}
@@ -52,6 +59,7 @@ export class RoleService {
             'name_ar' : role.role_name_ar,
             'desc_en' : role.role_desc_en,
             'desc_ar' : role.role_desc_ar,
+            'group_uuid' : role.role_group_uuid,
         };
         return this._authhttp.patch(url, params);
     }
