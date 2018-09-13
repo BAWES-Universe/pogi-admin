@@ -1,12 +1,16 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController} from 'ionic-angular';
-// Pages
-import { CityViewPage } from '../city-view/city-view';
-import { CityFormPage } from '../city-form/city-form';
+import {NavController, ModalController, ToastController, AlertController, IonicPage, Platform} from 'ionic-angular';
 // Providers
 import { CityService } from '../../../../providers/logged-in/city.service';
 // Models
 import { City } from '../../../../models/city';
+
+@IonicPage({
+    name: 'city-list',
+    segment: 'city-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-city-list',
@@ -18,6 +22,7 @@ export class CityListPage {
   public totalPage = 0;
   public totalCities = 0;
   public loading: boolean = false;
+  public isMobile: boolean = false;
   public cities: City[];
 
   //Search keyword 
@@ -28,8 +33,16 @@ export class CityListPage {
     public cityService: CityService,
     private _alertCtrl: AlertController,
     private _toastCtrl: ToastController,
-    private _modalCtrl: ModalController
-  ) { }
+    private _modalCtrl: ModalController,
+    private platform: Platform
+  ) {
+
+      this.platform.ready().then(() => {
+          if (this.platform.is('mobile')) {
+              this.isMobile = true;
+          }
+      });
+  }
 
   ionViewDidLoad() {
     this.loadData(this.currentPage);
@@ -40,14 +53,22 @@ export class CityListPage {
     this.loadData(1);
   }
 
+  doRefresh(refresher) {
+      this.loadData(this.currentPage,refresher);
+  }
   /**
    * load city list
    * @param page 
    */
-  loadData(page: number) {
+  loadData(page: number,refresher = null) {
     // Load list of city
-    this.loading = true;
+    if (!refresher)
+        this.loading = true;
+
     this.cityService.list(page, { keyword: this.keyword }).subscribe(response => {
+      if (refresher) {
+          refresher.complete();
+      }
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
       this.totalCities = response.headers.get('X-Pagination-Total-Count');
@@ -83,8 +104,9 @@ export class CityListPage {
    */
   rowSelected(model) {
     // Load Detail Page
-    this.navCtrl.push(CityViewPage, {
-      'model': model
+    this.navCtrl.push('city-view', {
+      'model': model,
+      'city_uuid': model.city_uuid
     });
   }
 
@@ -92,7 +114,7 @@ export class CityListPage {
    * Loads the create page
    */
   create() {
-    let modal = this._modalCtrl.create(CityFormPage, {
+    let modal = this._modalCtrl.create('city-form', {
       model: new City()
     });
     // Refresh List if required
@@ -111,7 +133,7 @@ export class CityListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(CityFormPage, {
+    let modal = this._modalCtrl.create('city-form', {
       model: model
     });
     // Refresh List if required

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ViewController, LoadingController, AlertController, NavParams } from 'ionic-angular';
+import {ViewController, LoadingController, AlertController, NavParams, IonicPage} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
@@ -7,6 +7,13 @@ import { CityService } from '../../../../providers/logged-in/city.service';
 import { CountryService } from '../../../../providers/logged-in/country.service';
 // Models
 import { City } from '../../../../models/city';
+
+@IonicPage({
+    name: 'city-form',
+    segment: 'city-form',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-city-form',
@@ -103,7 +110,6 @@ export class CityFormPage {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
 
       // On Success
       if(jsonResponse.operation == "success"){
@@ -129,6 +135,9 @@ export class CityFormPage {
         });
         prompt.present();
       }
-    });
+    },
+        error => {},
+        ()=>{loader.dismissAll();}
+        );
   }
 }

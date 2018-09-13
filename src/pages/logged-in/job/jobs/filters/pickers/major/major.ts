@@ -54,6 +54,7 @@ export class MajorPage {
     onSearchInput(ev: any) {
         // Load new set of items based on user input 
         this.majorListData = [];
+        this.page = 1;
         this.loadData(ev.target.value);
     }
 
@@ -65,7 +66,7 @@ export class MajorPage {
         this.loading = true;
         this.noDataToList = false;
         
-        this.majorService.list(this.page, keyword).subscribe(response => {
+        this.majorService.list(this.page, { keyword: keyword }).subscribe(response => {
             this.loading = false; 
 
             this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
@@ -91,7 +92,7 @@ export class MajorPage {
         
         this.page += 1;
 
-        this.majorService.list(this.page, this.query).subscribe(items => {
+        this.majorService.list(this.page, { keyword: this.query}).subscribe(items => {
 
             for (let item of items.json()) {
                 this.majorListData.push(item);

@@ -23,4 +23,12 @@ export class StatisticService {
        let url = this._endpoint;
        return this._authHttp.get(url);
     }
+
+    /**
+     * data to display no of search by location 
+     */
+    map(): Observable<any> {
+        let url = this._endpoint + '/map';
+        return this._authHttp.get(url);
+    }
 }

@@ -3,33 +3,56 @@
     <button ion-button menuToggle="left">
       <ion-icon name="menu"></ion-icon>
     </button>
-    <ion-title>{{ city.city_name_en }}</ion-title>
+    <ion-title *ngIf="city">{{ city.city_name_en }}</ion-title>
   </ion-navbar>
 </ion-header>
 
 <ion-content padding>
-  <h5>City ID</h5>
-  <p>{{ city.city_uuid }}</p>
 
-  <h5>City Name</h5>
-  <p>{{ city.city_name_en }}</p>
+  <loading-modal [loading]="loading" type="text"></loading-modal>
+  <loading-modal [loading]="loading" type="text"></loading-modal>
+  <loading-modal [loading]="loading" type="text"></loading-modal>
 
-  <h5>City Name - Arabic</h5>
-  <p>{{ city.city_name_ar }}</p>
-  
-  <h5>City Latitude</h5>
-  <p>{{ city.city_latitude }}</p>
-  
-  <h5>City Longitude</h5>
-  <p>{{ city.city_longitude }}</p>
+  <div *ngIf="city">
+      <ion-item>
+        <h5>City ID</h5>
+        <p>{{ city.city_uuid }}</p>
+      </ion-item>
 
-  <h5>City Popularity Score</h5>
-  <p>{{ city.popularity }}</p>
-  
-  <h5>Country</h5>
-  <p>{{ city.country.country_name_en }}</p>
-  
-  <h5>Country - Arabic</h5>
-  <p>{{ city.country.country_name_ar }}</p>
+      <ion-item>
+        <h5>City Name</h5>
+        <p>{{ city.city_name_en }}</p>
+      </ion-item>
+
+      <ion-item>
+        <h5>City Name - Arabic</h5>
+        <p>{{ city.city_name_ar }}</p>
+      </ion-item>
+
+      <ion-item>
+        <h5>City Latitude</h5>
+        <p>{{ city.city_latitude }}</p>
+      </ion-item>
+
+      <ion-item>
+        <h5>City Longitude</h5>
+        <p>{{ city.city_longitude }}</p>
+      </ion-item>
+
+      <ion-item>
+        <h5>City Popularity Score</h5>
+        <p>{{ city.popularity }}</p>
+      </ion-item>
+
+      <ion-item>
+        <h5>Country</h5>
+        <p>{{ city.country.country_name_en }}</p>
+      </ion-item>
+
+      <ion-item>
+        <h5>Country - Arabic</h5>
+        <p>{{ city.country.country_name_ar }}</p>
+      </ion-item>
+  </div>
 
 </ion-content>

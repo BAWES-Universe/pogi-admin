@@ -1,11 +1,18 @@
 import { Component } from '@angular/core';
-import { ViewController, LoadingController, AlertController, NavParams } from 'ionic-angular';
+import {ViewController, LoadingController, AlertController, NavParams, IonicPage} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
 import { IndustryService } from '../../../../providers/logged-in/industry.service';
 // Models
 import { Industry } from '../../../../models/industry';
+
+@IonicPage({
+    name: 'industry-form',
+    segment: 'industry-form',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-industry-form',
@@ -81,7 +88,7 @@ export class IndustryFormPage {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
+      loader.dismissAll();
 
       // On Success
       if(jsonResponse.operation == "success"){
@@ -107,6 +114,10 @@ export class IndustryFormPage {
         });
         prompt.present();
       }
-    });
+        },
+        error1 => {},
+        ()=>{loader.dismissAll();}
+    );
+
   }
 }

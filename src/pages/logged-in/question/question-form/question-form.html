@@ -8,8 +8,8 @@
 
         <ion-title>{{ operation }}</ion-title>
 
-        <ion-buttons right>
-            <button ion-button clear color="primary" [disabled]="!form.valid" (click)="save()">
+        <ion-buttons end>
+            <button ion-button color="primary" [disabled]="!form.valid" (click)="save()">
                 Save
             </button>
         </ion-buttons>
@@ -26,6 +26,8 @@
                     <ion-option value="2">Multiple Choice</ion-option>
                     <ion-option value="3">Text Input</ion-option>
                     <ion-option value="4">File Input</ion-option>
+                    <ion-option value="5">Integer Input</ion-option>
+                    <ion-option value="6">Decimal Input</ion-option>
                 </ion-select>
             </ion-item>
 
@@ -39,26 +41,53 @@
                 <ion-input type="text" formControlName="text_ar"></ion-input>
             </ion-item>
 
-            <ion-item *ngIf="form.value.type == 4">
-                <ion-label floating>File max size</ion-label>
-                <ion-input type="text" formControlName="file_maxsize"></ion-input>
-            </ion-item>
-            
+            <div *ngIf="form.value.type == 2">
+                <ion-item-divider color="light">
+                    Question Answer Choices 
+                </ion-item-divider>
+    
+                <ion-list>
+                    <ion-item *ngFor="let questionChoice of model.questionChoices;let i = index">
+                        {{ questionChoice.question_choice_value}}
+                        <ion-icon name="close" item-right (click)="removeQuestionChoice(i)"></ion-icon>     
+                    </ion-item>
+                    <ion-item>
+                        <button ion-button (click)="addQuestionChoice()">+ Add Question Choice</button>
+                    </ion-item>
+                </ion-list>
+            </div>
+
+            <div *ngIf="form.value.type == 4">
+                <ion-item>
+                    <ion-label floating>File max size
+                        <small>1048576 == 1 MB</small>
+                    </ion-label>
+                    <ion-input [required]="form.value.type == 4" type="text" formControlName="file_maxsize"></ion-input>
+                </ion-item>
+
+                <ion-item>
+                    <ion-label floating>
+                        File extensions
+                        <small>Comma(,) separated</small>
+                    </ion-label>
+                    <ion-input [required]="form.value.type == 4" type="text" placeholder="E.g., pdf,doc,docx,png,jpg" formControlName="file_extensions"></ion-input>
+                </ion-item>
+                <p style="margin: 0 15px">
+                    You can check common extensions 
+                    <a target="_blank" href="https://www.computerhope.com/issues/ch001789.htm">here</a>.
+                </p>
+            </div>
+
             <ion-item>
                 <ion-label floating>Sort Order</ion-label>
                 <ion-input type="text" formControlName="sort_order"></ion-input>
             </ion-item>
 
             <ion-item>
-                <ion-label>Is required field?</ion-label>
-                <ion-checkbox formControlName="required"></ion-checkbox>
-            </ion-item>  
-                    
-            <ion-item>
                 <ion-label>Is common question? - to all candidates</ion-label>
                 <ion-checkbox formControlName="common_to_all"></ion-checkbox>
             </ion-item>  
-            
+
             <div *ngIf="!form.value.common_to_all">
                 <ion-item-divider color="light">
                     Tags <small>(Tags on which this question should be asked to candidate)</small>
@@ -88,26 +117,52 @@
                     </ion-item>
                 </ion-list>
 
-                <div *ngIf="form.value.type == 2">
-                    <ion-item-divider color="light">
-                        Question Answer Choices 
-                    </ion-item-divider>
-        
-                    <ion-list>
-                        <ion-item *ngFor="let questionChoice of model.questionChoices;let i = index">
-                            {{ questionChoice.question_choice_value}}
-                            <ion-icon name="close" item-right (click)="removeQuestionChoice(i)"></ion-icon>     
-                        </ion-item>
-                        <ion-item>
-                            <button ion-button (click)="addQuestionChoice()">+ Add Question Choice</button>
-                        </ion-item>
-                    </ion-list>
-                </div>
+                <ion-item-divider color="light">
+                    Conclusions <small>(Conclusions on which this question should be asked to candidate)</small>
+                </ion-item-divider>
+
+                <ion-list>
+                    <ion-item *ngFor="let row of model.questionConclusion">
+                        {{ row.conclusion.conclusion_title }}
+                        <ion-icon name="close" item-right (click)="removeConclusion(row.conclusion_uuid)"></ion-icon>
+                    </ion-item>
+                    <ion-item>
+                        <button ion-button (click)="addConclusion()">+ Add Conclusions</button>
+                    </ion-item>
+                </ion-list>
+
+                <ion-item-divider color="light">
+                    Nationality <small>(Nationality on which this question should be asked to candidate)</small>
+                </ion-item-divider>
+
+                <ion-list>
+                    <ion-item *ngFor="let country of model.questionNationality">
+                        {{ country.country.country_name_en }}
+                        <ion-icon name="close" item-right (click)="removeNationality(country.country_uuid)"></ion-icon>
+                    </ion-item>
+                    <ion-item>
+                        <button ion-button (click)="addNationality()">+ Add Nationality</button>
+                    </ion-item>
+                </ion-list>
+
+                 <ion-item-divider color="light">
+                    Gender <small>(Gender on which this question should be asked to candidate)</small>
+                </ion-item-divider>
+
+                <ion-list>
+                    <ion-item *ngFor="let row of model.questionGender">
+                        {{ row.gender_title }}
+                        <ion-icon name="close" item-right (click)="removeGender(row.gender)"></ion-icon>
+                    </ion-item>
+                    <ion-item>
+                        <button ion-button (click)="addGender()">+ Add Gender</button>
+                    </ion-item>
+                </ion-list>
+
+
             </div>
 
         </ion-list>
     </form>
 
 </ion-content>
-
- 

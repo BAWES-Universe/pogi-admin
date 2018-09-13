@@ -82,11 +82,15 @@
                 {{ "Gender" }} <ion-icon name="add"></ion-icon>
             </div>
             <div class="tag" *ngIf="form.value.gender == '0'">
-              {{ "Female" }}
+              {{ "Male" }}
               <ion-icon name="close" (click)="resetGender()"></ion-icon>
             </div>
             <div class="tag" *ngIf="form.value.gender == '1'">
-              {{ "Male" }}
+              {{ "Female" }}
+              <ion-icon name="close" (click)="resetGender()"></ion-icon>
+            </div>
+            <div class="tag" *ngIf="form.value.gender == '2'">
+              {{ "Other" }}
               <ion-icon name="close" (click)="resetGender()"></ion-icon>
             </div>
           </div>

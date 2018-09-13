@@ -1,6 +1,6 @@
 <ion-header>
   <ion-navbar>
-    <button ion-button menuToggle>
+    <button class="menuToggle" ion-button menuToggle>
       <ion-icon name="menu"></ion-icon>
     </button>
     <ion-title>Home</ion-title>
@@ -80,5 +80,17 @@
 
         </ion-row>
     </ion-grid>
+
+    <ion-card>
+      <ion-card-header>
+        Location Search 
+        <button (click)="showMostSearched()" ion-button small class="btn-map-explore">
+          Traffic Statics
+        </button>
+      </ion-card-header>
+      <ion-card-content>
+          <div id="world-map"></div>    
+      </ion-card-content>
+    </ion-card>
 
 </ion-content>

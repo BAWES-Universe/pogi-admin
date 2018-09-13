@@ -1,8 +1,12 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
-// Pages
-import {BenefitSuggestionFormPage} from "../form/form";
-import {BenefitSuggestionViewPage} from "../view/view";
+import {
+    NavController,
+    ModalController,
+    ToastController,
+    AlertController,
+    LoadingController,
+    IonicPage
+} from 'ionic-angular';
 
 // Providers
 import { BenefitSuggestionService } from '../../../../providers/logged-in/benefit.suggestion.service';
@@ -10,6 +14,12 @@ import { BenefitSuggestionService } from '../../../../providers/logged-in/benefi
 import { BenefitSuggestion } from '../../../../models/benefit.suggestion';
 
 
+@IonicPage({
+    name: 'benefit-suggestion-list',
+    segment: 'benefit-suggestion-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-benefit-suggestion-list',
@@ -74,12 +84,12 @@ export class BenefitSuggestionListPage {
   }
 
   /**
-   * When its selected
+   * When its selected, Load Detail Page
    */
-  rowSelected(model){
-    // Load Detail Page
-    this.navCtrl.push(BenefitSuggestionViewPage, {
-      'model': model
+  rowSelected(model) {
+    this.navCtrl.push('benefit-suggestion-view', {
+      'model': model, 
+      'benefit_suggestion_uuid': model.benefit_suggestion_uuid
     });
   }
 
@@ -87,7 +97,7 @@ export class BenefitSuggestionListPage {
    * Loads the create page
    */
   create() {
-    let modal = this._modalCtrl.create(BenefitSuggestionFormPage, {
+    let modal = this._modalCtrl.create('benefit-suggestion-form', {
       model: new BenefitSuggestion()
     });
     // Refresh List if required
@@ -106,7 +116,7 @@ export class BenefitSuggestionListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(BenefitSuggestionFormPage, {
+    let modal = this._modalCtrl.create('benefit-suggestion-form', {
       model: model
     });
     // Refresh List if required
@@ -135,7 +145,6 @@ export class BenefitSuggestionListPage {
           text: 'Yes',
           handler: () => {
             this._benefitService.delete(model.benefit_suggestion_uuid).subscribe(jsonResp => {
-              loader.dismiss();
 
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
@@ -154,6 +163,8 @@ export class BenefitSuggestionListPage {
                 toast.present();
               }
               this.loadData(1);//load first page
+            },error1 => {},
+                ()=>{loader.dismissAll();
             });
           }
         },
@@ -161,7 +172,7 @@ export class BenefitSuggestionListPage {
           text: 'No',
           handler: () => {
             this.loadData(1);//load first page
-            loader.dismiss();
+            loader.dismissAll();
           }
         }
       ]

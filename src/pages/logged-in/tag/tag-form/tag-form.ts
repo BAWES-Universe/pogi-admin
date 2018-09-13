@@ -1,11 +1,18 @@
 import { Component } from '@angular/core';
-import { ViewController, LoadingController, AlertController, NavParams } from 'ionic-angular';
+import {ViewController, LoadingController, AlertController, NavParams, IonicPage} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
 import { TagService } from '../../../../providers/logged-in/tag.service';
 // Models
 import { Tag } from '../../../../models/tag';
+
+@IonicPage({
+    name: 'tag-form',
+    segment: 'tag-form',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-tag-form',
@@ -15,6 +22,7 @@ export class TagFormPage {
 
   public model: Tag;
   public operation:string;
+  public suggestedTag:string = '';
 
   public form: FormGroup;
 
@@ -28,19 +36,20 @@ export class TagFormPage {
   ){
     // Load the passed model if available
     this.model = params.get('model');
+    this.suggestedTag = params.get('text');
 
     // Init Form
-    if(!this.model.tag_uuid){ // Show Create Form
+    if(this.model && !this.model.tag_uuid){ // Show Create Form
       this.operation = "Create";
       this.form = this._fb.group({
-        name_en: ["", Validators.required],
-        name_ar: ["", Validators.required],
+        name_en: [this.suggestedTag, Validators.required],
+        description: [this.suggestedTag, Validators.required],
       });
     }else{ // Show Update Form
       this.operation = "Update";
       this.form = this._fb.group({
         name_en: [this.model.tag_name_en, Validators.required],
-        name_ar: [this.model.tag_name_en, Validators.required]
+        description: [this.model.tag_description, Validators.required]
       });
     }
   }
@@ -50,7 +59,7 @@ export class TagFormPage {
    */
   updateModelDataFromForm(){
     this.model.tag_name_en = this.form.value.name_en;
-    this.model.tag_name_ar = this.form.value.name_ar;
+    this.model.tag_description = this.form.value.description;
   }
 
   /**
@@ -80,7 +89,7 @@ export class TagFormPage {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
+      loader.dismissAll();
 
       // On Success
       if(jsonResponse.operation == "success"){

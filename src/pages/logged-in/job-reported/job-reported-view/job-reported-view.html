@@ -3,31 +3,41 @@
         <button ion-button menuToggle="left">
             <ion-icon name="menu"></ion-icon>
         </button>
-        <ion-title>{{ model.job.job_title }}</ion-title>
+        <ion-title *ngIf="model">{{ model.job.job_title }}</ion-title>
     </ion-navbar>
 </ion-header>
 
 <ion-content padding>
 
-    <h5>Job</h5>
-    <p tappable (click)="openJobPage(model.job)">
-        {{ model.job.job_title }} 
-        #{{ model.job.job_uuid }}
-    </p>
+    <ion-list *ngIf="model">
+        <ion-item>
+            <h5>Job</h5>
+            <p tappable (click)="openJobPage(model.job)">
+                {{ model.job.job_title }} #{{ model.job.job_uuid }}
+            </p>
+        </ion-item>
 
-    <h5>Reported By</h5>
-    <p tappable (click)="openCandidatePage(model.candidate)">
-        {{ model.candidate.firstname }} {{ model.candidate.lastname }} 
-        #{{ model.candidate.candidate_uuid }}
-    </p>
+        <ion-item>
+            <h5>Reported By</h5>
+            <p tappable (click)="openCandidatePage(model.candidate)">
+                {{ model.candidate.firstname }} {{ model.candidate.lastname }} #{{ model.candidate.candidate_uuid }}
+            </p>
+        </ion-item>
 
-    <h5>Note</h5>
-    <p>{{ model.Note }}</p>
-     
-    <h5>IP Address</h5>
-    <p>{{ model.ip_address }}</p>
-     
-    <h5>Reported At</h5>
-    <p>{{ model.job_reported_at }}</p>
-     
+        <ion-item>
+            <h5>Note</h5>
+            <p>{{ model.Note }}</p>
+        </ion-item>
+
+        <ion-item>
+            <h5>IP Address</h5>
+            <p>{{ model.ip_address }}</p>
+        </ion-item>
+
+        <ion-item>
+            <h5>Reported At</h5>
+            <p>{{ model.job_reported_at }}</p>
+        </ion-item>
+    </ion-list>
+
 </ion-content>

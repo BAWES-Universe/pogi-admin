@@ -1,11 +1,16 @@
 import { Component } from '@angular/core';
-import { NavController } from 'ionic-angular';
-// Pages
-import { AgentViewPage } from '../agent-view/agent-view';
+import {IonicPage, NavController} from 'ionic-angular';
 // Providers
 import { AgentService } from '../../../../providers/logged-in/agent.service';
 // Models
 import { Agent } from '../../../../models/agent';
+
+@IonicPage({
+    name: 'agent-list',
+    segment: 'agent-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-agent-list',
@@ -109,8 +114,9 @@ export class AgentListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(AgentViewPage, {
-      'model': model
+    this.navCtrl.push('agent-view', {
+      'model': model,
+      'agent_uuid': model.agent_uuid
     });
   }
 }

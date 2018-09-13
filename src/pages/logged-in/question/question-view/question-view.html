@@ -3,7 +3,7 @@
         <button ion-button menuToggle="left">
             <ion-icon name="menu"></ion-icon>
         </button>
-        <ion-title>{{ question.question_name_en }}</ion-title>
+        <ion-title *ngIf="question">{{ question.question_text }}</ion-title>
     </ion-navbar>
 </ion-header>
 
@@ -16,10 +16,10 @@
         <ion-segment-button value="answers">
             Answers
         </ion-segment-button>
-        <ion-segment-button value="majors" *ngIf="question.majorQuestions && question.majorQuestions.length > 0">
+        <ion-segment-button value="majors" *ngIf="question && question.majorQuestions && question.majorQuestions.length > 0">
             Majors
         </ion-segment-button>
-        <ion-segment-button value="tags" *ngIf="question.tagQuestions && question.tagQuestions.length > 0">
+        <ion-segment-button value="tags" *ngIf="question && question.tagQuestions && question.tagQuestions.length > 0">
             Tags
         </ion-segment-button>
         <ion-segment-button value="rules">
@@ -27,40 +27,58 @@
         </ion-segment-button>
     </ion-segment>
 
-    <div *ngIf="tab=='detail'">
-        <h5>Question ID</h5>
-        <p>{{ question.question_uuid }}</p>
+    <div *ngIf="tab=='detail' && question">
 
-        <h5>Is Required Field?</h5>
-        <p *ngIf="question.question_required">Yes</p>
-        <p *ngIf="!question.question_required">No</p>
+        <ion-item>
+            <h5>Question ID</h5>
+            <p>{{ question.question_uuid }}</p>
+        </ion-item>
 
-        <h5>Is common to all candidates?</h5>
-        <p *ngIf="question.question_common_to_all">Yes</p>
-        <p *ngIf="!question.question_common_to_all">No</p>
+        <ion-item>
+            <h5>Is common to all candidates?</h5>
+            <p *ngIf="question.question_common_to_all">Yes</p>
+            <p *ngIf="!question.question_common_to_all">No</p>
+        </ion-item>
 
-        <h5>Question Type</h5>
-        <p>{{ question.question_type_name }}</p>
+        <ion-item>
+            <h5>Question Type</h5>
+            <p>{{ question.question_type_name }}</p>
+        </ion-item>
 
-        <h5>Question</h5>
-        <p>{{ question.question_text }}</p>
+        <ion-item>
+            <h5>Question</h5>
+            <p>{{ question.question_text }}</p>
+        </ion-item>
 
-        <h5>Question - Arabic</h5>
-        <p>{{ question.question_text_ar }}</p>
+        <ion-item>
+            <h5>Question - Arabic</h5>
+            <p>{{ question.question_text_ar }}</p>
+        </ion-item>
 
-        <div *ngIf="question.question_type == '4'">
+        <ion-item *ngIf="question.question_type == '4'">
             <h5>File size</h5>
             <p>{{ question.question_file_maxsize }}</p>
-        </div>
+        </ion-item>
 
-        <h5>Question Sort Order</h5>
-        <p>{{ question.question_sort_order }}</p>
+        <ion-item *ngIf="question.question_type == '4'">
+            <h5>File extensions</h5>
+            <p>{{ question.question_file_extensions }}</p>
+        </ion-item>
 
-        <h5>Question Created At</h5>
-        <p>{{ question.question_created_at }}</p>
+        <ion-item>
+            <h5>Question Sort Order</h5>
+            <p>{{ question.question_sort_order }}</p>
+        </ion-item>
 
-        <h5>Question Updated At</h5>
-        <p>{{ question.question_updated_at }}</p>
+        <ion-item>
+            <h5>Question Created At</h5>
+            <p>{{ question.question_created_at }}</p>
+        </ion-item>
+
+        <ion-item>
+            <h5>Question Updated At</h5>
+            <p>{{ question.question_updated_at }}</p>
+        </ion-item>
 
         <ion-item-divider color="light" *ngIf="question.questionChoices && question.questionChoices.length > 0">
             Question Answer Choices
@@ -69,6 +87,36 @@
         <ion-list>
             <ion-item tappable *ngFor="let questionChoice of question.questionChoices">
                 {{ questionChoice.question_choice_value}}
+            </ion-item>
+        </ion-list>
+
+        <ion-item-divider color="light" *ngIf="question.questionConclusion && question.questionConclusion.length > 0">
+            Conclusion
+        </ion-item-divider>
+
+        <ion-list>
+            <ion-item tappable *ngFor="let row of question.questionConclusion">
+                {{ row.conclusion.conclusion_title }}
+            </ion-item>
+        </ion-list>
+
+        <ion-item-divider color="light" *ngIf="question.questionNationality && question.questionNationality.length > 0">
+            Nationality
+        </ion-item-divider>
+
+        <ion-list>
+            <ion-item tappable *ngFor="let row of question.questionNationality">
+                {{ row.country.country_name_en }}
+            </ion-item>
+        </ion-list>
+
+        <ion-item-divider color="light" *ngIf="question.questionGender && question.questionGender.length > 0">
+            Gender
+        </ion-item-divider>
+
+        <ion-list>
+            <ion-item tappable *ngFor="let row of question.questionGender">
+                {{ row.gender_title }}
             </ion-item>
         </ion-list>
     </div>
@@ -87,7 +135,7 @@
 
         <p>(Majors on which this question should be asked to candidate)</p>
 
-        <ion-list>
+        <ion-list *ngIf="question && question.majorQuestions">
             <ion-item tappable *ngFor="let majorQuestion of question.majorQuestions">
                 {{ majorQuestion.major.major_name_en }}
             </ion-item>
@@ -95,9 +143,7 @@
     </div>
 
     <div *ngIf="tab=='rules'">
-
         <p>(Rules to apply tag based on candidates' answer)</p>
-
         <ion-grid>
             <ion-row>
                 <ion-col>
@@ -139,7 +185,7 @@
         <ion-list>
             <ion-item *ngFor="let answer of question.questionAnswers">
                 {{ answer.answer_value }}
-                <div class="author">
+                <div class="author" *ngIf="answer.candidate">
                     By {{ answer.candidate.firstname }} {{ answer.candidate.lastname }}
                 </div>
             </ion-item>

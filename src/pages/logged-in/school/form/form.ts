@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { ViewController, LoadingController, AlertController, NavParams } from 'ionic-angular';
+import {ViewController, LoadingController, AlertController, NavParams, IonicPage} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 // Providers
@@ -7,6 +7,13 @@ import { SchoolService } from '../../../../providers/logged-in/school.service';
 import { CountryService } from '../../../../providers/logged-in/country.service';
 // Models
 import { School } from '../../../../models/school';
+
+@IonicPage({
+    name: 'school-form',
+    segment: 'school-form',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-school-form',
@@ -100,7 +107,7 @@ export class SchoolFormPage {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
+      loader.dismissAll();
 
       // On Success
       if(jsonResponse.operation == "success"){

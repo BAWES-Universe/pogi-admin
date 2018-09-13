@@ -1,14 +1,16 @@
 import { Component } from '@angular/core';
-import { ModalController, NavController } from 'ionic-angular';
-// Pages
-import { PaymentViewPage } from '../view/view';
-import { AgentPage } from '../../filter/agent/agent';
-import { EmployerPage } from '../../filter/employer/employer';
-import { JobPage } from '../../filter/job/job';
+import {IonicPage, ModalController, NavController} from 'ionic-angular';
 // Providers
 import { PaymentService } from '../../../../providers/logged-in/payment.service';
 // Models
 import { Payment } from '../../../../models/payment';
+
+@IonicPage({
+    name: 'payment-list',
+    segment: 'payment-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-payment-list',
@@ -72,7 +74,7 @@ export class PaymentListPage {
    * Pick employer 
    */
   pickEmployer() {
-    let mdl = this.modalCtrl.create(EmployerPage);
+    let mdl = this.modalCtrl.create('employer');
     mdl.present();
     mdl.onDidDismiss(data => {
       if (data && data.employer) {
@@ -86,7 +88,7 @@ export class PaymentListPage {
    * Pick agent 
    */
   pickAgent() {
-    let mdl = this.modalCtrl.create(AgentPage);
+    let mdl = this.modalCtrl.create('agent');
     mdl.present();
     mdl.onDidDismiss(data => {
       if (data && data.agent) {
@@ -100,7 +102,7 @@ export class PaymentListPage {
    * Pick job 
    */
   pickJob() {
-    let mdl = this.modalCtrl.create(JobPage);
+    let mdl = this.modalCtrl.create('job');
     mdl.present();
     mdl.onDidDismiss(data => {
       if (data && data.job) {
@@ -179,8 +181,8 @@ export class PaymentListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(PaymentViewPage, {
-      'model': model
+    this.navCtrl.push('payment-view', {
+      'payment_uuid': model.payment_uuid
     });
   }
 }

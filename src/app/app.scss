@@ -19,6 +19,10 @@
     clear: both;
 }
 
+a {
+    cursor: pointer;
+}
+
 ion-list-header {
     background: #F8F8F8!important;
 }
@@ -60,5 +64,19 @@ ion-list-header {
     .popover-viewport {
       height: 100%;
     }
-  }
+}
+
+.bar-buttons ion-icon[name="close"] {
+    display: none;
+}
+
+@media only screen and (max-width : 768px) {
+    .bar-buttons ion-icon[name="close"] {
+        display: block;
+    }
+}
+
+.split-pane-visible .bar-button-menutoggle {
+    display: none;
+}
   

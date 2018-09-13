@@ -5,11 +5,20 @@ page-home {
     }
 
     .card-content .icon {
-        font-size:50px;
+        font-size:242%;
         position: absolute;
         top: 0px;
         right: 10px;
         opacity: 0.5;
         color: gray;
+    }
+    
+    #world-map {
+        height: 400px;
+    }
+
+    .btn-map-explore { 
+        float: right;
+        top: -5px;
     }
 }

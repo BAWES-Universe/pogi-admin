@@ -10,6 +10,7 @@ import { AuthHttpService } from './authhttp.service';
 export class PaymentService {
     private _paymentEndpoint: string = "/payments";
 
+    
     constructor(
         private _authHttp: AuthHttpService,
     ) { }
@@ -19,8 +20,34 @@ export class PaymentService {
      * @returns {Observable<any>}
      */
     list(page: number, urlParams = ''): Observable<any> {
-        let url = this._paymentEndpoint + '?expand=stripePayment,stripeRefund,job,agent,employer,paymentType&page=' + page + urlParams;
+        let url = this._paymentEndpoint + '?expand=stripePayment,stripeSource,stripeRefund,job,agent,employer,paymentType&page=' + page + urlParams;
         return this._authHttp.getResponse(url);
+    }
+
+     /**
+     * List Cards
+     * @returns {Observable<any>}
+     */
+    listCards(page: number, urlParams = ''): Observable<any> {
+        let url = this._paymentEndpoint + '/list-all-cards?expand=payments,agent&page=' + page + urlParams;
+        return this._authHttp.getResponse(url);
+    }
+    /**
+     * List all cards saved by agent
+     * @returns {Observable<any>}
+     */
+    listAgentCard(agent_uuid): Observable<any> {
+        let url = this._paymentEndpoint + '/list-card/'+ agent_uuid+ '?expand=payments';
+        return this._authHttp.getResponse(url);
+    }
+
+    /**
+     * View payment detail
+     * @returns {Observable<any>}
+     */
+    view(payment_uuid: string): Observable<any> {
+        let url = this._paymentEndpoint + '/view/' + payment_uuid + '?expand=stripePayment,stripeSource,stripeRefund,job,agent,employer,paymentType';
+        return this._authHttp.get(url);
     }
 
     /**
@@ -36,14 +63,14 @@ export class PaymentService {
 
     /**
      * add credits
-     * @param { string } agent_uuid
+     * @param { string } employer_uuid
      * @param { number } amount
      * @returns { Observable<any> }
      */
-    addCredits(agent_uuid: string, amount: number): Observable<any> {
+    addCredits(employer_uuid: string, amount: number): Observable<any> {
         let url = this._paymentEndpoint;
         return this._authHttp.post(url, {
-            'agent_uuid': agent_uuid,
+            'employer_uuid': employer_uuid,
             'amount': amount
         });
     }

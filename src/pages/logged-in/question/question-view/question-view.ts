@@ -1,21 +1,29 @@
 import { Component } from '@angular/core';
-import { NavParams, ModalController, AlertController } from 'ionic-angular';
+import { NavParams, ModalController, AlertController, IonicPage } from 'ionic-angular';
 // Models
 import { Question } from '../../../../models/question';
 import { Rule } from '../../../../models/rule';
-//Pages 
-import { QuestionRulePage } from '../question-rule/question-rule';
-//Services 
+//Services
 import { QuestionService } from '../../../../providers/logged-in/question.service';
 
+
+@IonicPage({
+  name: 'question-view',
+  segment: 'question-view/:question_uuid',
+  defaultHistory: [],
+  priority: 'low'
+})
 @Component({
   selector: 'page-question-view',
   templateUrl: 'question-view.html'
 })
 export class QuestionViewPage {
   
+  public loading: boolean = false; 
+
   public page: number;
   
+  public question_uuid: string;
   public question: Question;
 
   public tab: string = 'detail';
@@ -27,10 +35,28 @@ export class QuestionViewPage {
     public questionService: QuestionService
   ) {
     this.question = params.get('model');
+    this.question_uuid = params.get('question_uuid');
   }
   
   ionViewDidLoad() {
-    this.loadAnswers();
+    if(!this.question) {
+      this.loadDetails(); 
+    } else {
+      this.loadAnswers();
+    }
+  }
+
+  /**
+   * Load details 
+   */
+  loadDetails() {
+    this.loading = true; 
+
+    this.questionService.view(this.question_uuid).subscribe(data => {
+      this.loading = false; 
+
+      this.question = data; 
+    });
   }
 
   /**
@@ -40,7 +66,10 @@ export class QuestionViewPage {
     let rule = new Rule;
     rule.question_uuid = this.question.question_uuid;
 
-    let mdl = this._modalCtrl.create(QuestionRulePage, { rule: rule });
+    let mdl = this._modalCtrl.create('question-rule', { 
+      rule: rule,
+      question: this.question
+    });
 		mdl.present();
 		mdl.onDidDismiss(data => {
     

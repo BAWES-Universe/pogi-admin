@@ -1,12 +1,16 @@
 import { Component } from '@angular/core';
-import { ToastController, NavController } from 'ionic-angular';
+import {ToastController, NavController, IonicPage, Platform} from 'ionic-angular';
 // Providers
 import { CandidateService } from '../../../../providers/logged-in/candidate.service';
 // Models
 import { CandidateReported } from '../../../../models/candidate.reported';
-// Pages
-import { CandidateReportedViewPage } from '../candidate-reported-view/candidate-reported-view';
 
+@IonicPage({
+    name: 'candidate-reported-list',
+    segment: 'candidate-reported-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 @Component({
   selector: 'page-candidate-reported-list',
   templateUrl: 'candidate-reported-list.html'
@@ -17,14 +21,25 @@ export class CandidateReportedListPage {
   public totalPage = 0;
   public total = 0;
   public loading:boolean = false;
-
+  public isMobile: boolean = false;
   public candidateReportedListData: CandidateReported[];
 
   constructor(
     public navCtrl: NavController,
     public toastCtrl: ToastController,
-    public candidateService: CandidateService
-  ) {}
+    public candidateService: CandidateService,
+    public platform: Platform
+  ) {
+      this.platform.ready().then(() => {
+          if (this.platform.is('mobile')) {
+              this.isMobile = true;
+          }
+      });
+  }
+
+  doRefresh(refresher) {
+      this.loadData(refresher);
+  }
 
   ionViewDidLoad() {
     this.loadData();
@@ -33,15 +48,20 @@ export class CandidateReportedListPage {
   /**
    * load agent list
    */
-  loadData() {
+  loadData(refresher = null) {
 
     this.currentPage = 1;
     this.candidateReportedListData = [];
 
     // Load list of agent
-    this.loading = true;
+      if (!refresher)
+        this.loading = true;
+
     this.candidateService.listReported(this.currentPage).subscribe(response => {
-      this.loading = false; 
+      if (refresher) {
+          refresher.complete();
+      }
+      this.loading = false;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
       this.total = response.headers.get('X-Pagination-Total-Count');
       this.candidateReportedListData = response.json();
@@ -113,6 +133,6 @@ export class CandidateReportedListPage {
    * When its selected
    */
   rowSelected(model){
-    this.navCtrl.push(CandidateReportedViewPage, { 'model': model })
+    this.navCtrl.push('candidate-reported-view', { 'model': model,'candidate_reported_uuid':model.candidate_reported_uuid })
   }
 }

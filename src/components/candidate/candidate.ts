@@ -2,9 +2,6 @@ import { Component, Input, Output, EventEmitter } from '@angular/core';
 import { NavController } from 'ionic-angular';
 //models
 import { Candidate } from '../../models/candidate';
-//pages
-import { CandidateViewPage } from '../../pages/logged-in/candidate/view/view';
-
 
 /**
  * Candidate Component
@@ -49,7 +46,7 @@ export class CandidateComponent {
      * @param application
      */
     candidateDetailPage(candidate) {
-        this.navCtrl.push(CandidateViewPage, {
+        this.navCtrl.push('candidate-view', {
             'model': candidate
         });
     }

@@ -1,12 +1,16 @@
 import { Component } from '@angular/core';
-import { NavController} from 'ionic-angular';
-// Pages
-import { EmployerViewPage } from '../view/view';
+import {IonicPage, NavController} from 'ionic-angular';
 // Providers
 import { EmployerService } from '../../../../providers/logged-in/employer.service';
 // Models
 import { Employer } from '../../../../models/employer';
 
+@IonicPage({
+    name: 'employer-list',
+    segment: 'employer-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-employer-list',
@@ -18,6 +22,10 @@ export class EmployerListPage {
   public totalPage = 0;
   public totalEmployers: number;
   public loading: boolean = false;
+
+  public filterParams = {
+    name: null
+  };
 
   public employers: Employer[];
 
@@ -31,13 +39,38 @@ export class EmployerListPage {
   }
 
   /**
+   * Reset filter
+   */
+  resetFilter() {
+    this.filterParams = {
+      name: null
+    };
+    this.loadData(1);    
+  }
+  
+  /**
+   * Filter parameter for api endpoint
+   */
+  urlParams() {
+    let url = '';
+    
+    if(this.filterParams.name)
+      url += '&name=' + this.filterParams.name;    
+
+    return url;
+  }
+
+  /**
    * load agent list
    * @param page 
    */
   loadData(page: number) {
+
+    this.employers = [];
+ 
     // Load list of agent
     this.loading = true;
-    this.employerService.list(page).subscribe(response => {
+    this.employerService.list(page, this.urlParams()).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
       this.totalEmployers = response.headers.get('X-Pagination-Total-Count');
@@ -70,12 +103,12 @@ export class EmployerListPage {
   }
 
   /**
-   * When its selected
+   * When its selected, Load Detail Page
    */
-  rowSelected(model){
-    // Load Detail Page
-    this.navCtrl.push(EmployerViewPage, {
-      'model': model
+  rowSelected(model) {
+    this.navCtrl.push('employer-view', {
+      'model': model,
+      'employer_uuid': model.employer_uuid
     });
   }
 }

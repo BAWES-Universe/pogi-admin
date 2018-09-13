@@ -1,12 +1,16 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController } from 'ionic-angular';
-// Pages
-import { LanguageViewPage } from '../language-view/language-view';
-import { LanguageFormPage } from '../language-form/language-form';
+import {NavController, ModalController, ToastController, AlertController, IonicPage} from 'ionic-angular';
 // Providers
 import { LanguageService } from '../../../../providers/logged-in/language.service';
 // Models
 import { Language } from '../../../../models/language';
+
+@IonicPage({
+    name: 'language-list',
+    segment: 'language-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-language-list',
@@ -75,16 +79,17 @@ export class LanguageListPage {
    */
   rowSelected(model) {
     // Load Detail Page
-    this.navCtrl.push(LanguageViewPage, {
-      'model': model
+    this.navCtrl.push('language-view', {
+      'model': model,
+      'language_uuid': model.language_uuid
     });
   }
-
+ 
   /**
    * Loads the create page
    */
   create() {
-    let modal = this._modalCtrl.create(LanguageFormPage, {
+    let modal = this._modalCtrl.create('language-form', {
       model: new Language()
     });
     // Refresh List if required
@@ -103,7 +108,7 @@ export class LanguageListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(LanguageFormPage, {
+    let modal = this._modalCtrl.create('language-form', {
       model: model
     });
     // Refresh List if required

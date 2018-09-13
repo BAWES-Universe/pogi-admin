@@ -1,12 +1,20 @@
 import { Component } from '@angular/core';
-import { NavController, ModalController, ToastController, AlertController, LoadingController } from 'ionic-angular';
-// Pages
-import { DegreeGroupViewPage } from '../degree-group-view/degree-group-view';
-import { DegreeGroupFormPage } from '../degree-group-form/degree-group-form';
+import {
+    NavController,
+    ModalController,
+    IonicPage
+} from 'ionic-angular';
 // Providers
 import { DegreeGroupService } from '../../../../providers/logged-in/degree.group.service';
 // Models
 import { DegreeGroup } from '../../../../models/degree.group';
+
+@IonicPage({
+    name: 'degree-group-list',
+    segment: 'degree-group-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-degree-group-list',
@@ -23,9 +31,6 @@ export class DegreeGroupListPage {
   constructor(
     public navCtrl: NavController,
     public degreeGroupService: DegreeGroupService,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private _toastCtrl: ToastController,
     private _modalCtrl: ModalController
   ) {}
 
@@ -46,8 +51,9 @@ export class DegreeGroupListPage {
       this.degreeGroups = response.json();
     },
     error => {},
-    () => {this.loading = false;}
-    );
+    () => {
+      this.loading = false;
+    });
   }
 
   /**
@@ -76,8 +82,9 @@ export class DegreeGroupListPage {
    */
   rowSelected(model){
     // Load Detail Page
-    this.navCtrl.push(DegreeGroupViewPage, {
-      'model': model
+    this.navCtrl.push('degree-group-view', {
+      'model': model,
+      'degree_group_uuid': model.degree_group_uuid
     });
   }
 
@@ -85,7 +92,7 @@ export class DegreeGroupListPage {
    * Loads the create page
    */
   create() {
-    let modal = this._modalCtrl.create(DegreeGroupFormPage, {
+    let modal = this._modalCtrl.create('degree-group-form', {
       model: new DegreeGroup()
     });
     // Refresh List if required
@@ -104,7 +111,7 @@ export class DegreeGroupListPage {
    * @param model 
    */
   edit(model) {
-    let modal = this._modalCtrl.create(DegreeGroupFormPage, {
+    let modal = this._modalCtrl.create('degree-group-form', {
       model: model
     });
     // Refresh List if required

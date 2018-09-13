@@ -1,11 +1,7 @@
 import { Component } from '@angular/core';
-import { ViewController, ModalController, LoadingController, AlertController, NavParams } from 'ionic-angular';
+import {ViewController, ModalController, LoadingController, AlertController, NavParams, IonicPage} from 'ionic-angular';
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
-// Pages
-import { QuestionTagPage } from '../question-tag/question-tag';
-import { QuestionMajorPage } from '../question-major/question-major';
-import { QuestionChoicePage } from '../question-choice/question-choice';
 // Providers
 import { QuestionService } from '../../../../providers/logged-in/question.service';
 // Models
@@ -13,9 +9,16 @@ import { Question } from '../../../../models/question';
 import { TagQuestion } from "../../../../models/tag.question";
 import { MajorQuestion } from "../../../../models/major.question";
 import { QuestionChoice } from "../../../../models/question.choice";
-import { Rule } from "../../../../models/rule";
+import {QuestionConclusion} from "../../../../models/question.conclusion";
+import {QuestionGender} from "../../../../models/question.gender";
+import {QuestionNationality} from "../../../../models/question.nationality";
 
-
+@IonicPage({
+    name: 'question-form',
+    segment: 'question-form',
+    defaultHistory: [],
+    priority: 'low'
+})
 @Component({
   selector: 'page-question-form',
   templateUrl: 'question-form.html'
@@ -49,17 +52,18 @@ export class QuestionFormPage {
         text: ["", Validators.required],
         text_ar: ["", Validators.required],
         file_maxsize: [""],
+        file_extensions: ['pdf,doc,docx,png,jpg'],
         sort_order: [""]
       });
     }else{ // Show Update Form
       this.operation = "Update";
       this.form = this._fb.group({
-        required: [this.model.question_required],
         common_to_all: [this.model.question_common_to_all],
         type: [this.model.question_type, Validators.required],
         text: [this.model.question_text, Validators.required],
         text_ar: [this.model.question_text_ar, Validators.required],
         file_maxsize: [this.model.question_file_maxsize],
+        file_extensions: [this.model.question_file_extensions?this.model.question_file_extensions:'pdf,doc,docx,png,jpg'],
         sort_order: [this.model.question_sort_order]
       });
     }
@@ -69,18 +73,25 @@ export class QuestionFormPage {
    * Add tag to question 
    */
   addTag() {
-    let mdl = this._modalCtrl.create(QuestionTagPage);
+    let mdl = this._modalCtrl.create('question-tag');
 		mdl.present();
 		mdl.onDidDismiss(data => {
 			if(data && data.tag) {
-        let tagQuestion = new TagQuestion;
-        tagQuestion.tag_uuid = data.tag.tag_uuid;
-        tagQuestion.tag = data.tag;
-        
-        if(!this.model.tagQuestions)
-          this.model.tagQuestions = [];
+			    let exist = false;
+                let tagQuestion = new TagQuestion;
+                tagQuestion.tag_uuid = data.tag.tag_uuid;
+                tagQuestion.tag = data.tag;
 
-        this.model.tagQuestions.push(tagQuestion);
+                if(!this.model.tagQuestions)
+                  this.model.tagQuestions = [];
+
+                for(let i of this.model.tagQuestions) {
+                    if(i.tag_uuid == data.tag.tag_uuid)
+                        exist = true;
+                }
+                if (!exist) {
+                    this.model.tagQuestions.push(tagQuestion);
+                }
 			}
 		});
   }
@@ -102,24 +113,152 @@ export class QuestionFormPage {
    * Add major to question 
    */
   addMajor() {
-    let mdl = this._modalCtrl.create(QuestionMajorPage);
+      let mdl = this._modalCtrl.create('question-major');
+      mdl.present();
+      mdl.onDidDismiss(data => {
+          if(data && data.major) {
+              let exist = false;
+              let majorQuestion = new MajorQuestion;
+              majorQuestion.major_uuid = data.major.major_uuid;
+              majorQuestion.major = data.major;
+
+          if(!this.model.majorQuestions)
+            this.model.majorQuestions = [];
+
+              for(let i of this.model.majorQuestions) {
+                  if(i.major_uuid == data.major.major_uuid)
+                      exist = true;
+              }
+              if (!exist) {
+                  this.model.majorQuestions.push(majorQuestion);
+              }
+          }
+      });
+  }
+
+  /**
+   * Add conclusion to question
+   */
+  addConclusion() {
+      let mdl = this._modalCtrl.create('question-conclusion');
+      mdl.present();
+      mdl.onDidDismiss(data => {
+          if(data && data.conclusion) {
+              let exist = false;
+            let model = new QuestionConclusion();
+            model.conclusion_uuid = data.conclusion.conclusion_uuid;
+            model.conclusion = data.conclusion;
+
+            if(!this.model.questionConclusion)
+                this.model.questionConclusion = [];
+
+              for(let i of this.model.questionConclusion) {
+                  if(i.conclusion_uuid == data.conclusion.conclusion_uuid)
+                      exist = true;
+              }
+              if (!exist) {
+                  this.model.questionConclusion.push(model);
+              }
+
+          }
+      });
+  }
+
+  /**
+   * Add gender to question
+   */
+  addGender() {
+      let mdl = this._modalCtrl.create('question-gender');
+      mdl.present();
+      mdl.onDidDismiss(data => {
+          if(data && data.gender_title) {
+                let exist = false;
+                let model = new QuestionGender();
+                model.gender = data.id;
+                model.gender_title = data.gender_title;
+
+                if(!this.model.questionGender)
+                    this.model.questionGender = [];
+
+              for(let i of this.model.questionGender) {
+                  if(i.gender == data.id)
+                      exist = true;
+              }
+              if (!exist) {
+                  this.model.questionGender.push(model);
+              }
+          }
+      });
+  }
+
+  /**
+   * Add nationality to question
+   */
+  addNationality() {
+    let mdl = this._modalCtrl.create('question-nationality');
 		mdl.present();
 		mdl.onDidDismiss(data => {
-			if(data && data.major) {
-        let majorQuestion = new MajorQuestion;
-        majorQuestion.major_uuid = data.major.major_uuid;
-        majorQuestion.major = data.major;
-        
-        if(!this.model.majorQuestions)
-          this.model.majorQuestions = [];
+		    let exist = false;
+			if(data && data.country) {
+              let model = new QuestionNationality();
+              model.country = data.country;
+              model.country_uuid = data.country.country_uuid;
 
-        this.model.majorQuestions.push(majorQuestion);
+              if(!this.model.questionNationality)
+                  this.model.questionNationality = [];
+
+                for(let i of this.model.questionNationality) {
+                    if(i.country_uuid == data.country.country_uuid)
+                        exist = true;
+                }
+                if (!exist) {
+                    this.model.questionNationality.push(model);
+                }
 			}
 		});
   }
 
   /**
-   * Remove major 
+   * Remove nationality
+   * @param country_uuid string
+   */
+  removeNationality(country_uuid: string) {
+    let model: QuestionNationality[] = [];
+    for(let i of this.model.questionNationality) {
+      if(i.country_uuid != country_uuid)
+          model.push(i);
+    }
+    this.model.questionNationality = model;
+  }
+
+  /**
+   * Remove gender
+   * @param id string
+   */
+  removeGender(id: number) {
+    let model: QuestionGender[] = [];
+    for(let i of this.model.questionGender) {
+      if(i.gender != id)
+          model.push(i);
+    }
+    this.model.questionGender = model;
+  }
+
+  /**
+   * Remove conclusion
+   * @param uuid string
+   */
+  removeConclusion(uuid: string) {
+    let model: QuestionConclusion[] = [];
+    for(let i of this.model.questionConclusion) {
+      if(i.conclusion_uuid != uuid)
+        model.push(i);
+    }
+    this.model.questionConclusion = model;
+  }
+
+  /**
+   * Remove major
    * @param major_uuid string
    */
   removeMajor(major_uuid: string) {
@@ -135,7 +274,7 @@ export class QuestionFormPage {
    * Add question choice to question 
    */
   addQuestionChoice() {
-    let mdl = this._modalCtrl.create(QuestionChoicePage);
+    let mdl = this._modalCtrl.create('question-choice');
 		mdl.present();
 		mdl.onDidDismiss(data => {
 			if(data && data.questionChoice) {
@@ -167,11 +306,11 @@ export class QuestionFormPage {
   updateModelDataFromForm() {
     this.model.question_uuid = this.model.question_uuid;
     this.model.question_common_to_all = this.form.value.common_to_all;
-    this.model.question_required = this.form.value.required;
     this.model.question_type = this.form.value.type;
     this.model.question_text = this.form.value.text;
     this.model.question_text_ar = this.form.value.text_ar;
     this.model.question_file_maxsize = this.form.value.file_maxsize;
+    this.model.question_file_extensions = this.form.value.file_extensions;
     this.model.question_sort_order = this.form.value.sort_order;
   }
 
@@ -203,7 +342,7 @@ export class QuestionFormPage {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
+
 
       // On Success
       if(jsonResponse.operation == "success"){
@@ -229,6 +368,8 @@ export class QuestionFormPage {
         });
         prompt.present();
       }
-    });
+    },error => {},
+    ()=>{loader.dismissAll();}
+    );
   }
 }

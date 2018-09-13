@@ -1,13 +1,17 @@
 import { Component } from '@angular/core';
-import { NavParams, NavController } from 'ionic-angular';
-// Pages
-import { AgentViewPage } from '../../agent/agent-view/agent-view';
-import { CandidateViewPage } from '../../candidate/view/view';
+import {NavParams, NavController, IonicPage} from 'ionic-angular';
 // Models
 import { CandidateReported } from '../../../../models/candidate.reported';
 import { Candidate } from '../../../../models/candidate';
 import { Agent } from '../../../../models/agent';
+import {CandidateService} from "../../../../providers/logged-in/candidate.service";
 
+@IonicPage({
+    name: 'candidate-reported-view',
+    segment: 'candidate-reported-view/:candidate_reported_uuid',
+    defaultHistory: [],
+    priority: 'low'
+})
 @Component({
   selector: 'page-candidate-reported-view',
   templateUrl: 'candidate-reported-view.html'
@@ -15,12 +19,23 @@ import { Agent } from '../../../../models/agent';
 export class CandidateReportedViewPage {
 
     public model: CandidateReported;
-
+    public candidate_reported_uuid = '';
+    public loading : boolean = false;
     constructor(
         public navCtrl: NavController,
-        public navParams: NavParams
+        public navParams: NavParams,
+        public candidateService: CandidateService
     ) {
-        this.model = this.navParams.get('model');
+        this.candidate_reported_uuid = this.navParams.get('candidate_reported_uuid');
+        this.loadData(this.candidate_reported_uuid);
+        if (this.navParams.get('model')) {
+            this.model = this.navParams.get('model');
+        } else {
+            this.candidate_reported_uuid = this.navParams.get('candidate_reported_uuid');
+            if (this.candidate_reported_uuid) {
+                this.loadData(this.candidate_reported_uuid);
+            }
+        }
     }
 
     /**
@@ -28,7 +43,7 @@ export class CandidateReportedViewPage {
      * @param candidate 
      */
     openCandidatePage(candidate: Candidate) {
-        this.navCtrl.push(CandidateViewPage, { model: candidate });
+        this.navCtrl.push('candidate-view', { model: candidate,'candidate_uuid':candidate.candidate_uuid });
     }
 
     /**
@@ -36,6 +51,19 @@ export class CandidateReportedViewPage {
      * @param agent 
      */
     openAgentPage(agent: Agent) {
-        this.navCtrl.push(AgentViewPage, { model: agent });
+        this.navCtrl.push('agent-view', { model: agent,'agent_uuid':agent.agent_uuid });
+    }
+
+    /**
+     * load reported candidate data
+     * @param candidate_reported_uuid
+     */
+    loadData(candidate_reported_uuid) {
+        this.loading = true;
+        this.candidateService.detailReported(candidate_reported_uuid).subscribe(response => {
+            this.model = response;
+        },error1 => {},
+            ()=>{this.loading = false}
+        );
     }
 }

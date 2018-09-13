@@ -3,9 +3,6 @@ import { IonicPage, ModalController, ViewController, LoadingController, AlertCon
 import { FormBuilder, FormGroup } from '@angular/forms';
 import { Storage } from '@ionic/storage';
 import { Geolocation } from '@ionic-native/geolocation';
-//pages
-import { CityPage } from '../../../filter/city/city';
-import { LocationPage } from '../../../location/location';
 //models
 import { City } from '../../../../../models/city';
 import { Major } from '../../../../../models/major';
@@ -163,7 +160,7 @@ export class ApplicantFilterPage {
    * Open location permission page
    */
   _permissionPage() {
-    let popover = this.popoverCtrl.create(LocationPage, {}, { 'cssClass': 'popup-location-permission' });
+    let popover = this.popoverCtrl.create('location', {}, { 'cssClass': 'popup-location-permission' });
     popover.onDidDismiss(data => {
       this.latitude = data.latitude;
       this.longitude = data.longitude;
@@ -185,7 +182,7 @@ export class ApplicantFilterPage {
 
     this.geolocation.getCurrentPosition(locationOptions).then((resp) => {
 
-      loading.dismiss();
+      loading.dismissAll();
 
       if(resp && resp.coords) {
           
@@ -203,7 +200,7 @@ export class ApplicantFilterPage {
 
     }).catch((error) => {    
       this.storage.set('location-permission', false).then(value => {
-        loading.dismiss();
+        loading.dismissAll();
         this.getLocationByIp();
       });
     });
@@ -221,7 +218,7 @@ export class ApplicantFilterPage {
 
     this._jobService.getLocationByIp().subscribe(result => {
       
-      loading.dismiss();
+      loading.dismissAll();
 
       if(result.loc) {
           
@@ -348,7 +345,7 @@ export class ApplicantFilterPage {
    * Open city page to select city
    */
   pickCity() {
-    let mdl = this.modalCtrl.create(CityPage);
+    let mdl = this.modalCtrl.create('city');
 		mdl.present();
 		mdl.onDidDismiss(data => {
 			if(data && data.city) {

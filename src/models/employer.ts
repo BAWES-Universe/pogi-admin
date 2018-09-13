@@ -15,6 +15,7 @@ export class Employer {
     employer_social_facebook: string;
     employer_social_instagram: string;
     employer_admin_agent_uuid: string;
+    credit: number;
     employer_created_by: string;
     employer_updated_by: string;
     employer_created_at: string;

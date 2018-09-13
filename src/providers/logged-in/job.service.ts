@@ -32,8 +32,8 @@ export class JobService {
      * job detail
      * @returns {Observable<any>}
      */
-    detail(job: Job): Observable<any> {
-        let url = this._endpoint + '/' + job.job_uuid + '?expand=candidateInvitation,jobType,candidateInvitation,jobType,employer,offices,questions,candidateJobApplications,applicants,payments,location,agent,jobBenefit';
+    detail(job_uuid: string): Observable<any> {
+        let url = this._endpoint + '/' + job_uuid + '?expand=candidateInvitation,jobType,candidateInvitation,jobType,employer,questions,candidateJobApplications,applicants,payments,location,agent,jobBenefit';
         return this._authHttp.get(url);
     }
 
@@ -115,6 +115,15 @@ export class JobService {
         });
     }
 
+    /**
+     * List reported jobs 
+     * @param job_reported_uuid 
+     */
+    viewReported(job_reported_uuid: string): Observable<any> {
+        let url = this._endpoint + '/view-reported/' + job_reported_uuid + '?expand=job,candidate';
+        return this._authHttp.get(url);
+    }
+    
     /**
      * List reported jobs 
      * @param page 

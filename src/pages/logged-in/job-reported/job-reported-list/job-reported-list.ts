@@ -1,12 +1,17 @@
 import { Component } from '@angular/core';
-import { ToastController, NavController } from 'ionic-angular';
+import {ToastController, NavController, IonicPage} from 'ionic-angular';
 // Providers
 import { JobService } from '../../../../providers/logged-in/job.service';
 // Models
 import { JobReported } from '../../../../models/job.reported';
-// Pages
-import { JobReportedViewPage } from '../job-reported-view/job-reported-view';
 
+
+@IonicPage({
+    name: 'job-reported-list',
+    segment: 'job-reported-list',
+    defaultHistory: [],
+    priority: 'low'
+})
 @Component({
     selector: 'page-job-reported-list',
     templateUrl: 'job-reported-list.html'
@@ -87,12 +92,15 @@ export class JobReportedListPage {
                 this.loadData();
             }
         });
-    }
+    } 
 
     /**
      * When its selected
      */
     rowSelected(model) {
-        this.navCtrl.push(JobReportedViewPage, { 'model': model })
+        this.navCtrl.push('job-reported-view', { 
+            'model': model,
+            'job_reported_uuid': model.job_reported_uuid 
+        })
     }
 }

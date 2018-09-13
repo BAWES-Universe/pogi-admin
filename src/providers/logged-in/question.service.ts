@@ -22,8 +22,17 @@ export class QuestionService {
      * @returns {Observable<any>}
      */
     list(page: number, urlParams: string): Observable<any> {
-        let url = this._questionEndpoint + '?expand=questionChoices,majorQuestions,tagQuestions,rules&page=' + page + urlParams;
+        let url = this._questionEndpoint + '?expand=questionGender,questionConclusion,questionNationality,questionChoices,majorQuestions,tagQuestions,rules&page=' + page + urlParams;
         return this._authhttp.getResponse(url);
+    }
+    
+    /**
+     * return question detail 
+     * @returns {Observable<any>}
+     */
+    view(question_uuid: string): Observable<any> {
+        let url = this._questionEndpoint + '/' + question_uuid + '?expand=questionGender,questionConclusion,questionNationality,questionChoices,majorQuestions,tagQuestions,rules';
+        return this._authhttp.get(url);
     }
 
     /**
@@ -65,16 +74,19 @@ export class QuestionService {
     create(question: Question): Observable<any> {
         const url = this._questionEndpoint;
         let params = {
-            'required': question.question_required,
             'common_to_all': question.question_common_to_all,
             'type': question.question_type,
             'text': question.question_text,
             'text_ar': question.question_text_ar,
             'file_maxsize': question.question_file_maxsize,
+            'file_extensions': question.question_file_extensions,
             'sort_order': question.question_sort_order,
             'questionChoices': question.questionChoices,
             'tagQuestions': question.tagQuestions,
             'majorQuestions': question.majorQuestions,
+            'genders': question.questionGender,
+            'conclusions': question.questionConclusion,
+            'nationalities': question.questionNationality,
             'rules': question.rules
         };
         return this._authhttp.post(url, params);
@@ -87,17 +99,20 @@ export class QuestionService {
     update(question: Question): Observable<any> {
         const url = this._questionEndpoint + '/' + question.question_uuid;
         let params = {
-            'required': question.question_required,
             'common_to_all': question.question_common_to_all,
             'type': question.question_type,
             'text': question.question_text,
             'text_ar': question.question_text_ar,
             'file_maxsize': question.question_file_maxsize,
+            'file_extensions': question.question_file_extensions,
             'sort_order': question.question_sort_order,
             'questionChoices': question.questionChoices,
             'tagQuestions': question.tagQuestions,
             'majorQuestions': question.majorQuestions,
-            'rules': question.rules
+            'rules': question.rules,
+            'genders': question.questionGender,
+            'conclusions': question.questionConclusion,
+            'nationalities': question.questionNationality,
         };
         return this._authhttp.patch(url, params);
     }

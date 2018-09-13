@@ -1,13 +1,22 @@
 import { Component } from '@angular/core';
-import { NavController, ViewController, LoadingController, AlertController } from 'ionic-angular';
+import {NavController, ViewController, LoadingController, AlertController, IonicPage} from 'ionic-angular';
 import { Validators, FormGroup, FormBuilder } from '@angular/forms';
 //Services
 import { AuthService } from '../../../providers/auth.service';
+
+
+@IonicPage({
+    name: 'update-password',
+    segment: 'update-password',
+    defaultHistory: [],
+    priority: 'low'
+})
 
 @Component({
   selector: 'page-update-password',
   templateUrl: 'update-password.html'
 })
+
 export class UpdatePasswordPage {
 
   updatePasswordForm : FormGroup;
@@ -49,7 +58,7 @@ export class UpdatePasswordPage {
       this._authService.updatePassword(this.updatePasswordForm.value)
       .subscribe(data => {
 
-        loader.dismiss();
+        loader.dismissAll();
         
         this._navCtrl.popToRoot();
 
@@ -60,7 +69,7 @@ export class UpdatePasswordPage {
         alert.present();
       }, 
       err => {
-        loader.dismiss();			
+        loader.dismissAll();
       });
     } else {
       let alert = this._alertCtrl.create({

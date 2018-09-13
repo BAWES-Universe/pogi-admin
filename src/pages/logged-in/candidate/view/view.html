@@ -1,122 +1,247 @@
 <ion-header>
     <ion-navbar>
-      <button ion-button menuToggle="left">
-        <ion-icon name="menu"></ion-icon>
-      </button>
-      <ion-title>{{ candidate.firstname }} {{ candidate.lastname }}</ion-title>
+        <ion-title *ngIf="candidate">{{ candidate.firstname }} {{ candidate.lastname }}</ion-title>
     </ion-navbar>
-  </ion-header>
-  
-  <ion-content padding>
-    
-    <ion-avatar item-left *ngIf="candidate.profile_photo">
-        <img [src]="candidate.profile_photo_url">
-    </ion-avatar>
+</ion-header>
 
-    <h5>ID</h5>
-    <p>{{ candidate.candidate_uuid }}</p>
-  
-    <h5>Name</h5>
-    <p>{{ candidate.firstname }} {{ candidate.lastname }}</p>
-  
-    <h5>Objective</h5>
-    <p>{{ candidate.objective }}</p>
-  
-    <h5>CV</h5>
-    <p>{{ candidate.cv }}</p>
-    
-    <h5>Date Of Birth</h5>
-    <p>{{ candidate.dob }}</p>
+<ion-content padding>
 
-    <h5>Email</h5>
-    <p>{{ candidate.email }}</p>
+    <div *ngIf="candidate">
+        <ion-segment [(ngModel)]="segment">
+            <ion-segment-button value="details">
+                Details
+            </ion-segment-button>
+            <ion-segment-button value="education">
+                Education
+            </ion-segment-button>
+            <ion-segment-button value="experience">
+                Experience
+            </ion-segment-button>
+            <ion-segment-button value="questionAnswers">
+                Question Answers
+            </ion-segment-button>
+            <ion-segment-button value="conclusion">
+                Conclusion
+            </ion-segment-button>
+        </ion-segment>
 
-    <h5>Contact Number</h5>
-    <p>{{ candidate.contact_number }}</p>
+        <!-------------------- details ---------------------->
 
-    <h5>Gender</h5>
-    <p *ngIf="candidate.gender">Male</p>
-    <p *ngIf="!candidate.gender">Female</p>
+        <div *ngIf="segment == 'details'">
 
-    <h5>English Level</h5>
-    <p>{{ candidate.english_level }}</p>
+            <ion-avatar item-left *ngIf="candidate.profile_photo">
+                <img [src]="candidate.profile_photo_url">
+            </ion-avatar>
 
-    <h5>Transportation</h5>
-    <p>{{ candidate.transportation }}</p>
-
-    <h5>Language Pref.</h5>
-    <p>{{ candidate.language_pref }}</p>
-
-    <h5>Verification Attachment</h5>
-    <p>{{ candidate.verification_attachment }}</p>
-
-    <h5>ID Verification</h5>
-    <p>{{ candidate.id_verification }}</p>
-
-    <h5>ID Number</h5>
-    <p>{{ candidate.id_number }}</p>
-
-    <h5>Latitude</h5>
-    <p>{{ candidate.latitude }}</p>
-
-    <h5>Longitude</h5>
-    <p>{{ candidate.longitude }}</p>
-
-    <h5>Status</h5>
-    <p *ngIf="candidate.status == 0">Deleted</p>
-    <p *ngIf="candidate.status == 2">In-Active</p>
-    <p *ngIf="candidate.status == 10">Active</p>
-
-    <h5>City</h5>
-    <p *ngIf="candidate.city">{{ candidate.city.city_name_en }}</p>
-
-
-    <ion-item-divider color="light" *ngIf="candidate.candidateEducations && candidate.candidateEducations.length > 0">
-        <ion-list-header>
-            Candidate Education
-        </ion-list-header>
-        <ion-list>
-            <ion-item *ngFor="let education of candidate.candidateEducations">
-                <p>degree_uuid:{{education.degree_uuid}}</p>
-                <p>description:{{education.description}}</p>
-                <p>gpa:{{education.gpa}}</p>
-                <p>month:{{education.graduation_month}}</p>
-                <p>year:{{education.graduation_year}}</p>
-                <p>max_gpa:{{education.max_gpa}}</p>
+            <ion-item>
+                <h5>ID</h5>
+                <p>{{ candidate.candidate_uuid }}</p>
             </ion-item>
-        </ion-list>
-    </ion-item-divider>
-  <br/>
-    <ion-item-divider color="light" *ngIf="candidate.candidateExperiences && candidate.candidateExperiences.length > 0">
-        <ion-list-header>
-            Candidate Experiences
-        </ion-list-header>
-        <ion-list>
-            <ion-item *ngFor="let experience of candidate.candidateExperiences">
-                <p>title : {{experience.title}}</p>
-                <p>company : {{experience.company}}</p>
-                <p>description : {{experience.description}}</p>
-                <p>ended_at_month : {{experience.ended_at_month}}</p>
-                <p>ended_at_year: {{experience.ended_at_year}}</p>
-                <p>is_current: {{experience.is_current}}</p>
-                <p>started month/year: {{experience.started_at_month}}/{{experience.started_at_year}}</p>
+
+            <ion-item>
+                <h5>Name</h5>
+                <p>{{ candidate.firstname }} {{ candidate.lastname }}</p>
             </ion-item>
-        </ion-list>
-    </ion-item-divider>
-<br/>
-    <ion-item-divider color="light" *ngIf="candidate.candidateTags && candidate.candidateTags.length > 0">
-        <ion-list-header>
-            Candidate Tags
-        </ion-list-header>
-        <ion-list>
-            <ion-item *ngFor="let tag of candidate.candidateTags">
-                <p>candidate_tag_uuid:{{tag.candidate_tag_uuid}}</p>
+
+            <ion-item>
+                <h5>Objective</h5>
+                <p>{{ candidate.objective }}</p>
             </ion-item>
-        </ion-list>
-    </ion-item-divider>
-  </ion-content>
+
+            <ion-item>
+                <h5>Date Of Birth</h5>
+                <p>{{ candidate.dob }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Email</h5>
+                <p>{{ candidate.email }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Contact Number</h5>
+                <p>{{ candidate.contact_number }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Gender</h5>
+                <p *ngIf="candidate.gender == 0">Male</p>
+                <p *ngIf="candidate.gender == 1">Female</p>
+                <p *ngIf="candidate.gender == 2">Other</p>                
+            </ion-item>
+
+            <ion-item>
+                <h5>Language Pref.</h5>
+                <p>{{ candidate.language_pref }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Banned</h5>
+                <p *ngIf="candidate.banned">Yes</p>
+                <p *ngIf="!candidate.banned">No</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>City</h5>
+                <p *ngIf="candidate.city">{{ candidate.city.city_name_en }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Latitude</h5>
+                <p>{{ candidate.latitude }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Longitude</h5>
+                <p>{{ candidate.longitude }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Nationality</h5>
+                <p *ngIf="candidate.nationality">{{ candidate.nationality.country_name_en }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Language</h5>
+                <p *ngFor="let candidateLanguage of candidate.candidateLanguages">{{ candidateLanguage.language.language_name_en }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Skills</h5>
+                <p *ngFor="let candidateSkill of candidate.candidateSkills">{{ candidateSkill.skill }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Status</h5>
+                <p *ngIf="candidate.status == 0">Deleted</p>
+                <p *ngIf="candidate.status == 2">In-Active</p>
+                <p *ngIf="candidate.status == 10">Active</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Created At</h5>
+                <p>{{ candidate.candidate_created_at }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Updated At</h5>
+                <p>{{ candidate.candidate_updated_at }}</p>
+            </ion-item>
+        </div>
+
+        <!-------------------- educations ---------------------->
+
+        <div *ngIf="segment == 'education'">
+            <ion-card *ngFor="let education of candidate.candidateEducations">
+                <ion-item *ngIf="education.degree">
+                    <h5>Degree</h5>
+                    <p>{{ education.degree.degree_name_en }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Major</h5>
+                    <p *ngFor="let candidateEducationMajor of education.candidateEducationMajors">
+                        {{ candidateEducationMajor.major.major_name_en }}
+                    </p>
+                </ion-item>
+                <ion-item *ngIf="education.gpa || education.max_gpa">
+                    <h5>Result</h5>
+                    <p>{{ education.gpa }} / {{ education.max_gpa }}</p>
+                </ion-item>
+                <ion-item *ngIf="education.school">
+                    <h5>School</h5>
+                    <p>{{ education.school.name_en }}</p>
+                </ion-item>
+                <ion-item *ngIf="education.description">
+                    <h5>Description</h5>
+                    <p>{{ education.description }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Joining Date</h5>
+                    <p>{{ education.graduation_month_start }} - {{ education.graduation_year_start }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Completion Date</h5>
+                    <p>{{ education.graduation_month_end }} - {{ education.graduation_year_end }}</p>
+                </ion-item>
+            </ion-card>
+
+            <no-items *ngIf="!candidate.candidateEducations" message="- Education detail not added -"></no-items>
+        </div>
+
+        <!-------------------- experience ---------------------->
+
+        <div *ngIf="segment == 'experience'">
+            <ion-card *ngFor="let experience of candidate.candidateExperiences">
+                <ion-item>
+                    <h5>Title</h5>
+                    <p>{{experience.title}}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Company</h5>
+                    <p>{{experience.company}}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Joining Date</h5>
+                    <p>{{experience.joining_date}}</p>
+                </ion-item>
+                <ion-item *ngIf="!experience.is_current">
+                    <h5>End Date</h5>
+                    <p>{{experience.end_date}}</p>
+                </ion-item>
+                <ion-item *ngIf="experience.is_current">
+                    <h5>Working here </h5>
+                </ion-item>
+            </ion-card>
+
+            <no-items *ngIf="!candidate.candidateExperiences" message="- Experience detail not added -"></no-items>
+        </div>
+
+        <!-------------------- questionAnswers ---------------------->
+
+        <div *ngIf="segment == 'questionAnswers'">
+            <ion-item *ngFor="let answer of candidate.questionAnswers">
+                <h5>{{ answer.question_text }}</h5>
+                <p>{{ answer.answer_value }}</p>
+            </ion-item>
+
+            <no-items *ngIf="!candidate.candidateExperiences" message="- Nothing Yet! -"></no-items>
+        </div>
+
+        <!-------------------- conclusion ---------------------->
+
+        <div *ngIf="segment == 'conclusion'">
+
+            <no-items *ngIf="!candidate.candidateTags && !candidate.candidateConclusions" message="- Nothing yet! -"></no-items>
+
+            <div *ngIf="candidate.candidateTags && candidate.candidateTags.length > 0">
+                <ion-list-header>
+                    Candidate Tags
+                </ion-list-header>
+                <ion-list>
+                    <ion-item *ngFor="let tag of candidate.candidateTags">
+                        {{tag.tag.tag_name_en}}
+                    </ion-item>
+                </ion-list>
+            </div>
+
+            <div *ngIf="candidate.candidateConclusions && candidate.candidateConclusions.length > 0">
+                <ion-list-header>
+                    Candidate Conclusions
+                </ion-list-header>
+                <ion-list>
+                    <ion-item *ngFor="let candidateConclusion of candidate.candidateConclusions">
+                        <h3>{{ candidateConclusion.conclusion.conclusion_title }}</h3>
+                        <p>{{ candidateConclusion.conclusion.conclusion_description }}</p>
+                    </ion-item>
+                </ion-list>
+            </div>
+        </div>
+    </div>
+
+    <br />
+</ion-content>
 
 <ion-footer no-padding>
-    <button *ngIf="candidate.status == 2" color="secondary" (click)="changeStatus(10)" full ion-button> Activate Candidate</button>
-    <button *ngIf="candidate.status == 10" color="danger"   (click)="changeStatus(2)"  full ion-button> In-Activate Candidate</button>
+    <button *ngIf="candidate && candidate.status == 2" color="secondary" (click)="changeStatus(10)" full ion-button> Activate Candidate</button>
+    <button *ngIf="candidate && candidate.status == 10" color="danger" (click)="changeStatus(2)" full ion-button> In-Activate Candidate</button>
 </ion-footer>
