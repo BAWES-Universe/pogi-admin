@@ -63,4 +63,13 @@ export class RoleGroupService {
         };
         return this._authhttp.patch(url, params);
     }
+
+    /**
+     * Delete role group
+     * @returns {Observable<any>}
+     */
+    delete(role_group_uuid: string): Observable<any> {
+        const url = this._roleGroupEndpoint + '/' + role_group_uuid;
+        return this._authhttp.delete(url);
+    }
 }
