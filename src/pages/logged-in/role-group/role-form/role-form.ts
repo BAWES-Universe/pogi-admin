@@ -51,7 +51,7 @@ export class RoleFormPage {
         name_ar: ["", Validators.required],
         desc_en: ["", Validators.required],
         desc_ar: ["", Validators.required],
-        group_id: ["", Validators.required],
+        group_id: [this.model.role_group_uuid, Validators.required],
       });
     }else{ // Show Update Form
       this.operation = "Update";
@@ -67,6 +67,7 @@ export class RoleFormPage {
     if (!this.model.role_group_uuid) {
         this.loadGroupData(1);
     }
+    console.log("values",this.form.value);
   }
 
   /**

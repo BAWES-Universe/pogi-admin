@@ -2,7 +2,7 @@ import { Component } from '@angular/core';
 import {
     NavController,
     ModalController,
-    IonicPage
+    IonicPage, ToastController, LoadingController, AlertController
 } from 'ionic-angular';
 // Providers
 import { RoleGroupService } from '../../../../providers/logged-in/role.group.service';
@@ -31,10 +31,13 @@ export class RoleGroupListPage {
   constructor(
     public navCtrl: NavController,
     public roleGroupService: RoleGroupService,
-    private _modalCtrl: ModalController
+    private _modalCtrl: ModalController,
+    private _toastCtrl: ToastController,
+    private _loadingCtrl: LoadingController,
+    private _alertCtrl: AlertController,
   ) {}
 
-  ionViewDidLoad() {
+  ionViewWillEnter() {
     this.loadData(this.currentPage);
   }
 
@@ -132,4 +135,55 @@ export class RoleGroupListPage {
     });
     modal.present();
   }
+
+    /**
+     * Delete role
+     * @param model
+     */
+    delete(model) {
+        let loader = this._loadingCtrl.create();
+        loader.present();
+        let confirm = this._alertCtrl.create({
+            title: 'Delete Role Group?',
+            message: 'Are you sure you want to delete this Role Group?',
+            buttons: [
+                {
+                    text: 'Yes',
+                    handler: () => {
+                        this.roleGroupService.delete(model.role_group_uuid).subscribe(jsonResp => {
+
+                                if (jsonResp.operation == 'error') {
+                                    let alert = this._alertCtrl.create({
+                                        title: 'Deletion Error!',
+                                        subTitle: jsonResp.message,
+                                        buttons: ['OK']
+                                    });
+                                    alert.present();
+                                }
+
+                                if (jsonResp.operation == 'success') {
+                                    let toast = this._toastCtrl.create({
+                                        message: jsonResp.message,
+                                        duration: 3000
+                                    });
+                                    toast.present();
+                                }
+                                this.loadData(1);//load first page
+                            },
+                            error1 => {},
+                            ()=>{loader.dismissAll();}
+                        );
+                    }
+                },
+                {
+                    text: 'No',
+                    handler: () => {
+                        this.loadData(1);//load first page
+                        loader.dismissAll();
+                    }
+                }
+            ]
+        });
+        confirm.present();
+    }
 }
