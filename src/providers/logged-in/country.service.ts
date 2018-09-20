@@ -30,7 +30,7 @@ export class CountryService {
      * @returns {Observable<any>}
      */
     list(page: number, keyword = null): Observable<any> {
-        let url = this._countryEndpoint + '?page=' + page + '&query=' + keyword;
+        let url = this._countryEndpoint + '?page=' + page + '&keyword=' + keyword;
         return this._authhttp.getResponse(url);
     }
     
