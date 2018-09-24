@@ -87,11 +87,11 @@ export class SchoolPage {
     }
 
     /**
-     * Select university
-     * @param m 
+     * Select school
+     * @param school
      */
-    rowSelected(m) {
-        this._viewCtrl.dismiss({ 'school': m });
+    rowSelected(school) {
+        this._viewCtrl.dismiss({ 'school': school });
     }
 
     /**
