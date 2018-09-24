@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import {ModalController, AlertController, ToastController, ViewController, IonicPage} from 'ionic-angular';
+import {ModalController, AlertController, ToastController, ViewController, IonicPage, LoadingController} from 'ionic-angular';
 // Services
 import { SchoolService } from '../../../../providers/logged-in/school.service';
 // Models
@@ -23,6 +23,7 @@ export class SchoolGroupPage {
     public latestSelected:School[];
     constructor(
         public modalCtrl: ModalController,
+        private loadingCtrl: LoadingController,
         public viewCtrl: ViewController,
         public toastCtrl: ToastController,
         public alertCtrl: AlertController,
@@ -39,7 +40,7 @@ export class SchoolGroupPage {
             model: new School()
         });
         modal.onDidDismiss(data => {
-            if (data && data.university) {
+            if (data && data.school) {
                 let exist = false;
                 this.schools.forEach((value, index) => {
                     if (value.school_uuid == data.school.school_uuid) {
@@ -73,10 +74,16 @@ export class SchoolGroupPage {
      * Merge schools
      */
     save() {
+        let loader = this.loadingCtrl.create(); 
+        loader.present(); 
+
         this.schoolService.group(this.schools, this.newSchool).subscribe(result => {
+           
+            loader.dismiss(); 
+
             if(result.operation == 'success') {
                 let toast = this.toastCtrl.create({
-                    message: 'User was added successfully',
+                    message: 'Schools merged successfully',
                     duration: 3000
                 });
                 toast.present();

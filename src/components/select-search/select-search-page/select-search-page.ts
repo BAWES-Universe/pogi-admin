@@ -12,7 +12,7 @@ export class SelectSearchPage {
   public labelAttr: string;
 
   // The collection data being presented to user
-  public displayedCollection: any[]; 
+  public displayedCollection: any; 
 
   constructor(
     params: NavParams,
@@ -20,6 +20,10 @@ export class SelectSearchPage {
   ) {
     this.collection = params.get("collection");
     this.labelAttr = params.get("labelAttr");
+
+    if(!this.collection) {
+      this.collection = [];
+    }
 
     this.displayedCollection = this.collection.slice();
   }
@@ -38,7 +42,8 @@ export class SelectSearchPage {
   /**
    * Display search results based on user input
    */
-  searchFilter($event){
+  searchFilter($event) {
+
     let searchInput = this.searchInput.toLowerCase();
 
     if(searchInput){
@@ -49,6 +54,4 @@ export class SelectSearchPage {
       this.displayedCollection = this.collection.slice();
     }
   }
-
-
 }

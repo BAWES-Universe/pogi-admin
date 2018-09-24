@@ -24,12 +24,14 @@
         <ion-item *ngFor="let school of schools">
             {{ school.name_en }}
         </ion-item>
+        
         <ion-item tappable (click)="addSchool()">
             <ion-icon name="add"></ion-icon>
             Add School
         </ion-item>
 
         <ion-item-divider color="light">New School will take place of old</ion-item-divider>
+       
         <ion-item>
             <ion-input placeholder="Select School" type="text" (click)="pickNewSchool()" [(ngModel)]="newSchool.name_en"></ion-input>
         </ion-item> 
