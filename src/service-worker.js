@@ -7,7 +7,7 @@
 importScripts('./build/sw-toolbox.js');
 
 self.toolbox.options.cache = {
-  name: 'pogi-admin-cache-1.004'
+  name: 'pogi-admin-cache-1.005'
 };
 
 // pre-cache our key assets
@@ -26,7 +26,7 @@ self.toolbox.precache(
 self.toolbox.router.any('/api*', self.toolbox.networkFirst);
 
 //all images + icons + fonts + translate files  
-toolbox.router.any('/assets/*', self.toolbox.fastest);
+toolbox.router.any('/assets/*', self.toolbox.networkFirst);
 
 // dynamically cache any other local assets
 self.toolbox.router.any('/*', self.toolbox.networkFirst);

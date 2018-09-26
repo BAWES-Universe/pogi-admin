@@ -13,9 +13,8 @@ import { QuestionService } from '../../../../providers/logged-in/question.servic
     name: 'question-rule',
     segment: 'question-rule',
     defaultHistory: [],
-    priority: 'low'
+    priority: 'high'
 })
-
 @Component({
     selector: 'page-question-rule',
     templateUrl: 'question-rule.html'
