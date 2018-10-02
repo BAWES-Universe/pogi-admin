@@ -307,8 +307,8 @@ export class JobViewPage {
         loader.present();
         
         let confirm = this._alertCtrl.create({
-            title: 'Close Job?',
-            message: 'Are you sure you want to Close this job?',
+            title: 'Unpublish Job?',
+            message: 'Are you sure you want to Unpublish this job?',
             buttons: [
                 {
                     text: 'Yes',
