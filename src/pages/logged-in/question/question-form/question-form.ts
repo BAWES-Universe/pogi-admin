@@ -305,7 +305,7 @@ export class QuestionFormPage {
    */
   updateModelDataFromForm() {
     this.model.question_uuid = this.model.question_uuid;
-    this.model.question_common_to_all = this.form.value.common_to_all;
+    this.model.question_common_to_all = parseInt(this.form.value.common_to_all);
     this.model.question_type = this.form.value.type;
     this.model.question_text = this.form.value.text;
     this.model.question_text_ar = this.form.value.text_ar;
