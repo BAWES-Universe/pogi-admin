@@ -5,13 +5,13 @@ import { SchoolService } from '../../../../providers/logged-in/school.service';
 // Models
 import { School } from "../../../../models/school";
 
+
 @IonicPage({
     name: 'school-group',
     segment: 'school-group',
     defaultHistory: [],
     priority: 'low'
 })
-
 @Component({
     selector: 'page-school-group',
     templateUrl: 'group.html'
@@ -20,7 +20,8 @@ export class SchoolGroupPage {
 
     public newSchool: School = new School;
     public schools: School[] = [];
-    public latestSelected:School[];
+    public latestSelected: School[];
+
     constructor(
         public modalCtrl: ModalController,
         private loadingCtrl: LoadingController,
@@ -37,7 +38,8 @@ export class SchoolGroupPage {
      */
     addSchool() {
         let modal = this.modalCtrl.create('school', {
-            model: new School()
+            model: new School(),
+            data_source: 1//added by users 
         });
         modal.onDidDismiss(data => {
             if (data && data.school) {
@@ -60,7 +62,8 @@ export class SchoolGroupPage {
      */
     pickNewSchool() {
         let modal = this.modalCtrl.create('school', {
-            model: new School()
+            model: new School(),
+            data_source: 0//added by admin
         });
         modal.onDidDismiss(data => {
             if (data && data.school) {
