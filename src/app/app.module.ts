@@ -59,6 +59,7 @@ import { GenderPageModule } from '../pages/logged-in/job/jobs/filters/pickers/ge
 import { TrackPageModule } from '../pages/logged-in/job/jobs/track/track.module';
 import { LocationPageModule } from '../pages/logged-in/location/location.module';
 import { UpdateAlertModule } from '../components/update-alert/update-alert.module';
+import { CurrencyService } from '../providers/logged-in/currency.service';
 
 export function startupServiceFactory(authService: AuthService): Function {
   return () => authService.load();
@@ -131,7 +132,8 @@ export function startupServiceFactory(authService: AuthService): Function {
     DegreeGroupService,
     ConclusionService,
     InvoiceService,
-    PromoCodeService
+    PromoCodeService,
+    CurrencyService
   ]
 })
 export class AppModule {}
