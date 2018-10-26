@@ -1,0 +1,18 @@
+page-currency-list {
+    .grid {
+        text-align: center; 
+        
+        .row {
+            line-height: 30px; 
+        }
+
+        .row:first-child {
+            font-weight: bold;
+            background: #ccc;
+        }
+
+        .row:nth-child(odd) {
+            background: #eee; 
+        }
+    }
+}
