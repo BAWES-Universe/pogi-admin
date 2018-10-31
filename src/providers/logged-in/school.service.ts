@@ -26,8 +26,8 @@ export class SchoolService {
         if (filterParams.keyword)
             url += '&keyword=' + filterParams.keyword;
 
-        if (filterParams.data_source)
-            url += '&data_source=1';
+        if ([0, 1].indexOf(filterParams.data_source) > -1)
+            url += '&data_source=' + filterParams.data_source;
 
         return this._authHttp.getResponse(url);
     }

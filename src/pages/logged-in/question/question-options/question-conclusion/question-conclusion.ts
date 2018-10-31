@@ -49,7 +49,7 @@ export class QuestionConclusionPage {
      */
     loadData(keyword) {
         this.loading = true;
-        this._service.list(this.page, { keyword: keyword }).subscribe(response => {
+        this._service.list(this.page, keyword).subscribe(response => {
             this.loading = false;
             this.listData = response.json();
             this.totalPage = response.headers.get('X-Pagination-Page-Count');
@@ -68,7 +68,7 @@ export class QuestionConclusionPage {
         }
 
         this.page += 1;
-        this._service.list(this.page, { keyword: this.query }).subscribe(items => {
+        this._service.list(this.page, this.query).subscribe(items => {
             for(let item of items.json()) {
                 this.listData.push(item);
             }
@@ -77,12 +77,11 @@ export class QuestionConclusionPage {
     }
 
     /**
-     * Select country
-     * @param country
+     * Select conclusion
+     * @param conclusion
      */
-    rowSelected(country) {
-        let data = { 'conclusion': country };
-        console.log(data);
+    rowSelected(conclusion) {
+        let data = { 'conclusion': conclusion };
         this._viewCtrl.dismiss(data);
     }
 

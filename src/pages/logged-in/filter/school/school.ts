@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import {IonicPage, LoadingController, ViewController} from 'ionic-angular';
+import {IonicPage, LoadingController, ViewController, NavParams} from 'ionic-angular';
 //services
 import { SchoolService } from '../../../../providers/logged-in/school.service';
 
@@ -20,16 +20,19 @@ export class SchoolPage {
     private page: number = 1;
     public totalPage = 0;
     private query: string = '';
+    private data_source: number; 
 
     public noSchoolToList: boolean = false;
 
     public loading: boolean = false;
 
     constructor(
+        private navParams: NavParams,
         private schoolService: SchoolService,
         private _viewCtrl: ViewController,
         public loadingCtrl: LoadingController
     ) {
+        this.data_source = this.navParams.get('data_source');    
     }
 
     ionViewDidEnter() {
@@ -56,16 +59,20 @@ export class SchoolPage {
      */
     loadData(keyword) {
         this.loading = true;
-        this.schoolService.list(this.page, { keyword: keyword }).subscribe(response => {
-            this.loading = false;
+        
+        this.schoolService.list(this.page, { 
+                data_source: this.data_source,
+                keyword: keyword 
+            }).subscribe(response => {
+                this.loading = false;
 
-            //this.page = page;
-            this.totalPage = response.headers.get('X-Pagination-Page-Count');
-            this.schoolListData = response.json();
-      
-            if (this.schoolListData.length == 0)
-                this.noSchoolToList = true;
-        });
+                //this.page = page;
+                this.totalPage = response.headers.get('X-Pagination-Page-Count');
+                this.schoolListData = response.json();
+        
+                if (this.schoolListData.length == 0)
+                    this.noSchoolToList = true;
+            });
     }
 
     /*
@@ -78,20 +85,24 @@ export class SchoolPage {
         }
 
         this.page += 1;
-        this.schoolService.list(this.page, { keyword : this.query }).subscribe(items => {
-            for (let item of items.json()) {
-                this.schoolListData.push(item);
-            }
-            infiniteScroll.complete();
-        });
+        
+        this.schoolService.list(this.page, { 
+                data_source: this.data_source,
+                keyword : this.query 
+            }).subscribe(items => {
+                for (let item of items.json()) {
+                    this.schoolListData.push(item);
+                }
+                infiniteScroll.complete();
+            });
     }
 
     /**
-     * Select university
-     * @param m 
+     * Select school
+     * @param school
      */
-    rowSelected(m) {
-        this._viewCtrl.dismiss({ 'school': m });
+    rowSelected(school) {
+        this._viewCtrl.dismiss({ 'school': school });
     }
 
     /**

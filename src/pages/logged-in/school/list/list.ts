@@ -105,7 +105,7 @@ export class SchoolListPage {
   }
 
   /**
-   * create university
+   * create school
    */
   create() {
     let modal = this._modalCtrl.create('school-form', {

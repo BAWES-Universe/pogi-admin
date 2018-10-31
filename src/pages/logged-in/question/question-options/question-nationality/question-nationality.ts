@@ -49,7 +49,7 @@ export class QuestionNationalityPage {
      */
     loadData(keyword) {
         this.loading = true;
-        this._service.list(this.page, { keyword: keyword }).subscribe(response => {
+        this._service.list(this.page, keyword).subscribe(response => {
             this.loading = false;
             this.listData = response.json();
             this.totalPage = response.headers.get('X-Pagination-Page-Count');
@@ -68,7 +68,7 @@ export class QuestionNationalityPage {
         }
 
         this.page += 1;
-        this._service.list(this.page, { keyword: this.query }).subscribe(items => {
+        this._service.list(this.page, this.query).subscribe(items => {
             for(let item of items.json()) {
                 this.listData.push(item);
             }
@@ -82,7 +82,6 @@ export class QuestionNationalityPage {
      */
     rowSelected(country) {
         let data = { 'country': country };
-        console.log(data);
         this._viewCtrl.dismiss(data);
     }
 
