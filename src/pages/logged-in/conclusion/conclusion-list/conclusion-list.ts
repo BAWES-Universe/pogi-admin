@@ -25,6 +25,8 @@ export class ConclusionListPage {
 
     public conclusions: Conclusion[];
 
+    private keyword;
+
     constructor(
         public navCtrl: NavController,
         private _loadingCtrl: LoadingController,
@@ -39,6 +41,15 @@ export class ConclusionListPage {
     }
 
     /**
+     * On search 
+     * @param ev 
+     */
+    onSearchInput(ev: any) {
+        this.conclusions = [];
+        this.loadData(1);
+    }
+
+    /**
      * load conclusion list
      * @param page 
      */
@@ -47,7 +58,7 @@ export class ConclusionListPage {
         this.loading = true;
         this.conclusions = [];
 
-        this.conclusionService.list(page).subscribe(response => {
+        this.conclusionService.list(page, this.keyword).subscribe(response => {
             this.loading = false;
             this.conclusions = response.json();
             this.totalPage = response.headers.get('X-Pagination-Page-Count');
@@ -69,7 +80,7 @@ export class ConclusionListPage {
 
         this.currentPage++;
 
-        this.conclusionService.list(this.currentPage).subscribe(response => {
+        this.conclusionService.list(this.currentPage, this.keyword).subscribe(response => {
             for (let conclusion of response.json()) {
                 this.conclusions.push(conclusion);
             }
