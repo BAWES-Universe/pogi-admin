@@ -10,10 +10,13 @@
 
 <ion-content>
     
+    <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search Conclusions..."></ion-searchbar>
+
     <ion-list>
         <ion-item-sliding *ngFor="let conclusion of conclusions">
             <button ion-item (click)="rowSelected(conclusion)">
                 {{ conclusion.conclusion_title }}
+                <ion-badge item-right>{{ conclusion.conclusion_candidate_count }}</ion-badge>
             </button>
             <ion-item-options side="right">
                 <button ion-button color="primary" (click)="edit(conclusion)">

@@ -13,6 +13,7 @@
     <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search Tag"></ion-searchbar>
 
     <loading-modal [loading]="loading" type="text"></loading-modal>
+    
     <ion-list>
       <ion-item-sliding *ngFor="let tag of tags">
         <button ion-item (click)="rowSelected(tag)">
