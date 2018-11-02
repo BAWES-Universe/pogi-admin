@@ -11,6 +11,7 @@ import {
 import { TagService } from '../../../../providers/logged-in/tag.service';
 // Models
 import { Tag } from '../../../../models/tag';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'tag-list',
@@ -35,6 +36,7 @@ export class TagListPage {
 
   constructor(
     public navCtrl: NavController,
+    private commonService: CommonService,
     public tagService: TagService,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
@@ -157,7 +159,7 @@ export class TagListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

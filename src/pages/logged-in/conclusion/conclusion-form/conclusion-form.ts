@@ -7,6 +7,7 @@ import { ConclusionService } from '../../../../providers/logged-in/conclusion.se
 // Models
 import { Conclusion } from '../../../../models/conclusion';
 import { ConclusionTag } from '../../../../models/conclusion.tag';
+import { CommonService } from '../../../../providers/common.service';
 
 
 @IonicPage({
@@ -33,6 +34,7 @@ export class ConclusionFormPage {
         private _modalCtrl: ModalController,
         private _loadingCtrl: LoadingController,
         private _alertCtrl: AlertController,
+        private commonService: CommonService,
         public conclusionService: ConclusionService
     ) {
         // Load the passed model if available
@@ -141,17 +143,9 @@ export class ConclusionFormPage {
 
             // On Failure
             if (jsonResponse.operation == "error") {
-                var html = '';
-
-                for (let i in jsonResponse.message) {
-                    for (let j of jsonResponse.message[i]) {
-                        html += j + '<br />';
-                    }
-                }
-
-                //failer text
+                
                 let prompt = this._alertCtrl.create({
-                    message: html,
+                    message: this.commonService.errorMessage(jsonResponse.message),
                     buttons: ["Ok"]
                 });
                 prompt.present();

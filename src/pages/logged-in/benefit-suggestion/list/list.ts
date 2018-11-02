@@ -12,6 +12,7 @@ import {
 import { BenefitSuggestionService } from '../../../../providers/logged-in/benefit.suggestion.service';
 // Models
 import { BenefitSuggestion } from '../../../../models/benefit.suggestion';
+import { CommonService } from '../../../../providers/common.service';
 
 
 @IonicPage({
@@ -35,6 +36,7 @@ export class BenefitSuggestionListPage {
 
   constructor(
     public navCtrl: NavController,
+    private commonService: CommonService,
     public _benefitService: BenefitSuggestionService,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
@@ -149,7 +151,7 @@ export class BenefitSuggestionListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

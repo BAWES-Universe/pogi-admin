@@ -6,6 +6,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { DegreeGroupService } from '../../../../providers/logged-in/degree.group.service';
 // Models
 import { DegreeGroup } from '../../../../models/degree.group';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'degree-group-form',
@@ -27,6 +28,7 @@ export class DegreeGroupFormPage {
 
   constructor(
     params: NavParams,
+    private commonService: CommonService,
     public degreeGroupService: DegreeGroupService,
     private _fb: FormBuilder,
     private _viewCtrl: ViewController,
@@ -100,17 +102,9 @@ export class DegreeGroupFormPage {
 
       // On Failure
       if (jsonResponse.operation == "error") {
-        var html = '';
-
-        for (let i in jsonResponse.message) {
-          for (let j of jsonResponse.message[i]) {
-             html += j + '<br />';
-          }
-        }
-        
-        //failer text
+       
         let prompt = this._alertCtrl.create({
-          message: html,
+          message: this.commonService.errorMessage(jsonResponse.message),
           buttons: ["Ok"]
         });
         prompt.present();

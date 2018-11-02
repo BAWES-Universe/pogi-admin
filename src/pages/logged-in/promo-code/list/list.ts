@@ -11,6 +11,7 @@ import {
 import {PromoCodeService} from "../../../../providers/logged-in/promo.code.service";
 // Models
 import { PromoCode } from '../../../../models/promo.code';
+import { CommonService } from '../../../../providers/common.service';
 
 
 @IonicPage({
@@ -36,6 +37,7 @@ export class PromoCodeListPage {
 
   constructor(
     public navCtrl: NavController,
+    private commonService: CommonService,
     public promoService: PromoCodeService,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
@@ -158,7 +160,7 @@ export class PromoCodeListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

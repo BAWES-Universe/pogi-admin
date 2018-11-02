@@ -6,6 +6,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { MajorService } from '../../../../providers/logged-in/major.service';
 // Models
 import { Major } from '../../../../models/major';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'major-form',
@@ -27,6 +28,7 @@ export class MajorFormPage {
 
   constructor(
     params: NavParams,
+    private commonService: CommonService,
     public majorService: MajorService,
     private _fb: FormBuilder,
     private _viewCtrl: ViewController,
@@ -98,17 +100,9 @@ export class MajorFormPage {
 
       // On Failure
       if (jsonResponse.operation == "error") {
-        var html = '';
-
-        for (let i in jsonResponse.message) {
-          for (let j of jsonResponse.message[i]) {
-             html += j + '<br />';
-          }
-        }
         
-        //failer text
         let prompt = this._alertCtrl.create({
-          message: html,
+          message: this.commonService.errorMessage(jsonResponse.message),
           buttons: ["Ok"]
         });
         prompt.present();

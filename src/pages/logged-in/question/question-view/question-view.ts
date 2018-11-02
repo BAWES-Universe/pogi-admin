@@ -5,6 +5,7 @@ import { Question } from '../../../../models/question';
 import { Rule } from '../../../../models/rule';
 //Services
 import { QuestionService } from '../../../../providers/logged-in/question.service';
+import { CommonService } from '../../../../providers/common.service';
 
 
 @IonicPage({
@@ -32,6 +33,7 @@ export class QuestionViewPage {
     params: NavParams,
     public _modalCtrl: ModalController,
     public _alertCtrl: AlertController,
+    private commonService: CommonService,
     public questionService: QuestionService
   ) {
     this.question = params.get('model');
@@ -91,17 +93,11 @@ export class QuestionViewPage {
     this.questionService.deleteRule(rule).subscribe(result => {
       if(result.operation == 'success') {
         this.question.rules = result.rules;
-      } else {
-        var html = '';
-
-        for (let i in result.message) {
-            for (let j of result.message[i]) {
-                html += j + '<br />';
-            }
-        }
-        
+      } 
+      else 
+      {        
         let prompt = this._alertCtrl.create({
-            message: html,
+            message: this.commonService.errorMessage(result.message),
             buttons: ["Ok"]
         });
         prompt.present();

@@ -7,6 +7,7 @@ import { Rule } from "../../../../models/rule";
 import { Question } from '../../../../models/question';
 //Services 
 import { QuestionService } from '../../../../providers/logged-in/question.service';
+import { CommonService } from '../../../../providers/common.service';
 
 
 @IonicPage({
@@ -35,6 +36,7 @@ export class QuestionRulePage {
         private _loadingCtrl: LoadingController,
         private _viewCtrl: ViewController,
         public _modalCtrl: ModalController,
+        private commonService: CommonService,
         public questionService: QuestionService
     ) {
         this.model = navParams.get('rule');
@@ -79,16 +81,9 @@ export class QuestionRulePage {
             }
 
             if(result.operation == 'error') {
-                var html = '';
-
-                for (let i in result.message) {
-                    for (let j of result.message[i]) {
-                        html += j + '<br />';
-                    }
-                }
-                
+                                
                 let prompt = this._alertCtrl.create({
-                    message: html,
+                    message: this.commonService.errorMessage(result.message),
                     buttons: ["Ok"]
                 });
                 prompt.present();

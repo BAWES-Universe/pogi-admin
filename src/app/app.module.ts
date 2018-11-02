@@ -60,6 +60,7 @@ import { TrackPageModule } from '../pages/logged-in/job/jobs/track/track.module'
 import { LocationPageModule } from '../pages/logged-in/location/location.module';
 import { UpdateAlertModule } from '../components/update-alert/update-alert.module';
 import { CurrencyService } from '../providers/logged-in/currency.service';
+import { CommonService } from '../providers/common.service';
 
 export function startupServiceFactory(authService: AuthService): Function {
   return () => authService.load();
@@ -107,6 +108,7 @@ export function startupServiceFactory(authService: AuthService): Function {
     { provide: ErrorHandler, useClass: SentryErrorHandler },
     AuthService, // Handles all Authorization
     ConfigService, // Handles Environment-specific Variables
+    CommonService,
     CityService,
     CountryService,
     AuthHttpService,

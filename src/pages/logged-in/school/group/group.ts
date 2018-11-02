@@ -4,6 +4,7 @@ import {ModalController, AlertController, ToastController, ViewController, Ionic
 import { SchoolService } from '../../../../providers/logged-in/school.service';
 // Models
 import { School } from "../../../../models/school";
+import { CommonService } from '../../../../providers/common.service';
 
 
 @IonicPage({
@@ -28,6 +29,7 @@ export class SchoolGroupPage {
         public viewCtrl: ViewController,
         public toastCtrl: ToastController,
         public alertCtrl: AlertController,
+        private commonService: CommonService,
         public schoolService: SchoolService
     ) {
 
@@ -96,7 +98,7 @@ export class SchoolGroupPage {
             if(result.operation == 'error') {
                 let alert = this.alertCtrl.create({
                     title: 'Error',
-                    message: result.message,
+                    message: this.commonService.errorMessage(result.message),
                     buttons: ['OK']
                 });
                 alert.present();

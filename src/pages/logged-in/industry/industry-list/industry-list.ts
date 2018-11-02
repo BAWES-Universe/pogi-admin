@@ -11,6 +11,7 @@ import {
 import { IndustryService } from '../../../../providers/logged-in/industry.service';
 // Models
 import { Industry } from '../../../../models/industry';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'industry-list',
@@ -36,6 +37,7 @@ export class IndustryListPage {
 
   constructor(
     public navCtrl: NavController,
+    private commonService: CommonService,
     public industryService: IndustryService,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
@@ -164,7 +166,7 @@ export class IndustryListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

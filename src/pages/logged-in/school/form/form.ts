@@ -7,6 +7,7 @@ import { SchoolService } from '../../../../providers/logged-in/school.service';
 import { CountryService } from '../../../../providers/logged-in/country.service';
 // Models
 import { School } from '../../../../models/school';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'school-form',
@@ -29,6 +30,7 @@ export class SchoolFormPage {
 
   constructor(
     params: NavParams,
+    private commonService: CommonService,
     public schoolService: SchoolService,
     public countryService: CountryService,
     private _fb: FormBuilder,
@@ -118,17 +120,9 @@ export class SchoolFormPage {
 
       // On Failure
       if (jsonResponse.operation == "error") {
-        var html = '';
-
-        for (let i in jsonResponse.message) {
-          for (let j of jsonResponse.message[i]) {
-             html += j + '<br />';
-          }
-        }
         
-        //failer text
         let prompt = this._alertCtrl.create({
-          message: html,
+          message: this.commonService.errorMessage(jsonResponse.message),
           buttons: ["Ok"]
         });
         prompt.present();

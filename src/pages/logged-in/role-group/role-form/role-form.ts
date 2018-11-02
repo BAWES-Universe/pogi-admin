@@ -8,6 +8,7 @@ import {RoleGroupService} from "../../../../providers/logged-in/role.group.servi
 // Models
 import { Role } from '../../../../models/role';
 import {RoleGroup} from "../../../../models/role.group";
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'role-form',
@@ -31,6 +32,7 @@ export class RoleFormPage {
   constructor(
     params: NavParams,
     public roleService: RoleService,
+    private commonService: CommonService,
     public roleGroupService: RoleGroupService,
     private _fb: FormBuilder,
     private _viewCtrl: ViewController,
@@ -118,17 +120,9 @@ export class RoleFormPage {
 
       // On Failure
       if (jsonResponse.operation == "error") {
-        var html = '';
-
-        for (let i in jsonResponse.message) {
-          for (let j of jsonResponse.message[i]) {
-             html += j + '<br />';
-          }
-        }
-        
-        //failer text
+       
         let prompt = this._alertCtrl.create({
-          message: html,
+          message: this.commonService.errorMessage(jsonResponse.message),
           buttons: ["Ok"]
         });
         prompt.present();

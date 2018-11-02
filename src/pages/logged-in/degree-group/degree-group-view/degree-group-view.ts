@@ -6,6 +6,7 @@ import { Degree } from '../../../../models/degree';
 // Service 
 import { DegreeGroupService } from '../../../../providers/logged-in/degree.group.service';
 import { DegreeService } from '../../../../providers/logged-in/degree.service';
+import { CommonService } from '../../../../providers/common.service';
 
 
 @IonicPage({
@@ -28,6 +29,7 @@ export class DegreeGroupViewPage {
 
   constructor(
     params: NavParams, 
+    private commonService: CommonService,
     public degreeService: DegreeService,
     public degreeGroupService: DegreeGroupService,
     private _loadingCtrl: LoadingController,
@@ -128,7 +130,7 @@ export class DegreeGroupViewPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import {ToastController, NavController, IonicPage, Platform} from 'ionic-angular';
+import {ToastController, NavController, IonicPage, Platform, AlertController} from 'ionic-angular';
 // Providers
 import { CandidateService } from '../../../../providers/logged-in/candidate.service';
 // Models
 import { CandidateReported } from '../../../../models/candidate.reported';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'candidate-reported-list',
@@ -27,6 +28,8 @@ export class CandidateReportedListPage {
   constructor(
     public navCtrl: NavController,
     public toastCtrl: ToastController,
+    private alertCtrl: AlertController,
+    private commonService: CommonService,
     public candidateService: CandidateService,
     public platform: Platform
   ) {
@@ -107,6 +110,13 @@ export class CandidateReportedListPage {
         toast.present();
 
         this.loadData();        
+      } 
+      else 
+      {
+        this.alertCtrl.create({
+          message: this.commonService.errorMessage(result.message),
+          buttons: ['Okay']
+        }).present();
       }
     }); 
   }
@@ -125,6 +135,13 @@ export class CandidateReportedListPage {
         toast.present();
 
         this.loadData();        
+      } 
+      else 
+      {
+        this.alertCtrl.create({
+          message: this.commonService.errorMessage(result.message),
+          buttons: ['Okay']
+        }).present();
       }
     }); 
   }
@@ -133,6 +150,9 @@ export class CandidateReportedListPage {
    * When its selected
    */
   rowSelected(model){
-    this.navCtrl.push('candidate-reported-view', { 'model': model,'candidate_reported_uuid':model.candidate_reported_uuid })
+    this.navCtrl.push('candidate-reported-view', { 
+      'model': model,
+      'candidate_reported_uuid': model.candidate_reported_uuid 
+    });
   }
 }

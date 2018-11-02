@@ -4,6 +4,7 @@ import {NavController, ToastController, AlertController, LoadingController, Ioni
 import { EmployerPlaceholderService } from '../../../../../providers/logged-in/employer.placeholder.service';
 // Models
 import { EmployerPlaceholder } from '../../../../../models/employer.placeholder';
+import { CommonService } from '../../../../../providers/common.service';
 
 @IonicPage({
     name: 'employer-placeholder-list',
@@ -25,6 +26,7 @@ export class EmployerPlaceholderListPage {
 
   constructor(
     public navCtrl: NavController,
+    private commonService: CommonService,
     public employerPlaceholderService: EmployerPlaceholderService,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
@@ -112,7 +114,7 @@ export class EmployerPlaceholderListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

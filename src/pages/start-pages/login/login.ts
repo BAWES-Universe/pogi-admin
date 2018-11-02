@@ -6,6 +6,7 @@ import { AuthService } from '../../../providers/auth.service';
 
 // Forms
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
+import { CommonService } from '../../../providers/common.service';
 
 /*
   Login Page
@@ -39,6 +40,7 @@ export class LoginPage {
   constructor(
     public navCtrl: NavController,
     private _fb: FormBuilder,
+    private commonService: CommonService,
     private _auth: AuthService,
     private _alertCtrl: AlertController,
     private menuCtrl: MenuController,
@@ -72,7 +74,7 @@ export class LoginPage {
       }else if(res.operation == "error"){
         let alert = this._alertCtrl.create({
           title: 'Unable to Log In',
-          message: res.message,
+          message: this.commonService.errorMessage(res.message),
           buttons: ['Ok'],
         });
         alert.present();

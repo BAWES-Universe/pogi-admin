@@ -6,6 +6,7 @@ import { Candidate } from '../../../../models/candidate';
 // Services 
 import { CandidateService } from '../../../../providers/logged-in/candidate.service';
 import { TagService } from '../../../../providers/logged-in/tag.service';
+import { CommonService } from '../../../../providers/common.service';
 
 
 @IonicPage({
@@ -35,6 +36,7 @@ export class TagViewPage {
 
   constructor(
     params: NavParams,
+    private commonService: CommonService,
     private _modalCtrl: ModalController,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
@@ -162,7 +164,7 @@ export class TagViewPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

@@ -7,6 +7,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { BenefitSuggestionService } from '../../../../providers/logged-in/benefit.suggestion.service';
 // Models
 import { BenefitSuggestion } from '../../../../models/benefit.suggestion';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'benefit-suggestion-form',
@@ -28,6 +29,7 @@ export class BenefitSuggestionFormPage {
 
   constructor(
     params: NavParams,
+    private commonService: CommonService,
     public benefitService: BenefitSuggestionService,
     private _fb: FormBuilder,
     private _viewCtrl: ViewController,
@@ -98,17 +100,9 @@ export class BenefitSuggestionFormPage {
 
       // On Failure
       if (jsonResponse.operation == "error") {
-        var html = '';
-
-        for (let i in jsonResponse.message) {
-          for (let j of jsonResponse.message[i]) {
-             html += j + '<br />';
-          }
-        }
         
-        //failer text
         let prompt = this._alertCtrl.create({
-          message: html,
+          message: this.commonService.errorMessage(jsonResponse.message),
           buttons: ["Ok"]
         });
         prompt.present();
