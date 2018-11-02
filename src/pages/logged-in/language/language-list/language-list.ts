@@ -4,6 +4,7 @@ import {NavController, ModalController, ToastController, AlertController, IonicP
 import { LanguageService } from '../../../../providers/logged-in/language.service';
 // Models
 import { Language } from '../../../../models/language';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'language-list',
@@ -26,6 +27,7 @@ export class LanguageListPage {
 
   constructor(
     public navCtrl: NavController,
+    private commonService: CommonService,
     public languageService: LanguageService,
     private _alertCtrl: AlertController,
     private _toastCtrl: ToastController,
@@ -141,7 +143,7 @@ export class LanguageListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

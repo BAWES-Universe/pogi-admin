@@ -8,6 +8,7 @@ import {
 import { RoleService } from '../../../../providers/logged-in/role.service';
 // Models
 import { Role } from '../../../../models/role';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'role-list',
@@ -35,6 +36,7 @@ export class RoleListPage {
 
   constructor(
     public navCtrl: NavController,
+    private commonService: CommonService,
     public roleService: RoleService,
     private _modalCtrl: ModalController,
     private _toastCtrl: ToastController,
@@ -152,7 +154,7 @@ export class RoleListPage {
                               if (jsonResp.operation == 'error') {
                                   let alert = this._alertCtrl.create({
                                       title: 'Deletion Error!',
-                                      subTitle: jsonResp.message,
+                                      message: this.commonService.errorMessage(jsonResp.message),
                                       buttons: ['OK']
                                   });
                                   alert.present();

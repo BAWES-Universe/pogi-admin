@@ -4,6 +4,7 @@ import {NavController, ModalController, ToastController, AlertController, IonicP
 import { CityService } from '../../../../providers/logged-in/city.service';
 // Models
 import { City } from '../../../../models/city';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'city-list',
@@ -31,6 +32,7 @@ export class CityListPage {
   constructor(
     public navCtrl: NavController,
     public cityService: CityService,
+    private commonService: CommonService,
     private _alertCtrl: AlertController,
     private _toastCtrl: ToastController,
     private _modalCtrl: ModalController,
@@ -166,7 +168,7 @@ export class CityListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

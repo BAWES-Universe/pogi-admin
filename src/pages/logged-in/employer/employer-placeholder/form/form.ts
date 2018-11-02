@@ -6,6 +6,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import {EmployerPlaceholderService} from "../../../../../providers/logged-in/employer.placeholder.service";
 // Models
 import { EmployerPlaceholder } from '../../../../../models/employer.placeholder';
+import { CommonService } from '../../../../../providers/common.service';
 
 @IonicPage({
     name: 'employer-placeholder-form',
@@ -27,6 +28,7 @@ export class EmployerPlaceholderFormPage {
 
   constructor(
     params: NavParams,
+    private commonService: CommonService,
     public employerPlaceholderService: EmployerPlaceholderService,
     private _fb: FormBuilder,
     private _viewCtrl: ViewController,
@@ -102,17 +104,9 @@ export class EmployerPlaceholderFormPage {
 
       // On Failure
       if (jsonResponse.operation == "error") {
-        var html = '';
-
-        for (let i in jsonResponse.message) {
-          for (let j of jsonResponse.message[i]) {
-             html += j + '<br />';
-          }
-        }
-        
-        //failer text
+       
         let prompt = this._alertCtrl.create({
-          message: html,
+          message: this.commonService.errorMessage(jsonResponse.message),
           buttons: ["Ok"]
         });
         prompt.present();

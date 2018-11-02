@@ -7,6 +7,7 @@ import { CandidateTimeline } from '../../../../../models/candidate.timline';
 import { JobFilter } from '../../../../../models/job.filter';
 // Providers
 import { JobService } from '../../../../../providers/logged-in/job.service';
+import { CommonService } from '../../../../../providers/common.service';
 
 
 @IonicPage({
@@ -44,6 +45,7 @@ export class JobViewPage {
     constructor(
         private params: NavParams,
         private jobService: JobService,
+        private commonService: CommonService,
         private _loadingCtrl: LoadingController,
         private _alertCtrl: AlertController,
         private _viewCtrl: ViewController,
@@ -327,6 +329,7 @@ export class JobViewPage {
                             if (jsonResp.operation == 'success') {
                                 this._alertCtrl.create({
                                     title: 'Error!',
+                                    message: this.commonService.errorMessage(jsonResp.message),
                                     subTitle: jsonResp.message,
                                     buttons: ['OK']
                                 }).present();

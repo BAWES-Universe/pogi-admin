@@ -12,6 +12,7 @@ import {
 import { SchoolService } from '../../../../providers/logged-in/school.service';
 // Models
 import { School } from '../../../../models/school';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'school-list',
@@ -39,6 +40,7 @@ export class SchoolListPage {
 
   constructor(
     public navCtrl: NavController,
+    private commonService: CommonService,
     public schoolService: SchoolService,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
@@ -178,7 +180,7 @@ export class SchoolListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Publish Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();
@@ -227,7 +229,7 @@ export class SchoolListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

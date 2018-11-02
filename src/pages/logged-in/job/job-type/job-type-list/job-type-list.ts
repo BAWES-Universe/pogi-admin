@@ -11,6 +11,7 @@ import {
 import { JobTypeService } from '../../../../../providers/logged-in/job.type.service';
 // Models
 import { JobType } from '../../../../../models/job.type';
+import { CommonService } from '../../../../../providers/common.service';
 
 @IonicPage({
     name: 'job-type-list',
@@ -34,6 +35,7 @@ export class JobTypeListPage {
   constructor(
     public navCtrl: NavController,
     public jobTypeService: JobTypeService,
+    private commonService: CommonService,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
     private _toastCtrl: ToastController,
@@ -148,7 +150,7 @@ export class JobTypeListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

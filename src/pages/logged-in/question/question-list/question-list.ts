@@ -13,6 +13,7 @@ import { QuestionService } from '../../../../providers/logged-in/question.servic
 import { Question } from '../../../../models/question';
 import { Major } from '../../../../models/major';
 import { Tag } from '../../../../models/tag';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'question-list',
@@ -38,6 +39,7 @@ export class QuestionListPage {
 
   constructor(
     public navCtrl: NavController,
+    private commonService: CommonService,
     public questionService: QuestionService,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
@@ -160,7 +162,7 @@ export class QuestionListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

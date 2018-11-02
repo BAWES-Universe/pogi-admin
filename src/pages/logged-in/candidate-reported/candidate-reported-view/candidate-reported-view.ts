@@ -21,17 +21,21 @@ export class CandidateReportedViewPage {
     public model: CandidateReported;
     public candidate_reported_uuid = '';
     public loading : boolean = false;
+
     constructor(
         public navCtrl: NavController,
         public navParams: NavParams,
         public candidateService: CandidateService
     ) {
         this.candidate_reported_uuid = this.navParams.get('candidate_reported_uuid');
+        
         this.loadData(this.candidate_reported_uuid);
+
         if (this.navParams.get('model')) {
             this.model = this.navParams.get('model');
         } else {
             this.candidate_reported_uuid = this.navParams.get('candidate_reported_uuid');
+        
             if (this.candidate_reported_uuid) {
                 this.loadData(this.candidate_reported_uuid);
             }

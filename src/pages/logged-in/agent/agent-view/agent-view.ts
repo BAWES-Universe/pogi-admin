@@ -8,6 +8,7 @@ import { StripeSource } from '../../../../models/stripe.source';
 import { PaymentService } from "../../../../providers/logged-in/payment.service";
 import { AgentService } from '../../../../providers/logged-in/agent.service';
 import { InvoiceService } from '../../../../providers/logged-in/invoice.service';
+import { CommonService } from '../../../../providers/common.service';
 
 
 @IonicPage({
@@ -43,6 +44,7 @@ export class AgentViewPage {
     public _navCtrl : NavController,
     public paymentService: PaymentService,
     public invoiceService: InvoiceService,
+    private commonService: CommonService,
     public agentService: AgentService,
     private _modalCtrl: ModalController,
     public toastCtrl: ToastController
@@ -113,7 +115,7 @@ export class AgentViewPage {
                     this.agent.status =  status;
                 } else {
                   this.alertCtrl.create({
-                    message: response.message,
+                    message: this.commonService.errorMessage(response.message),
                     buttons: ["Ok"]
                   }).present();
                 }

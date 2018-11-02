@@ -12,6 +12,7 @@ import { QuestionChoice } from "../../../../models/question.choice";
 import {QuestionConclusion} from "../../../../models/question.conclusion";
 import {QuestionGender} from "../../../../models/question.gender";
 import {QuestionNationality} from "../../../../models/question.nationality";
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'question-form',
@@ -32,6 +33,7 @@ export class QuestionFormPage {
 
   constructor(
     params: NavParams,
+    private commonService: CommonService,
     public questionService: QuestionService,
     private _fb: FormBuilder,
     private _viewCtrl: ViewController,
@@ -353,17 +355,9 @@ export class QuestionFormPage {
 
       // On Failure
       if (jsonResponse.operation == "error") {
-        var html = '';
-
-        for (let i in jsonResponse.message) {
-          for (let j of jsonResponse.message[i]) {
-             html += j + '<br />';
-          }
-        }
-        
-        //failer text
+       
         let prompt = this._alertCtrl.create({
-          message: html,
+          message: this.commonService.errorMessage(jsonResponse.message),
           buttons: ["Ok"]
         });
         prompt.present();

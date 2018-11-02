@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import {ToastController, NavController, IonicPage} from 'ionic-angular';
+import {ToastController, NavController, IonicPage, AlertController} from 'ionic-angular';
 // Providers
 import { JobService } from '../../../../providers/logged-in/job.service';
 // Models
 import { JobReported } from '../../../../models/job.reported';
+import { CommonService } from '../../../../providers/common.service';
 
 
 @IonicPage({
@@ -27,6 +28,8 @@ export class JobReportedListPage {
 
     constructor(
         public navCtrl: NavController,
+        private commonService: CommonService,
+        private alertCtrl: AlertController,
         public toastCtrl: ToastController,
         public jobService: JobService
     ) { }
@@ -90,6 +93,11 @@ export class JobReportedListPage {
                 toast.present();
 
                 this.loadData();
+            } else {
+                this.alertCtrl.create({
+                    message: this.commonService.errorMessage(result.message),
+                    buttons: ['Okay']
+                }).present();
             }
         });
     } 

@@ -5,6 +5,7 @@ import { IonicPage, NavController, ModalController, ToastController, AlertContro
 import { ConclusionService } from '../../../../providers/logged-in/conclusion.service';
 // Models
 import { Conclusion } from '../../../../models/conclusion';
+import { CommonService } from '../../../../providers/common.service';
 
 
 @IonicPage({
@@ -33,6 +34,7 @@ export class ConclusionListPage {
         private _alertCtrl: AlertController,
         private _toastCtrl: ToastController,
         public _modalCtrl: ModalController,
+        private commonService: CommonService,
         public conclusionService: ConclusionService
     ) { }
 
@@ -144,7 +146,7 @@ export class ConclusionListPage {
                             if (jsonResp.operation == 'error') {
                                 let alert = this._alertCtrl.create({
                                     title: 'Deletion Error!',
-                                    subTitle: jsonResp.message,
+                                    message: this.commonService.errorMessage(jsonResp.message),
                                     buttons: ['OK']
                                 });
                                 alert.present();

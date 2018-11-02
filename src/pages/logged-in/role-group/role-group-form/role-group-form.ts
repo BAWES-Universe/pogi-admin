@@ -6,6 +6,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { RoleGroupService } from '../../../../providers/logged-in/role.group.service';
 // Models
 import { RoleGroup } from '../../../../models/role.group';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'role-group-form',
@@ -27,6 +28,7 @@ export class RoleGroupFormPage {
 
   constructor(
     params: NavParams,
+    private commonService: CommonService,
     public roleGroupService: RoleGroupService,
     private _fb: FormBuilder,
     private _viewCtrl: ViewController,
@@ -103,17 +105,9 @@ export class RoleGroupFormPage {
 
       // On Failure
       if (jsonResponse.operation == "error") {
-        var html = '';
-
-        for (let i in jsonResponse.message) {
-          for (let j of jsonResponse.message[i]) {
-             html += j + '<br />';
-          }
-        }
         
-        //failer text
         let prompt = this._alertCtrl.create({
-          message: html,
+          message: this.commonService.errorMessage(jsonResponse.message),
           buttons: ["Ok"]
         });
         prompt.present();

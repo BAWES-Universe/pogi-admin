@@ -4,6 +4,7 @@ import {NavController, ModalController, IonicPage, LoadingController, AlertContr
 import { CandidateService } from '../../../../providers/logged-in/candidate.service';
 // Models
 import { Candidate } from '../../../../models/candidate';
+import { CommonService } from '../../../../providers/common.service';
 
 @IonicPage({
     name: 'candidate-list',
@@ -40,6 +41,7 @@ export class CandidateListPage {
     private _loadingCtrl: LoadingController,
     private _toastCtrl: ToastController,
     private _alertCtrl: AlertController,
+    private commonService: CommonService,
     public candidateService: CandidateService,
     private _modalCtrl: ModalController
   ) {}
@@ -176,7 +178,7 @@ export class CandidateListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

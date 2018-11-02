@@ -4,6 +4,7 @@ import {IonicPage, NavController, AlertController} from 'ionic-angular';
 import { CurrencyService } from '../../../providers/logged-in/currency.service';
 // Models
 import { Currency } from '../../../models/currency';
+import { CommonService } from '../../../providers/common.service';
 
 
 @IonicPage({
@@ -27,7 +28,8 @@ export class CurrencyListPage {
   constructor(
     public navCtrl: NavController,
     private alertCtrl: AlertController,
-    public currencyService: CurrencyService
+    public currencyService: CurrencyService,
+    private commonService: CommonService
   ) {}
 
   ionViewDidLoad() {
@@ -93,17 +95,9 @@ export class CurrencyListPage {
 
             this.currencyService.update(currency).subscribe(response => {
               if(response.operation != 'success') {
-                var html = '';
-
-                for (let i in response.message) {
-                  for (let j of response.message[i]) {
-                    html += j + '<br />';
-                  }
-                }
                 
-                //failer text
                 let prompt = this.alertCtrl.create({
-                  message: html,
+                  message: this.commonService.errorMessage(response.message),
                   buttons: ["Ok"]
                 });
                 prompt.present();

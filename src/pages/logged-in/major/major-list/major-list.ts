@@ -11,6 +11,7 @@ import {
 import { MajorService } from '../../../../providers/logged-in/major.service';
 // Models
 import { Major } from '../../../../models/major';
+import { CommonService } from '../../../../providers/common.service';
 
 
 @IonicPage({
@@ -39,6 +40,7 @@ export class MajorListPage {
 
   constructor(
     public navCtrl: NavController,
+    private commonService: CommonService,
     public majorService: MajorService,
     private _loadingCtrl: LoadingController,
     private _alertCtrl: AlertController,
@@ -150,7 +152,7 @@ export class MajorListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Publish Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();
@@ -217,7 +219,7 @@ export class MajorListPage {
               if (jsonResp.operation == 'error') {
                 let alert = this._alertCtrl.create({
                   title: 'Deletion Error!',
-                  subTitle: jsonResp.message,
+                  message: this.commonService.errorMessage(jsonResp.message),
                   buttons: ['OK']
                 });
                 alert.present();

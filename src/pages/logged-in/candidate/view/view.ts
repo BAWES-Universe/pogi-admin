@@ -4,6 +4,7 @@ import { NavParams, LoadingController, AlertController, ToastController, ViewCon
 import { Candidate } from '../../../../models/candidate';
 // Providers
 import { CandidateService } from '../../../../providers/logged-in/candidate.service';
+import { CommonService } from '../../../../providers/common.service';
 
 
 @IonicPage({
@@ -29,6 +30,7 @@ export class CandidateViewPage {
         public _alertCtrl: AlertController,
         public _toastCtrl: ToastController,
         public _viewCtrl: ViewController,
+        private commonService: CommonService,
         public candidateService: CandidateService
     ) {
         this.candidate = params.get('model');
@@ -79,7 +81,7 @@ export class CandidateViewPage {
                             if (jsonResp.operation == 'error') {
                                 let alert = this._alertCtrl.create({
                                     title: 'Error!',
-                                    subTitle: jsonResp.message,
+                                    message: this.commonService.errorMessage(jsonResp.message),
                                     buttons: ['OK']
                                 });
                                 alert.present();
