@@ -10,11 +10,11 @@ export class CommonService {
      * json to string error message 
      * @param message 
      */
-    errorMessage(message) {
+    errorMessage(message): string {
         
         if (message instanceof String) 
         {
-            return message;
+            return message + '';
 		}
 
         let a = [];

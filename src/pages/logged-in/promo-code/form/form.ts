@@ -107,7 +107,7 @@ export class PromoCodeFormPage {
       // On Failure
       if (jsonResponse.operation == "error") {
        
-        let prompt = this._alertCtrl.create({
+        let prompt = this._alertCtrl.create({ 
           message: this.commonService.errorMessage(jsonResponse.message),
           buttons: ["Ok"]
         });
