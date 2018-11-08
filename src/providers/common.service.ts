@@ -12,25 +12,25 @@ export class CommonService {
      */
     errorMessage(message) {
         
-        let str = '';
-
         if (message instanceof String) 
         {
-            return '<p>' + message + '</p>';
+            return message;
 		}
+
+        let a = [];
 
         for (let i in message) {
 
             if (!Array.isArray(message[i])) {
-                str += message[i] + ' \n';
+                a.push(message[i]);
                 continue;
             }
 
             for (let j of message[i]) {
-                str += j + ' \n';
+                a.push(j);
             }
         }
 
-        return str;
+        return a.join('<br />');
     }
 }
