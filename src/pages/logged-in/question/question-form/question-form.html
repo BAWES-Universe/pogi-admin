@@ -94,10 +94,12 @@
                 </ion-item-divider>
 
                 <ion-list>
-                    <ion-item *ngFor="let tagQuestion of model.tagQuestions">
-                        {{ tagQuestion.tag.tag_name_en }} 
-                        <ion-icon name="close" item-right (click)="removeTag(tagQuestion.tag_uuid)"></ion-icon>                    
-                    </ion-item>
+                    <ng-container *ngFor="let tagQuestion of model.tagQuestions">
+                        <ion-item *ngIf="tagQuestion.tag">
+                            {{ tagQuestion.tag.tag_name_en }} 
+                            <ion-icon name="close" item-right (click)="removeTag(tagQuestion.tag_uuid)"></ion-icon>                    
+                        </ion-item>
+                    </ng-container>
                     <ion-item>
                         <button ion-button (click)="addTag()">+ Add Tag</button>
                     </ion-item>
@@ -122,10 +124,12 @@
                 </ion-item-divider>
 
                 <ion-list>
-                    <ion-item *ngFor="let row of model.questionConclusion">
-                        {{ row.conclusion.conclusion_title }}
-                        <ion-icon name="close" item-right (click)="removeConclusion(row.conclusion_uuid)"></ion-icon>
-                    </ion-item>
+                    <ng-container *ngFor="let row of model.questionConclusion">
+                        <ion-item *ngIf="row.conclusion">
+                            {{ row.conclusion.conclusion_title }}
+                            <ion-icon name="close" item-right (click)="removeConclusion(row.conclusion_uuid)"></ion-icon>
+                        </ion-item>
+                    </ng-container>
                     <ion-item>
                         <button ion-button (click)="addConclusion()">+ Add Conclusions</button>
                     </ion-item>

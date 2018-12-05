@@ -38,8 +38,11 @@
             Conclusion Tags
         </ion-item-divider>
 
-        <ion-item *ngFor="let conclusionTag of conclusion.conclusionTags">
-            <h5>{{ conclusionTag.tag.tag_name_en }}</h5>
-        </ion-item>
+        <ng-container *ngFor="let candidateTag of conclusion.conclusionTags">
+            <ion-item *ngIf="conclusionTag.tag">
+                <h5>{{ conclusionTag.tag.tag_name_en }}</h5>
+            </ion-item>
+        </ng-container>
+
     </ion-list>
 </ion-content>
