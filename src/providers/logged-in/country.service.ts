@@ -29,7 +29,7 @@ export class CountryService {
      * List countries with pagination
      * @returns {Observable<any>}
      */
-    list(page: number, keyword = null): Observable<any> {
+    list(page: number, keyword = ''): Observable<any> {
         let url = this._countryEndpoint + '?page=' + page + '&keyword=' + keyword;
         return this._authhttp.getResponse(url);
     }
@@ -69,14 +69,5 @@ export class CountryService {
             'country_uuid': country.country_uuid
         };
         return this._authhttp.patch(url, params);
-    }
-
-    /**
-    * Delete country 
-    * @returns {Observable<any>}
-    */
-    delete(country_uuid: string): Observable<any> {
-        const url = this._countryEndpoint + '/' + country_uuid;
-        return this._authhttp.delete(url);
     }
 }
