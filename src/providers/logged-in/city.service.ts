@@ -85,13 +85,4 @@ export class CityService {
         };
         return this._authhttp.patch(url, params);
     }
-
-    /**
-    * Delete city 
-    * @returns {Observable<any>}
-    */
-    delete(city_uuid: string): Observable<any> {
-        const url = this._cityEndpoint + '/' + city_uuid;
-        return this._authhttp.delete(url);
-    }
 }
