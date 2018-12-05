@@ -40,22 +40,21 @@
 
         <ion-list>
             <ion-list-header>
-                Tags 
+                Tags
             </ion-list-header>
-            <ion-item *ngFor="let conclusionTag of model.conclusionTags">
-                
-                {{ conclusionTag.tag.tag_name_en }}
+            <ng-container *ngFor="let conclusionTag of model.conclusionTags">
+                <ion-item *ngIf="conclusionTag.tag">
 
-                <button item-right (click)="removeTag(conclusionTag)">                    
-                    <ion-icon name="close"></ion-icon>
-                </button>
-            </ion-item>
+                    {{ conclusionTag.tag.tag_name_en }}
+
+                    <button item-right (click)="removeTag(conclusionTag)">
+                        <ion-icon name="close"></ion-icon>
+                    </button>
+                </ion-item>
+            </ng-container>
             <button ion-item (click)="pickTag()">
-                + Add Tag 
+                + Add Tag
             </button>
         </ion-list>
     </form>
 </ion-content>
-
-
-

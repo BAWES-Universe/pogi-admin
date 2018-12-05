@@ -56,8 +56,9 @@ export class QuestionViewPage {
 
     this.questionService.view(this.question_uuid).subscribe(data => {
       this.loading = false; 
-
       this.question = data; 
+
+      this.loadAnswers();
     });
   }
 
@@ -122,6 +123,9 @@ export class QuestionViewPage {
    */
   doInfinite(infiniteScroll) {    
 
+    if(!this.question)
+      return infiniteScroll.complete();
+      
     this.page++;
 
     this.questionService.listAnswers(this.question.question_uuid, this.page).subscribe(response => {      
