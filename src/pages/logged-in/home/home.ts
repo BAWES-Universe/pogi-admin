@@ -38,7 +38,7 @@ export class HomePage {
           data[i] = json[i]['total'];
         }
             
-        jQuery('#world-map').vectorMap({
+        jQuery('#world-map').off('click').vectorMap({
           map: 'world_en',
           backgroundColor: '#FFFFFF',
           borderColor: '#FFFFFF',
@@ -50,7 +50,8 @@ export class HomePage {
           values: data,
           normalizeFunction: 'polynomial',
           onRegionClick: function(event, label, code) {
-            console.log(event, label, code);
+            var regionClickEvent = jQuery.Event("regionClick.jqvmap");
+            event.stopPropagation();
           }, 
           onLabelShow: function(event, label, code) {
             if (json[code]) {
