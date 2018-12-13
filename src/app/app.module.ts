@@ -61,6 +61,7 @@ import { LocationPageModule } from '../pages/logged-in/location/location.module'
 import { UpdateAlertModule } from '../components/update-alert/update-alert.module';
 import { CurrencyService } from '../providers/logged-in/currency.service';
 import { CommonService } from '../providers/common.service';
+import { EmployerAccessRequestService } from "../providers/logged-in/employer.access.request.service";
 
 export function startupServiceFactory(authService: AuthService): Function {
   return () => authService.load();
@@ -135,7 +136,8 @@ export function startupServiceFactory(authService: AuthService): Function {
     ConclusionService,
     InvoiceService,
     PromoCodeService,
-    CurrencyService
+    CurrencyService,
+    EmployerAccessRequestService
   ]
 })
 export class AppModule {}

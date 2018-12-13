@@ -68,6 +68,7 @@ export class MyApp implements OnInit {
         title: 'Employer',
         menu: [
           { title: 'Employer', component: 'employer-list' },
+          { title: 'Employer Access Request', component: 'employer-access-request-list' },
           { title: 'Agents', component: 'agent-list' },
           { title: 'Job Type', component: 'job-type-list' },
           { title: 'Jobs', component: 'job-list' },
