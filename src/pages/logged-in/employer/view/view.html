@@ -24,8 +24,10 @@
     <loading-modal *ngIf="loading" type="text"></loading-modal>
 
     <div *ngIf="employer && segment == 'details'">
-        <ion-avatar *ngIf="employer.profile_photo_url">
-            <img [src]="employer.employer_logo_url">
+
+        <ion-avatar class="employer-logo">
+            <img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo">
+            <img [src]="employer.employer_logo_url" *ngIf="employer.employer_logo">
         </ion-avatar>
 
         <ion-list>
@@ -47,13 +49,6 @@
             <ion-item *ngIf="employer.city">
                 <h5>City</h5>
                 <p>{{ employer.city.city_name_en }}</p>
-            </ion-item>
-
-            <ion-item *ngIf="employer.adminAgent">
-                <h5>Owner</h5>
-                <p>
-                    <a (click)="openAgentDetail(employer.adminAgent)">{{ employer.adminAgent.first_name }} {{ employer.adminAgent.last_name }}</a>
-                </p>    
             </ion-item>
 
             <ion-item>
@@ -95,13 +90,51 @@
     <!-- END of details -->
 
     <div *ngIf="employer && segment == 'agents'">
-        <ion-list>
-            <ion-item (click)="rowSelected(agent)" tappable *ngFor="let agent of employer.childAgentDetail">
-                <h2>{{ agent.first_name }} {{ agent.last_name }}</h2>
-            </ion-item>
-        </ion-list>
 
-        <no-items message="~ No Agents ~" *ngIf="!employer.childAgentDetail || employer.childAgentDetail.length == 0"></no-items>
+        <div *ngIf="employer.ownerAgent && employer.ownerAgent.length > 0">
+            <ion-list-header>
+                Owners
+            </ion-list-header>
+
+            <ion-item *ngFor="let agent of employer.ownerAgent">
+                <h5></h5>
+                <p>
+                    <a (click)="openAgentDetail(agent)">
+                        {{ agent.first_name }} {{ agent.last_name }}
+                    </a>
+                </p>
+            </ion-item>
+        </div> 
+
+        <div *ngIf="employer.adminAgent && employer.adminAgent.length > 0">
+            <ion-list-header>
+                Admins
+            </ion-list-header>
+
+            <ion-item *ngFor="let agent of employer.adminAgent">
+                <h5></h5>
+                <p>
+                    <a (click)="openAgentDetail(agent)">
+                        {{ agent.first_name }} {{ agent.last_name }}
+                    </a>
+                </p>
+            </ion-item>
+        </div>
+
+        <div *ngIf="employer.childAgentDetail && employer.childAgentDetail.length > 0">
+            <ion-list-header>
+                Members
+            </ion-list-header>
+
+            <ion-item *ngFor="let agent of employer.childAgentDetail">
+                <h5></h5>
+                <p>
+                    <a (click)="openAgentDetail(agent)">
+                        {{ agent.first_name }} {{ agent.last_name }}
+                    </a>
+                </p>
+            </ion-item>
+        </div>
     </div>
     <!-- END of agents -->
 
