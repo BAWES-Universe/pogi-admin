@@ -16,12 +16,31 @@ import { AuthService } from '../../../providers/auth.service';
 })
 export class NoInternetPage {
 
+  handler;
+  
   constructor(
     public navCtrl: NavController,
     private toastCtrl: ToastController,
     private _events: Events,
     private _auth: AuthService
   ) { 
+  }
+
+  ionViewDidLoad() {
+    
+    if (navigator.onLine) {
+      return this.refresh();
+    }
+
+    this.handler = _ => {
+      this.refresh();
+    };
+
+    window.addEventListener('online',  this.handler);
+  }
+
+  ionViewWillLeave() {
+    window.removeEventListener('online', this.handler);
   }
 
   /**
