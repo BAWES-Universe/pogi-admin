@@ -25,9 +25,16 @@
     </ion-segment>
 
     <div *ngIf="agent && segment == 'details'">
-        <ion-avatar *ngIf="agent.profile_photo_url">
-            <img [src]="agent.profile_photo_url">
+
+        <ion-avatar *ngIf="agent.profile_photo">
+            <img src="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/agent-photo/{{ agent.profile_photo }}"
+                class="circle profile-photo">
         </ion-avatar>
+
+        <div *ngIf="!agent.profile_photo" item-start [style.backgroundColor]="bgColorWhenNoPhoto"
+            class="no-profile-pic circle agent-photo">
+            <span>{{initials}}</span>
+        </div>
 
         <ion-list>
             <ion-item>
@@ -89,9 +96,10 @@
 
     <div *ngIf="agent && agent.employers && segment == 'employers'">
         <ion-list>
-            <ion-item (click)="rowSelected(employer)" tappable *ngFor="let employer of agent.employers">
+            <ion-item (click)="showEmployerDetail(employer)" tappable *ngFor="let employer of agent.employers">
                 <ion-avatar item-start>
-                    <img [src]="employer.employer_logo_url">
+                    <img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo">
+                    <img [src]="employer.employer_logo_url" *ngIf="employer.employer_logo">
                 </ion-avatar>
                 <h2>{{ employer.employer_company_name }}</h2>
             </ion-item>
@@ -101,7 +109,7 @@
     </div>
 
     <div *ngIf="segment == 'invoices'">
-        
+
         <no-items message="~ No Invoices ~" *ngIf="!loadingInvoice && (!invoices || invoices.length == 0)"></no-items>
 
         <ion-card (click)="invoiceSelected(invoice)" tappable *ngFor="let invoice of invoices">
@@ -166,6 +174,8 @@
     </div>
 </ion-content>
 <ion-footer>
-    <button ion-button color="danger" *ngIf="agent && agent.status" full (click)="changeStatus(0)" full>Ban Agent Temporary</button>
-    <button ion-button color="secondary" *ngIf="agent && !agent.status" full (click)="changeStatus(1)" full>Re Activate Agent</button>
+    <button ion-button color="danger" *ngIf="agent && agent.status" full (click)="changeStatus(0)" full>Ban Agent
+        Temporary</button>
+    <button ion-button color="secondary" *ngIf="agent && !agent.status" full (click)="changeStatus(1)" full>Re Activate
+        Agent</button>
 </ion-footer>

@@ -37,6 +37,19 @@ export class AgentViewPage {
 
   public segment = 'details';
 
+  public initials;
+
+  public bgColorsAvailable: string[] = [
+    "#39ca74",
+    "#29bb9c",
+    "#f19b2c",
+    "#e54d42",
+    "#3a99d8",
+    "#f0c330",
+  ];
+  
+  public bgColorWhenNoPhoto: string;
+
   constructor(
     params: NavParams,
     public alertCtrl : AlertController,
@@ -57,7 +70,9 @@ export class AgentViewPage {
 
     if(!this.agent) {
       this.loadData();
-    } 
+    } else {
+      this.getInitials();
+    }
   
     this.loadCardsData();
     this.loadInvoice();
@@ -72,6 +87,9 @@ export class AgentViewPage {
 
     this.agentService.view(this.agent_uuid).subscribe(data => {
       this.agent = data; 
+
+      this.getInitials();
+
     },error1 => {},
     ()=>{loader.dismissAll();}
     );
@@ -86,6 +104,18 @@ export class AgentViewPage {
     });
   }
   
+  getInitials() {
+    if (!this.agent.profile_photo) {
+      let name = this.agent.first_name + ' ' + this.agent.last_name;
+      let initials = name.match(/\b\w/g) || [];
+      this.initials = ((initials.shift() || '') + (initials.pop() || '')).toUpperCase();
+
+      // get which color to use
+      let colorNumber = (this.initials.charCodeAt(0)) % this.bgColorsAvailable.length;
+      this.bgColorWhenNoPhoto = this.bgColorsAvailable[colorNumber];
+    }
+  }
+
   /**
    * Load All cards saved by agent
    */
@@ -184,6 +214,16 @@ export class AgentViewPage {
   invoiceSelected(invoice) {
     this._navCtrl.push('invoice-view', {
       'invoice_uuid': invoice.invoice_uuid
+    });
+  }
+
+  /**
+   * open employer detail page 
+   * @param employer 
+   */
+  showEmployerDetail(employer) {
+    this._navCtrl.push('employer-view', {
+      'employer_uuid': employer.employer_uuid
     });
   }
 }

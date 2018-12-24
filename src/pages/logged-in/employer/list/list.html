@@ -36,7 +36,8 @@
   <ion-list *ngIf="employers">
     <ion-item (click)="rowSelected(employer)" tappable *ngFor="let employer of employers">
       <ion-avatar item-start>
-        <img [src]="employer.employer_logo_url">
+        <img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo">
+        <img [src]="employer.employer_logo_url" *ngIf="employer.employer_logo">
       </ion-avatar>
       <h2>{{ employer.employer_company_name }}</h2>
       <small *ngIf="employer.adminAgent">Owner : {{ employer.adminAgent.first_name }} {{ employer.adminAgent.last_name }}</small>
