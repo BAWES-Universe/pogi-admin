@@ -7,7 +7,7 @@
   </ion-navbar>
 </ion-header>
 
-<ion-content>
+<ion-content #container>
 
   <!-- Filter -->
   <ion-card>
@@ -48,8 +48,8 @@
   <ion-list>
     <ion-item (click)="rowSelected(agent)" tappable *ngFor="let agent of agents">
       <ion-avatar item-start>
-        <img *ngIf="agent.profile_photo" [src]="agent.profile_photo_url">
-        <img *ngIf="!agent.profile_photo" src="assets/images/profile-male.jpg">
+        <img defaultImage="assets/images/profile-male.jpg" [lazyLoad]="agent.profile_photo_url"
+          [scrollObservable]="container.ionScroll">
       </ion-avatar>
       <h2>
         {{ agent.first_name }} {{ agent.last_name }}<br/>

@@ -111,4 +111,14 @@ export class EmployerListPage {
       'employer_uuid': model.employer_uuid
     });
   }
+
+  /**
+   * open agent detail page 
+   * @param agent 
+   */
+  openAgentDetail(agent) {
+    this.navCtrl.push('agent-view', {
+      'agent_uuid': agent.agent_uuid
+    });
+  }
 }
