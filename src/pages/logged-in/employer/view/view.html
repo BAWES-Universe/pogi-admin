@@ -67,8 +67,8 @@
             </ion-item>
 
             <ion-item>
-                <h5>Employees</h5>
-                <p>{{ employer.employer_num_employees }}</p>
+                <h5>No. of Employees</h5>
+                <p>{{ employer.employer_num_employees?employer.employer_num_employees:0 }}</p>
             </ion-item>
 
             <ion-item *ngIf="employer.employer_social_twitter">
