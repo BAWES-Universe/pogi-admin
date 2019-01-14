@@ -87,7 +87,7 @@ export class AgentViewPage {
 
     this.agentService.view(this.agent_uuid).subscribe(data => {
       this.agent = data; 
-
+      
       this.getInitials();
 
     },error1 => {},
@@ -105,6 +105,7 @@ export class AgentViewPage {
   }
   
   getInitials() {
+
     if (!this.agent.profile_photo) {
       let name = this.agent.first_name + ' ' + this.agent.last_name;
       let initials = name.match(/\b\w/g) || [];

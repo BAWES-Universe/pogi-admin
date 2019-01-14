@@ -19,6 +19,9 @@
         <ion-segment-button value="jobs">
             Jobs
         </ion-segment-button>
+        <ion-segment-button value="source_search">
+           Source Search
+        </ion-segment-button>
     </ion-segment>
 
     <loading-modal *ngIf="loading" type="text"></loading-modal>
@@ -149,6 +152,37 @@
     </div>
     <!-- END of jobs -->
 
+    <div *ngIf="employer && employer.sourceSearch && segment == 'source_search'">
+
+            <ion-list>
+                <ion-card *ngFor="let sourceSearch of employer.sourceSearch">
+                    <ion-item>
+                        <h5>Search UUID</h5>
+                        <p>{{ sourceSearch.search_uuid }}</p>
+                    </ion-item>
+                    <ion-item>
+                        <h5>Agent UUID</h5>
+                        <p>{{ sourceSearch.agent_uuid }}</p>
+                    </ion-item>
+                    <ion-item>
+                        <h5>Employer UUID</h5>
+                        <p>{{ sourceSearch.employer_uuid }}</p>
+                    </ion-item>
+                    <ion-item>
+                        <h5>Search Params</h5>
+                        <p>{{ sourceSearch.search_params }}</p>
+                    </ion-item>
+                    <ion-item>
+                        <h5>Created At</h5>
+                        <p>{{ sourceSearch.search_datetime }}</p>
+                    </ion-item>
+                </ion-card>
+            </ion-list>
+    
+            <no-items message="~ No Source Search ~" *ngIf="!employer.sourceSearch || employer.sourceSearch.length == 0"></no-items>
+    
+        </div>
+            <!-- END of Source Search -->
 </ion-content>
 <ion-footer>
     <button ion-button full (click)="addCredits()" full>Add Credits</button>

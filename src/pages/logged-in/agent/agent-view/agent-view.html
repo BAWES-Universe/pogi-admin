@@ -22,6 +22,9 @@
         <ion-segment-button value="invoices">
             Invoices
         </ion-segment-button>
+        <ion-segment-button value="source_search">
+            Source Search
+        </ion-segment-button>
     </ion-segment>
 
     <div *ngIf="agent && segment == 'details'">
@@ -31,8 +34,7 @@
                 class="circle profile-photo">
         </ion-avatar>
 
-        <div *ngIf="!agent.profile_photo" item-start [style.backgroundColor]="bgColorWhenNoPhoto"
-            class="no-profile-pic circle agent-photo">
+        <div *ngIf="!agent.profile_photo" item-start [style.backgroundColor]="bgColorWhenNoPhoto" class="no-profile-pic circle agent-photo">
             <span>{{initials}}</span>
         </div>
 
@@ -108,6 +110,37 @@
         <no-items message="~ No Employers ~" *ngIf="!agent.employers || agent.employers.length == 0"></no-items>
     </div>
 
+    <div *ngIf="agent && agent.sourceSearch && segment == 'source_search'">
+
+        <ion-list>
+            <ion-card *ngFor="let sourceSearch of agent.sourceSearch">
+                <ion-item>
+                    <h5>Search UUID</h5>
+                    <p>{{ sourceSearch.search_uuid }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Agent UUID</h5>
+                    <p>{{ sourceSearch.agent_uuid }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Employer UUID</h5>
+                    <p>{{ sourceSearch.employer_uuid }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Search Params</h5>
+                    <p>{{ sourceSearch.search_params }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Created At</h5>
+                    <p>{{ sourceSearch.search_datetime }}</p>
+                </ion-item>
+            </ion-card>
+        </ion-list>
+
+        <no-items message="~ No Source Search ~" *ngIf="!agent.sourceSearch || agent.sourceSearch.length == 0"></no-items>
+
+    </div>
+
     <div *ngIf="segment == 'invoices'">
 
         <no-items message="~ No Invoices ~" *ngIf="!loadingInvoice && (!invoices || invoices.length == 0)"></no-items>
@@ -172,6 +205,8 @@
             <ion-infinite-scroll-content></ion-infinite-scroll-content>
         </ion-infinite-scroll>
     </div>
+
+
 </ion-content>
 <ion-footer>
     <button ion-button color="danger" *ngIf="agent && agent.status" full (click)="changeStatus(0)" full>Ban Agent
