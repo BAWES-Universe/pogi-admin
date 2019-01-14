@@ -1,4 +1,5 @@
 import { Employer } from './employer';
+import { SourceSearch } from './source.search';
 
 export class Agent {
     agent_uuid: string;
@@ -15,4 +16,5 @@ export class Agent {
     created_at: string;
     updated_at: string;
     employers: Employer[];
+    sourceSearch: SourceSearch[];
 }
