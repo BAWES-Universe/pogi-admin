@@ -25,6 +25,7 @@
     <ion-grid>
         <ion-row>
             <ion-col>Currency</ion-col>
+            <ion-col>Symbol</ion-col>
             <ion-col>Rate</ion-col>
             <ion-col>Max salary</ion-col>
             <ion-col>Sort Order</ion-col>
@@ -32,6 +33,9 @@
         <ion-row *ngFor="let currency of currencies">
             <ion-col>
                 {{ currency.currency }}
+            </ion-col>
+            <ion-col>
+                {{ currency.currency_symbol}}
             </ion-col>
             <ion-col>
                 {{ currency.rate }}
