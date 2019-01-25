@@ -38,6 +38,8 @@ export class CandidateViewPage {
 
         if(!this.candidate) {
             this.loadData();
+        }else{
+            console.log('last_active-> '+JSON.stringify(this.candidate));
         }
     }
 
@@ -54,6 +56,8 @@ export class CandidateViewPage {
         this.candidateService.detail(candidate).subscribe(data => {
 
             this.candidate = data; 
+            console.log('last_active-> '+JSON.stringify(this.candidate));
+            
         },error1 => {},
             ()=>{
             loader.dismissAll();
