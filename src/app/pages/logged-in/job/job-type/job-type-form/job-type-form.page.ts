@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { Validators, FormGroup, FormBuilder } from '@angular/forms';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
@@ -20,7 +20,8 @@ export class JobTypeFormPage implements OnInit {
 
   private loading: boolean = false;
 
-  public model: JobType;
+  @Input() model: JobType;
+
   public operation: string;
 
   public form: FormGroup;
@@ -41,9 +42,9 @@ export class JobTypeFormPage implements OnInit {
     // Load the passed model if available
     //this.model = params.get('model');
 
-    this.job_type_uuid = this.route.snapshot.params.get('job_type_uuid');
+    this.job_type_uuid = this.route.snapshot.paramMap.get('job_type_uuid');
 
-    if (this.job_type_uuid) {
+    if (!this.model && this.job_type_uuid) {
       this.loadData();
     } else {
       this._initForm();

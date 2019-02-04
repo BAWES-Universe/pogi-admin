@@ -132,7 +132,7 @@
 
 </ion-content>
 <ion-footer *ngIf="payment && payment.stripePayment && !payment.stripeRefund">
-  <ion-button full (click)="refund()">
+  <ion-button expand="full" (click)="refund()">
     Refund {{ payment.stripePayment.amount/100 }} {{ payment.stripePayment.currency }}
   </ion-button>
 </ion-footer>

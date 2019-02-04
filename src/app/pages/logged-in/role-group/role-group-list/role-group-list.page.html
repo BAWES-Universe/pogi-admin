@@ -8,7 +8,7 @@
       </ion-menu-toggle>
     </ion-buttons>
     <ion-title>Role Groups </ion-title>
-    <ion-buttons right>
+    <ion-buttons slot="end">
       <ion-button clear color="primary" (click)="roleListPage()">
         All Roles
       </ion-button>
@@ -24,7 +24,7 @@
         {{ roleGroup.role_group_name_en }}
       </button>
 
-      <ion-item-options side="right">
+      <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(roleGroup)">
           <ion-icon name="create"></ion-icon>
           Edit
@@ -48,7 +48,7 @@
 </ion-content>
 
 <ion-footer>
-  <ion-button full (click)="create()">
+  <ion-button expand="full" (click)="create()">
     Create
   </ion-button>
 </ion-footer>

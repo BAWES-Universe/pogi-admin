@@ -7,6 +7,7 @@ import { Rule } from 'src/app/models/rule';
 //services 
 import { CommonService } from 'src/app/services/common.service';
 import { QuestionService } from 'src/app/services/logged-in/question.service';
+import { QuestionRulePage } from '../question-rule/question-rule.page';
 
 
 @Component({
@@ -68,9 +69,9 @@ export class QuestionViewPage implements OnInit {
     rule.question_uuid = this.question.question_uuid;
 
     let mdl = await this._modalCtrl.create({
-      component: 'question-rule',
+      component: QuestionRulePage,
       componentProps: {
-        rule: rule,
+        model: rule,
         question: this.question
       }
     });

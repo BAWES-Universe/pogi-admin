@@ -30,7 +30,7 @@ export class InvoiceViewPage implements OnInit {
   }
 
   ngOnInit() {
-    this.invoice_uuid = this.route.snapshot.params.get('invoice_uuid');
+    this.invoice_uuid = this.route.snapshot.paramMap.get('invoice_uuid');
     //this.invoice = params.get('invoice');    
 
     this.loadData();
@@ -57,8 +57,6 @@ export class InvoiceViewPage implements OnInit {
    * @param payment 
    */
   paymentSelected(payment) {
-    this.router.navigate(['payment-view', {
-      'payment_uuid': payment.payment_uuid
-    }]);
+    this.router.navigate(['payment-view', payment.payment_uuid]);
   }
 }

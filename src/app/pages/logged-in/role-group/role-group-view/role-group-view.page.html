@@ -44,7 +44,7 @@
         <p>{{ role.role_sort_order }}</p>
       </button>
 
-      <ion-item-options side="right">
+      <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(role)">
           <ion-icon name="create"></ion-icon>
           Edit
@@ -61,7 +61,7 @@
 </ion-content>
 
 <ion-footer>
-  <ion-button full (click)="create()">
+  <ion-button expand="full" (click)="create()">
     Add Role
   </ion-button>
 </ion-footer>

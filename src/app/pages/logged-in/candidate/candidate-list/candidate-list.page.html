@@ -43,9 +43,9 @@
             <ion-item>
               <ion-label color="primary" floating>Gender</ion-label>
               <ion-select [(ngModel)]="filterParams.gender">
-                <ion-option>All</ion-option>
-                <ion-option value="0">Female</ion-option>
-                <ion-option value="1">Male</ion-option>
+                <ion-select-option>All</ion-select-option>
+                <ion-select-option value="0">Female</ion-select-option>
+                <ion-select-option value="1">Male</ion-select-option>
               </ion-select>
             </ion-item>
           </ion-col>
@@ -74,7 +74,7 @@
   <ion-list>
 
     <ion-item-sliding *ngFor="let candidate of candidates">
-      <button ion-item (click)="rowSelected(candidate)">
+      <ion-button (click)="rowSelected(candidate)">
         <ion-avatar item-start>
           <img [defaultImage]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
             [lazyLoad]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
@@ -89,9 +89,9 @@
             , {{ transform(candidate._rankingInfo.geoDistance) }}
           </span>
         </small>
-      </button>
+      </ion-button>
 
-      <ion-item-options side="right">
+      <ion-item-options side="end">
         <ion-button color="danger" (click)="deleteCandidate(candidate)">
           <ion-icon name="trash"></ion-icon>
           Delete

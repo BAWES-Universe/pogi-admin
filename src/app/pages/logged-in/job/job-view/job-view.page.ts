@@ -8,6 +8,7 @@ import { CommonService } from 'src/app/services/common.service';
 import { CandidateTimeline } from 'src/app/models/candidate.timline';
 import { JobFilter } from 'src/app/models/job.filter';
 import { Job } from 'src/app/models/job';
+import { ApplicantFilterPage } from '../applicant-filter/applicant-filter.page';
 
 
 @Component({
@@ -51,7 +52,7 @@ export class JobViewPage implements OnInit {
 
     ngOnInit() {
         //this.job = this.params.get('model');
-        this.job_uuid = this.route.snapshot.params.get('job_uuid');
+        this.job_uuid = this.route.snapshot.paramMap.get('job_uuid');
 
         this.storage.ready().then(_ => {
             this.loadDetail();
@@ -82,9 +83,7 @@ export class JobViewPage implements OnInit {
      * @param payment 
      */
     viewPaymentDetail(payment) {
-        this.router.navigate(['payment-view', {
-            payment_uuid: payment.payment_uuid
-        }]);
+        this.router.navigate(['payment-view', payment.payment_uuid]);
     }
 
     /**
@@ -94,7 +93,7 @@ export class JobViewPage implements OnInit {
         this.filterApplicants.title = 'Search applicants';
 
         let model = await this._modalCtrl.create({
-            component: 'applicant-filter',
+            component: ApplicantFilterPage,
             componentProps: this.filterApplicants
         });
         model.onDidDismiss().then(e => {

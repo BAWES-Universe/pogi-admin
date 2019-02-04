@@ -25,8 +25,8 @@
             <ion-item>
               <ion-label color="primary" floating>Payment Type</ion-label>
               <ion-select [(ngModel)]="filterParams.payment_type_uuid">
-                <ion-option>All</ion-option>
-                <ion-option value="{{ type.payment_type_uuid }}" *ngFor="let type of paymentTypeListData">{{ type.payment_type_name_en }}</ion-option>
+                <ion-select-option>All</ion-select-option>
+                <ion-select-option value="{{ type.payment_type_uuid }}" *ngFor="let type of paymentTypeListData">{{ type.payment_type_name_en }}</ion-select-option>
               </ion-select>
             </ion-item>
           </ion-col>

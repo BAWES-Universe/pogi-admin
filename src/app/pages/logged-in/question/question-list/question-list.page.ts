@@ -8,6 +8,9 @@ import { Question } from 'src/app/models/question';
 //services
 import { CommonService } from 'src/app/services/common.service';
 import { QuestionService } from 'src/app/services/logged-in/question.service';
+import { QuestionFormPage } from '../question-form/question-form.page';
+import { QuestionMajorPage } from '../question-options/question-major/question-major.page';
+import { QuestionTagPage } from '../question-options/question-tag/question-tag.page';
 
 
 @Component({
@@ -86,10 +89,7 @@ export class QuestionListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['question-view', {
-      'model': model,
-      'question_uuid': model.question_uuid
-    }]);
+    this.router.navigate(['question-view', model.question_uuid]);
   }
 
   /**
@@ -97,7 +97,7 @@ export class QuestionListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'question-form'
+      component: QuestionFormPage
     });
     modal.onDidDismiss().then(e => {
       let data = e.data; 
@@ -115,8 +115,9 @@ export class QuestionListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'question-form',
+      component: QuestionFormPage,
       componentProps: {
+        model: model,
         question_uuid: model.question_uuid
       }
     });
@@ -215,7 +216,7 @@ export class QuestionListPage implements OnInit {
    */
   async selectMajor() {
     let mdl = await this._modalCtrl.create({
-      component: 'question-major'
+      component: QuestionMajorPage,
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
@@ -232,7 +233,7 @@ export class QuestionListPage implements OnInit {
    */
   async selectTag() {
     let mdl = await this._modalCtrl.create({
-      component: 'question-tag'
+      component: QuestionTagPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {

@@ -6,6 +6,7 @@ import { Industry } from 'src/app/models/industry';
 //services
 import { IndustryService } from 'src/app/services/logged-in/industry.service';
 import { CommonService } from 'src/app/services/common.service';
+import { IndustryFormPage } from '../industry-form/industry-form.page';
 
 
 @Component({
@@ -92,10 +93,7 @@ export class IndustryListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['industry-view', {
-      //'model': model,
-      'industry_uuid': model.industry_uuid
-    }]);
+    this.router.navigate(['industry-view', model.industry_uuid]);
   }
 
   /**
@@ -103,7 +101,7 @@ export class IndustryListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'industry-form'
+      component: IndustryFormPage
     });
     modal.onDidDismiss().then(e => {
       if (e.data && e.data.refresh) {
@@ -119,8 +117,9 @@ export class IndustryListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'industry-form',
+      component: IndustryFormPage,
       componentProps: {
+        model: model,
         industry_uuid: model.industry_uuid
       }
     });

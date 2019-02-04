@@ -6,7 +6,7 @@
 
         <ion-title>Question Rule</ion-title>
 
-        <ion-buttons right>
+        <ion-buttons slot="end">
             <ion-button clear color="primary" [disabled]="!form.valid" (click)="save()">
                 Save
             </ion-button>
@@ -21,12 +21,12 @@
             <ion-item *ngIf="this.question.question_type != '1'">
                 <ion-label floating>Comparison Operator</ion-label>
                 <ion-select formControlName="comparison_operator">
-                    <ion-option value="contain" *ngIf="this.question.question_type == 2 || this.question.question_type == 3 || this.question.question_type == 4">Contain</ion-option>
-                    <ion-option value="less_than" *ngIf="this.question.question_type == 2 || this.question.question_type == 5 || this.question.question_type == 6">Less
-                        Then</ion-option>
-                    <ion-option value="greater_than" *ngIf="this.question.question_type == 2 || this.question.question_type == 5 || this.question.question_type == 6">Greater
-                        Then</ion-option>
-                    <ion-option value="equals" *ngIf="this.question.question_type == 2 || this.question.question_type == 5 || this.question.question_type == 6">Equals</ion-option>
+                    <ion-select-option value="contain" *ngIf="this.question.question_type == 2 || this.question.question_type == 3 || this.question.question_type == 4">Contain</ion-select-option>
+                    <ion-select-option value="less_than" *ngIf="this.question.question_type == 2 || this.question.question_type == 5 || this.question.question_type == 6">Less
+                        Then</ion-select-option>
+                    <ion-select-option value="greater_than" *ngIf="this.question.question_type == 2 || this.question.question_type == 5 || this.question.question_type == 6">Greater
+                        Then</ion-select-option>
+                    <ion-select-option value="equals" *ngIf="this.question.question_type == 2 || this.question.question_type == 5 || this.question.question_type == 6">Equals</ion-select-option>
                 </ion-select>
             </ion-item>
             <ion-item>
@@ -35,8 +35,8 @@
                 <ion-input *ngIf="this.question.question_type != '1'" type="text" formControlName="comparison_value"></ion-input>
 
                 <ion-select *ngIf="this.question.question_type == '1'" formControlName="comparison_value">
-                    <ion-option value="Yes">Yes</ion-option>
-                    <ion-option value="No">No</ion-option>
+                    <ion-select-option value="Yes">Yes</ion-select-option>
+                    <ion-select-option value="No">No</ion-select-option>
                 </ion-select>
             </ion-item>
             <ion-item>

@@ -88,9 +88,6 @@ export class AccessRequestListPage implements OnInit {
    * When its selected, Load Detail Page
    */
   rowSelected(model) {
-    this.router.navigate(['employer-access-request-view', {
-      //'model': model,
-      'employer_uuid': model.employer_uuid
-    }]);
+    this.router.navigate(['employer-access-request-view', model.employer_uuid]);
   }
 }

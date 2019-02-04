@@ -22,7 +22,7 @@
         {{ industry.industry_name_en }}
       </button>  
 
-      <ion-item-options side="right">
+      <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(industry)">
           <ion-icon name="create"></ion-icon>
           Edit
@@ -42,5 +42,5 @@
 </ion-content>
 
 <ion-footer>
-  <ion-button full (click)="create()"> Create</ion-button>
+  <ion-button expand="full" (click)="create()"> Create</ion-button>
 </ion-footer>

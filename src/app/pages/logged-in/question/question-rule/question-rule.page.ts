@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup, Validators, FormBuilder } from '@angular/forms';
 import { AlertController, LoadingController, ModalController } from '@ionic/angular';
 //services
@@ -7,6 +7,7 @@ import { QuestionService } from 'src/app/services/logged-in/question.service';
 //models 
 import { Rule } from 'src/app/models/rule';
 import { Question } from 'src/app/models/job';
+import { QuestionTagPage } from '../question-options/question-tag/question-tag.page';
 
 
 @Component({
@@ -18,9 +19,8 @@ export class QuestionRulePage implements OnInit {
 
   public comparison_operators = [];
 
-  public question: Question;
-
-  public model: Rule;
+  @Input() question: Question;
+  @Input() model: Rule;
 
   public form: FormGroup;
 
@@ -100,7 +100,7 @@ export class QuestionRulePage implements OnInit {
    */
   async selectTag() {
     let mdl = await this._modalCtrl.create({
-      component: 'question-tag'
+      component: QuestionTagPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {

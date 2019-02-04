@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ModalController, LoadingController, AlertController } from '@ionic/angular';
@@ -20,7 +20,7 @@ export class PromoCodeFormPage implements OnInit {
 
   private code_uuid: string;
 
-  public model: PromoCode;
+  @Input() model: PromoCode;
 
   public operation: string;
 
@@ -42,7 +42,11 @@ export class PromoCodeFormPage implements OnInit {
 
     this.code_uuid = this.route.snapshot.params.code_uuid;
 
-    this.loadData();
+    if(this.code_uuid && !this.model) { 
+      this.loadData();
+    } else {
+      this._initForm();
+    }
   }
 
   loadData() {

@@ -26,8 +26,8 @@ export class LanguageViewPage implements OnInit {
   }
 
   ngOnInit() {
-    //this.language = this.route.snapshot.params.get('model');
-    this.language_uuid = this.route.snapshot.params.get('language_uuid');
+    //this.language = this.route.snapshot.paramMap.get('model');
+    this.language_uuid = this.route.snapshot.paramMap.get('language_uuid');
 
     this.loadData();
   }

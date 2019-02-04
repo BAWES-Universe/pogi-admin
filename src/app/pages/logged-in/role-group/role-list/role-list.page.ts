@@ -6,6 +6,7 @@ import { CommonService } from 'src/app/services/common.service';
 import { RoleService } from 'src/app/services/logged-in/role.service';
 //models 
 import { Role } from 'src/app/models/role';
+import { RoleFormPage } from '../role-form/role-form.page';
 
 
 @Component({
@@ -94,7 +95,7 @@ export class RoleListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'role-form'
+      component: RoleFormPage,
     });
     // Refresh List if required
     modal.onDidDismiss().then(e => {
@@ -113,8 +114,9 @@ export class RoleListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'role-form',
+      component: RoleFormPage,
       componentProps: {
+        model: model,
         role_uuid: model.role_uuid
       }
     });

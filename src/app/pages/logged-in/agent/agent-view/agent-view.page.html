@@ -211,10 +211,10 @@
     </div>
 </ion-content>
 <ion-footer>
-    <ion-button color="danger" *ngIf="agent && agent.status" full (click)="changeStatus(0)" full>
+    <ion-button color="danger" *ngIf="agent && agent.status" (click)="changeStatus(0)" expand="full">
         Ban Agent Temporary
     </ion-button>
-    <ion-button color="secondary" *ngIf="agent && !agent.status" full (click)="changeStatus(1)" full>
+    <ion-button color="secondary" *ngIf="agent && !agent.status" (click)="changeStatus(1)" expand="full">
         Re Activate Agent
     </ion-button>
 </ion-footer>

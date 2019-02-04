@@ -45,14 +45,14 @@
 
         <ion-item-sliding *ngFor="let candidate of candidates">
 
-          <button ion-item (click)="rowSelected(candidate)">
+          <ion-item (click)="rowSelected(candidate)">
             <ion-avatar item-start>
               <img [src]="candidate.profile_photo_url">
             </ion-avatar>
             <h2>{{ candidate.firstname }} {{ candidate.lastname }}</h2>
-          </button>
+          </ion-item>
 
-          <ion-item-options side="right">
+          <ion-item-options side="end">
             <ion-button color="danger" (click)="deleteCandidate(candidate)">
               <ion-icon name="trash"></ion-icon>
               Delete

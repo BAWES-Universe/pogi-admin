@@ -19,15 +19,15 @@
 
   <ion-list>
     <ion-item-sliding *ngFor="let row of promoCodes">
-      <button ion-item (click)="rowSelected(row)">
+      <ion-item (click)="rowSelected(row)">
         {{ row.code_text }}<br>
         <small><span>Credit</span> {{ row.code_credit }} USD</small><br>
         <small><span>Expiry date</span> {{ row.code_expiry_date | date }}</small><br>
         <small><span>Max Usage </span>{{ row.code_max_usage }}</small><br>
         <small><span>Last Updated @ </span>{{ row.code_updated_datetime }}</small>
-      </button>
+      </ion-item>
 
-      <ion-item-options side="right">
+      <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(row)">
           <ion-icon name="create"></ion-icon>
           Edit
@@ -48,7 +48,7 @@
 </ion-content>
 
 <ion-footer>
-  <ion-button full (click)="create()">
+  <ion-button expand="full" (click)="create()">
     Create
   </ion-button>
 </ion-footer>

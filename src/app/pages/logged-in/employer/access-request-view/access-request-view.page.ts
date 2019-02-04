@@ -35,7 +35,7 @@ export class AccessRequestViewPage implements OnInit {
   ngOnInit() {
     //this.request = params.get('model');
 
-    this.request_uuid = this.route.snapshot.params.get('request_uuid');
+    this.request_uuid = this.route.snapshot.paramMap.get('request_uuid');
 
     this.loadData();
   }

@@ -30,7 +30,7 @@ export class PaymentViewPage implements OnInit {
   }
 
   ngOnInit() {
-    this.payment_uuid = this.route.snapshot.params.get('payment_uuid');
+    this.payment_uuid = this.route.snapshot.paramMap.get('payment_uuid');
 
     this.loadData();
   }

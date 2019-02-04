@@ -5,6 +5,7 @@ import { CommonService } from 'src/app/services/common.service';
 import { SchoolService } from 'src/app/services/logged-in/school.service';
 //models
 import { School } from 'src/app/models/school';
+import { SchoolPage } from '../../filter/school/school.page';
 
 
 @Component({
@@ -38,7 +39,7 @@ export class SchoolGroupPage implements OnInit {
      */
     async addSchool() {
         let modal = await this.modalCtrl.create({
-            component: 'school',
+            component: SchoolPage,
             componentProps: {
                 model: new School(),
                 data_source: 1//added by users 
@@ -69,7 +70,7 @@ export class SchoolGroupPage implements OnInit {
      */
     async pickNewSchool() {
         let modal = await this.modalCtrl.create({
-            component: 'school',
+            component: SchoolPage,
             componentProps: {
                 model: new School(),
                 data_source: 0//added by admin

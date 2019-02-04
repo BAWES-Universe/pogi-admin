@@ -6,7 +6,7 @@
 
     <ion-title>{{ operation }}</ion-title>
 
-    <ion-buttons right>
+    <ion-buttons slot="end">
       <ion-button clear color="primary" [disabled]="!form.valid" (click)="save()">
         Save
       </ion-button>
@@ -36,7 +36,7 @@
       <ion-item *ngIf="roleGroups && !model.role_group_uuid">
         <ion-label floating>Degree Group</ion-label>
         <ion-select formControlName="group_id">
-          <ion-option value="{{group.role_group_uuid}}" *ngFor="let group of roleGroups">{{group.role_group_name_en}}</ion-option>
+          <ion-select-option value="{{group.role_group_uuid}}" *ngFor="let group of roleGroups">{{group.role_group_name_en}}</ion-select-option>
         </ion-select>
       </ion-item>
     </ion-list>

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { Validators, FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ModalController, LoadingController, AlertController } from '@ionic/angular';
@@ -8,6 +8,7 @@ import { ConclusionService } from 'src/app/services/logged-in/conclusion.service
 //models
 import { Conclusion } from 'src/app/models/conclusion';
 import { ConclusionTag } from 'src/app/models/conclusion.tag';
+import { TagPage } from '../../filter/tag/tag.page';
 
 
 @Component({
@@ -21,7 +22,8 @@ export class ConclusionFormPage implements OnInit {
 
   private loading: boolean = false;
 
-  public model: Conclusion;
+  @Input() model: Conclusion;
+
   public operation: string;
 
   public form: FormGroup;
@@ -58,9 +60,10 @@ export class ConclusionFormPage implements OnInit {
   ngOnInit() {
     // Load the passed model if available
     //this.model = params.get('model');
-    this.conclusion_uuid = this.route.snapshot.params.get('conclusion_uuid');
 
-    if (this.conclusion_uuid) {
+    this.conclusion_uuid = this.route.snapshot.paramMap.get('conclusion_uuid');
+
+    if(!this.model && this.conclusion_uuid) {
       this.loadData();
     } else {
       this._initForm();
@@ -117,7 +120,7 @@ export class ConclusionFormPage implements OnInit {
    */
   async pickTag() {
     let mdl = await this._modalCtrl.create({
-      component: 'tag'
+      component: TagPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {

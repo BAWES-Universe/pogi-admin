@@ -6,6 +6,7 @@ import { BenefitSuggestion } from 'src/app/models/benefit.suggestion';
 //services 
 import { CommonService } from 'src/app/services/common.service';
 import { BenefitSuggestionService } from 'src/app/services/logged-in/benefit.suggestion.service';
+import { BenefitSuggestionFormPage } from '../benefit-suggestion-form/benefit-suggestion-form.page';
 
 
 @Component({
@@ -75,10 +76,7 @@ export class BenefitSuggestionListPage implements OnInit {
    * When its selected, Load Detail Page
    */
   rowSelected(model) {
-    this.router.navigate(['benefit-suggestion-view', {
-      'model': model,
-      'benefit_suggestion_uuid': model.benefit_suggestion_uuid
-    }]);
+    this.router.navigate(['benefit-suggestion-view', model.benefit_suggestion_uuid]);
   }
 
   /**
@@ -86,7 +84,7 @@ export class BenefitSuggestionListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'benefit-suggestion-form',
+      component: BenefitSuggestionFormPage,
       componentProps: {
         model: new BenefitSuggestion()
       }
@@ -105,7 +103,7 @@ export class BenefitSuggestionListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'benefit-suggestion-form', 
+      component: BenefitSuggestionFormPage,
       componentProps: {
         model: model
       }

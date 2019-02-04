@@ -69,9 +69,6 @@ export class CountryListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['country-view', {
-      //'model': model, 
-      'country_uuid': model.country_uuid
-    }]);
+    this.router.navigate(['country-view', model.country_uuid]);
   }
 }

@@ -100,10 +100,7 @@ export class EmployerListPage implements OnInit {
    * When its selected, Load Detail Page
    */
   rowSelected(model) {
-    this.router.navigate(['employer-view', {
-      //'model': model,
-      'employer_uuid': model.employer_uuid
-    }]);
+    this.router.navigate(['employer-view', model.employer_uuid]);
   }
 
   /**
@@ -111,8 +108,6 @@ export class EmployerListPage implements OnInit {
    * @param agent 
    */
   openAgentDetail(agent) {
-    this.router.navigate(['agent-view', {
-      'agent_uuid': agent.agent_uuid
-    }]);
+    this.router.navigate(['agent-view', agent.agent_uuid]);
   }
 }

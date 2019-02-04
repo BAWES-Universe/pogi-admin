@@ -6,6 +6,7 @@ import { CommonService } from 'src/app/services/common.service';
 import { TagService } from 'src/app/services/logged-in/tag.service';
 //models 
 import { Tag } from 'src/app/models/tag';
+import { TagFormPage } from '../tag-form/tag-form.page';
 
 
 @Component({
@@ -83,10 +84,7 @@ export class TagListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['tag-view', {
-      'model': model,
-      'tag_uuid': model.tag_uuid
-    }]);
+    this.router.navigate(['tag-view', model.tag_uuid]);
   }
 
   /**
@@ -94,7 +92,7 @@ export class TagListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'tag-form'
+      component: TagFormPage
     });
     modal.onDidDismiss().then(e => {
       let data = e.data; 
@@ -112,8 +110,9 @@ export class TagListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'tag-form',
+      component: TagFormPage,
       componentProps: {
+        model: model, 
         tag_uuid: model.tag_uuid
       }
     });

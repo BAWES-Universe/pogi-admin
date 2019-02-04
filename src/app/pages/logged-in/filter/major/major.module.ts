@@ -6,6 +6,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 
 import { MajorPage } from './major.page';
+import { LoadingModalModule } from 'src/app/components/loading-modal/loading-modal.module';
 
 const routes: Routes = [
   {
@@ -15,10 +16,14 @@ const routes: Routes = [
 ];
 
 @NgModule({
+  entryComponents: [
+    MajorPage
+  ],
   imports: [
     CommonModule,
     FormsModule,
     IonicModule,
+    LoadingModalModule,
     RouterModule.forChild(routes)
   ],
   declarations: [MajorPage]

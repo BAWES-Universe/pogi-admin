@@ -19,9 +19,9 @@
         <ion-item-sliding *ngFor="let conclusion of conclusions">
             <button ion-item (click)="rowSelected(conclusion)">
                 {{ conclusion.conclusion_title }}
-                <ion-badge item-right>{{ conclusion.conclusion_candidate_count }}</ion-badge>
+                <ion-badge float-right>{{ conclusion.conclusion_candidate_count }}</ion-badge>
             </button>
-            <ion-item-options side="right">
+            <ion-item-options side="end">
                 <ion-button color="primary" (click)="edit(conclusion)">
                     <ion-icon name="create"></ion-icon>
                     Edit
@@ -43,7 +43,7 @@
 </ion-content>
 
 <ion-footer>
-    <ion-button full (click)="create()">
+    <ion-button expand="full" (click)="create()">
         Create
     </ion-button>
 </ion-footer>

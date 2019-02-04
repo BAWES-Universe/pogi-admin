@@ -143,8 +143,6 @@ export class CandidateReportedListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['candidate-reported-view', {
-      'candidate_reported_uuid': model.candidate_reported_uuid
-    }]);
+    this.router.navigate(['candidate-reported-view', model.candidate_reported_uuid]);
   }
 }

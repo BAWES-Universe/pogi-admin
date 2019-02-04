@@ -19,7 +19,7 @@
         {{ degreeGroup.degree_group_name_en }}
       </button>
 
-      <ion-item-options side="right">
+      <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(degreeGroup)">
           <ion-icon name="create"></ion-icon>
           Edit
@@ -36,7 +36,7 @@
 </ion-content>
 
 <ion-footer>
-  <ion-button full (click)="create()">
+  <ion-button expand="full" (click)="create()">
     Create
   </ion-button>
 </ion-footer>
