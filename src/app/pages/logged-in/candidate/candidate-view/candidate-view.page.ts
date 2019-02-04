@@ -1,0 +1,121 @@
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
+import { ModalController, ToastController, AlertController, LoadingController } from '@ionic/angular';
+//model 
+import { Candidate } from 'src/app/models/candidate';
+//services 
+import { CandidateService } from 'src/app/services/logged-in/candidate.service';
+import { CommonService } from 'src/app/services/common.service';
+
+
+@Component({
+  selector: 'app-candidate-view',
+  templateUrl: './candidate-view.page.html',
+  styleUrls: ['./candidate-view.page.scss'],
+})
+export class CandidateViewPage implements OnInit {
+
+  public segment = 'details';
+
+  public candidate_uuid: string;
+  public candidate: Candidate;
+
+  constructor(
+    private route: ActivatedRoute,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public _toastCtrl: ToastController,
+    public _modalCtrl: ModalController,
+    private commonService: CommonService,
+    public candidateService: CandidateService
+  ) { }
+
+  ngOnInit() {
+    this.candidate_uuid = this.route.snapshot.params.get('candidate_uuid');
+
+    this.loadData();
+  }
+
+  /**
+   * load candidate details 
+   */
+  async loadData() {
+    let loader = await this._loadingCtrl.create();
+    loader.present();
+
+    let candidate = new Candidate;
+    candidate.candidate_uuid = this.candidate_uuid;
+
+    this.candidateService.detail(candidate).subscribe(data => {
+      loader.dismiss();
+      this.candidate = data;
+    }, _ => {
+      loader.dismiss();
+    })
+  }
+
+  /**
+   * change status change
+   * @param {number} status
+   */
+  async changeStatus(status: number) {
+    let confirm = await this._alertCtrl.create({
+      header: 'Change Status?',
+      message: 'Are you sure you want to change Candidate Status?',
+      buttons: [
+        {
+          text: 'Yes',
+          handler: () => this.changeStatusConfirmed(status)
+        },
+        {
+          text: 'No'
+        }
+      ]
+    });
+    confirm.present();
+  }
+
+  /**
+   * on status change confirmed 
+   * @param status 
+   */
+  async changeStatusConfirmed(status) {
+
+    let loader = await this._loadingCtrl.create();
+    loader.present();
+
+    this.candidateService.changeStatus(this.candidate, status).subscribe(jsonResp => {
+
+      if (jsonResp.operation == 'error') {
+
+        this._alertCtrl.create({
+          header: 'Error!',
+          message: this.commonService.errorMessage(jsonResp.message),
+          buttons: ['OK']
+        }).then(alert => alert.present());
+      }
+
+      if (jsonResp.operation == 'success') {
+        this._toastCtrl.create({
+          message: jsonResp.message,
+          duration: 3000
+        }).then(toast => toast.present());
+      }
+
+      loader.dismiss();
+
+      this.dismiss();
+
+    }, _ => {
+
+      loader.dismiss();
+    });
+  }
+
+  /**
+   * dismiss view 
+   */
+  dismiss() {
+    this._modalCtrl.dismiss();
+  }
+}

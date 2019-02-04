@@ -1,0 +1,30 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title *ngIf="major">{{ major.major_name_en }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content padding>
+
+  <ion-list *ngIf="major">
+    <ion-item>
+      <h5>Major ID</h5>
+      <p>{{ major.major_uuid }}</p>
+    </ion-item>
+
+    <ion-item>
+      <h5>Major Name</h5>
+      <p>{{ major.major_name_en }}</p>
+    </ion-item>
+
+    <ion-item>
+      <h5>Major Name - Arabic</h5>
+      <p>{{ major.major_name_ar }}</p>
+    </ion-item>
+  </ion-list>
+
+</ion-content>

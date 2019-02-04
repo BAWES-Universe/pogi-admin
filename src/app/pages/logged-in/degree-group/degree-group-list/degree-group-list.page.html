@@ -1,0 +1,42 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-toggle>
+          <ion-button>
+              <ion-icon slot="icon-only" name="menu"></ion-icon>
+            </ion-button>
+      </ion-menu-toggle>
+    </ion-buttons>
+    <ion-title>Degree Groups </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <loading-modal [loading]="loading" type="text"></loading-modal>
+  <ion-list>
+    <ion-item-sliding *ngFor="let degreeGroup of degreeGroups">
+      <button ion-item (click)="rowSelected(degreeGroup)">
+        {{ degreeGroup.degree_group_name_en }}
+      </button>
+
+      <ion-item-options side="right">
+        <ion-button color="primary" (click)="edit(degreeGroup)">
+          <ion-icon name="create"></ion-icon>
+          Edit
+        </ion-button>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>
+
+<ion-footer>
+  <ion-button full (click)="create()">
+    Create
+  </ion-button>
+</ion-footer>

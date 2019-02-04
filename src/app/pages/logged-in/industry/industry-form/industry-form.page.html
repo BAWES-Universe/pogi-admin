@@ -1,0 +1,36 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-back-button></ion-back-button>
+        </ion-buttons>
+        
+    <ion-title>{{ operation }}</ion-title>
+
+    <ion-buttons right>
+      <ion-button clear color="primary" 
+        [disabled]="!form.valid"
+        (click)="save()">
+        Save
+      </ion-button>
+    </ion-buttons>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content padding>
+  <form [formGroup]="form">
+    <ion-list>
+        <ion-item>
+          <ion-label floating>Name</ion-label>
+          <ion-input type="text" formControlName="name_en"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label floating>Name - Arabic</ion-label>
+          <ion-input type="text" formControlName="name_ar"></ion-input>
+        </ion-item>  
+        <ion-item>
+          <ion-label floating>Icon name</ion-label>
+          <ion-input type="text" formControlName="icon"></ion-input>
+        </ion-item>  
+    </ion-list>
+  </form>
+</ion-content>

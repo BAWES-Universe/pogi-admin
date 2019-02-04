@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title *ngIf="benefit">{{ benefit.benefit_name}}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content padding>
+
+  <ion-list *ngIf="benefit">
+    <ion-item>
+      <h5>ID</h5>
+      <p>{{ benefit.benefit_suggestion_uuid }}</p>
+    </ion-item>
+    <ion-item>
+      <h5>Name</h5>
+      <p>{{ benefit.benefit_name }}</p>
+    </ion-item>
+    <ion-item>
+      <h5>Name - Arabic</h5>
+      <p>{{ benefit.benefit_name_ar }}</p>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
