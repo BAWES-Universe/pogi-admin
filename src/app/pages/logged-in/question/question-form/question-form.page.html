@@ -20,12 +20,12 @@
             <ion-item>
                 <ion-label floating>Type</ion-label>
                 <ion-select formControlName="type">
-                    <ion-option value="1">Boolean</ion-option>
-                    <ion-option value="2">Multiple Choice</ion-option>
-                    <ion-option value="3">Text Input</ion-option>
-                    <ion-option value="4">File Input</ion-option>
-                    <ion-option value="5">Integer Input</ion-option>
-                    <ion-option value="6">Decimal Input</ion-option>
+                    <ion-select-option value="1">Boolean</ion-select-option>
+                    <ion-select-option value="2">Multiple Choice</ion-select-option>
+                    <ion-select-option value="3">Text Input</ion-select-option>
+                    <ion-select-option value="4">File Input</ion-select-option>
+                    <ion-select-option value="5">Integer Input</ion-select-option>
+                    <ion-select-option value="6">Decimal Input</ion-select-option>
                 </ion-select>
             </ion-item>
 
@@ -47,7 +47,7 @@
                 <ion-list>
                     <ion-item *ngFor="let questionChoice of model.questionChoices;let i = index">
                         {{ questionChoice.question_choice_value}}
-                        <ion-icon name="close" item-right (click)="removeQuestionChoice(i)"></ion-icon>
+                        <ion-icon name="close" float-right (click)="removeQuestionChoice(i)"></ion-icon>
                     </ion-item>
                     <ion-item>
                         <ion-button (click)="addQuestionChoice()">+ Add Question Choice</ion-button>
@@ -96,7 +96,7 @@
                     <ng-container *ngFor="let tagQuestion of model.tagQuestions">
                         <ion-item *ngIf="tagQuestion.tag">
                             {{ tagQuestion.tag.tag_name_en }}
-                            <ion-icon name="close" item-right (click)="removeTag(tagQuestion.tag_uuid)"></ion-icon>
+                            <ion-icon name="close" float-right (click)="removeTag(tagQuestion.tag_uuid)"></ion-icon>
                         </ion-item>
                     </ng-container>
                     <ion-item>
@@ -111,7 +111,7 @@
                 <ion-list>
                     <ion-item *ngFor="let majorQuestion of model.majorQuestions">
                         {{ majorQuestion.major.major_name_en }}
-                        <ion-icon name="close" item-right (click)="removeMajor(majorQuestion.major_uuid)"></ion-icon>
+                        <ion-icon name="close" float-right (click)="removeMajor(majorQuestion.major_uuid)"></ion-icon>
                     </ion-item>
                     <ion-item>
                         <ion-button (click)="addMajor()">+ Add Major</ion-button>
@@ -126,7 +126,7 @@
                     <ng-container *ngFor="let row of model.questionConclusion">
                         <ion-item *ngIf="row.conclusion">
                             {{ row.conclusion.conclusion_title }}
-                            <ion-icon name="close" item-right (click)="removeConclusion(row.conclusion_uuid)"></ion-icon>
+                            <ion-icon name="close" float-right (click)="removeConclusion(row.conclusion_uuid)"></ion-icon>
                         </ion-item>
                     </ng-container>
                     <ion-item>
@@ -141,7 +141,7 @@
                 <ion-list>
                     <ion-item *ngFor="let country of model.questionNationality">
                         {{ country.country.country_name_en }}
-                        <ion-icon name="close" item-right (click)="removeNationality(country.country_uuid)"></ion-icon>
+                        <ion-icon name="close" float-right (click)="removeNationality(country.country_uuid)"></ion-icon>
                     </ion-item>
                     <ion-item>
                         <ion-button (click)="addNationality()">+ Add Nationality</ion-button>
@@ -155,7 +155,7 @@
                 <ion-list>
                     <ion-item *ngFor="let row of model.questionGender">
                         {{ row.gender_title }}
-                        <ion-icon name="close" item-right (click)="removeGender(row.gender)"></ion-icon>
+                        <ion-icon name="close" float-right (click)="removeGender(row.gender)"></ion-icon>
                     </ion-item>
                     <ion-item>
                         <ion-button (click)="addGender()">+ Add Gender</ion-button>

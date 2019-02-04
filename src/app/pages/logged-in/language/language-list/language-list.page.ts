@@ -6,6 +6,7 @@ import { Language } from 'src/app/models/language';
 //services
 import { CommonService } from 'src/app/services/common.service';
 import { LanguageService } from 'src/app/services/logged-in/language.service';
+import { LanguageFormPage } from '../language-form/language-form.page';
 
 
 @Component({
@@ -76,10 +77,7 @@ export class LanguageListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['language-view', {
-      //'model': model,
-      'language_uuid': model.language_uuid
-    }]);
+    this.router.navigate(['language-view', model.language_uuid]);
   }
 
   /**
@@ -87,7 +85,7 @@ export class LanguageListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'language-form'
+      component: LanguageFormPage,
     });
     // Refresh List if required
     modal.onDidDismiss().then(ev => {
@@ -104,8 +102,9 @@ export class LanguageListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'language-form',
+      component: LanguageFormPage,
       componentProps: {
+        model: model,
         language_uuid: model.language_uuid
       }
     });

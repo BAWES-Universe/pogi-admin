@@ -19,10 +19,10 @@
     <ion-item-sliding *ngFor="let tag of tags">
       <button ion-item (click)="rowSelected(tag)">
         {{ tag.tag_name_en }}
-        <ion-badge item-right>{{ tag.tag_candidate_count }}</ion-badge>
+        <ion-badge float-right>{{ tag.tag_candidate_count }}</ion-badge>
       </button>
 
-      <ion-item-options side="right">
+      <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(tag)">
           <ion-icon name="create"></ion-icon>
           Edit
@@ -45,7 +45,7 @@
 </ion-content>
 
 <ion-footer>
-  <ion-button full (click)="create()">
+  <ion-button expand="full" (click)="create()">
     Create
   </ion-button>
 </ion-footer>

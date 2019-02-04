@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ModalController, ToastController, AlertController, LoadingController } from '@ionic/angular';
 //model 
@@ -17,8 +17,8 @@ export class CandidateViewPage implements OnInit {
 
   public segment = 'details';
 
-  public candidate_uuid: string;
-  public candidate: Candidate;
+  @Input() candidate_uuid: string;
+  @Input() candidate: Candidate;
 
   constructor(
     private route: ActivatedRoute,
@@ -31,9 +31,10 @@ export class CandidateViewPage implements OnInit {
   ) { }
 
   ngOnInit() {
-    this.candidate_uuid = this.route.snapshot.params.get('candidate_uuid');
-
-    this.loadData();
+    if(!this.candidate) {
+      this.candidate_uuid = this.route.snapshot.paramMap.get('candidate_uuid');
+      this.loadData();
+    }
   }
 
   /**

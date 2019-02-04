@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
@@ -16,7 +16,8 @@ import { BenefitSuggestionService } from 'src/app/services/logged-in/benefit.sug
 })
 export class BenefitSuggestionFormPage implements OnInit {
 
-  public model: BenefitSuggestion;
+  @Input() model: BenefitSuggestion;
+
   public operation: string;
 
   public form: FormGroup;
@@ -37,8 +38,14 @@ export class BenefitSuggestionFormPage implements OnInit {
   }
 
   ngOnInit() {
-    this.benefit_suggestion_uuid = this.route.snapshot.params['benefit_suggestion_uuid'];
+    if(!this.model) {
+      this.benefit_suggestion_uuid = this.route.snapshot.params['benefit_suggestion_uuid'];
+      this.loadData();
+    }
+  }
 
+  loadData() {
+    
     this.loading = true; 
 
     this.benefitService.view(this.benefit_suggestion_uuid).subscribe(response => {

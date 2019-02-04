@@ -8,7 +8,7 @@
 
     <ion-title>{{ operation }}</ion-title>
 
-    <ion-buttons right>
+    <ion-buttons slot="end">
       <ion-button clear color="primary" [disabled]="!form || !form.valid" (click)="save()">
         Save
       </ion-button>

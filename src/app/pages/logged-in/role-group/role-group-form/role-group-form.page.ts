@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { Validators, FormGroup, FormBuilder } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
@@ -20,7 +20,7 @@ export class RoleGroupFormPage implements OnInit {
 
   private role_group_uuid: string;
 
-  public model: RoleGroup;
+  @Input() model: RoleGroup;
 
   public operation: string;
 
@@ -40,11 +40,10 @@ export class RoleGroupFormPage implements OnInit {
   ngOnInit() {
     this.role_group_uuid = this.route.snapshot.params.role_group_uuid;
 
-    if (this.role_group_uuid) {
+    if (!this.model && this.role_group_uuid) {
       this.loadData();
     } else {
       this.model = new RoleGroup();
-
       this._initForm();
     }
   }

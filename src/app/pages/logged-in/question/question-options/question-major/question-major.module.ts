@@ -23,6 +23,8 @@ const routes: Routes = [
     SharedModule,
     RouterModule.forChild(routes)
   ],
-  declarations: [QuestionMajorPage]
+  declarations: [
+    QuestionMajorPage
+  ]
 })
 export class QuestionMajorPageModule {}

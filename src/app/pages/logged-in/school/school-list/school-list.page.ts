@@ -6,6 +6,8 @@ import { School } from 'src/app/models/school';
 //services 
 import { CommonService } from 'src/app/services/common.service';
 import { SchoolService } from 'src/app/services/logged-in/school.service';
+import { SchoolFormPage } from '../school-form/school-form.page';
+import { SchoolGroupPage } from '../school-group/school-group.page';
 
 
 @Component({
@@ -85,9 +87,7 @@ export class SchoolListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['school-view', {
-      'school_uuid': model.school_uuid
-    }]);
+    this.router.navigate(['school-view', model.school_uuid]);
   }
 
   /**
@@ -95,7 +95,7 @@ export class SchoolListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'school-form'
+      component: SchoolFormPage
     });
     modal.onDidDismiss().then(e => {
       let data = e.data; 
@@ -113,7 +113,7 @@ export class SchoolListPage implements OnInit {
    */
   async group() {
     let modal = await this._modalCtrl.create({
-      component: 'school-group'
+      component: SchoolGroupPage
     });
     modal.onDidDismiss().then(e => {
       let data = e.data; 
@@ -131,7 +131,7 @@ export class SchoolListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'school-form',
+      component: SchoolFormPage,
       componentProps: {
         model: model
       }

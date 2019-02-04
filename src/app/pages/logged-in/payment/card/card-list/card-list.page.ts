@@ -95,8 +95,6 @@ export class CardListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['card-detail', {
-      'stripe_source_uuid': model.stripe_source_uuid
-    }]);
+    this.router.navigate(['card-detail', model.stripe_source_uuid]);
   }
 }

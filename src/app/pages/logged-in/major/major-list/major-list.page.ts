@@ -6,6 +6,7 @@ import { Major } from 'src/app/models/major';
 //services 
 import { CommonService } from 'src/app/services/common.service';
 import { MajorService } from 'src/app/services/logged-in/major.service';
+import { MajorFormPage } from '../major-form/major-form.page';
 
 
 @Component({
@@ -95,10 +96,7 @@ export class MajorListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['major-view', {
-      //'model': model,
-      'major_uuid': model.major_uuid
-    }]);
+    this.router.navigate(['major-view', model.major_uuid]);
   }
 
   /**
@@ -106,7 +104,7 @@ export class MajorListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'major-form'
+      component: MajorFormPage,
     });
     modal.onDidDismiss().then(e => {
       if (e.data && e.data['refresh']) {
@@ -175,8 +173,9 @@ export class MajorListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'major-form',
+      component: MajorFormPage,
       componentProps: {
+        model: model,
         major_uuid: model.major_uuid
       }
     });

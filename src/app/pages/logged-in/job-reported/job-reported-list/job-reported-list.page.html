@@ -21,7 +21,7 @@
                 <p *ngIf="jobReported.job.job_status == 2">Status: Closed</p>
                 <p *ngIf="jobReported.job.job_status == 3">Status: Pending</p>
             </ion-item>
-            <ion-item-options side="right">
+            <ion-item-options side="end">
                 <ion-button *ngIf="jobReported.job.job_status != 2" color="danger" (click)="close(jobReported)">
                     Close
                 </ion-button>

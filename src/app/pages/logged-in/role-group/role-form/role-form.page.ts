@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
@@ -20,7 +20,10 @@ export class RoleFormPage implements OnInit {
 
   private loading: boolean = false;
 
-  public model: Role;
+  @Input() model: Role;
+
+  @Input() role_group_uuid;
+
   public roleGroups: RoleGroup[];
   public operation: string;
 
@@ -42,15 +45,15 @@ export class RoleFormPage implements OnInit {
     // Load the passed model if available
     //this.model = params.get('model');
 
-    this.model = new Role;
+    if(!this.model)
+      this.model = new Role;
 
-    if (this.route.snapshot.params.get('role_group_uuid')) {
-      this.model.role_group_uuid = this.route.snapshot.params.get('role_group_uuid');
+    if (this.role_group_uuid) {
+      this.model.role_group_uuid = this.role_group_uuid;
     }
 
-    this.model.role_uuid = this.route.snapshot.params.get('role_uuid');
-
-    this.loadData();
+    //this.model.role_uuid = this.route.snapshot.paramMap.get('role_uuid');
+    //this.loadData();
   }
 
   loadData() {

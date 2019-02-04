@@ -30,7 +30,7 @@ export class JobReportedViewPage implements OnInit {
 
     ngOnInit() {
         //this.model = this.navParams.get('model');
-        this.job_reported_uuid = this.route.snapshot.params.get('job_reported_uuid');
+        this.job_reported_uuid = this.route.snapshot.paramMap.get('job_reported_uuid');
 
         this.loadData();
     }
@@ -53,7 +53,7 @@ export class JobReportedViewPage implements OnInit {
      * @param candidate 
      */
     openJobPage(job: Job) {
-        this.router.navigate(['job-view', { job_uuid: job.job_uuid }]);
+        this.router.navigate(['job-view', job.job_uuid]);
     }
 
     /**
@@ -61,6 +61,6 @@ export class JobReportedViewPage implements OnInit {
      * @param candidate 
      */
     openCandidatePage(candidate: Candidate) {
-        this.router.navigate(['candidate-view', { candidate_uuid: candidate.candidate_uuid }]);
+        this.router.navigate(['candidate-view', candidate.candidate_uuid]);
     }
 }

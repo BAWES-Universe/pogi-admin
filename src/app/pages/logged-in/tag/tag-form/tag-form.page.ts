@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { Validators, FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { CommonService } from 'src/app/services/common.service';
@@ -13,9 +13,10 @@ import { Tag } from 'src/app/models/tag';
 })
 export class TagFormPage implements OnInit {
 
-  private tag_uuid: string;
+  @Input() tag_uuid: string;
 
-  public model: Tag;
+  @Input() model: Tag;
+
   public operation: string;
   public suggestedTag: string = '';
 
@@ -40,9 +41,9 @@ export class TagFormPage implements OnInit {
 
     this.tag_uuid = this.route.snapshot.params.tag_uuid; 
 
-    if(this.tag_uuid) {
+    if(!this.model && this.tag_uuid) {//edit form 
       this.loadData(); 
-    } else {
+    } else { //create form 
       this._initForm();
     }
   }

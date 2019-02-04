@@ -256,10 +256,10 @@
 </ion-content>
 
 <ion-footer no-padding>
-    <ion-button *ngIf="candidate && candidate.status == 2" color="secondary" (click)="changeStatus(10)" full>
+    <ion-button *ngIf="candidate && candidate.status == 2" color="secondary" (click)="changeStatus(10)" expand="full">
         Activate Candidate
     </ion-button>
-    <ion-button *ngIf="candidate && candidate.status == 10" color="danger" (click)="changeStatus(2)" full>
+    <ion-button *ngIf="candidate && candidate.status == 10" color="danger" (click)="changeStatus(2)" expand="full">
         In-Activate Candidate
     </ion-button>
 </ion-footer>

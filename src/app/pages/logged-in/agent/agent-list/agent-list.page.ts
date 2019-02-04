@@ -112,10 +112,7 @@ export class AgentListPage implements OnInit {
    * When its selected
    */
   rowSelected(model){
-    this.router.navigate(['agent-view', {
-      'model': model,
-      'agent_uuid': model.agent_uuid
-    }]);
+    this.router.navigate(['agent-view', model.agent_uuid]);
   }
 }
 

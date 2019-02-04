@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 //services
 import { TagService } from 'src/app/services/logged-in/tag.service';
+import { TagFormPage } from '../../../tag/tag-form/tag-form.page';
 
 
 @Component({
@@ -93,7 +94,7 @@ export class QuestionTagPage implements OnInit {
    */
   async showAddTag(text) {
     let mdl = await this._modalCtrl.create({
-      component: 'tag-form',
+      component: TagFormPage,
       componentProps: {
         text: text
       }

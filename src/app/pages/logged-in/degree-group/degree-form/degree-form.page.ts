@@ -40,7 +40,7 @@ export class DegreeFormPage implements OnInit {
     // Load the passed model if available
     //this.model = params.get('model');
 
-    this.degree_uuid = this.route.snapshot.params.get('degree_uuid');
+    this.degree_uuid = this.route.snapshot.paramMap.get('degree_uuid');
 
     if (this.degree_uuid) {
       this.loadData();

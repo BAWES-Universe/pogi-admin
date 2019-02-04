@@ -6,6 +6,8 @@ import { RoleService } from 'src/app/services/logged-in/role.service';
 import { CommonService } from 'src/app/services/common.service';
 import { RoleGroupService } from 'src/app/services/logged-in/role.group.service';
 import { LoadingController, AlertController, ToastController, ModalController } from '@ionic/angular';
+import { Role } from 'src/app/models/role';
+import { RoleFormPage } from '../role-form/role-form.page';
 
 @Component({
   selector: 'app-role-group-view',
@@ -35,7 +37,7 @@ export class RoleGroupViewPage implements OnInit {
   ngOnInit() {
 
     //this.role_group = params.get('model');
-    this.role_group_uuid = this.route.snapshot.params.get('role_group_uuid');
+    this.role_group_uuid = this.route.snapshot.paramMap.get('role_group_uuid');
 
     if (!this.role_group)
       this.loadData();
@@ -58,7 +60,7 @@ export class RoleGroupViewPage implements OnInit {
    */
   async rowSelected(role) {
     let modal = await this._modalCtrl.create({
-      component: 'role-form',
+      component: RoleFormPage,
       componentProps: {
         model: role
       }
@@ -78,8 +80,9 @@ export class RoleGroupViewPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'role-form',
+      component: RoleFormPage,
       componentProps: {
+        model: new Role,
         role_group_uuid: this.role_group_uuid
       }
     });
@@ -99,7 +102,7 @@ export class RoleGroupViewPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'role-form',
+      component: RoleFormPage,
       componentProps: {
         role_group_uuid: model.role_group_uuid
       }

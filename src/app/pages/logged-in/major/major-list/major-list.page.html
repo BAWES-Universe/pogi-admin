@@ -24,7 +24,7 @@
         {{ major.major_name_en }}
       </button>
 
-      <ion-item-options side="right">
+      <ion-item-options side="end">
         <ion-button color="secondary" (click)="publish(major)" *ngIf="major.data_source != 0">
           <ion-icon name="globe"></ion-icon>
           Publish
@@ -48,5 +48,5 @@
 </ion-content>
 
 <ion-footer>
-  <ion-button full (click)="create()"> Create</ion-button>
+  <ion-button expand="full" (click)="create()"> Create</ion-button>
 </ion-footer>

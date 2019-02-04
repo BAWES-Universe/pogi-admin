@@ -45,7 +45,7 @@ export class JobListPage implements OnInit {
   }
 
   ngOnInit() {
-    this.filterParams.job_status = this.route.snapshot.params.get('job_status');
+    this.filterParams.job_status = this.route.snapshot.paramMap.get('job_status');
 
     this.loadData(this.currentPage);
     this.loadJobTypes();
@@ -145,9 +145,6 @@ export class JobListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['job-view', {
-      //'model': model, 
-      'job_uuid': model.job_uuid
-    }]);
+    this.router.navigate(['job-view', model.job_uuid]);
   }
 }

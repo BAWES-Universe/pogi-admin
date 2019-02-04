@@ -15,6 +15,9 @@ const routes: Routes = [
 ];
 
 @NgModule({
+  entryComponents: [
+    QuestionFormPage,
+  ],
   imports: [
     CommonModule,
     FormsModule,
@@ -22,6 +25,8 @@ const routes: Routes = [
     IonicModule,
     RouterModule.forChild(routes)
   ],
-  declarations: [QuestionFormPage]
+  declarations: [
+    QuestionFormPage
+  ]
 })
 export class QuestionFormPageModule {}

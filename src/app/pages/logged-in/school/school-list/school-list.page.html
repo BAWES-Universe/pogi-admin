@@ -40,7 +40,7 @@
         <small>Total Candidates: {{ school.candidateEducationsCount}}</small>
       </button>
 
-      <ion-item-options side="right">
+      <ion-item-options side="end">
         <ion-button color="secondary" (click)="publish(school)" *ngIf="school.data_source == 1">
           <ion-icon name="globe"></ion-icon>
           Publish
@@ -64,5 +64,5 @@
 
 </ion-content>
 <ion-footer>
-  <ion-button full (click)="create()"> Create</ion-button>
+  <ion-button expand="full" (click)="create()"> Create</ion-button>
 </ion-footer>

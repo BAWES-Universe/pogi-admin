@@ -6,6 +6,7 @@ import { PromoCode } from 'src/app/models/promo.code';
 //services
 import { PromoCodeService } from 'src/app/services/logged-in/promo.code.service';
 import { CommonService } from 'src/app/services/common.service';
+import { PromoCodeFormPage } from '../promo-code-form/promo-code-form.page';
 
 
 @Component({
@@ -83,10 +84,7 @@ export class PromoCodeListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['promo-code-view', {
-      //'model': model,
-      'code_uuid': model.code_uuid
-    }]);
+    this.router.navigate(['promo-code-view', model.code_uuid]);
   }
 
   /**
@@ -94,7 +92,7 @@ export class PromoCodeListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'promo-code-form'
+      component: PromoCodeFormPage,
     });
     // Refresh List if required
     modal.onDidDismiss().then(e => {
@@ -111,8 +109,9 @@ export class PromoCodeListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'promo-code-form',
+      component: PromoCodeFormPage,
       componentProps: {
+        model: model,
         code_uuid: model.code_uuid
       }
     });
