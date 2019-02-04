@@ -6,6 +6,7 @@ import { Routes, RouterModule } from '@angular/router';
 import { IonicModule } from '@ionic/angular';
 
 import { TagPage } from './tag.page';
+import { LoadingModalModule } from 'src/app/components/loading-modal/loading-modal.module';
 
 const routes: Routes = [
   {
@@ -19,6 +20,7 @@ const routes: Routes = [
     CommonModule,
     FormsModule,
     IonicModule,
+    LoadingModalModule,
     RouterModule.forChild(routes)
   ],
   declarations: [TagPage]

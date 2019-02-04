@@ -25,7 +25,7 @@ export class ConclusionViewPage implements OnInit {
     ) { }
 
     ngOnInit() {
-        this.conclusion_uuid = this.route.snapshot.params.get('conclusion_uuid');
+        this.conclusion_uuid = this.route.snapshot.paramMap.get('conclusion_uuid');
         //this.conclusion = params.get('model');
 
         this.loadData();

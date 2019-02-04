@@ -5,6 +5,9 @@ import { Router } from '@angular/router';
 import { Payment } from 'src/app/models/payment';
 //services
 import { PaymentService } from 'src/app/services/logged-in/payment.service';
+import { JobPage } from '../../filter/job/job.page';
+import { EmployerPage } from '../../filter/employer/employer.page';
+import { AgentViewPage } from '../../agent/agent-view/agent-view.page';
 
 
 @Component({
@@ -74,7 +77,7 @@ export class PaymentListPage implements OnInit {
    */
   async pickEmployer() {
     let mdl = await this.modalCtrl.create({
-      component: 'employer'
+      component: EmployerPage,
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
@@ -90,7 +93,7 @@ export class PaymentListPage implements OnInit {
    */
   async pickAgent() {
     let mdl = await this.modalCtrl.create({
-      component: 'agent'
+      component: AgentViewPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
@@ -106,7 +109,7 @@ export class PaymentListPage implements OnInit {
    */
   async pickJob() {
     let mdl = await this.modalCtrl.create({
-      component: 'job'
+      component: JobPage,
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
@@ -184,8 +187,6 @@ export class PaymentListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['payment-view', {
-      'payment_uuid': model.payment_uuid
-    }]);
+    this.router.navigate(['payment-view', model.payment_uuid]);
   }
 }

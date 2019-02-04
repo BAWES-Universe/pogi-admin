@@ -27,7 +27,7 @@
         {{ role.role_name_en }} <br />
         <small *ngIf="role.roleGroup">{{role.roleGroup.role_group_name_en}}</small>
       </button>
-      <ion-item-options side="right">
+      <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(role)">
           <ion-icon name="create"></ion-icon>
           Edit

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { School } from 'src/app/models/school';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
@@ -18,7 +18,8 @@ export class SchoolFormPage implements OnInit {
 
   private school_uuid: string;
 
-  public model: School;
+  @Input() model: School;
+
   public operation: string;
   public countries;
 
@@ -39,14 +40,19 @@ export class SchoolFormPage implements OnInit {
   }
 
   ngOnInit() {
-    this.school_uuid = this.route.snapshot.params.school_uuid;
 
-    if (this.school_uuid) {
-      this.loadData();
+    if(!this.model) { 
+      this.school_uuid = this.route.snapshot.params.school_uuid;
+
+      if (this.school_uuid) {
+        this.loadData();
+      } else {
+        this._initForm();
+      }
     } else {
       this._initForm();
     }
-
+    
     this.loadCountries();
   }
 

@@ -91,9 +91,7 @@ export class AgentViewPage implements OnInit {
    * Card selected
    */
   cardSelected(card) {
-    this.router.navigate(['card-detail', {
-      stripe_source_uuid: card.stripe_source_uuid
-    }]);
+    this.router.navigate(['card-detail', card.stripe_source_uuid]);
   }
 
   /**
@@ -215,9 +213,7 @@ export class AgentViewPage implements OnInit {
    * @param invoice 
    */
   invoiceSelected(invoice) {
-    this.router.navigate(['invoice-view', {
-      'invoice_uuid': invoice.invoice_uuid
-    }]);
+    this.router.navigate(['invoice-view', invoice.invoice_uuid]);
   }
 
   /**
@@ -225,8 +221,6 @@ export class AgentViewPage implements OnInit {
    * @param employer 
    */
   showEmployerDetail(employer) {
-    this.router.navigate(['employer-view', {
-      'employer_uuid': employer.employer_uuid
-    }]);
+    this.router.navigate(['employer-view', employer.employer_uuid]);
   }
 }

@@ -47,68 +47,68 @@ export class AppComponent {
       {
         title: 'Dashboard',
         menu: [
-          { title: 'Stat', component: 'home'},
+          { title: 'Stat', component: '/home'},
         ]
       },
       {
         title: 'Profile Builder',
         menu: [
-            { title: 'Question', component: 'question-list' },
-            { title: 'Tag', component: 'tag-list' },
-            { title: 'Conclusion', component: 'conclusion-list' }
+            { title: 'Question', component: '/question-list' },
+            { title: 'Tag', component: '/tag-list' },
+            { title: 'Conclusion', component: '/conclusion-list' }
         ]
       },
       {
         title : 'Recommendations from us',
         menu: [
-           // { title: 'Job Search Placeholder', component: 'job-placeholder-list'},
-           // { title: 'Employer Search Placeholder', component: 'employer-placeholder-list'},
-            { title: 'Job Benefits Suggestions', component: 'benefit-suggestion-list' },
+           // { title: 'Job Search Placeholder', component: '/job-placeholder-list'},
+           // { title: 'Employer Search Placeholder', component: '/employer-placeholder-list'},
+            { title: 'Job Benefits Suggestions', component: '/benefit-suggestion-list' },
         ]
       },
       {
           title: 'Candidate',
           menu: [
-            { title: 'Candidate', component: 'candidate-list' },
-            { title: 'Degrees', component: 'degree-group-list' },
-            { title: 'Major', component: 'major-list' }
+            { title: 'Candidate', component: '/candidate-list' },
+            { title: 'Degrees', component: '/degree-group-list' },
+            { title: 'Major', component: '/major-list' }
           ]
       },
       {
         title: 'Employer',
         menu: [
-          { title: 'Employer', component: 'employer-list' },
-          { title: 'Employer Access Request', component: 'employer-access-request-list' },
-          { title: 'Agents', component: 'agent-list' },
-          { title: 'Job Type', component: 'job-type-list' },
-          { title: 'Jobs', component: 'job-list' },
-          { title: 'Role', component: 'role-group-list' },
-          { title: 'Industry', component: 'industry-list' },
+          { title: 'Employer', component: '/employer-list' },
+          { title: 'Employer Access Request', component: '/employer-access-request-list' },
+          { title: 'Agents', component: '/agent-list' },
+          { title: 'Job Type', component: '/job-type-list' },
+          { title: 'Jobs', component: '/job-list' },
+          { title: 'Role', component: '/role-group-list' },
+          { title: 'Industry', component: '/industry-list' },
         ]
       },
       {
         title: 'Payment',
         menu: [
-           { title: 'Promo Codes', component: 'promo-code-list' },
-           { title: 'Payment', component: 'payment-list' },
-           { title: 'Credit Cards', component: 'credit-card-list' },
-           { title: 'Currencies', component: 'currency-list' },
+           { title: 'Promo Codes', component: '/promo-code-list' },
+           { title: 'Payment', component: '/payment-list' },
+           { title: 'Credit Cards', component: '/credit-card-list' },
+           { title: 'Currencies', component: '/currency-list' },
         ]
       },
       {
         title : 'Reported',
         menu: [
-          { title: 'Candidate', component: 'candidate-reported-list' },
-          { title: 'Job', component: 'job-reported-list'},
+          { title: 'Candidate', component: '/candidate-reported-list' },
+          { title: 'Job', component: '/job-reported-list'},
         ]
       },
       {
         title : 'Region',
         menu: [
-          { title: 'City', component: 'city-list' },
-          { title: 'Country', component: 'country-list' },
-          { title: 'Language', component: 'language-list'},
-          { title: 'School', component: 'school-list' },
+          { title: 'City', component: '/city-list' },
+          { title: 'Country', component: '/country-list' },
+          { title: 'Language', component: '/language-list'},
+          { title: 'School', component: '/school-list' },
         ]
       }
     ];

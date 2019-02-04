@@ -15,11 +15,11 @@
 
   <ion-list>
     <ion-item-sliding *ngFor="let benefit of benefits">
-      <button ion-item (click)="rowSelected(benefit)">
+      <ion-item tappable (click)="rowSelected(benefit)">
         {{ benefit.benefit_name }}
-      </button>
+      </ion-item>
 
-      <ion-item-options side="right">
+      <ion-item-options side="end">
         <button ion-button color="primary" (click)="edit(benefit)">
           <ion-icon name="create"></ion-icon>
           Edit
@@ -42,7 +42,7 @@
 </ion-content>
 
 <ion-footer>
-  <ion-button full (click)="create()">
+  <ion-button expand="full" (click)="create()">
     Create
   </ion-button>
 </ion-footer>

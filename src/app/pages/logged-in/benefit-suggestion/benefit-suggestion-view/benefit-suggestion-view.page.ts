@@ -26,7 +26,7 @@ export class BenefitSuggestionViewPage implements OnInit {
   }
 
   ngOnInit() {
-    this.benefit_suggestion_uuid = this.route.snapshot.params.get('benefit_suggestion_uuid');
+    this.benefit_suggestion_uuid = this.route.snapshot.paramMap.get('benefit_suggestion_uuid');
 
     this.loadData();
   }

@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
@@ -20,7 +20,7 @@ export class IndustryFormPage implements OnInit {
 
   private industry_uuid: string;
 
-  public model: Industry;
+  @Input() model: Industry;
 
   public operation: string;
 
@@ -42,7 +42,7 @@ export class IndustryFormPage implements OnInit {
     //this.model = params.get('model');
     this.industry_uuid = this.route.snapshot.params.industry_uuid;
 
-    if (this.industry_uuid) {
+    if (!this.model && this.industry_uuid) {
       this.loadData();
     } else {
       this._initForm();

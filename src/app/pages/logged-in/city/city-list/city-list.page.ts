@@ -6,6 +6,8 @@ import { City } from 'src/app/models/city';
 //services
 import { CommonService } from 'src/app/services/common.service';
 import { CityService } from 'src/app/services/logged-in/city.service';
+//pages
+import { CityFormPage } from '../city-form/city-form.page';
 
 
 @Component({
@@ -104,10 +106,7 @@ export class CityListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['city-view', {
-      'model': model,
-      'city_uuid': model.city_uuid
-    }]);
+    this.router.navigate(['city-view', model.city_uuid]);
   }
 
   /**
@@ -115,7 +114,7 @@ export class CityListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'city-form', 
+      component: CityFormPage, 
       componentProps: {
         model: new City()
       }
@@ -135,7 +134,7 @@ export class CityListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'city-form', 
+      component: CityFormPage, 
       componentProps: {
         model: model
       }

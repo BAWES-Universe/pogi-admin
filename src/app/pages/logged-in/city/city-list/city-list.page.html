@@ -24,19 +24,19 @@
 
   <ion-list>
     <ion-item-sliding *ngFor="let city of cities">
-      <button ion-item (click)="rowSelected(city)">
+      <ion-item (click)="rowSelected(city)">
         {{ city.city_name_en }} <br />
         <span class="location">
           <ion-icon name="pin"></ion-icon>
           {{ city.city_latitude }} - {{ city.city_longitude }}
         </span>
-      </button>
+      </ion-item>
 
-      <ion-item-options side="right">
-        <button ion-button color="primary" (click)="edit(city)">
+      <ion-item-options side="end">
+        <ion-button color="primary" (click)="edit(city)">
           <ion-icon name="create"></ion-icon>
           Edit
-        </button>
+        </ion-button>
       </ion-item-options>
 
     </ion-item-sliding>
@@ -49,5 +49,5 @@
 </ion-content>
 
 <ion-footer>
-  <ion-button full (click)="create()"> Create</ion-button>
+  <ion-button expand="full" (click)="create()"> Create</ion-button>
 </ion-footer>

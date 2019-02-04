@@ -6,6 +6,7 @@ import { CommonService } from 'src/app/services/common.service';
 import { ConclusionService } from 'src/app/services/logged-in/conclusion.service';
 //models
 import { Conclusion } from 'src/app/models/conclusion';
+import { ConclusionFormPage } from '../conclusion-form/conclusion-form.page';
 
 
 @Component({
@@ -90,7 +91,7 @@ export class ConclusionListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'conclusion-form'
+      component: ConclusionFormPage
     });
     // Refresh List if required
     modal.onDidDismiss().then(e => {
@@ -107,8 +108,9 @@ export class ConclusionListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'conclusion-form',
+      component: ConclusionFormPage,
       componentProps: {
+        model: model,
         conclusion_uuid: model.conclusion_uuid
       }
     });
@@ -177,9 +179,6 @@ export class ConclusionListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['conclusion-view', {
-      //  'model': model,
-      'conclusion_uuid': model.conclusion_uuid
-    }]);
+    this.router.navigate(['conclusion-view', model.conclusion_uuid]);
   }
 }

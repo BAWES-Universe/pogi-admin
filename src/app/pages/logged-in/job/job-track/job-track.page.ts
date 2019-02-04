@@ -32,8 +32,8 @@ export class JobTrackPage implements OnInit {
   }
 
   ngOnInit() {
-    this.job_uuid = this.route.snapshot.params.get('job_uuid');
-    this.type = this.route.snapshot.params.get('type');
+    this.job_uuid = this.route.snapshot.paramMap.get('job_uuid');
+    this.type = this.route.snapshot.paramMap.get('type');
 
     this.loadDetail(this.currentPage);
   }

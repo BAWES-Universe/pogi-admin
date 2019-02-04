@@ -5,6 +5,7 @@ import { ModalController } from '@ionic/angular';
 import { DegreeGroup } from 'src/app/models/degree.group';
 //services
 import { DegreeGroupService } from 'src/app/services/logged-in/degree.group.service';
+import { DegreeGroupFormPage } from '../degree-group-form/degree-group-form.page';
 
 
 @Component({
@@ -73,10 +74,7 @@ export class DegreeGroupListPage implements OnInit {
    */
   rowSelected(model) {
     // Load Detail Page
-    this.router.navigate(['degree-group-view', {
-      //'model': model,
-      'degree_group_uuid': model.degree_group_uuid
-    }]);
+    this.router.navigate(['degree-group-view', model.degree_group_uuid]);
   }
 
   /**
@@ -84,7 +82,7 @@ export class DegreeGroupListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'degree-group-form'
+      component: DegreeGroupFormPage
     });
     modal.onDidDismiss().then(e => {
       if (e.data && e.data.refresh) {
@@ -100,8 +98,9 @@ export class DegreeGroupListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'degree-group-form',
+      component: DegreeGroupFormPage,
       componentProps: {
+        model: model,
         degree_group_uuid: model.degree_group_uuid
       }
     });

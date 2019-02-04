@@ -34,7 +34,7 @@ export class EmployerViewPage implements OnInit {
 
   ngOnInit() {
     //this.employer = params.get('model');
-    this.employer_uuid = this.route.snapshot.params.get('employer_uuid');
+    this.employer_uuid = this.route.snapshot.paramMap.get('employer_uuid');
 
     this.loadDetail();
   }
@@ -96,27 +96,20 @@ export class EmployerViewPage implements OnInit {
    * Open agent detail page 
    */
   openAgentDetail(model) {
-    this.router.navigate(['agent-view', {
-      'agent_uuid': model.agent_uuid
-    }]);
+    this.router.navigate(['agent-view', model.agent_uuid]);
   }
 
   /**
    * Employer selected
    */
   rowSelected(model) {
-    this.router.navigate(['agent-view', {
-      'model': model
-    }]);
+    this.router.navigate(['agent-view', model.agent_uuid]);
   }
 
   /**
    * Job selected
    */
   jobSelected(model) {
-    this.router.navigate(['job-view', {
-      'model': model,
-      'job_uuid': model.job_uuid
-    }]);
+    this.router.navigate(['job-view', model.job_uuid]);
   }
 }

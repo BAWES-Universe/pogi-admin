@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { Validators, FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
@@ -16,7 +16,7 @@ import { LanguageService } from 'src/app/services/logged-in/language.service';
 })
 export class LanguageFormPage implements OnInit {
 
-  public model: Language;
+  @Input() model: Language;
 
   public operation: string;
 
@@ -43,7 +43,7 @@ export class LanguageFormPage implements OnInit {
 
     this.language_uuid = this.route.snapshot.params.language_uuid;
 
-    if (this.language_uuid) {
+    if (!this.model && this.language_uuid) {
       this.loadData();
     } else {
       this._initForm();

@@ -6,6 +6,7 @@ import { CommonService } from 'src/app/services/common.service';
 import { CandidateService } from 'src/app/services/logged-in/candidate.service';
 //models
 import { Candidate } from 'src/app/models/candidate';
+import { CityPage } from '../../filter/city/city.page';
 
 
 @Component({
@@ -95,7 +96,7 @@ export class CandidateListPage implements OnInit {
    */
   async pickCity() {
     let mdl = await this._modalCtrl.create({
-      component: 'city'
+      component: CityPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
@@ -153,9 +154,7 @@ export class CandidateListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['candidate-view', {
-      'candidate_uuid': model.candidate_uuid
-    }]);
+    this.router.navigate(['candidate-view', model.candidate_uuid]);
   }
 
   /**

@@ -6,6 +6,7 @@ import { ModalController, LoadingController, AlertController, ToastController } 
 import { TagService } from 'src/app/services/logged-in/tag.service';
 import { CandidateService } from 'src/app/services/logged-in/candidate.service';
 import { ActivatedRoute } from '@angular/router';
+import { CandidateViewPage } from '../../candidate/candidate-view/candidate-view.page';
 
 @Component({
   selector: 'page-tag-view',
@@ -41,7 +42,7 @@ constructor(
 
 ngOnInit() {
   //this.tag = params.get('model');
-  this.tag_uuid = this.route.snapshot.params.get('tag_uuid');
+  this.tag_uuid = this.route.snapshot.paramMap.get('tag_uuid');
 
   this.loadData();
 }
@@ -127,9 +128,10 @@ urlParams() {
  */
 async rowSelected(model) {
   var modal = await this._modalCtrl.create({
-    component: 'candidate-view', 
+    component: CandidateViewPage, 
     componentProps:  {
-    'candidate_uuid': model.candidate_uuid
+      candidate: model,
+      'candidate_uuid': model.candidate_uuid
     }
   });
   modal.present();

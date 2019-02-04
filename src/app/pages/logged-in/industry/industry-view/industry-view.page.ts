@@ -26,7 +26,7 @@ export class IndustryViewPage implements OnInit {
 
   ngOnInit() {
     //this.industry = params.get('model');
-    this.industry_uuid = this.route.snapshot.params.get('industry_uuid');
+    this.industry_uuid = this.route.snapshot.paramMap.get('industry_uuid');
 
     this.loadData();
   }

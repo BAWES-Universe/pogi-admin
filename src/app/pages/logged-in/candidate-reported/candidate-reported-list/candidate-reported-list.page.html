@@ -27,7 +27,7 @@
                 <p *ngIf="candidateReported.candidate.banned">Blocked</p>
                 <p *ngIf="!candidateReported.candidate.banned">Unblocked</p>
             </ion-item>
-            <ion-item-options side="right">
+            <ion-item-options side="end">
                 <button *ngIf="candidateReported.candidate.banned" ion-button color="danger" (click)="unblock(candidateReported)">
                     Unblock
                 </button>

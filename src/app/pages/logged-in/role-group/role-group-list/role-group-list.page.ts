@@ -6,6 +6,7 @@ import { RoleGroup } from 'src/app/models/role.group';
 //services
 import { RoleGroupService } from 'src/app/services/logged-in/role.group.service';
 import { CommonService } from 'src/app/services/common.service';
+import { RoleGroupFormPage } from '../role-group-form/role-group-form.page';
 
 
 @Component({
@@ -77,10 +78,7 @@ export class RoleGroupListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['role-group-view', {
-      'model': model,
-      'role_group_uuid': model.role_group_uuid
-    }]);
+    this.router.navigate(['role-group-view', model.role_group_uuid]);
   }
 
   /**
@@ -95,7 +93,7 @@ export class RoleGroupListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'role-group-form'
+      component: RoleGroupFormPage
     });
     modal.onDidDismiss().then(e => {
       let data = e.data; 
@@ -113,8 +111,9 @@ export class RoleGroupListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'role-group-form',
+      component: RoleGroupFormPage,
       componentProps: {
+        model: model,
         role_group_uuid: model.role_group_uuid
       }
     });

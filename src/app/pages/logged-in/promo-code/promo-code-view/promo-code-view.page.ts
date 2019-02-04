@@ -33,7 +33,7 @@ export class PromoCodeViewPage implements OnInit {
 
   ngOnInit() {
     //this.promoCode = params.get('model');
-    this.code_uuid = this.route.snapshot.params.get('code_uuid');
+    this.code_uuid = this.route.snapshot.paramMap.get('code_uuid');
 
     this.loadData();
   }

@@ -11,6 +11,12 @@ import { QuestionConclusion } from 'src/app/models/question.conclusion';
 import { QuestionGender } from 'src/app/models/question.gender';
 import { QuestionNationality } from 'src/app/models/question.nationality';
 import { QuestionChoice } from 'src/app/models/question.choice';
+import { QuestionMajorPage } from '../question-options/question-major/question-major.page';
+import { QuestionConclusionPage } from '../question-options/question-conclusion/question-conclusion.page';
+import { QuestionTagPage } from '../question-options/question-tag/question-tag.page';
+import { QuestionGenderPage } from '../question-options/question-gender/question-gender.page';
+import { QuestionNationalityPage } from '../question-options/question-nationality/question-nationality.page';
+import { QuestionChoicePage } from '../question-choice/question-choice.page';
 
 @Component({
   selector: 'app-question-form',
@@ -45,7 +51,7 @@ export class QuestionFormPage implements OnInit {
 
     this.question_uuid = this.route.snapshot.params.question_uuid;
 
-    if (this.question_uuid) {
+    if (!this.model && this.question_uuid) {
       this.loadData();
     } else {
       this._initForm();
@@ -96,7 +102,7 @@ export class QuestionFormPage implements OnInit {
    */
   async addTag() {
     let mdl = await this._modalCtrl.create({
-      component: 'question-tag'
+      component: QuestionTagPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
@@ -141,7 +147,7 @@ export class QuestionFormPage implements OnInit {
    */
   async addMajor() {
     let mdl = await this._modalCtrl.create({
-      component: 'question-major'
+      component: QuestionMajorPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
@@ -172,7 +178,7 @@ export class QuestionFormPage implements OnInit {
    */
   async addConclusion() {
     let mdl = await this._modalCtrl.create({
-      component: 'question-conclusion'
+      component: QuestionConclusionPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
@@ -203,7 +209,7 @@ export class QuestionFormPage implements OnInit {
    */
   async addGender() {
     let mdl = await this._modalCtrl.create({
-      component: 'question-gender'
+      component: QuestionGenderPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
@@ -234,7 +240,7 @@ export class QuestionFormPage implements OnInit {
    */
   async addNationality() {
     let mdl = await this._modalCtrl.create({
-      component: 'question-nationality'
+      component: QuestionNationalityPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
@@ -317,7 +323,7 @@ export class QuestionFormPage implements OnInit {
    */
   async addQuestionChoice() {
     let mdl = await this._modalCtrl.create({
-      component: 'question-choice'
+      component: QuestionChoicePage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {

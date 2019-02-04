@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
@@ -20,7 +20,8 @@ export class MajorFormPage implements OnInit {
 
   private major_uuid: string;
 
-  public model: Major;
+  @Input() model: Major;
+
   public operation: string;
 
   public form: FormGroup;
@@ -39,9 +40,9 @@ export class MajorFormPage implements OnInit {
   ngOnInit() {
     //this.model = params.get('model');
 
-    this.major_uuid = this.route.snapshot.params.get('major_uuid');
+    this.major_uuid = this.route.snapshot.paramMap.get('major_uuid');
 
-    if (this.major_uuid) {
+    if (!this.model && this.major_uuid) {
       this.loadData();
     } else {
       this._initForm();

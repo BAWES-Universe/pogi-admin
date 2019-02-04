@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { Validators, FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
@@ -21,7 +21,8 @@ export class CityFormPage implements OnInit {
 
   private city_uuid: string;
 
-  public model: City;
+  @Input() model: City;
+
   public operation: string;
   public countrylistData;
 
@@ -40,9 +41,15 @@ export class CityFormPage implements OnInit {
   }
 
   ngOnInit() {
-    this.city_uuid = this.route.snapshot.params.city_uuid;
 
-    this.loadData();
+    this.city_uuid = this.route.snapshot.params.city_uuid;
+    
+    if(this.city_uuid && !this.model) { 
+      this.loadData();
+    } else {
+      this.initForm();
+    }
+    
     this.loadCountryList();
   }
 

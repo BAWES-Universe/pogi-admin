@@ -6,6 +6,7 @@ import { JobType } from 'src/app/models/job.type';
 //services
 import { JobTypeService } from 'src/app/services/logged-in/job.type.service';
 import { CommonService } from 'src/app/services/common.service';
+import { JobTypeFormPage } from '../job-type-form/job-type-form.page';
 
 
 @Component({
@@ -76,9 +77,7 @@ export class JobTypeListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['job-type-view', {
-      'job_type_uuid': model.job_type_uuid
-    }]);
+    this.router.navigate(['job-type-view',model.job_type_uuid]);
   }
 
   /**
@@ -86,7 +85,7 @@ export class JobTypeListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: 'job-type-form'
+      component: JobTypeFormPage,
     });
     // Refresh List if required
     modal.onDidDismiss().then(e => {
@@ -103,8 +102,9 @@ export class JobTypeListPage implements OnInit {
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
-      component: 'job-type-form',
+      component: JobTypeFormPage,
       componentProps: {
+        model: model,
         job_type_uuid: model.job_type_uuid
       }
     });

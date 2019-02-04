@@ -33,7 +33,7 @@ export class CardDetailPage implements OnInit {
   ngOnInit() {
     //this.card = params.get('card');
 
-    this.stripe_source_uuid = this.route.snapshot.params.get('stripe_source_uuid');
+    this.stripe_source_uuid = this.route.snapshot.paramMap.get('stripe_source_uuid');
 
     this.loadDetail();
   }
@@ -52,8 +52,6 @@ export class CardDetailPage implements OnInit {
   }
 
   paymentDetail(payment) {
-    this.router.navigate(['payment-view', {
-      'payment_uuid': payment.payment.payment_uuid
-    }]);
+    this.router.navigate(['payment-view', payment.payment.payment_uuid]);
   }
 }

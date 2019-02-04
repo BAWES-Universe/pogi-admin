@@ -103,9 +103,6 @@ export class JobReportedListPage implements OnInit {
      * When its selected
      */
     rowSelected(model) {
-        this.router.navigate(['job-reported-view', {
-            //'model': model,
-            'job_reported_uuid': model.job_reported_uuid
-        }]);
+        this.router.navigate(['job-reported-view', model.job_reported_uuid]);
     }
 }

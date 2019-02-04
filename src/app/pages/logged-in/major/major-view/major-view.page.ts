@@ -27,7 +27,7 @@ export class MajorViewPage implements OnInit {
 
   ngOnInit() {
     //this.major = params.get('model');
-    this.major_uuid = this.route.snapshot.params.get('major_uuid');
+    this.major_uuid = this.route.snapshot.paramMap.get('major_uuid');
 
     this.loadData();
   }

@@ -137,7 +137,7 @@
               </ion-searchbar>
             </ion-col>
             <ion-col size="2">
-              <button class="filter_btn" full (click)="showApplicantFilter()">
+              <button class="filter_btn" expand="full" (click)="showApplicantFilter()">
                 <ion-icon class="font-20" name="funnel"></ion-icon>
                 <ion-icon *ngIf="isFilterApplicantsUsed" class="font-11" color="danger" name="disc"></ion-icon>
               </button>
@@ -252,5 +252,5 @@
 
 </ion-content>
 <ion-footer *ngIf="job && job.job_status == 1">
-  <ion-button (click)="closeJob(job)" full>Close This Job </ion-button>
+  <ion-button (click)="closeJob(job)" expand="full">Close This Job </ion-button>
 </ion-footer>

@@ -14,7 +14,7 @@
 <ion-content>
 
   <ion-card>
-    <ion-list>
+    <ion-list lines="none">
       <ion-list-header>
         Filter by
       </ion-list-header>
@@ -44,15 +44,19 @@
     <loading-modal [loading]="loading" type="text"></loading-modal>
 
     <ion-item-sliding *ngFor="let question of questions">
-      <button ion-item (click)="rowSelected(question)">
-        <h4>{{ question.question_text }}</h4>
+      <ion-item tappable (click)="rowSelected(question)">
+        <ion-label>
+          {{ question.question_text }} 
+          <ng-container *ngIf="question.question_type == '4'">
+              <br />
+              <small>File Max size : {{ question.question_file_maxsize/1024 }} KB<br />
+                File Extensions : {{ question.question_file_extensions }}</small>
+          </ng-container>
+        </ion-label>
 
-        <p *ngIf="question.question_type == '4'">
-          File Max size : {{ question.question_file_maxsize/1024 }} KB<br />
-          File Extensions : {{ question.question_file_extensions }}
-        </p>
+        
 
-        <ion-badge color="dark" item-right>
+        <ion-badge color="dark" float-right>
           <span *ngIf="question.question_type == '1'">Boolean</span>
           <span *ngIf="question.question_type == '2'">Multiple Choice</span>
           <span *ngIf="question.question_type == '3'">Text Input</span>
@@ -61,16 +65,16 @@
           <span *ngIf="question.question_type == '6'">Decimal</span>
         </ion-badge>
 
-        <ion-badge color="dark" item-right *ngIf="question.question_required">
+        <ion-badge color="dark" float-right *ngIf="question.question_required">
           Required Question
         </ion-badge>
 
-        <ion-badge color="dark" item-right *ngIf="question.question_common_to_all">
+        <ion-badge color="dark" float-right *ngIf="question.question_common_to_all">
           Common Question
         </ion-badge>
-      </button>
+      </ion-item>
 
-      <ion-item-options side="right">
+      <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(question)">
           <ion-icon name="create"></ion-icon>
           Edit
@@ -91,7 +95,7 @@
 </ion-content>
 
 <ion-footer>
-  <ion-button full (click)="create()">
+  <ion-button expand="full" (click)="create()">
     Create
   </ion-button>
 </ion-footer>

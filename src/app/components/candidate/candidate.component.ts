@@ -48,8 +48,6 @@ export class CandidateComponent implements OnInit {
    * @param application
    */
   candidateDetailPage(candidate) {
-    this.router.navigate(['/candidate-view', {
-          'model': candidate
-      }]);
+    this.router.navigate(['/candidate-view', candidate.candidate_uuid]);
   }
 }

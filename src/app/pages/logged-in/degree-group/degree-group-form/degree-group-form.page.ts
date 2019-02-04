@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
 import { Validators, FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ModalController, LoadingController, AlertController } from '@ionic/angular';
@@ -16,7 +16,7 @@ import { DegreeGroupService } from 'src/app/services/logged-in/degree.group.serv
 })
 export class DegreeGroupFormPage implements OnInit {
 
-  public model: DegreeGroup;
+  @Input() model: DegreeGroup;
 
   public operation: string;
 
@@ -38,9 +38,9 @@ export class DegreeGroupFormPage implements OnInit {
   }
 
   ngOnInit() {
-    this.degree_group_uuid = this.route.snapshot.params.get('degree_group_uuid');
+    this.degree_group_uuid = this.route.snapshot.paramMap.get('degree_group_uuid');
 
-    if (this.degree_group_uuid) {
+    if (!this.model && this.degree_group_uuid) {
       this.loadData();
     } else {
       this._initForm();

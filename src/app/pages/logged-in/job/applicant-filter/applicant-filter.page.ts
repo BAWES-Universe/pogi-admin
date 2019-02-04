@@ -1,12 +1,22 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, Input } from '@angular/core';
+import { LoadingController, AlertController, ModalController, PopoverController } from '@ionic/angular';
+import { FormBuilder, FormGroup } from '@angular/forms';
+import { ActivatedRoute } from '@angular/router';
+import { Geolocation } from '@ionic-native/geolocation/ngx';
+import { Storage } from '@ionic/storage';
+//services
+import { JobService } from 'src/app/services/logged-in/job.service';
+//models
 import { Major } from 'src/app/models/major';
 import { Country } from 'src/app/models/country';
 import { Tag } from 'src/app/models/tag';
 import { City } from 'src/app/models/city';
-import { LoadingController, AlertController, ModalController, PopoverController } from '@ionic/angular';
-import { JobService } from 'src/app/services/logged-in/job.service';
-import { FormBuilder, FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
+import { LocationPage } from '../../location/location.page';
+import { GenderPage } from '../../filter/gender/gender.page';
+import { TagPage } from '../../filter/tag/tag.page';
+import { MajorPage } from '../../filter/major/major.page';
+import { CountryPage } from '../../filter/country/country.page';
+import { CityPage } from '../../filter/city/city.page';
 
 
 @Component({
@@ -18,22 +28,26 @@ export class ApplicantFilterPage implements OnInit {
 
   public form: FormGroup;
   
-  public filterParams:string;
-  public query: string;
+  @Input() filterParams:string;
+  @Input() query: string;
 
-  public title: string;
+  @Input() title: string;
   
   //filters
-  public latitude;
-  public longitude;
-  public majorSelected: Major[];
-  public countrySelected: Country[];
-  public tagSelected: Tag[];
+  @Input() latitude;
+  @Input() longitude;
+  @Input() majorSelected: Major[];
+  @Input() countrySelected: Country[];
+  @Input() tagSelected: Tag[];
 
   //location filter
-  public autoDetectLocation: boolean = false;    
-  public distanceRange: any = { lower: 0, upper: 90 };  
-  public city: City;
+  @Input() autoDetectLocation: boolean = false;    
+  @Input() city: City;
+
+  distanceRange: any = { lower: 0, upper: 90 };  
+  
+  @Input() distanceFrom;
+  @Input() distanceTo;
 
   degrees = [
     { id: 1, title: "Diploma"},
@@ -58,30 +72,14 @@ export class ApplicantFilterPage implements OnInit {
   }
 
   ngOnInit() { 
-    console.log(this.title);
-
-    /*this.title = this.params.get('title');
-
-    let distanceFrom = this.params.get('distanceFrom');
-    let distanceTo = this.params.get('distanceTo');
-
-    if(!distanceFrom)
-      distanceFrom = 0;
-
-    if(!distanceTo)
-       distanceTo = 90;
-      
-    this.distanceRange = { lower: distanceFrom, upper: distanceTo };
-
-    this.autoDetectLocation = params.get('autoDetectLocation');
-    this.latitude = params.get('latitude');
-    this.longitude = params.get('longitude');
-    this.city = params.get('city');
     
-    this.query = params.get('query');
-    this.majorSelected = params.get('majorSelected');
-    this.tagSelected = params.get('tagSelected');
-    this.countrySelected = params.get('countrySelected');*/
+    if(!this.distanceFrom)
+      this.distanceFrom = 0;
+
+    if(!this.distanceTo)
+      this.distanceTo = 90;
+      
+    this.distanceRange = { lower: this.distanceFrom, upper: this.distanceTo };
 
     this.form = this._fb.group({
       city_uuid: [this.city?this.city.city_uuid:null],
@@ -157,7 +155,7 @@ export class ApplicantFilterPage implements OnInit {
    */
   async _permissionPage() {
     let popover = await this.popoverCtrl.create({
-      component: 'location',
+      component: LocationPage,
       'cssClass': 'popup-location-permission' 
     });
     popover.onDidDismiss().then(e => {
@@ -181,7 +179,7 @@ export class ApplicantFilterPage implements OnInit {
 
     let locationOptions = { enableHighAccuracy: false, timeout: 5000, maximumAge: 1200 };
 
-    this.geolocation.getCurrentPosition(resp => {
+    this.geolocation.getCurrentPosition(locationOptions).then(resp => {
 
       loading.dismiss();
 
@@ -199,12 +197,12 @@ export class ApplicantFilterPage implements OnInit {
         });
       }        
 
-    }, error => {    
+    }).catch(error => {    
       this.storage.set('location-permission', false).then(value => {
         loading.dismiss();
         this.getLocationByIp();
       });
-    }, locationOptions);
+    });
   }
   
   /**
@@ -249,7 +247,7 @@ export class ApplicantFilterPage implements OnInit {
    */
   async pickGender() {
     let mdl = await this.modalCtrl.create({
-      component: 'gender', 
+      component: GenderPage,
       componentProps: { 'gender': this.form.value.gender }
     });
 		mdl.present();
@@ -265,7 +263,7 @@ export class ApplicantFilterPage implements OnInit {
    */
   async pickTag() {
     let mdl = await this.modalCtrl.create({
-      component: 'tag', 
+      component: TagPage,
       componentProps: { 'tagSelected': this.tagSelected }
     });
 		mdl.present();
@@ -296,7 +294,7 @@ export class ApplicantFilterPage implements OnInit {
    */
   async pickMajor() {
     let mdl = await this.modalCtrl.create({
-      component: 'major', 
+      component: MajorPage,
       componentProps: { 'majorSelected': this.majorSelected }
     });
 		mdl.present();
@@ -327,7 +325,7 @@ export class ApplicantFilterPage implements OnInit {
    */
   async pickCountry() {
     let mdl = await this.modalCtrl.create({
-      component: 'country', 
+      component: CountryPage,
       componentProps: { 'countrySelected': this.countrySelected }
     });
 		mdl.present();
@@ -358,7 +356,7 @@ export class ApplicantFilterPage implements OnInit {
    */
   async pickCity() {
     let mdl = await this.modalCtrl.create({
-      component: 'city'
+      component: CityPage,
     });
 		mdl.present();
 		mdl.onDidDismiss().then(e => {

@@ -27,7 +27,7 @@ export class CandidateReportedViewPage implements OnInit {
   }
 
   ngOnInit() {
-    this.candidate_reported_uuid = this.route.snapshot.params.get('candidate_reported_uuid');
+    this.candidate_reported_uuid = this.route.snapshot.paramMap.get('candidate_reported_uuid');
     this.loadData(this.candidate_reported_uuid);
   }
 
@@ -38,7 +38,7 @@ export class CandidateReportedViewPage implements OnInit {
   openCandidatePage(candidate: Candidate) {
     this.router.navigate([
       'candidate-view',
-      { 'candidate_uuid': candidate.candidate_uuid }
+      candidate.candidate_uuid 
     ]);
   }
 
@@ -47,9 +47,7 @@ export class CandidateReportedViewPage implements OnInit {
    * @param agent 
    */
   openAgentPage(agent: Agent) {
-    this.router.navigate(['agent-view', {
-      'agent_uuid': agent.agent_uuid
-    }]);
+    this.router.navigate(['agent-view', agent.agent_uuid]);
   }
 
   /**
