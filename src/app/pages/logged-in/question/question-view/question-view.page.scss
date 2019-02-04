@@ -1,0 +1,29 @@
+ion-segment {
+    margin-bottom: 20px;
+}
+
+.icon[name="close"] {
+    cursor: pointer;
+}
+
+.row:first-child .col {
+    border-top: 1px solid #ccc;
+    background: #eee;
+}
+
+.row {
+    border-bottom: 1px solid #ccc;
+}
+
+.col {
+    border-right: 1px solid #ccc;
+}
+
+.col:first-child {
+    border-left: 1px solid #ccc;
+} 
+
+.author {
+    opacity: 0.5;
+    font-size: 12px;
+}

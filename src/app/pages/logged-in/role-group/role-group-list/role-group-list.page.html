@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-toggle>
+          <ion-button>
+              <ion-icon slot="icon-only" name="menu"></ion-icon>
+            </ion-button>
+      </ion-menu-toggle>
+    </ion-buttons>
+    <ion-title>Role Groups </ion-title>
+    <ion-buttons right>
+      <ion-button clear color="primary" (click)="roleListPage()">
+        All Roles
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-list>
+    <ion-item-sliding *ngFor="let roleGroup of roleGroups">
+      <button ion-item (click)="rowSelected(roleGroup)">
+        {{ roleGroup.role_group_name_en }}
+      </button>
+
+      <ion-item-options side="right">
+        <ion-button color="primary" (click)="edit(roleGroup)">
+          <ion-icon name="create"></ion-icon>
+          Edit
+        </ion-button>
+        <ion-button color="danger" (click)="delete(roleGroup)">
+          <ion-icon name="trash"></ion-icon>
+          Delete
+        </ion-button>
+
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+
+  <loading-modal [loading]="loading" type="text"></loading-modal>
+
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>
+
+<ion-footer>
+  <ion-button full (click)="create()">
+    Create
+  </ion-button>
+</ion-footer>

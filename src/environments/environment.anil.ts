@@ -1,0 +1,7 @@
+
+export const environment = {
+    production: false,
+    envName: 'anil',
+    apiEndpoint: 'http://localhost/bewas/pogi/pogi/admin/web/v1',
+    environmentName: 'Anil Local Machine'
+}

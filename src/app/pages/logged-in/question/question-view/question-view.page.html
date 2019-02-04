@@ -1,0 +1,205 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title *ngIf="question">{{ question.question_text }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content padding>
+
+  <div *ngIf="question">
+    <ion-segment [(value)]="tab">
+      <ion-segment-button value="detail">
+        Detail
+      </ion-segment-button>
+      <ion-segment-button value="answers">
+        Answers
+      </ion-segment-button>
+      <ion-segment-button value="majors" *ngIf="question && question.majorQuestions && question.majorQuestions.length > 0">
+        Majors
+      </ion-segment-button>
+      <ion-segment-button value="tags" *ngIf="question && question.tagQuestions && question.tagQuestions.length > 0">
+        Tags
+      </ion-segment-button>
+      <ion-segment-button value="rules">
+        Rules
+      </ion-segment-button>
+    </ion-segment>
+
+    <div *ngIf="tab=='detail'">
+
+      <ion-item>
+        <h5>Question ID</h5>
+        <p>{{ question.question_uuid }}</p>
+      </ion-item>
+
+      <ion-item>
+        <h5>Is common to all candidates?</h5>
+        <p *ngIf="question.question_common_to_all">Yes</p>
+        <p *ngIf="!question.question_common_to_all">No</p>
+      </ion-item>
+
+      <ion-item>
+        <h5>Question Type</h5>
+        <p>{{ question.question_type_name }}</p>
+      </ion-item>
+
+      <ion-item>
+        <h5>Question</h5>
+        <p>{{ question.question_text }}</p>
+      </ion-item>
+
+      <ion-item>
+        <h5>Question - Arabic</h5>
+        <p>{{ question.question_text_ar }}</p>
+      </ion-item>
+
+      <ion-item *ngIf="question.question_type == '4'">
+        <h5>File size</h5>
+        <p>{{ question.question_file_maxsize }}</p>
+      </ion-item>
+
+      <ion-item *ngIf="question.question_type == '4'">
+        <h5>File extensions</h5>
+        <p>{{ question.question_file_extensions }}</p>
+      </ion-item>
+
+      <ion-item>
+        <h5>Question Sort Order</h5>
+        <p>{{ question.question_sort_order }}</p>
+      </ion-item>
+
+      <ion-item>
+        <h5>Question Created At</h5>
+        <p>{{ question.question_created_at }}</p>
+      </ion-item>
+
+      <ion-item>
+        <h5>Question Updated At</h5>
+        <p>{{ question.question_updated_at }}</p>
+      </ion-item>
+
+      <ion-item-divider color="light" *ngIf="question.questionChoices && question.questionChoices.length > 0">
+        Question Answer Choices
+      </ion-item-divider>
+
+      <ion-list>
+        <ion-item tappable *ngFor="let questionChoice of question.questionChoices">
+          {{ questionChoice.question_choice_value}}
+        </ion-item>
+      </ion-list>
+
+      <ion-item-divider color="light" *ngIf="question.questionConclusion && question.questionConclusion.length > 0">
+        Conclusion
+      </ion-item-divider>
+
+      <ion-list>
+        <ng-container *ngFor="let row of question.questionConclusion">
+          <ion-item tappable *ngIf="row.conclusion">
+            {{ row.conclusion.conclusion_title }}
+          </ion-item>
+        </ng-container>
+      </ion-list>
+
+      <ion-item-divider color="light" *ngIf="question.questionNationality && question.questionNationality.length > 0">
+        Nationality
+      </ion-item-divider>
+
+      <ion-list>
+        <ion-item tappable *ngFor="let row of question.questionNationality">
+          {{ row.country.country_name_en }}
+        </ion-item>
+      </ion-list>
+
+      <ion-item-divider color="light" *ngIf="question.questionGender && question.questionGender.length > 0">
+        Gender
+      </ion-item-divider>
+
+      <ion-list>
+        <ion-item tappable *ngFor="let row of question.questionGender">
+          {{ row.gender_title }}
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <div *ngIf="tab=='tags'">
+      <p>(Tags on which this question should be asked to candidate)</p>
+
+      <ion-list>
+        <ng-container *ngFor="let tagQuestion of question.tagQuestions">
+          <ion-item *ngIf="tagQuestion.tag">
+            {{ tagQuestion.tag.tag_name_en }}
+          </ion-item>
+        </ng-container>
+      </ion-list>
+    </div>
+
+    <div *ngIf="tab=='majors'">
+
+      <p>(Majors on which this question should be asked to candidate)</p>
+
+      <ion-list *ngIf="question && question.majorQuestions">
+        <ion-item tappable *ngFor="let majorQuestion of question.majorQuestions">
+          {{ majorQuestion.major.major_name_en }}
+        </ion-item>
+      </ion-list>
+    </div>
+
+    <div *ngIf="tab=='rules'">
+      <p>(Rules to apply tag based on candidates' answer)</p>
+      <ion-grid>
+        <ion-row>
+          <ion-col>
+            Comparison Operator
+          </ion-col>
+          <ion-col>
+            Comparison Value
+          </ion-col>
+          <ion-col>
+            Tag
+          </ion-col>
+          <ion-col text-center>
+            Action
+          </ion-col>
+        </ion-row>
+        <ion-row *ngFor="let rule of question.rules;">
+          <ion-col>
+            {{ rule.rule_comparison_operator }}
+          </ion-col>
+          <ion-col>
+            {{ rule.rule_comparison_value }}
+          </ion-col>
+          <ion-col>
+            {{ rule.tag?rule.tag.tag_name_en:'-' }}
+          </ion-col>
+          <ion-col text-center>
+            <ion-icon name="close" tappable item-right (click)="removeRule(rule)"></ion-icon>
+          </ion-col>
+        </ion-row>
+        <ion-row>
+          <ion-col>
+            <ion-button (click)="addRule()">+ Add Rule</ion-button>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+    </div>
+
+    <div *ngIf="tab=='answers'">
+      <ion-list>
+        <ion-item *ngFor="let answer of question.questionAnswers">
+          {{ answer.answer_value }}
+          <div class="author" *ngIf="answer.candidate">
+            By {{ answer.candidate.firstname }} {{ answer.candidate.lastname }}
+          </div>
+        </ion-item>
+      </ion-list>
+
+      <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+      </ion-infinite-scroll>
+    </div>
+  </div>
+
+</ion-content>
