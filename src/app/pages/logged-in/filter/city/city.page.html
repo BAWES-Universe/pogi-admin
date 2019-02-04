@@ -1,0 +1,32 @@
+<ion-header>
+  <ion-toolbar>
+      <ion-buttons start>
+          <ion-button (click)="dismiss()">
+              <ion-icon name="md-close"></ion-icon>
+          </ion-button>
+      </ion-buttons>
+      <ion-title>
+          Choose City
+      </ion-title>
+  </ion-toolbar>
+  <ion-searchbar (ionInput)="onSearchInput($event)" [(value)]="query" placeholder="Search City"></ion-searchbar>
+</ion-header>
+<ion-content padding>
+
+  <ion-list>
+      <ion-item *ngFor="let m of cityListData;let i= index" tappable (click)="rowSelected(m)">
+          {{ m.city_name_en }}
+      </ion-item>
+
+      <loading-modal [loading]="loading" type="text"></loading-modal>
+
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+      <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+  <br />
+  <br />
+
+</ion-content>
