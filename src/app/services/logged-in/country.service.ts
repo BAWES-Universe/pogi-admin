@@ -10,10 +10,10 @@ import { Country } from '../../models/country';
  */
 @Injectable({ providedIn: 'root' })
 export class CountryService {
-    private _countryEndpoint: string = "/countries";
+    public _countryEndpoint: string = "/countries";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

@@ -22,15 +22,15 @@ export class ConclusionListPage implements OnInit {
 
   public conclusions: Conclusion[];
 
-  private keyword;
+  public keyword;
 
   constructor(
-    private router: Router,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private _toastCtrl: ToastController,
+    public router: Router,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public _toastCtrl: ToastController,
     public _modalCtrl: ModalController,
-    private commonService: CommonService,
+    public commonService: CommonService,
     public conclusionService: ConclusionService
   ) { }
 

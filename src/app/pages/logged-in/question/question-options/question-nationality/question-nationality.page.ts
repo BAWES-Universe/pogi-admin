@@ -12,14 +12,14 @@ import { CountryService } from 'src/app/services/logged-in/country.service';
 export class QuestionNationalityPage implements OnInit {
 
   public listData: any[] = [];
-  private page: number = 1;
-  private totalPage: number = 0;
-  private query: string = '';
+  public page: number = 1;
+  public totalPage: number = 0;
+  public query: string = '';
   public loading: boolean = false;
 
   constructor(
-    private _service: CountryService,
-    private _modalCtrl: ModalController
+    public _service: CountryService,
+    public _modalCtrl: ModalController
   ) {
   }
 

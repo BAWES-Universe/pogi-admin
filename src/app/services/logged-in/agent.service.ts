@@ -9,10 +9,10 @@ import { AuthHttpService } from './authhttp.service';
  */
 @Injectable({ providedIn: 'root' })
 export class AgentService {
-    private _agentEndpoint: string = "/agents";
+    public _agentEndpoint: string = "/agents";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

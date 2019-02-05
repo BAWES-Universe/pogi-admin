@@ -19,9 +19,9 @@ export class ConclusionViewPage implements OnInit {
     public conclusion: Conclusion;
 
     constructor(
-        private route: ActivatedRoute,
-        private _loadingCtrl: LoadingController,
-        private conclusionService: ConclusionService
+        public route: ActivatedRoute,
+        public _loadingCtrl: LoadingController,
+        public conclusionService: ConclusionService
     ) { }
 
     ngOnInit() { }

@@ -24,15 +24,15 @@ export class LoginPage implements OnInit {
   public oldPasswordInput = "";
 
   // Store number of invalid password attempts to suggest reset password
-  private _numberOfLoginAttempts = 0;
+  public _numberOfLoginAttempts = 0;
 
   constructor(
-    private router: Router,
-    private _fb: FormBuilder,
-    private commonService: CommonService,
-    private _auth: AuthService,
-    private _alertCtrl: AlertController,
-    private menuCtrl: MenuController,
+    public router: Router,
+    public _fb: FormBuilder,
+    public commonService: CommonService,
+    public _auth: AuthService,
+    public _alertCtrl: AlertController,
+    public menuCtrl: MenuController,
     ){
       // Initialize the Login Form
       this.loginForm = this._fb.group({

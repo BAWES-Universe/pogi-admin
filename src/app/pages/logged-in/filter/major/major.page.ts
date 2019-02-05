@@ -13,17 +13,17 @@ export class MajorPage implements OnInit {
 
     public majorListData: any[] = [];
     
-    private page: number = 1;
+    public page: number = 1;
     
-    private totalPage: number = 0;
+    public totalPage: number = 0;
     
-    private query: string = '';
+    public query: string = '';
 
     public loading:boolean = false;
 
     constructor(
-        private majorService: MajorService,
-        private _modalCtrl: ModalController
+        public majorService: MajorService,
+        public _modalCtrl: ModalController
     ) {
     }
     

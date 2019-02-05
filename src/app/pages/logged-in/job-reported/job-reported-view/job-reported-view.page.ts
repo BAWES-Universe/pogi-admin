@@ -21,10 +21,10 @@ export class JobReportedViewPage implements OnInit {
     public model: JobReported;
 
     constructor(
-        private loadingCtrl: LoadingController,
-        private jobService: JobService,
-        private route: ActivatedRoute,
-        private router: Router
+        public loadingCtrl: LoadingController,
+        public jobService: JobService,
+        public route: ActivatedRoute,
+        public router: Router
     ) {
     }
 

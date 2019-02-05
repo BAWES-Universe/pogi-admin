@@ -10,10 +10,10 @@ import { Currency } from '../../models/currency';
  */
 @Injectable({ providedIn: 'root' })
 export class CurrencyService {
-    private _currencyEndpoint: string = "/currencies";
+    public _currencyEndpoint: string = "/currencies";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

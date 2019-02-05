@@ -22,19 +22,19 @@ export class RoleListPage implements OnInit {
 
   public roles: Role[];
 
-  private query: string = '';
+  public query: string = '';
 
   public keyword: string;
   public data_source;
 
   constructor(
-    private route: ActivatedRoute,
-    private commonService: CommonService,
+    public route: ActivatedRoute,
+    public commonService: CommonService,
     public roleService: RoleService,
-    private _modalCtrl: ModalController,
-    private _toastCtrl: ToastController,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController
+    public _modalCtrl: ModalController,
+    public _toastCtrl: ToastController,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController
   ) { }
 
   ngOnInit() {

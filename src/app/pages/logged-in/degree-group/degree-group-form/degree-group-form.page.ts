@@ -22,18 +22,18 @@ export class DegreeGroupFormPage implements OnInit {
 
   public form: FormGroup;
 
-  private degree_group_uuid: string;
+  public degree_group_uuid: string;
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
   constructor(
-    private route: ActivatedRoute,
-    private commonService: CommonService,
+    public route: ActivatedRoute,
+    public commonService: CommonService,
     public degreeGroupService: DegreeGroupService,
-    private _fb: FormBuilder,
-    private _modalCtrl: ModalController,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController
+    public _fb: FormBuilder,
+    public _modalCtrl: ModalController,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController
   ) {
   }
 

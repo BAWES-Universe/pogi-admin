@@ -12,14 +12,14 @@ import { ConclusionService } from 'src/app/services/logged-in/conclusion.service
 export class QuestionConclusionPage implements OnInit {
 
   public listData: any[] = [];
-  private page: number = 1;
-  private totalPage: number = 0;
-  private query: string = '';
+  public page: number = 1;
+  public totalPage: number = 0;
+  public query: string = '';
   public loading: boolean = false;
 
   constructor(
-    private _service: ConclusionService,
-    private modalCtrl: ModalController
+    public _service: ConclusionService,
+    public modalCtrl: ModalController
   ) {
   }
 

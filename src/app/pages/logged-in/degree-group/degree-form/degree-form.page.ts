@@ -16,9 +16,9 @@ import { CommonService } from 'src/app/services/common.service';
 })
 export class DegreeFormPage implements OnInit {
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
-  private degree_uuid: string;
+  public degree_uuid: string;
 
   public model: Degree;
   public operation: string;
@@ -26,13 +26,13 @@ export class DegreeFormPage implements OnInit {
   public form: FormGroup;
 
   constructor(
-    private route: ActivatedRoute,
-    private commonService: CommonService,
+    public route: ActivatedRoute,
+    public commonService: CommonService,
     public degreeService: DegreeService,
-    private _fb: FormBuilder,
-    private _loadingCtrl: LoadingController,
-    private modalCtrl: ModalController,
-    private _alertCtrl: AlertController
+    public _fb: FormBuilder,
+    public _loadingCtrl: LoadingController,
+    public modalCtrl: ModalController,
+    public _alertCtrl: AlertController
   ) {
   }
 

@@ -21,18 +21,18 @@ export class IndustryListPage implements OnInit {
   public totalIndustrys = 0;
   public loading: boolean = false;
 
-  private query: string = '';
+  public query: string = '';
 
   public industries: Industry[];
 
   constructor(
-    private router: Router,
-    private commonService: CommonService,
+    public router: Router,
+    public commonService: CommonService,
     public industryService: IndustryService,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private _toastCtrl: ToastController,
-    private _modalCtrl: ModalController
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public _toastCtrl: ToastController,
+    public _modalCtrl: ModalController
   ) { }
 
   ngOnInit() {

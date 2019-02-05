@@ -1,6 +1,8 @@
 import {Job} from "./job";
 import { StripeRefund } from "./stripe.refund";
 import { StripePayment } from "./stripe.payment";
+import { SourceSearch } from "./source.search";
+import { StripeSource } from "./stripe.source";
 
 export class Payment {
     payment_uuid: string;
@@ -16,4 +18,6 @@ export class Payment {
     jobs: Job;
     stripeRefund: StripeRefund;
     stripePayment: StripePayment;
+    sourceSearch: SourceSearch;
+    stripeSource: StripeSource;
 }

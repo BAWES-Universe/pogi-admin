@@ -18,9 +18,9 @@ export class CountryViewPage implements OnInit {
   public country: Country;
 
   constructor(
-    private _loadingCtrl: LoadingController,
-    private countryService: CountryService,
-    private route: ActivatedRoute
+    public _loadingCtrl: LoadingController,
+    public countryService: CountryService,
+    public route: ActivatedRoute
   ) {
   }
 

@@ -9,7 +9,7 @@ import { ModalController } from '@ionic/angular';
 export class QuestionGenderPage implements OnInit {
 
   constructor(
-    private modalCtrl: ModalController
+    public modalCtrl: ModalController
   ) {
   }
 

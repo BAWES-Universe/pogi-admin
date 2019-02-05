@@ -18,9 +18,9 @@ export class IndustryViewPage implements OnInit {
   public industry: Industry;
 
   constructor(
-    private route: ActivatedRoute,
-    private _loadingCtrl: LoadingController,
-    private industryService: IndustryService
+    public route: ActivatedRoute,
+    public _loadingCtrl: LoadingController,
+    public industryService: IndustryService
   ) {
   }
 

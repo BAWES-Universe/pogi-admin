@@ -10,10 +10,10 @@ import { PromoCode } from '../../models/promo.code';
  */
 @Injectable({ providedIn: 'root' })
 export class PromoCodeService {
-    private _endpoint: string = "/promo-codes";
+    public _endpoint: string = "/promo-codes";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

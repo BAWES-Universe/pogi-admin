@@ -23,12 +23,12 @@ export class EmployerViewPage implements OnInit {
   public employer: Employer;
 
   constructor(
-    private route: ActivatedRoute,
-    private router: Router,
-    private alertCtrl: AlertController,
-    private toastCtrl: ToastController,
-    private paymentService: PaymentService,
-    private employerService: EmployerService
+    public route: ActivatedRoute,
+    public router: Router,
+    public alertCtrl: AlertController,
+    public toastCtrl: ToastController,
+    public paymentService: PaymentService,
+    public employerService: EmployerService
   ) {
   }
 

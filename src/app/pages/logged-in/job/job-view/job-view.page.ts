@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
+import { Storage } from '@ionic/storage';
 //services
 import { JobService } from 'src/app/services/logged-in/job.service';
 import { CommonService } from 'src/app/services/common.service';
@@ -8,6 +9,7 @@ import { CommonService } from 'src/app/services/common.service';
 import { CandidateTimeline } from 'src/app/models/candidate.timline';
 import { JobFilter } from 'src/app/models/job.filter';
 import { Job } from 'src/app/models/job';
+//pages
 import { ApplicantFilterPage } from '../applicant-filter/applicant-filter.page';
 
 
@@ -40,14 +42,14 @@ export class JobViewPage implements OnInit {
     public isFilterApplicantsUsed: boolean = false;
 
     constructor(
-        private router: Router,
-        private route: ActivatedRoute,
-        private jobService: JobService,
-        private commonService: CommonService,
-        private _loadingCtrl: LoadingController,
-        private _alertCtrl: AlertController,
-        private _modalCtrl: ModalController,
-        private storage: Storage
+        public router: Router,
+        public route: ActivatedRoute,
+        public jobService: JobService,
+        public commonService: CommonService,
+        public _loadingCtrl: LoadingController,
+        public _alertCtrl: AlertController,
+        public _modalCtrl: ModalController,
+        public storage: Storage
     ) { }
 
     ngOnInit() { }

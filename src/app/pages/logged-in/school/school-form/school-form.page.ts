@@ -16,7 +16,7 @@ import { CountryService } from 'src/app/services/logged-in/country.service';
 })
 export class SchoolFormPage implements OnInit {
 
-  private school_uuid: string;
+  public school_uuid: string;
 
   @Input() model: School;
 
@@ -25,17 +25,17 @@ export class SchoolFormPage implements OnInit {
 
   public form: FormGroup;
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
   constructor(
-    private route: ActivatedRoute,
-    private commonService: CommonService,
+    public route: ActivatedRoute,
+    public commonService: CommonService,
     public schoolService: SchoolService,
     public countryService: CountryService,
-    private _fb: FormBuilder,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private _modalCtrl: ModalController
+    public _fb: FormBuilder,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public _modalCtrl: ModalController
   ) {
   }
 

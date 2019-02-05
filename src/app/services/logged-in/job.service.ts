@@ -13,11 +13,11 @@ import { Job } from '../../models/job';
  */
 @Injectable({ providedIn: 'root' })
 export class JobService {
-    private _endpoint: string = "/jobs";
+    public _endpoint: string = "/jobs";
 
     constructor(
-        private _http: Http,
-        private _authHttp: AuthHttpService,
+        public _http: Http,
+        public _authHttp: AuthHttpService,
     ) { }
 
     /**

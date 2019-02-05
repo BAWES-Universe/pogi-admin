@@ -17,8 +17,8 @@ export class QuestionChoicePage implements OnInit {
   public form: FormGroup;
 
   constructor(
-    private _fb: FormBuilder,
-    private modalCtrl: ModalController
+    public _fb: FormBuilder,
+    public modalCtrl: ModalController
   ) {
 
   }

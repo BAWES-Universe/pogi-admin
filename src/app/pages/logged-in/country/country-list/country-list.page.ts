@@ -20,7 +20,7 @@ export class CountryListPage implements OnInit {
   public countries: Country[];
 
   constructor(
-    private router: Router,
+    public router: Router,
     public countryService: CountryService
   ) { }
 

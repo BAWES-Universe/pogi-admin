@@ -74,7 +74,7 @@
                   "with": "src/environments/environment.krushn.ts"
                 }
               ],
-              "serviceWorker": false
+              "serviceWorker": true
             },
             "saoud": {
               "fileReplacements": [

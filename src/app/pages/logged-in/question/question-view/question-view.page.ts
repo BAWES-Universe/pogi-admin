@@ -27,10 +27,10 @@ export class QuestionViewPage implements OnInit {
   public tab: string = 'detail';
 
   constructor(
-    private route: ActivatedRoute,
+    public route: ActivatedRoute,
     public _modalCtrl: ModalController,
     public _alertCtrl: AlertController,
-    private commonService: CommonService,
+    public commonService: CommonService,
     public questionService: QuestionService
   ) {
   }

@@ -20,7 +20,7 @@ export class BenefitSuggestionViewPage implements OnInit {
   public benefit: BenefitSuggestion;
 
   constructor(
-    private route: ActivatedRoute,
+    public route: ActivatedRoute,
     public _benefitService: BenefitSuggestionService
   ) {
   }

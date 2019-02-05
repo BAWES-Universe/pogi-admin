@@ -10,10 +10,10 @@ import { City } from '../../models/city';
  */
 @Injectable({ providedIn: 'root' })
 export class CityService {
-    private _cityEndpoint: string = "/cities";
+    public _cityEndpoint: string = "/cities";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

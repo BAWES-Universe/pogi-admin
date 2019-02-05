@@ -12,10 +12,10 @@ import { JobType } from '../../models/job.type';
     providedIn: 'root' 
 })
 export class JobTypeService {
-    private _jobTypeEndpoint: string = "/job-types";
+    public _jobTypeEndpoint: string = "/job-types";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

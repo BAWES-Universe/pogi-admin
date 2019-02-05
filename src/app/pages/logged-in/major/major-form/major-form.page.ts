@@ -16,9 +16,9 @@ import { Major } from 'src/app/models/major';
 })
 export class MajorFormPage implements OnInit {
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
-  private major_uuid: string;
+  public major_uuid: string;
 
   @Input() model: Major;
 
@@ -27,13 +27,13 @@ export class MajorFormPage implements OnInit {
   public form: FormGroup;
 
   constructor(
-    private route: ActivatedRoute,
-    private commonService: CommonService,
+    public route: ActivatedRoute,
+    public commonService: CommonService,
     public majorService: MajorService,
-    private _fb: FormBuilder,
-    private modalCtrl: ModalController,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController
+    public _fb: FormBuilder,
+    public modalCtrl: ModalController,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController
   ) {
   }
 

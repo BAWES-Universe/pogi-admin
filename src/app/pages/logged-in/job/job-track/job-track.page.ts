@@ -24,9 +24,9 @@ export class JobTrackPage implements OnInit {
   public loading: boolean = false;
 
   constructor(
-    private router: Router,
-    private route: ActivatedRoute,
-    private modalCtrl: ModalController,
+    public router: Router,
+    public route: ActivatedRoute,
+    public modalCtrl: ModalController,
     public jobService: JobService,
   ) {
   }

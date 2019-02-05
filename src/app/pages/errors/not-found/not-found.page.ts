@@ -10,7 +10,7 @@ import { Router } from '@angular/router';
 export class NotFoundPage implements OnInit {
 
   constructor(
-    private router: Router
+    public router: Router
   ) { }
 
   ngOnInit() {

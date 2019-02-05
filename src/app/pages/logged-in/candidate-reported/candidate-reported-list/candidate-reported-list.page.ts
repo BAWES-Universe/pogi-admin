@@ -23,10 +23,10 @@ export class CandidateReportedListPage implements OnInit {
   public candidateReportedListData: CandidateReported[];
 
   constructor(
-    private router: Router,
+    public router: Router,
     public toastCtrl: ToastController,
-    private alertCtrl: AlertController,
-    private commonService: CommonService,
+    public alertCtrl: AlertController,
+    public commonService: CommonService,
     public candidateService: CandidateService,
     public platform: Platform
   ) {

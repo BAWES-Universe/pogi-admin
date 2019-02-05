@@ -11,10 +11,10 @@ import { Industry } from '../../models/industry';
 @Injectable({ providedIn: 'root' })
 export class IndustryService {
 
-    private _industryEndpoint: string = "/industries";
+    public _industryEndpoint: string = "/industries";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

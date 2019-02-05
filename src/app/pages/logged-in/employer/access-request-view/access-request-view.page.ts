@@ -16,17 +16,17 @@ export class AccessRequestViewPage implements OnInit {
 
   public segment = 'details';
 
-  private request_uuid: string;
+  public request_uuid: string;
 
   public request: EmployerAccessRequest;
 
   public loading: boolean;
 
   constructor(
-    private route: ActivatedRoute,
-    private modalCtrl: ModalController,
-    private alertCtrl: AlertController,
-    private toastCtrl: ToastController,
+    public route: ActivatedRoute,
+    public modalCtrl: ModalController,
+    public alertCtrl: AlertController,
+    public toastCtrl: ToastController,
     public employerAccessRequestService: EmployerAccessRequestService
   ) {
 

@@ -18,7 +18,7 @@ export class SelectSearchPageComponent implements OnInit {
   public displayedCollection: any;
 
   constructor(
-    private modalCtrl: ModalController
+    public modalCtrl: ModalController
   ) {
     //this.collection = this.activeRoute. get("collection");
     //this.labelAttr = params.get("labelAttr");

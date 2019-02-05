@@ -24,9 +24,9 @@ export class PromoCodeViewPage implements OnInit {
   public loading: boolean = false;
 
   constructor(
-    private route: ActivatedRoute,
-    private loadingCtrl: LoadingController,
-    private promoCodeService: PromoCodeService
+    public route: ActivatedRoute,
+    public loadingCtrl: LoadingController,
+    public promoCodeService: PromoCodeService
   ) {
 
   }

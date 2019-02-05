@@ -21,7 +21,7 @@ export class CandidateReportedViewPage implements OnInit {
 
   constructor(
     public route: ActivatedRoute,
-    private router: Router,
+    public router: Router,
     public candidateService: CandidateService
   ) {
   }

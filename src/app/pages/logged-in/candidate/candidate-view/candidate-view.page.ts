@@ -21,12 +21,12 @@ export class CandidateViewPage implements OnInit {
   @Input() candidate: Candidate;
 
   constructor(
-    private route: ActivatedRoute,
+    public route: ActivatedRoute,
     public _loadingCtrl: LoadingController,
     public _alertCtrl: AlertController,
     public _toastCtrl: ToastController,
     public _modalCtrl: ModalController,
-    private commonService: CommonService,
+    public commonService: CommonService,
     public candidateService: CandidateService
   ) { }
 

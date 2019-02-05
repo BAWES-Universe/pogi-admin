@@ -23,12 +23,12 @@ export class LanguageListPage implements OnInit {
   public languages: Language[];
 
   constructor(
-    private router: Router,
-    private commonService: CommonService,
+    public router: Router,
+    public commonService: CommonService,
     public languageService: LanguageService,
-    private _alertCtrl: AlertController,
-    private _toastCtrl: ToastController,
-    private _modalCtrl: ModalController
+    public _alertCtrl: AlertController,
+    public _toastCtrl: ToastController,
+    public _modalCtrl: ModalController
   ) { }
 
   ngOnInit() {

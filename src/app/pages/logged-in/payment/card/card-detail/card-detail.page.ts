@@ -14,19 +14,19 @@ import { PaymentService } from 'src/app/services/logged-in/payment.service';
 })
 export class CardDetailPage implements OnInit {
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
   public card: StripeSource;
 
-  private stripe_source_uuid: string;
+  public stripe_source_uuid: string;
 
   constructor(
-    private router: Router,
-    private route: ActivatedRoute,
+    public router: Router,
+    public route: ActivatedRoute,
     public loadingCtrl: LoadingController,
     public alertCtrl: AlertController,
-    private modalCtrl: ModalController,
-    private paymentService: PaymentService
+    public modalCtrl: ModalController,
+    public paymentService: PaymentService
   ) {
   }
 

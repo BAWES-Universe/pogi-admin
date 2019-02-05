@@ -10,10 +10,10 @@ import { Major } from '../../models/major';
  */
 @Injectable({ providedIn: 'root' })
 export class MajorService {
-    private _majorEndpoint: string = "/majors";
+    public _majorEndpoint: string = "/majors";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

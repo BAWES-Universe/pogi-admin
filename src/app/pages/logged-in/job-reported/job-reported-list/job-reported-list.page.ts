@@ -23,9 +23,9 @@ export class JobReportedListPage implements OnInit {
     public jobReportedListData: JobReported[];
 
     constructor(
-        private router: Router,
-        private commonService: CommonService,
-        private alertCtrl: AlertController,
+        public router: Router,
+        public commonService: CommonService,
+        public alertCtrl: AlertController,
         public toastCtrl: ToastController,
         public jobService: JobService
     ) { }

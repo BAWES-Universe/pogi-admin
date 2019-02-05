@@ -15,14 +15,14 @@ import { TagFormPage } from '../../tag/tag-form/tag-form.page';
 export class TagPage implements OnInit {
 
   public tagListData: any[] = [];
-  private page: number = 1;
-  private totalPage: number = 0;
-  private query: string = '';
+  public page: number = 1;
+  public totalPage: number = 0;
+  public query: string = '';
   public loading:boolean = false;
 
   constructor(
-      private tagService: TagService,
-      private _modalCtrl: ModalController
+      public tagService: TagService,
+      public _modalCtrl: ModalController
   ) {
   }
   

@@ -25,11 +25,11 @@ export class QuestionRulePage implements OnInit {
   public form: FormGroup;
 
   constructor(
-    private _fb: FormBuilder,
-    private _alertCtrl: AlertController,
-    private _loadingCtrl: LoadingController,
+    public _fb: FormBuilder,
+    public _alertCtrl: AlertController,
+    public _loadingCtrl: LoadingController,
     public _modalCtrl: ModalController,
-    private commonService: CommonService,
+    public commonService: CommonService,
     public questionService: QuestionService
   ) {
 

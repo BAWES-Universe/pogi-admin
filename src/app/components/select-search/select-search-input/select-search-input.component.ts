@@ -20,7 +20,7 @@ import { SelectSearchPageComponent } from '../select-search-page/select-search-p
 export class SelectSearchInputComponent implements OnInit, ControlValueAccessor {
 
   // Default value the form element should have 
-  private _value: string;
+  public _value: string;
   // The selected item
   public selectedItem: any;
 
@@ -45,9 +45,9 @@ export class SelectSearchInputComponent implements OnInit, ControlValueAccessor 
   // the method set in registerOnChange, it is just 
   // a placeholder for a method that takes one parameter, 
   // we use it to emit changes back to the form
-  private _propagateChange = (_: any) => { };
+  public _propagateChange = (_: any) => { };
 
-  constructor(private _popoverCtrl: PopoverController) { }
+  constructor(public _popoverCtrl: PopoverController) { }
 
   ngOnInit() {
   }

@@ -18,12 +18,12 @@ export class ForgotPasswordPage implements OnInit {
   submitAttempt: boolean = false;
 
   constructor(
-    private _modalCtrl: ModalController,
-    private _fb: FormBuilder,
-    private _authService: AuthService,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private router: Router
+    public _modalCtrl: ModalController,
+    public _fb: FormBuilder,
+    public _authService: AuthService,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public router: Router
   ) {
     this.resetForm = this._fb.group({
       email: ["", [Validators.required, CustomValidator.emailValidator]],

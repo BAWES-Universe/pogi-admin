@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AlertController, LoadingController, ModalController } from '@ionic/angular';
+import { Geolocation } from '@ionic-native/geolocation/ngx';
+import { Storage } from '@ionic/storage';
 //services
 import { AuthService } from 'src/app/services/auth.service';
 import { JobService } from 'src/app/services/logged-in/job.service';
@@ -19,7 +21,7 @@ export class LocationPage implements OnInit {
     public jobService: JobService,
     public auth: AuthService,
     public storage: Storage,
-    public geolocation: Geolocation,
+    public geolocation: Geolocation
   ) { }
 
   ngOnInit() { }
@@ -35,7 +37,7 @@ export class LocationPage implements OnInit {
 
     let locationOptions = { enableHighAccuracy: false, timeout: 5000, maximumAge: 1200 };
 
-    this.geolocation.getCurrentPosition(resp => {
+    this.geolocation.getCurrentPosition(locationOptions).then(resp => {
 
       loading.dismiss();
 
@@ -53,12 +55,12 @@ export class LocationPage implements OnInit {
         });
       }
 
-    }, error => {
+    }).catch(error => {
       this.storage.set('location-permission', false).then(value => {
         loading.dismiss();
         this.skip();
       });
-    }, locationOptions);
+    });
   }
 
   /**

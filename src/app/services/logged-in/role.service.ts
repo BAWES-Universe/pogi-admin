@@ -10,10 +10,10 @@ import { Role } from '../../models/role';
  */
 @Injectable({ providedIn: 'root' })
 export class RoleService {
-    private _roleEndpoint: string = "/roles";
+    public _roleEndpoint: string = "/roles";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

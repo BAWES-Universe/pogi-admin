@@ -23,13 +23,13 @@ export class RoleGroupListPage implements OnInit {
   public roleGroups: RoleGroup[];
 
   constructor(
-    private router: Router,
-    private commonService: CommonService,
+    public router: Router,
+    public commonService: CommonService,
     public roleGroupService: RoleGroupService,
-    private _modalCtrl: ModalController,
-    private _toastCtrl: ToastController,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController
+    public _modalCtrl: ModalController,
+    public _toastCtrl: ToastController,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController
   ) { }
 
   ngOnInit() {

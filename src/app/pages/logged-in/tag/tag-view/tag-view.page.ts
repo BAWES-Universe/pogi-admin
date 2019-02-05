@@ -29,14 +29,14 @@ public noCandidates: boolean = false;
 public candidates: Candidate[];
 
 constructor(
-  private route: ActivatedRoute,
-  private commonService: CommonService,
-  private _modalCtrl: ModalController,
-  private _loadingCtrl: LoadingController,
-  private _alertCtrl: AlertController,
-  private _toastCtrl: ToastController,
-  private tagService: TagService,
-  private candidateService: CandidateService
+  public route: ActivatedRoute,
+  public commonService: CommonService,
+  public _modalCtrl: ModalController,
+  public _loadingCtrl: LoadingController,
+  public _alertCtrl: AlertController,
+  public _toastCtrl: ToastController,
+  public tagService: TagService,
+  public candidateService: CandidateService
 ) {  
 }
 

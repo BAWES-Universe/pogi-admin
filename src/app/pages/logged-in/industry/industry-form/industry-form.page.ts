@@ -16,9 +16,9 @@ import { IndustryService } from 'src/app/services/logged-in/industry.service';
 })
 export class IndustryFormPage implements OnInit {
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
-  private industry_uuid: string;
+  public industry_uuid: string;
 
   @Input() model: Industry;
 
@@ -27,13 +27,13 @@ export class IndustryFormPage implements OnInit {
   public form: FormGroup;
 
   constructor(
-    private route: ActivatedRoute,
-    private commonService: CommonService,
+    public route: ActivatedRoute,
+    public commonService: CommonService,
     public industryService: IndustryService,
-    private _fb: FormBuilder,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private _modalCtrl: ModalController
+    public _fb: FormBuilder,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public _modalCtrl: ModalController
   ) {
   }
 

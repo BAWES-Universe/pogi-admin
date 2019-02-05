@@ -10,10 +10,10 @@ import { JobPlaceholder } from '../../models/job.placeholder';
  */
 @Injectable({ providedIn: 'root' })
 export class JobPlaceholderService {
-    private _endpoint: string = "/job-placeholders";
+    public _endpoint: string = "/job-placeholders";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

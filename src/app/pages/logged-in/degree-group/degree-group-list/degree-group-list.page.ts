@@ -22,9 +22,9 @@ export class DegreeGroupListPage implements OnInit {
   public degreeGroups: DegreeGroup[];
 
   constructor(
-    private router: Router,
+    public router: Router,
     public degreeGroupService: DegreeGroupService,
-    private _modalCtrl: ModalController
+    public _modalCtrl: ModalController
   ) { }
 
   ngOnInit() {

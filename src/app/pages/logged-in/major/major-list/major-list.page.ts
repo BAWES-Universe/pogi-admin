@@ -21,7 +21,7 @@ export class MajorListPage implements OnInit {
   public totalMajors = 0;
   public loading: boolean = false;
 
-  private query: string = '';
+  public query: string = '';
 
   public majors: Major[];
 
@@ -29,13 +29,13 @@ export class MajorListPage implements OnInit {
   public data_source;
 
   constructor(
-    private router: Router,
-    private commonService: CommonService,
+    public router: Router,
+    public commonService: CommonService,
     public majorService: MajorService,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private _toastCtrl: ToastController,
-    private _modalCtrl: ModalController
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public _toastCtrl: ToastController,
+    public _modalCtrl: ModalController
   ) { }
 
   ngOnInit() {

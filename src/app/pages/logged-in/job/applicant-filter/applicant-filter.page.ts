@@ -59,7 +59,7 @@ export class ApplicantFilterPage implements OnInit {
   shownGroup = null;
   
   constructor(
-    private route: ActivatedRoute,
+    public route: ActivatedRoute,
     public storage: Storage,
     public _loadingCtrl: LoadingController,
     public _jobService: JobService,

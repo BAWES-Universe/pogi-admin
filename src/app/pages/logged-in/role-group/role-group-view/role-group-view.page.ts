@@ -23,14 +23,14 @@ export class RoleGroupViewPage implements OnInit {
   public role_group: RoleGroup;
 
   constructor(
-    private route: ActivatedRoute,
+    public route: ActivatedRoute,
     public roleService: RoleService,
-    private commonService: CommonService,
+    public commonService: CommonService,
     public roleGroupService: RoleGroupService,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private _toastCtrl: ToastController,
-    private _modalCtrl: ModalController
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public _toastCtrl: ToastController,
+    public _modalCtrl: ModalController
   ) {
   }
 

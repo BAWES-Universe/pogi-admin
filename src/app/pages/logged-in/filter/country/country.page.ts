@@ -15,9 +15,9 @@ import { Country } from 'src/app/models/country';
 export class CountryPage implements OnInit {
 
   public countryListData: any[] = [];
-  private page: number = 1;
+  public page: number = 1;
   public totalPage = 0;
-  private query: string = '';
+  public query: string = '';
 
   public loading;
   public noDataToList = false; 
@@ -26,8 +26,8 @@ export class CountryPage implements OnInit {
 
   constructor(
       public route: ActivatedRoute,
-      private countryService: CountryService,
-      private modalCtrl: ModalController
+      public countryService: CountryService,
+      public modalCtrl: ModalController
   ) {
   }
   
