@@ -25,7 +25,7 @@ export class AccessRequestListPage implements OnInit {
   public requests: EmployerAccessRequest[];
 
   constructor(
-    private router: Router,
+    public router: Router,
     public employerAccessRequestService: EmployerAccessRequestService
   ) { }
 

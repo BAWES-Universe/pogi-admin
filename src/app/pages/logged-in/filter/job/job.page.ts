@@ -13,17 +13,17 @@ export class JobPage implements OnInit {
 
     public jobListData: any[] = [];
     
-    private page: number = 0;//0 based pagination 
+    public page: number = 0;//0 based pagination 
     public totalPage = 0;
-    private query: string = '';
+    public query: string = '';
 
     public noJobToList: boolean = false;
 
     public loading: boolean = false;
 
     constructor(
-        private jobService: JobService,
-        private modalCtrl: ModalController,
+        public jobService: JobService,
+        public modalCtrl: ModalController,
         public loadingCtrl: LoadingController
     ) {
     }

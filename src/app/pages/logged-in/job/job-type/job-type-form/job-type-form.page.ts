@@ -16,9 +16,9 @@ import { JobType } from 'src/app/models/job.type';
 })
 export class JobTypeFormPage implements OnInit {
 
-  private job_type_uuid: string;
+  public job_type_uuid: string;
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
   @Input() model: JobType;
 
@@ -27,13 +27,13 @@ export class JobTypeFormPage implements OnInit {
   public form: FormGroup;
 
   constructor(
-    private route: ActivatedRoute,
-    private commonService: CommonService,
+    public route: ActivatedRoute,
+    public commonService: CommonService,
     public jobTypeService: JobTypeService,
-    private _fb: FormBuilder,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private _modalCtrl: ModalController
+    public _fb: FormBuilder,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public _modalCtrl: ModalController
   ) {
   }
 

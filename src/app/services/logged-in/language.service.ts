@@ -10,10 +10,10 @@ import { Language } from '../../models/language';
  */
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
-    private _languageEndpoint: string = "/languages";
+    public _languageEndpoint: string = "/languages";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

@@ -13,20 +13,20 @@ import { SchoolService } from 'src/app/services/logged-in/school.service';
 export class SchoolPage implements OnInit {
 
     public schoolListData: any[] = [];
-    private page: number = 1;
+    public page: number = 1;
     public totalPage = 0;
-    private query: string = '';
-    private data_source: number;
+    public query: string = '';
+    public data_source: number;
 
     public noSchoolToList: boolean = false;
 
     public loading: boolean = false;
 
     constructor(
-        private route: ActivatedRoute,
-        private schoolService: SchoolService,
+        public route: ActivatedRoute,
+        public schoolService: SchoolService,
         public loadingCtrl: LoadingController,
-        private modalCtrl: ModalController
+        public modalCtrl: ModalController
     ) {
     }
 

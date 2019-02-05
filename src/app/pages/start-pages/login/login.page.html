@@ -14,11 +14,11 @@
         <div text-center>
           <ion-button expand="full" type="submit"
             [disabled]="!loginForm.valid || isLoading ||
-                        (usernameInput.value == oldusernameInput && passwordInput.value == oldPasswordInput)"
+                        (usernameInput.value == oldUsernameInput && passwordInput.value == oldPasswordInput)"
             [style.background-color]="!loginForm.valid || isLoading ||
-                        (usernameInput.value == oldusernameInput && passwordInput.value == oldPasswordInput)? 'white':'black'"
+                        (usernameInput.value == oldUsernameInput && passwordInput.value == oldPasswordInput)? 'white':'black'"
             [style.color]="!loginForm.valid || isLoading ||
-                        (usernameInput.value == oldusernameInput && passwordInput.value == oldPasswordInput)?'black':'white'">
+                        (usernameInput.value == oldUsernameInput && passwordInput.value == oldPasswordInput)?'black':'white'">
             <ion-spinner *ngIf="isLoading"></ion-spinner>
             <span *ngIf="!isLoading">Login</span>
           </ion-button>

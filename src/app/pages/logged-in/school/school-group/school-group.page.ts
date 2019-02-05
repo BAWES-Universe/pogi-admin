@@ -23,10 +23,10 @@ export class SchoolGroupPage implements OnInit {
 
     constructor(
         public modalCtrl: ModalController,
-        private loadingCtrl: LoadingController,
+        public loadingCtrl: LoadingController,
         public toastCtrl: ToastController,
         public alertCtrl: AlertController,
-        private commonService: CommonService,
+        public commonService: CommonService,
         public schoolService: SchoolService
     ) {
     }

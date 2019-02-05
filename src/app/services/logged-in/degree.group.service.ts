@@ -10,10 +10,10 @@ import { DegreeGroup } from '../../models/degree.group';
  */
 @Injectable({ providedIn: 'root' })
 export class DegreeGroupService {
-    private _degreeGroupEndpoint: string = "/degree-groups";
+    public _degreeGroupEndpoint: string = "/degree-groups";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

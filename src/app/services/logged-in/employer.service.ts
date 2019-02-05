@@ -8,9 +8,9 @@ import { AuthHttpService } from './authhttp.service';
  */
 @Injectable({ providedIn: 'root' })
 export class EmployerService {
-    private _employerEndpoint: string = "/employers";
+    public _employerEndpoint: string = "/employers";
 
-    constructor(private _authhttp: AuthHttpService) { }
+    constructor(public _authhttp: AuthHttpService) { }
  
     /**
      * List Employer

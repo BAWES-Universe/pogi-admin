@@ -19,8 +19,8 @@ export class SchoolViewPage implements OnInit {
   public school: School;
 
   constructor(
-    private route: ActivatedRoute,
-    private schoolService: SchoolService
+    public route: ActivatedRoute,
+    public schoolService: SchoolService
   ) {
   }
 

@@ -10,10 +10,10 @@ import { Tag } from '../../models/tag';
  */
 @Injectable({ providedIn: 'root' })
 export class TagService {
-    private _tagEndpoint: string = "/tags";
+    public _tagEndpoint: string = "/tags";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

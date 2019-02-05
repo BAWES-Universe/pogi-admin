@@ -18,7 +18,7 @@ export class CandidateComponent implements OnInit {
   @Output() toggle: EventEmitter<any> = new EventEmitter();
 
   constructor(
-    private router: Router
+    public router: Router
   ) {
  
   } 

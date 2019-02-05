@@ -14,9 +14,9 @@ export class NoInternetPage implements OnInit {
   handler;
   
   constructor(
-    private toastCtrl: ToastController,
-    private _events: Events,
-    private _auth: AuthService
+    public toastCtrl: ToastController,
+    public _events: Events,
+    public _auth: AuthService
   ) { 
   }
 

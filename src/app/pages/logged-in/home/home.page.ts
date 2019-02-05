@@ -16,7 +16,7 @@ export class HomePage {
   public statistics: any;
 
   constructor(
-    private router: Router,
+    public router: Router,
     public statisticService: StatisticService
   ) {
   }

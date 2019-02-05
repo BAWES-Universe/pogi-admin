@@ -35,13 +35,13 @@ export class CandidateListPage implements OnInit {
   };
 
   constructor(
-    private router: Router,
-    private _loadingCtrl: LoadingController,
-    private _toastCtrl: ToastController,
-    private _alertCtrl: AlertController,
-    private commonService: CommonService,
+    public router: Router,
+    public _loadingCtrl: LoadingController,
+    public _toastCtrl: ToastController,
+    public _alertCtrl: AlertController,
+    public commonService: CommonService,
     public candidateService: CandidateService,
-    private _modalCtrl: ModalController
+    public _modalCtrl: ModalController
   ) { }
 
   ngOnInit() { }

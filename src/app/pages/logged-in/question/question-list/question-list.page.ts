@@ -30,13 +30,13 @@ export class QuestionListPage implements OnInit {
   public tag: Tag = new Tag;
 
   constructor(
-    private router: Router,
-    private commonService: CommonService,
+    public router: Router,
+    public commonService: CommonService,
     public questionService: QuestionService,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private _toastCtrl: ToastController,
-    private _modalCtrl: ModalController
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public _toastCtrl: ToastController,
+    public _modalCtrl: ModalController
   ) { }
 
   ngOnInit() {

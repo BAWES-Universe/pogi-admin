@@ -25,7 +25,7 @@ export class EmployerListPage implements OnInit {
   public employers: Employer[];
 
   constructor(
-    private router: Router,
+    public router: Router,
     public employerService: EmployerService
   ) { }
 

@@ -16,22 +16,22 @@ import { first } from 'rxjs/operators';
 })
 export class AppComponent {
   
-  private isLogin = false;
+  public isLogin = false;
   
   public serviceWorker;
 
   public pages = [];
 
   constructor(
-    private router: Router,
-    private platform: Platform,
-    private splashScreen: SplashScreen,
-    private statusBar: StatusBar,
-    private _events: Events,
-    private menuCtrl: MenuController,
-    private _auth: AuthService,
-    private updates: SwUpdate,
-    private appRef: ApplicationRef
+    public router: Router,
+    public platform: Platform,
+    public splashScreen: SplashScreen,
+    public statusBar: StatusBar,
+    public _events: Events,
+    public menuCtrl: MenuController,
+    public _auth: AuthService,
+    public updates: SwUpdate,
+    public appRef: ApplicationRef
   ) {
     this.initializeApp();
   }

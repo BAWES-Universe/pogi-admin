@@ -17,9 +17,9 @@ import { AuthService } from '../auth.service';
 export class AuthHttpService {
 
     constructor(
-        private _http: Http,
-        private _auth: AuthService,
-        private _events: Events
+        public _http: Http,
+        public _auth: AuthService,
+        public _events: Events
     ) { }
 
     /**
@@ -115,7 +115,7 @@ export class AuthHttpService {
      * Build the Auth Headers for All Verb Requests
      * @returns {Headers}
      */
-    private _buildAuthHeaders() {
+    public _buildAuthHeaders() {
         // Get Bearer Token from Auth Service
         const bearerToken = this._auth.getAccessToken();//'TSNj18E8OcGXIciOiwtp--HTMVPiEWZc'
 
@@ -130,7 +130,7 @@ export class AuthHttpService {
      * Handles Caught Errors from All Authorized Requests Made to Server
      * @returns {Observable} 
      */
-    private _handleError(error: any): Observable<any> {
+    public _handleError(error: any): Observable<any> {
 
         let errMsg = (error.message) ? error.message :
             error.status ? `${error.status} - ${error.statusText}` : 'Server error';

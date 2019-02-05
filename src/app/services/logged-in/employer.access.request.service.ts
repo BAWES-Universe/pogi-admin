@@ -11,10 +11,10 @@ import { EmployerAccessRequest } from "../../models/employer.access.request";
  */
 @Injectable({ providedIn: 'root' })
 export class EmployerAccessRequestService {
-    private _endpoint: string = "/employer-access-requests";
+    public _endpoint: string = "/employer-access-requests";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

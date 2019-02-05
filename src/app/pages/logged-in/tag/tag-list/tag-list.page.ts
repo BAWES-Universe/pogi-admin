@@ -25,13 +25,13 @@ export class TagListPage implements OnInit {
   public keyword: string;
 
   constructor(
-    private router: Router,
-    private commonService: CommonService,
+    public router: Router,
+    public commonService: CommonService,
     public tagService: TagService,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private _toastCtrl: ToastController,
-    private _modalCtrl: ModalController
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public _toastCtrl: ToastController,
+    public _modalCtrl: ModalController
   ) { }
 
   ngOnInit() {

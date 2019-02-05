@@ -17,7 +17,7 @@ export class CityViewPage implements OnInit {
   public loading: boolean = false;
 
   constructor(
-    private route: ActivatedRoute,
+    public route: ActivatedRoute,
     public cityService: CityService
   ) { }
 

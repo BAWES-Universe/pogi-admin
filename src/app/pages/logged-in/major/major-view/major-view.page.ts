@@ -19,9 +19,9 @@ export class MajorViewPage implements OnInit {
   public major_uuid: string;
 
   constructor(
-    private route: ActivatedRoute,
-    private majorService: MajorService,
-    private loadingCtrl: LoadingController
+    public route: ActivatedRoute,
+    public majorService: MajorService,
+    public loadingCtrl: LoadingController
   ) {
   }
 

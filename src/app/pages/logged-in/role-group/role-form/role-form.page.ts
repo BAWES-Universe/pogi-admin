@@ -18,7 +18,7 @@ import { RoleGroup } from 'src/app/models/role.group';
 })
 export class RoleFormPage implements OnInit {
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
   @Input() model: Role;
 
@@ -30,14 +30,14 @@ export class RoleFormPage implements OnInit {
   public form: FormGroup;
 
   constructor(
-    private route: ActivatedRoute,
+    public route: ActivatedRoute,
     public roleService: RoleService,
-    private commonService: CommonService,
+    public commonService: CommonService,
     public roleGroupService: RoleGroupService,
-    private _fb: FormBuilder,
-    private _loadingCtrl: LoadingController,
-    private modalCtrl: ModalController,
-    private _alertCtrl: AlertController
+    public _fb: FormBuilder,
+    public _loadingCtrl: LoadingController,
+    public modalCtrl: ModalController,
+    public _alertCtrl: AlertController
   ) {
   }
 

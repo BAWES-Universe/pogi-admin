@@ -25,8 +25,8 @@ export class AgentListPage implements OnInit {
   };
 
   constructor(
-    private router: Router,
-    private agentService: AgentService
+    public router: Router,
+    public agentService: AgentService
   ) { }
 
   ngOnInit() {

@@ -30,13 +30,13 @@ export class CityListPage implements OnInit {
   public keyword: string;
 
   constructor(
-    private router: Router,
+    public router: Router,
     public cityService: CityService,
-    private commonService: CommonService,
-    private _alertCtrl: AlertController,
-    private _toastCtrl: ToastController,
-    private _modalCtrl: ModalController,
-    private platform: Platform
+    public commonService: CommonService,
+    public _alertCtrl: AlertController,
+    public _toastCtrl: ToastController,
+    public _modalCtrl: ModalController,
+    public platform: Platform
   ) {
       this.platform.ready().then(() => {
           if (this.platform.is('mobile')) {

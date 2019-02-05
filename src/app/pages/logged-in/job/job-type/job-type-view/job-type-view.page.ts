@@ -13,15 +13,15 @@ import { JobType } from 'src/app/models/job.type';
 })
 export class JobTypeViewPage implements OnInit {
 
-  private job_type_uuid: string;
+  public job_type_uuid: string;
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
   public jobType: JobType;
 
   constructor(
-    private route: ActivatedRoute,
-    private jobTypeService: JobTypeService
+    public route: ActivatedRoute,
+    public jobTypeService: JobTypeService
   ) {
   }
 

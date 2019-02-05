@@ -25,24 +25,24 @@ import { QuestionChoicePage } from '../question-choice/question-choice.page';
 })
 export class QuestionFormPage implements OnInit {
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
   public model: Question;
 
   public operation: string;
 
-  private question_uuid: string;
+  public question_uuid: string;
 
   public form: FormGroup;
 
   constructor(
-    private route: ActivatedRoute,
-    private commonService: CommonService,
+    public route: ActivatedRoute,
+    public commonService: CommonService,
     public questionService: QuestionService,
-    private _fb: FormBuilder,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private _modalCtrl: ModalController
+    public _fb: FormBuilder,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public _modalCtrl: ModalController
   ) { }
 
   ngOnInit() { }

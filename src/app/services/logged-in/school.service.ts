@@ -10,10 +10,10 @@ import { School } from '../../models/school';
  */
 @Injectable({ providedIn: 'root' })
 export class SchoolService {
-    private _urlEndpoint: string = "/schools";
+    public _urlEndpoint: string = "/schools";
 
     constructor(
-        private _authHttp: AuthHttpService,
+        public _authHttp: AuthHttpService,
     ) { }
 
     /**

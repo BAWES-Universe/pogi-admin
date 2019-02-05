@@ -10,7 +10,7 @@
 <ion-content>
   <loading-modal [loading]="loading" type="text"></loading-modal>
   <ion-list>
-    <ion-item *ngFor="let country of countries" (click)="rowSelected(country)">
+    <ion-item *ngFor="let country of countryListData" (click)="rowSelected(country)">
         <ion-label>{{ country.country_name_en }}</ion-label>
     </ion-item>
   </ion-list>

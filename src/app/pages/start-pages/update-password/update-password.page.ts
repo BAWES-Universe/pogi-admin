@@ -18,12 +18,12 @@ export class UpdatePasswordPage implements OnInit {
   submitAttempt: boolean = false;
 
   constructor(
-    private router: Router,
-    private _modalCtrl: ModalController,
-    private _fb: FormBuilder,
-    private _authService: AuthService,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController
+    public router: Router,
+    public _modalCtrl: ModalController,
+    public _fb: FormBuilder,
+    public _authService: AuthService,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController
   ) {
     this.updatePasswordForm = this._fb.group({
       token: ["", [Validators.required]],

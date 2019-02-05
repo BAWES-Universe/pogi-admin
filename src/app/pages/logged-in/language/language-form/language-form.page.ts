@@ -22,18 +22,18 @@ export class LanguageFormPage implements OnInit {
 
   public form: FormGroup;
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
-  private language_uuid: string;
+  public language_uuid: string;
 
   constructor(
-    private route: ActivatedRoute,
-    private commonService: CommonService,
+    public route: ActivatedRoute,
+    public commonService: CommonService,
     public languageService: LanguageService,
-    private _fb: FormBuilder,
-    private _loadingCtrl: LoadingController,
-    private _modalCtrl: ModalController,
-    private _alertCtrl: AlertController
+    public _fb: FormBuilder,
+    public _loadingCtrl: LoadingController,
+    public _modalCtrl: ModalController,
+    public _alertCtrl: AlertController
   ) {
   }
 

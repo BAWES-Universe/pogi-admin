@@ -20,11 +20,11 @@ export class InvoiceViewPage implements OnInit {
   public invoice: Invoice;
 
   constructor(
-    private router: Router,
-    private route: ActivatedRoute,
+    public router: Router,
+    public route: ActivatedRoute,
     public loadingCtrl: LoadingController,
     public alertCtrl: AlertController,
-    private _loadingCtrl: LoadingController,
+    public _loadingCtrl: LoadingController,
     public invoiceService: InvoiceService
   ) {
   }

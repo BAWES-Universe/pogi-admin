@@ -19,9 +19,9 @@ import { Tag } from 'src/app/models/tag';
 })
 export class ConclusionFormPage implements OnInit {
 
-  private conclusion_uuid: string;
+  public conclusion_uuid: string;
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
   @Input() model: Conclusion;
 
@@ -30,12 +30,12 @@ export class ConclusionFormPage implements OnInit {
   public form: FormGroup;
 
   constructor(
-    private route: ActivatedRoute,
-    private _fb: FormBuilder,
-    private _modalCtrl: ModalController,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private commonService: CommonService,
+    public route: ActivatedRoute,
+    public _fb: FormBuilder,
+    public _modalCtrl: ModalController,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public commonService: CommonService,
     public conclusionService: ConclusionService
   ) {
   }

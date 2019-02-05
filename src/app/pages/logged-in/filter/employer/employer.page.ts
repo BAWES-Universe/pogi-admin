@@ -12,17 +12,17 @@ import { EmployerService } from 'src/app/services/logged-in/employer.service';
 export class EmployerPage implements OnInit {
 
     public employerListData: any[] = [];
-    private page: number = 1;
+    public page: number = 1;
     public totalPage = 0;
-    private query: string = '';
+    public query: string = '';
 
     public noEmployerToList: boolean = false;
 
     public loading: boolean = false;
 
     constructor(
-        private modalCtrl: ModalController,
-        private employerService: EmployerService,
+        public modalCtrl: ModalController,
+        public employerService: EmployerService,
         public loadingCtrl: LoadingController
     ) {
     }

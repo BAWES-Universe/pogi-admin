@@ -37,8 +37,8 @@ export class JobListPage implements OnInit {
     };
 
   constructor(
-    private router: Router,
-    private route: ActivatedRoute,
+    public router: Router,
+    public route: ActivatedRoute,
     public jobService: JobService,
     public jobTypeService: JobTypeService
   ) {

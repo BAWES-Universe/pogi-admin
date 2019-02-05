@@ -11,10 +11,10 @@ import { Rule } from '../../models/rule';
  */
 @Injectable({ providedIn: 'root' })
 export class QuestionService {
-    private _questionEndpoint: string = "/questions";
+    public _questionEndpoint: string = "/questions";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

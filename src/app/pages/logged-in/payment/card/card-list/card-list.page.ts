@@ -22,7 +22,7 @@ export class CardListPage implements OnInit {
   };
 
   constructor(
-    private router: Router,
+    public router: Router,
     public modalCtrl: ModalController,
     public paymentService: PaymentService
   ) { }

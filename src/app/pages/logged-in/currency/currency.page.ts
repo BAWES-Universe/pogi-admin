@@ -22,10 +22,10 @@ export class CurrencyPage implements OnInit {
   public currencies: Currency[];
 
   constructor(
-    private router: Router,
-    private alertCtrl: AlertController,
+    public router: Router,
+    public alertCtrl: AlertController,
     public currencyService: CurrencyService,
-    private commonService: CommonService
+    public commonService: CommonService
   ) {}
 
   ngOnInit() {

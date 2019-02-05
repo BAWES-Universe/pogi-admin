@@ -20,10 +20,10 @@ export class PaymentViewPage implements OnInit {
   public payment: Payment;
 
   constructor(
-    private route: ActivatedRoute,
+    public route: ActivatedRoute,
     public loadingCtrl: LoadingController,
     public alertCtrl: AlertController,
-    private _loadingCtrl: LoadingController,
+    public _loadingCtrl: LoadingController,
     public paymentService: PaymentService
   ) {
 

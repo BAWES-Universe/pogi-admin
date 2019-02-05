@@ -19,9 +19,9 @@ import { Invoice } from 'src/app/models/invoice';
 })
 export class AgentViewPage implements OnInit {
 
-  private agent: Agent;
+  public agent: Agent;
 
-  private agent_uuid: string;
+  public agent_uuid: string;
 
   public segment = 'details';
 
@@ -40,23 +40,23 @@ export class AgentViewPage implements OnInit {
 
   public cardList: StripeSource[];
 
-  private loadingInvoice: boolean = false; 
+  public loadingInvoice: boolean = false; 
   
-  private currentPage;
-  private totalPage;
-  private totalInvoices;
+  public currentPage;
+  public totalPage;
+  public totalInvoices;
   
-  private invoices: Invoice[];
+  public invoices: Invoice[];
 
   constructor(
-    private router: Router,
-    private route: ActivatedRoute,
-    private alertCtrl: AlertController,
-    private _loadingCtrl: LoadingController,
-    private agentService: AgentService,
-    private commonService: CommonService,
-    private paymentService: PaymentService,
-    private invoiceService: InvoiceService
+    public router: Router,
+    public route: ActivatedRoute,
+    public alertCtrl: AlertController,
+    public _loadingCtrl: LoadingController,
+    public agentService: AgentService,
+    public commonService: CommonService,
+    public paymentService: PaymentService,
+    public invoiceService: InvoiceService
   ) {
   }
 

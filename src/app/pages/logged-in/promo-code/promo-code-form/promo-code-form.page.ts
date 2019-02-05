@@ -16,9 +16,9 @@ import { PromoCode } from 'src/app/models/promo.code';
 })
 export class PromoCodeFormPage implements OnInit {
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
-  private code_uuid: string;
+  public code_uuid: string;
 
   @Input() model: PromoCode;
 
@@ -27,13 +27,13 @@ export class PromoCodeFormPage implements OnInit {
   public form: FormGroup;
 
   constructor(
-    private route: ActivatedRoute,
-    private commonService: CommonService,
+    public route: ActivatedRoute,
+    public commonService: CommonService,
     public promoService: PromoCodeService,
-    private _fb: FormBuilder,
-    private _modalCtrl: ModalController,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController
+    public _fb: FormBuilder,
+    public _modalCtrl: ModalController,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController
   ) { }
 
   ngOnInit() { }

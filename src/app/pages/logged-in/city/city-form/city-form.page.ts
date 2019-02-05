@@ -17,9 +17,9 @@ import { City } from 'src/app/models/city';
 })
 export class CityFormPage implements OnInit {
 
-  private loading: boolean = false;
+  public loading: boolean = false;
 
-  private city_uuid: string;
+  public city_uuid: string;
 
   @Input() model: City;
 
@@ -29,14 +29,14 @@ export class CityFormPage implements OnInit {
   public form: FormGroup;
 
   constructor(
-    private route: ActivatedRoute,
+    public route: ActivatedRoute,
     public cityService: CityService,
-    private commonService: CommonService,
+    public commonService: CommonService,
     public countryService: CountryService,
-    private _fb: FormBuilder,
-    private modalCtrl: ModalController,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController
+    public _fb: FormBuilder,
+    public modalCtrl: ModalController,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController
   ) {
   }
 

@@ -11,10 +11,10 @@ import { BenefitSuggestion } from '../../models/benefit.suggestion';
  */
 @Injectable({ providedIn: 'root' })
 export class BenefitSuggestionService {
-    private _endpoint: string = "/benefit-suggestions";
+    public _endpoint: string = "/benefit-suggestions";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

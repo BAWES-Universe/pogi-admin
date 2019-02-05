@@ -22,18 +22,18 @@ export class BenefitSuggestionFormPage implements OnInit {
 
   public form: FormGroup;
 
-  private benefit_suggestion_uuid: string; 
+  public benefit_suggestion_uuid: string; 
 
-  private loading: boolean = false; 
+  public loading: boolean = false; 
 
   constructor(
-    private commonService: CommonService,
+    public commonService: CommonService,
     public benefitService: BenefitSuggestionService,
-    private route: ActivatedRoute,
-    private _fb: FormBuilder,
-    private modalCtrl: ModalController,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController
+    public route: ActivatedRoute,
+    public _fb: FormBuilder,
+    public modalCtrl: ModalController,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController
   ) {
   }
 

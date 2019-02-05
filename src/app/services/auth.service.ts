@@ -15,16 +15,16 @@ export class AuthService {
   public isLoggedIn = false;
 
   // Logged in agent details
-  private _accessToken;
+  public _accessToken;
 
-  private _urlBasicAuth: string = "/auth/login";
-  private _urlRequestResetPassword: string = "/auth/request-reset-password";
-  private _urlUpdatePassword: string = "/auth/update-password";
+  public _urlBasicAuth: string = "/auth/login";
+  public _urlRequestResetPassword: string = "/auth/request-reset-password";
+  public _urlUpdatePassword: string = "/auth/update-password";
 
   constructor(
-    private _http: Http,
-    private _storage: Storage,
-    private _events: Events,
+    public _http: Http,
+    public _storage: Storage,
+    public _events: Events,
   ) { }
 
   /**
@@ -178,7 +178,7 @@ export class AuthService {
    * Handles Caught Errors from All Authorized Requests Made to Server
    * @returns {Observable} 
    */
-  private _handleError(error: any): Observable<any> {
+  public _handleError(error: any): Observable<any> {
     let errMsg = (error.message) ? error.message :
       error.status ? `${error.status} - ${error.statusText}` : 'Server error';
 

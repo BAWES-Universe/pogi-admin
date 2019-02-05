@@ -1,6 +1,7 @@
 import { Agent } from "./agent";
 import { City } from "./city";
 import { Job } from "./job";
+import { SourceSearch } from "./source.search";
 
 export class Employer {
     employer_uuid: string;
@@ -24,4 +25,5 @@ export class Employer {
     agents: Agent[];
     city: City;
     jobs: Job[];
+    sourceSearch: SourceSearch;
 }

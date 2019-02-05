@@ -8,10 +8,10 @@ import { AuthHttpService } from './authhttp.service';
  */
 @Injectable({ providedIn: 'root' })
 export class InvoiceService {
-    private _InvoiceEndpoint: string = "/invoices";
+    public _InvoiceEndpoint: string = "/invoices";
     
     constructor(
-        private _authHttp: AuthHttpService,
+        public _authHttp: AuthHttpService,
     ) { }
     
     /**

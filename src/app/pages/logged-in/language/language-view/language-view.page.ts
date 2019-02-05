@@ -18,9 +18,9 @@ export class LanguageViewPage implements OnInit {
   public language_uuid: string;
 
   constructor(
-    private route: ActivatedRoute,
-    private loadingCtrl: LoadingController,
-    private languageService: LanguageService,
+    public route: ActivatedRoute,
+    public loadingCtrl: LoadingController,
+    public languageService: LanguageService,
   ) {
 
   }

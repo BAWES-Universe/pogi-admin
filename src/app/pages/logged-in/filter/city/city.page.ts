@@ -12,17 +12,17 @@ import { CityService } from 'src/app/services/logged-in/city.service';
 export class CityPage implements OnInit {
 
     public cityListData: any[] = [];
-    private page: number = 1;
+    public page: number = 1;
     public totalPage = 0;
-    private query: string = '';
+    public query: string = '';
 
     public noCityToList: boolean = false;
 
     public loading: boolean = false;
 
     constructor(
-        private cityService: CityService,
-        private modalCtrl: ModalController,
+        public cityService: CityService,
+        public modalCtrl: ModalController,
         public loadingCtrl: LoadingController
     ) {
     }

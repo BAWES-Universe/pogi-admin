@@ -10,10 +10,10 @@ import { Degree } from '../../models/degree';
  */
 @Injectable({ providedIn: 'root' })
 export class DegreeService {
-    private _degreeEndpoint: string = "/degrees";
+    public _degreeEndpoint: string = "/degrees";
 
     constructor(
-        private _authhttp: AuthHttpService,
+        public _authhttp: AuthHttpService,
     ) { }
 
     /**

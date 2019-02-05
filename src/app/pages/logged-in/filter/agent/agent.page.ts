@@ -12,18 +12,18 @@ import { AgentService } from 'src/app/services/logged-in/agent.service';
 export class AgentPage implements OnInit {
 
     public agentListData: any[] = [];
-    private page: number = 1;
+    public page: number = 1;
     public totalPage = 0;
-    private query: string = '';
+    public query: string = '';
 
     public noAgentToList: boolean = false;
 
     public loading: boolean = false;
 
     constructor(
-        private agentService: AgentService,
+        public agentService: AgentService,
         public loadingCtrl: LoadingController,
-        private modalCtrl: ModalController
+        public modalCtrl: ModalController
     ) {
     }
 

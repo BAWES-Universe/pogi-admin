@@ -23,13 +23,13 @@ export class JobTypeListPage implements OnInit {
   public jobTypes: JobType[];
 
   constructor(
-    private router: Router,
+    public router: Router,
     public jobTypeService: JobTypeService,
-    private commonService: CommonService,
-    private _loadingCtrl: LoadingController,
-    private _alertCtrl: AlertController,
-    private _toastCtrl: ToastController,
-    private _modalCtrl: ModalController
+    public commonService: CommonService,
+    public _loadingCtrl: LoadingController,
+    public _alertCtrl: AlertController,
+    public _toastCtrl: ToastController,
+    public _modalCtrl: ModalController
   ) { }
 
   ngOnInit() {
