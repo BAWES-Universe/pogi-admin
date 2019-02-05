@@ -82,7 +82,10 @@ export class DegreeGroupListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: DegreeGroupFormPage
+      component: DegreeGroupFormPage,
+      componentProps: {
+        model: new DegreeGroup
+      }
     });
     modal.onDidDismiss().then(e => {
       if (e.data && e.data.refresh) {

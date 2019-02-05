@@ -8,7 +8,7 @@
   
       <ion-buttons slot="end">
         <ion-button clear color="primary" 
-          [disabled]="!form.valid"
+          [disabled]="!form || !form.valid"
           (click)="save()">
           Save
         </ion-button>
@@ -17,26 +17,26 @@
   </ion-header>
   
   <ion-content padding>
-    <form [formGroup]="form">
+    <form [formGroup]="form" *ngIf="form">
       <ion-list>
           <ion-item>
-            <ion-label floating>Name</ion-label>
+            <ion-label position="floating">Name</ion-label>
             <ion-input type="text" formControlName="name_en"></ion-input>
           </ion-item>
           <ion-item>
-            <ion-label floating>Name - Arabic</ion-label>
+            <ion-label position="floating">Name - Arabic</ion-label>
             <ion-input type="text" formControlName="name_ar"></ion-input>
           </ion-item>        
           <ion-item>
-            <ion-label floating>Latitude</ion-label>
+            <ion-label position="floating">Latitude</ion-label>
             <ion-input type="text" formControlName="latitude"></ion-input>
           </ion-item>
           <ion-item>
-            <ion-label floating>Longitude</ion-label>
+            <ion-label position="floating">Longitude</ion-label>
             <ion-input type="text" formControlName="longitude"></ion-input>
           </ion-item>
           <ion-item>
-            <ion-label floating>Popularity Score</ion-label>
+            <ion-label position="floating">Popularity Score</ion-label>
             <ion-input type="text" formControlName="popularity"></ion-input>
           </ion-item>
           <select-search-input formControlName="country_uuid"

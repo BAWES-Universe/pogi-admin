@@ -93,7 +93,10 @@ export class RoleGroupListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: RoleGroupFormPage
+      component: RoleGroupFormPage,
+      componentProps: {
+        model: new RoleGroup
+      }
     });
     modal.onDidDismiss().then(e => {
       let data = e.data; 

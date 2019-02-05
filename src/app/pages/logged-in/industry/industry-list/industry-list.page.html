@@ -18,9 +18,9 @@
     <loading-modal [loading]="loading" type="text"></loading-modal>
     
     <ion-item-sliding *ngFor="let industry of industries">
-      <button ion-item (click)="rowSelected(industry)">
-        {{ industry.industry_name_en }}
-      </button>  
+      <ion-item tappable (click)="rowSelected(industry)">
+          <ion-label>{{ industry.industry_name_en }}</ion-label>
+      </ion-item>  
 
       <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(industry)">

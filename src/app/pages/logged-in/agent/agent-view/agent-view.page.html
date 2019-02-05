@@ -7,7 +7,7 @@
     </ion-toolbar>
 </ion-header>
 
-<ion-content padding>
+<ion-content padding #container>
 
     <ion-segment [(ngModel)]="segment">
         <ion-segment-button checked value="details">
@@ -32,24 +32,34 @@
         <ion-list>
             <ion-card *ngFor="let sourceSearch of agent.sourceSearch">
                 <ion-item>
-                    <h5>Search UUID</h5>
-                    <p>{{ sourceSearch.search_uuid }}</p>
+                    <ion-label>
+                        <h5>Search UUID</h5>
+                        <p>{{ sourceSearch.search_uuid }}</p>
+                    </ion-label>
                 </ion-item>
                 <ion-item>
-                    <h5>Agent UUID</h5>
-                    <p>{{ sourceSearch.agent_uuid }}</p>
+                    <ion-label>
+                        <h5>Agent UUID</h5>
+                        <p>{{ sourceSearch.agent_uuid }}</p>
+                    </ion-label>
                 </ion-item>
                 <ion-item>
-                    <h5>Employer UUID</h5>
-                    <p>{{ sourceSearch.employer_uuid }}</p>
+                    <ion-label>
+                        <h5>Employer UUID</h5>
+                        <p>{{ sourceSearch.employer_uuid }}</p>
+                    </ion-label>
                 </ion-item>
                 <ion-item>
-                    <h5>Search Params</h5>
-                    <p>{{ sourceSearch.search_params }}</p>
+                    <ion-label>
+                        <h5>Search Params</h5>
+                        <p>{{ sourceSearch.search_params }}</p>
+                    </ion-label>
                 </ion-item>
                 <ion-item>
-                    <h5>Created At</h5>
-                    <p>{{ sourceSearch.search_datetime }}</p>
+                    <ion-label>
+                        <h5>Created At</h5>
+                        <p>{{ sourceSearch.search_datetime }}</p>
+                    </ion-label>
                 </ion-item>
             </ion-card>
         </ion-list>
@@ -60,57 +70,78 @@
 
     <div *ngIf="agent && segment == 'details'">
 
-        <ion-avatar *ngIf="agent.profile_photo">
-            <img src="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/agent-photo/{{ agent.profile_photo }}"
-                class="circle profile-photo">
-        </ion-avatar>
+        <ion-avatar>
+            <img [scrollObservable]="container.ionSlideWillChange" defaultImage="assets/images/profile-male.jpg"
+              [lazyLoad]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/agent-photo/' + agent.profile_photo"
+              class="circle" width="100">
+          </ion-avatar>
 
-        <div *ngIf="!agent.profile_photo" item-start [style.backgroundColor]="bgColorWhenNoPhoto" class="no-profile-pic circle agent-photo">>
+        <div *ngIf="!agent.profile_photo" float-left [style.backgroundColor]="bgColorWhenNoPhoto" class="no-profile-pic circle agent-photo">>
             <span>{{initials}}</span>
         </div>
 
         <ion-list>
             <ion-item>
-                <h5>Agent ID</h5>
-                <p>{{ agent.agent_uuid }}</p>
+                <ion-label>
+                    <h5>Agent ID</h5>
+                    <p>{{ agent.agent_uuid }}</p>
+                </ion-label>
             </ion-item>
             <ion-item>
-                <h5>Agent Name</h5>
-                <p>{{ agent.first_name }} {{ agent.last_name }}</p>
+                <ion-label>
+                    <h5>Agent Name</h5>
+                    <p>{{ agent.first_name }} {{ agent.last_name }}</p>
+                </ion-label>
             </ion-item>
             <ion-item>
-                <h5>Contact number</h5>
-                <p>{{ agent.contact_number }}</p>
+                <ion-label>
+                    <h5>Contact number</h5>
+                    <p>{{ agent.contact_number }}</p>
+                </ion-label>
             </ion-item>
             <ion-item>
-                <h5>Email</h5>
-                <p>{{ agent.email }}</p>
+                <ion-label>
+                    <h5>Email</h5>
+                    <p>{{ agent.email }}</p>
+                </ion-label>
             </ion-item>
             <ion-item>
-                <h5>Is email verified?</h5>
-                <p *ngIf="agent.email_verification">Yes</p>
-                <p *ngIf="!agent.email_verification">No</p>
+                <ion-label>
+                    <h5>Is email verified?</h5>
+                    <p *ngIf="agent.email_verification">Yes</p>
+                    <p *ngIf="!agent.email_verification">No</p>
+                </ion-label>
             </ion-item>
             <ion-item>
-                <h5>Account Status</h5>
-                <p *ngIf="agent.status">Active</p>
-                <p *ngIf="!agent.status">In Active</p>
+                <ion-label>
+                    <h5>Account Status</h5>
+                    <p *ngIf="agent.status">Active</p>
+                    <p *ngIf="!agent.status">In Active</p>
+                </ion-label>
             </ion-item>
             <ion-item>
-                <h5>Email preference</h5>
-                <p>{{ agent.email_preference }}</p>
+                <ion-label>
+                    <h5>Email preference</h5>
+                    <p>{{ agent.email_preference }}</p>
+                </ion-label>
             </ion-item>
             <ion-item>
-                <h5>Created at</h5>
-                <p>{{ agent.created_at }}</p>
+                <ion-label>
+                    <h5>Created at</h5>
+                    <p>{{ agent.created_at }}</p>
+                </ion-label>
             </ion-item>
             <ion-item>
-                <h5>Updated at</h5>
-                <p>{{ agent.updated_at }}</p>
+                <ion-label>
+                    <h5>Updated at</h5>
+                    <p>{{ agent.updated_at }}</p>
+                </ion-label>
             </ion-item>
             <ion-item>
-                <h5>Last Active</h5>
-                <p>{{ agent.last_active }}</p>
+                <ion-label>
+                    <h5>Last Active</h5>
+                    <p>{{ agent.last_active }}</p>
+                </ion-label>
             </ion-item>
         </ion-list>
     </div>
@@ -134,11 +165,13 @@
     <div *ngIf="agent && agent.employers && segment == 'employers'">
         <ion-list>
             <ion-item (click)="showEmployerDetail(employer)" tappable *ngFor="let employer of agent.employers">
-                <ion-avatar item-start>
+                <ion-avatar slot="start">
                     <img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo">
                     <img [src]="employer.employer_logo_url" *ngIf="employer.employer_logo">
                 </ion-avatar>
-                <h2>{{ employer.employer_company_name }}</h2>
+                <ion-label>
+                    <h2>{{ employer.employer_company_name }}</h2>
+                </ion-label>
             </ion-item>
         </ion-list>
 
@@ -151,20 +184,28 @@
 
         <ion-card (click)="invoiceSelected(invoice)" tappable *ngFor="let invoice of invoices">
             <ion-item>
-                <h5>Invoice ID</h5>
-                <p>{{ invoice.invoice_uuid }}</p>
+                <ion-label>
+                    <h5>Invoice ID</h5>
+                    <p>{{ invoice.invoice_uuid }}</p>
+                </ion-label>
             </ion-item>
             <ion-item *ngIf="invoice.employer">
-                <h5>Employer</h5>
-                <p>{{ invoice.employer.employer_company_name }}</p>
+                <ion-label>
+                    <h5>Employer</h5>
+                    <p>{{ invoice.employer.employer_company_name }}</p>
+                </ion-label>
             </ion-item>
             <ion-item *ngIf="invoice.job">
-                <h5>Job</h5>
-                <p>{{ invoice.job.job_title }}</p>
+                <ion-label>
+                    <h5>Job</h5>
+                    <p>{{ invoice.job.job_title }}</p>
+                </ion-label>
             </ion-item>
             <ion-item>
-                <h5>Invoice Total</h5>
-                <p>{{ invoice.invoice_total }}</p>
+                <ion-label>
+                    <h5>Invoice Total</h5>
+                    <p>{{ invoice.invoice_total }}</p>
+                </ion-label>
             </ion-item>
 
             <!-- 
@@ -186,22 +227,30 @@
 
             <div *ngIf="invoice.creditPayment">
                 <ion-item>
-                    <h5>Credit Before</h5>
-                    <p>{{ invoice.creditPayment.payment_employer_credit_before }}</p>
+                    <ion-label>
+                        <h5>Credit Before</h5>
+                        <p>{{ invoice.creditPayment.payment_employer_credit_before }}</p>
+                    </ion-label>
                 </ion-item>
                 <ion-item>
-                    <h5>Credit Change</h5>
-                    <p>{{ invoice.creditPayment.payment_employer_credit_change }}</p>
+                    <ion-label>
+                        <h5>Credit Change</h5>
+                        <p>{{ invoice.creditPayment.payment_employer_credit_change }}</p>
+                    </ion-label>
                 </ion-item>
                 <ion-item>
-                    <h5>Credit After</h5>
-                    <p>{{ invoice.creditPayment.payment_employer_credit_after }}</p>
+                    <ion-label>
+                        <h5>Credit After</h5>
+                        <p>{{ invoice.creditPayment.payment_employer_credit_after }}</p>
+                    </ion-label>
                 </ion-item>
             </div>
 
             <ion-item>
-                <h5>Created At</h5>
-                <p>{{ invoice.invoice_created_at }}</p>
+                <ion-label>
+                    <h5>Created At</h5>
+                    <p>{{ invoice.invoice_created_at }}</p>
+                </ion-label>
             </ion-item>
         </ion-card>
 

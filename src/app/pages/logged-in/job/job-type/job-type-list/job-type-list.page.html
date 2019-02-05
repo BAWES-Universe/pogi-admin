@@ -15,9 +15,11 @@
 
   <ion-list>
     <ion-item-sliding *ngFor="let jobType of jobTypes">
-      <button ion-item (click)="rowSelected(jobType)">
-        {{ jobType.job_type_name_en }}
-      </button>
+      <ion-item tappable (click)="rowSelected(jobType)">
+          <ion-label>
+            {{ jobType.job_type_name_en }}
+            </ion-label>
+      </ion-item>
 
       <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(jobType)">

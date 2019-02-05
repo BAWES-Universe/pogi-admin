@@ -10,24 +10,34 @@
 <ion-content padding>
   <div *ngIf="promoCode">
     <ion-item>
-      <h5>UUID</h5>
-      <p>{{ promoCode.code_uuid }}</p>
+      <ion-label>
+        <h5>UUID</h5>
+        <p>{{ promoCode.code_uuid }}</p>
+      </ion-label>
     </ion-item>
     <ion-item>
-      <h5>Code Text</h5>
-      <p>{{ promoCode.code_text }}</p>
+      <ion-label>
+        <h5>Code Text</h5>
+        <p>{{ promoCode.code_text }}</p>
+      </ion-label>
     </ion-item>
     <ion-item>
-      <h5>Max Usage</h5>
-      <p>{{ promoCode.code_max_usage }}</p>
+      <ion-label>
+        <h5>Max Usage</h5>
+        <p>{{ promoCode.code_max_usage }}</p>
+      </ion-label>
     </ion-item>
     <ion-item>
-      <h5>Credit</h5>
-      <p>{{ promoCode.code_credit }}</p>
+      <ion-label>
+        <h5>Credit</h5>
+        <p>{{ promoCode.code_credit }}</p>
+      </ion-label>
     </ion-item>
     <ion-item>
-      <h5>Expiry Date</h5>
-      <p>{{ promoCode.code_expiry_date | date }}</p>
+      <ion-label>
+        <h5>Expiry Date</h5>
+        <p>{{ promoCode.code_expiry_date | date }}</p>
+      </ion-label>
     </ion-item>
   </div>
 </ion-content>

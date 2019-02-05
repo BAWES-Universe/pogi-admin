@@ -35,58 +35,80 @@
 
         <ion-list>
             <ion-item>
-                <h5>ID</h5>
-                <p>{{ employer.employer_uuid }}</p>
+                <ion-label>
+                    <h5>ID</h5>
+                    <p>{{ employer.employer_uuid }}</p>
+                </ion-label>
             </ion-item>
 
             <ion-item>
-                <h5>Company Name</h5>
-                <p>{{ employer.employer_company_name }}</p>
+                <ion-label>
+                    <h5>Company Name</h5>
+                    <p>{{ employer.employer_company_name }}</p>
+                </ion-label>
             </ion-item>
 
             <ion-item *ngIf="employer.industry">
-                <h5>Industry</h5>
-                <p>{{ employer.industry.industry_name_en }}</p>
+                <ion-label>
+                    <h5>Industry</h5>
+                    <p>{{ employer.industry.industry_name_en }}</p>
+                </ion-label>
             </ion-item>
 
             <ion-item *ngIf="employer.city">
-                <h5>City</h5>
-                <p>{{ employer.city.city_name_en }}</p>
+                <ion-label>
+                    <h5>City</h5>
+                    <p>{{ employer.city.city_name_en }}</p>
+                </ion-label>
             </ion-item>
 
             <ion-item>
-                <h5>Credit</h5>
-                <p>{{ employer.credit }}</p>
+                <ion-label>
+                    <h5>Credit</h5>
+                    <p>{{ employer.credit }}</p>
+                </ion-label>
             </ion-item>
 
             <ion-item>
-                <h5>Website</h5>
-                <p>{{ employer.employer_website }}</p>
+                <ion-label>
+                    <h5>Website</h5>
+                    <p>{{ employer.employer_website }}</p>
+                </ion-label>
             </ion-item>
 
             <ion-item>
-                <h5>Description</h5>
-                <p>{{ employer.employer_company_desc }}</p>
+                <ion-label>
+                    <h5>Description</h5>
+                    <p>{{ employer.employer_company_desc }}</p>
+                </ion-label>
             </ion-item>
 
             <ion-item>
-                <h5>No. of Employees</h5>
-                <p>{{ employer.employer_num_employees?employer.employer_num_employees:0 }}</p>
+                <ion-label>
+                    <h5>No. of Employees</h5>
+                    <p>{{ employer.employer_num_employees?employer.employer_num_employees:0 }}</p>
+                </ion-label>
             </ion-item>
 
             <ion-item *ngIf="employer.employer_social_twitter">
-                <h5>Twitter</h5>
-                <p>https://twitter.com/{{ employer.employer_social_twitter }}</p>
+                <ion-label>
+                    <h5>Twitter</h5>
+                    <p>https://twitter.com/{{ employer.employer_social_twitter }}</p>
+                </ion-label>
             </ion-item>
 
             <ion-item *ngIf="employer.employer_social_facebook">
-                <h5>Facebook</h5>
-                <p>https://facebook.com/{{ employer.employer_social_facebook }}</p>
+                <ion-label>
+                    <h5>Facebook</h5>
+                    <p>https://facebook.com/{{ employer.employer_social_facebook }}</p>
+                </ion-label>
             </ion-item>
 
             <ion-item *ngIf="employer.employer_social_instagram">
-                <h5>Instagram</h5>
-                <p>https://instagram.com/{{ employer.employer_social_instagram }}</p>
+                <ion-label>
+                    <h5>Instagram</h5>
+                    <p>https://instagram.com/{{ employer.employer_social_instagram }}</p>
+                </ion-label>
             </ion-item>
         </ion-list>
     </div>
@@ -100,12 +122,14 @@
             </ion-list-header>
 
             <ion-item *ngFor="let agent of employer.ownerAgent">
-                <h5></h5>
-                <p>
-                    <a (click)="openAgentDetail(agent)">
-                        {{ agent.first_name }} {{ agent.last_name }}
-                    </a>
-                </p>
+                <ion-label>
+                    <h5></h5>
+                    <p>
+                        <a (click)="openAgentDetail(agent)">
+                            {{ agent.first_name }} {{ agent.last_name }}
+                        </a>
+                    </p>
+                </ion-label>
             </ion-item>
         </div>
 
@@ -115,12 +139,11 @@
             </ion-list-header>
 
             <ion-item *ngFor="let agent of employer.adminAgent">
-                <h5></h5>
-                <p>
+                    <ion-label>
                     <a (click)="openAgentDetail(agent)">
                         {{ agent.first_name }} {{ agent.last_name }}
                     </a>
-                </p>
+                    </ion-label>
             </ion-item>
         </div>
 
@@ -130,12 +153,11 @@
             </ion-list-header>
 
             <ion-item *ngFor="let agent of employer.childAgentDetail">
-                <h5></h5>
-                <p>
+               <ion-label>
                     <a (click)="openAgentDetail(agent)">
                         {{ agent.first_name }} {{ agent.last_name }}
                     </a>
-                </p>
+                </ion-label>
             </ion-item>
         </div>
     </div>

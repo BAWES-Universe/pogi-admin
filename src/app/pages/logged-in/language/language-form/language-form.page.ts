@@ -37,7 +37,9 @@ export class LanguageFormPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() {
     // Load the passed model if available
     //this.model = params.get('model');
 
@@ -64,19 +66,19 @@ export class LanguageFormPage implements OnInit {
 
   _initForm() {
     // Init Form
-    if (!this.language_uuid) { // Show Create Form
-      this.operation = "Create";
-      this.form = this._fb.group({
-        name_en: ["", Validators.required],
-        name_ar: ["", Validators.required],
-      });
-    } else { // Show Update Form
+    if (this.model && this.model.language_uuid) { // Show Create Form
       this.operation = "Update";
       this.form = this._fb.group({
         name_en: [this.model.language_name_en, Validators.required],
         name_ar: [this.model.language_name_en, Validators.required]
       });
-    }
+    } else {
+      this.operation = "Create";
+      this.form = this._fb.group({
+        name_en: ["", Validators.required],
+        name_ar: ["", Validators.required],
+      });
+    } 
   }
 
   /**

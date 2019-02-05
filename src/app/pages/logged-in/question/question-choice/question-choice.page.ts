@@ -23,7 +23,7 @@ export class QuestionChoicePage implements OnInit {
 
   }
 
-  ngOnInit() {
+  ngOnInit() { 
     this.model = new QuestionChoice;
 
     this.form = this._fb.group({

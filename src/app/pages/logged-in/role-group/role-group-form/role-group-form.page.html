@@ -8,7 +8,7 @@
 
     <ion-buttons slot="end">
       <ion-button clear color="primary" 
-        [disabled]="!form.valid"
+        [disabled]="!form || !form.valid"
         (click)="save()">
         Save
       </ion-button>
@@ -17,22 +17,22 @@
 </ion-header>
 
 <ion-content padding>
-  <form [formGroup]="form">
+  <form [formGroup]="form" *ngIf="form">
     <ion-list>
         <ion-item>
-          <ion-label floating>Name</ion-label>
+          <ion-label position="floating">Name</ion-label>
           <ion-input type="text" formControlName="name_en"></ion-input>
         </ion-item>
         <ion-item>
-          <ion-label floating>Name - Arabic</ion-label>
+          <ion-label position="floating">Name - Arabic</ion-label>
           <ion-input type="text" formControlName="name_ar"></ion-input>
         </ion-item>
         <ion-item>
-          <ion-label floating>Description English</ion-label>
+          <ion-label position="floating">Description English</ion-label>
           <ion-input type="text" formControlName="desc_en"></ion-input>
         </ion-item>
         <ion-item>
-          <ion-label floating>Description - Arabic</ion-label>
+          <ion-label position="floating">Description - Arabic</ion-label>
           <ion-input type="text" formControlName="desc_ar"></ion-input>
         </ion-item>
     </ion-list>

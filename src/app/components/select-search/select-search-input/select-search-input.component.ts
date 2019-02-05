@@ -1,5 +1,5 @@
-import { Component, OnInit, Input } from '@angular/core';
-import { ControlValueAccessor } from '@angular/forms';
+import { Component, OnInit, Input, forwardRef } from '@angular/core';
+import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { PopoverController } from '@ionic/angular';
 //components 
 import { SelectSearchPageComponent } from '../select-search-page/select-search-page.component';
@@ -8,7 +8,14 @@ import { SelectSearchPageComponent } from '../select-search-page/select-search-p
 @Component({
   selector: 'select-search-input',
   templateUrl: './select-search-input.component.html',
-  styleUrls: ['./select-search-input.component.scss']
+  styleUrls: ['./select-search-input.component.scss'],
+  providers: [
+    { 
+      provide: NG_VALUE_ACCESSOR,
+      useExisting: forwardRef(() => SelectSearchInputComponent),
+      multi: true
+    }
+  ]
 })
 export class SelectSearchInputComponent implements OnInit, ControlValueAccessor {
 

@@ -34,7 +34,7 @@ export class ConclusionListPage implements OnInit {
     public conclusionService: ConclusionService
   ) { }
 
-  ngOnInit() {
+  ngOnInit() { 
     this.loadData(this.currentPage);
   }
 
@@ -43,6 +43,7 @@ export class ConclusionListPage implements OnInit {
    * @param ev 
    */
   onSearchInput(ev: any) {
+    this.keyword = ev.target.value;
     this.conclusions = [];
     this.loadData(1);
   }
@@ -91,7 +92,10 @@ export class ConclusionListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: ConclusionFormPage
+      component: ConclusionFormPage,
+      componentProps: {
+        model: new Conclusion
+      }
     });
     // Refresh List if required
     modal.onDidDismiss().then(e => {

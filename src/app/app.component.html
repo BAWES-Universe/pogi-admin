@@ -11,14 +11,13 @@
           <ion-list-header>
             {{ a.title }}
           </ion-list-header>
-         <!--  <ion-menu-toggle auto-hide="false" *ngFor="let page of a.menu">
-            [routerDirection]="'root'" -->
-            <ion-item *ngFor="let page of a.menu" [routerLink]="[page.component]">
+          <ion-menu-toggle auto-hide="false" *ngFor="let page of a.menu">
+            <ion-item [routerDirection]="'root'" [routerLink]="[page.component]">
               <ion-label>
                 {{page.title}}
               </ion-label>
             </ion-item>
-          <!-- </ion-menu-toggle>-->
+          </ion-menu-toggle>
         </ion-list>
 
          <ion-menu-toggle>

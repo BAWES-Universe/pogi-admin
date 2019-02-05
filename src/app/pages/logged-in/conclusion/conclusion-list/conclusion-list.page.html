@@ -17,10 +17,12 @@
 
     <ion-list>
         <ion-item-sliding *ngFor="let conclusion of conclusions">
-            <button ion-item (click)="rowSelected(conclusion)">
+            <ion-item tappable (click)="rowSelected(conclusion)">
+                    <ion-label>
                 {{ conclusion.conclusion_title }}
                 <ion-badge float-right>{{ conclusion.conclusion_candidate_count }}</ion-badge>
-            </button>
+                </ion-label>
+            </ion-item>
             <ion-item-options side="end">
                 <ion-button color="primary" (click)="edit(conclusion)">
                     <ion-icon name="create"></ion-icon>

@@ -37,8 +37,9 @@ export class JobTypeFormPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
 
+  ionViewDidEnter() { 
     // Load the passed model if available
     //this.model = params.get('model');
 
@@ -70,19 +71,19 @@ export class JobTypeFormPage implements OnInit {
    * initialize form 
    */
   _initForm() {
-    if (!this.job_type_uuid) { // Show Create Form
+    if (this.model && this.model.job_type_uuid) { // Show Create Form
+      this.operation = "Update";
+      this.form = this._fb.group({
+        name_en: [this.model.job_type_name_en, Validators.required],
+        name_ar: [this.model.job_type_name_en, Validators.required]
+      });      
+    } else {
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
         name_ar: ["", Validators.required],
       });
-    } else { // Show Update Form
-      this.operation = "Update";
-      this.form = this._fb.group({
-        name_en: [this.model.job_type_name_en, Validators.required],
-        name_ar: [this.model.job_type_name_en, Validators.required]
-      });
-    }
+    } 
   }
 
   /**

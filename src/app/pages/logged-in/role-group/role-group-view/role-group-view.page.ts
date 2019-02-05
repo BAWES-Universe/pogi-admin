@@ -34,7 +34,9 @@ export class RoleGroupViewPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
 
     //this.role_group = params.get('model');
     this.role_group_uuid = this.route.snapshot.paramMap.get('role_group_uuid');
@@ -104,6 +106,7 @@ export class RoleGroupViewPage implements OnInit {
     let modal = await this._modalCtrl.create({
       component: RoleFormPage,
       componentProps: {
+        model: new Role,
         role_group_uuid: model.role_group_uuid
       }
     });

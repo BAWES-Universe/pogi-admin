@@ -24,7 +24,9 @@ export class SchoolViewPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     //this.school = params.get('model');
     this.school_uuid = this.route.snapshot.paramMap.get('school_uuid');
 

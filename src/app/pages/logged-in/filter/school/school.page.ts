@@ -30,7 +30,9 @@ export class SchoolPage implements OnInit {
     ) {
     }
 
-    ngOnInit() {
+    ngOnInit() { }
+
+    ionViewDidEnter() {
         this.data_source = this.route.snapshot.params.data_source;
 
         this.loadData('');

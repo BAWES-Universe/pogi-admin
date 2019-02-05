@@ -46,6 +46,7 @@ export class IndustryListPage implements OnInit {
    */
   onSearchInput(ev: any) {
     // Load new set of items based on user input 
+    this.query = ev.target.value;
     this.industries = [];
     this.loadData(1);
   }
@@ -101,7 +102,10 @@ export class IndustryListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: IndustryFormPage
+      component: IndustryFormPage,
+      componentProps: {
+        model: new Industry
+      }
     });
     modal.onDidDismiss().then(e => {
       if (e.data && e.data.refresh) {

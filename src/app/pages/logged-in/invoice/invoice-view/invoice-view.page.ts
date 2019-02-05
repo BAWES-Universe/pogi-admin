@@ -29,7 +29,9 @@ export class InvoiceViewPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     this.invoice_uuid = this.route.snapshot.paramMap.get('invoice_uuid');
     //this.invoice = params.get('invoice');    
 

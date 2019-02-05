@@ -21,7 +21,9 @@ export class CityViewPage implements OnInit {
     public cityService: CityService
   ) { }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     let city_uuid = this.route.snapshot.params.city_uuid;
     this.loadData(city_uuid);
   }

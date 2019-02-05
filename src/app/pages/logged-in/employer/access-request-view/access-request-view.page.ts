@@ -32,11 +32,11 @@ export class AccessRequestViewPage implements OnInit {
 
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     //this.request = params.get('model');
-
     this.request_uuid = this.route.snapshot.paramMap.get('request_uuid');
-
     this.loadData();
   }
 

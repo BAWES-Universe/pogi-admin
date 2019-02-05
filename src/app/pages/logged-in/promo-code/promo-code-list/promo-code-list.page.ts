@@ -39,6 +39,7 @@ export class PromoCodeListPage implements OnInit {
   }
 
   onSearchInput(ev: any) {
+    this.keyword = ev.target.value;
     this.promoCodes = [];
     this.loadData(1);
   }
@@ -93,6 +94,9 @@ export class PromoCodeListPage implements OnInit {
   async create() {
     let modal = await this._modalCtrl.create({
       component: PromoCodeFormPage,
+      componentProps: {
+        model: new PromoCode
+      }
     });
     // Refresh List if required
     modal.onDidDismiss().then(e => {

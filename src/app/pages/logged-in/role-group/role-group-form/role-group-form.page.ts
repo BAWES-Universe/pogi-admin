@@ -37,7 +37,9 @@ export class RoleGroupFormPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     this.role_group_uuid = this.route.snapshot.params.role_group_uuid;
 
     if (!this.model && this.role_group_uuid) {
@@ -68,21 +70,21 @@ export class RoleGroupFormPage implements OnInit {
     //this.model = params.get('model');
 
     // Init Form
-    if (!this.model.role_group_uuid) { // Show Create Form
-      this.operation = "Create";
-      this.form = this._fb.group({
-        name_en: ["", Validators.required],
-        name_ar: ["", Validators.required],
-        desc_en: ["", Validators.required],
-        desc_ar: ["", Validators.required],
-      });
-    } else { // Show Update Form
+    if (this.model && this.model.role_group_uuid) { // Show Create Form
       this.operation = "Update";
       this.form = this._fb.group({
         name_en: [this.model.role_group_name_en, Validators.required],
         name_ar: [this.model.role_group_name_en, Validators.required],
         desc_en: [this.model.role_group_desc_en, Validators.required],
         desc_ar: [this.model.role_group_desc_ar, Validators.required],
+      });
+    } else {
+      this.operation = "Create";
+      this.form = this._fb.group({
+        name_en: ["", Validators.required],
+        name_ar: ["", Validators.required],
+        desc_en: ["", Validators.required],
+        desc_ar: ["", Validators.required],
       });
     }
   }

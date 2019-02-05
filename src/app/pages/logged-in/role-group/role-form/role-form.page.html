@@ -7,7 +7,7 @@
     <ion-title>{{ operation }}</ion-title>
 
     <ion-buttons slot="end">
-      <ion-button clear color="primary" [disabled]="!form.valid" (click)="save()">
+      <ion-button clear color="primary" [disabled]="!form || !form.valid" (click)="save()">
         Save
       </ion-button>
     </ion-buttons>
@@ -15,26 +15,26 @@
 </ion-header>
 
 <ion-content padding>
-  <form [formGroup]="form">
+  <form [formGroup]="form" *ngIf="form">
     <ion-list>
       <ion-item>
-        <ion-label floating>Name</ion-label>
+        <ion-label position="floating">Name</ion-label>
         <ion-input type="text" formControlName="name_en"></ion-input>
       </ion-item>
       <ion-item>
-        <ion-label floating>Name - Arabic</ion-label>
+        <ion-label position="floating">Name - Arabic</ion-label>
         <ion-input type="text" formControlName="name_ar"></ion-input>
       </ion-item>
       <ion-item>
-        <ion-label floating>Description - Egnlish</ion-label>
+        <ion-label position="floating">Description - Egnlish</ion-label>
         <ion-input type="text" formControlName="desc_en"></ion-input>
       </ion-item>
       <ion-item>
-        <ion-label floating>Description - Arabic</ion-label>
+        <ion-label position="floating">Description - Arabic</ion-label>
         <ion-input type="text" formControlName="desc_ar"></ion-input>
       </ion-item>
       <ion-item *ngIf="roleGroups && !model.role_group_uuid">
-        <ion-label floating>Degree Group</ion-label>
+        <ion-label position="floating">Degree Group</ion-label>
         <ion-select formControlName="group_id">
           <ion-select-option value="{{group.role_group_uuid}}" *ngFor="let group of roleGroups">{{group.role_group_name_en}}</ion-select-option>
         </ion-select>

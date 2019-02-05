@@ -10,28 +10,40 @@
 <ion-content padding>
     <ion-list *ngIf="conclusion">
         <ion-item>
-            <h5>Conclusion ID</h5>
-            <p>{{ conclusion.conclusion_uuid }}</p>
+            <ion-label>
+                <h5>Conclusion ID</h5>
+                <p>{{ conclusion.conclusion_uuid }}</p>
+            </ion-label>
         </ion-item>
         <ion-item>
-            <h5>Conclusion Title</h5>
-            <p>{{ conclusion.conclusion_title }}</p>
+            <ion-label>
+                <h5>Conclusion Title</h5>
+                <p>{{ conclusion.conclusion_title }}</p>
+            </ion-label>
         </ion-item>
         <ion-item>
-            <h5>Conclusion Description</h5>
-            <p>{{ conclusion.conclusion_description }}</p>
+            <ion-label>
+                <h5>Conclusion Description</h5>
+                <p>{{ conclusion.conclusion_description }}</p>
+            </ion-label>
         </ion-item>
         <ion-item>
-            <h5>Conclusion Operator</h5>
-            <p>{{ conclusion.conclusion_operator }}</p>
+            <ion-label>
+                <h5>Conclusion Operator</h5>
+                <p>{{ conclusion.conclusion_operator }}</p>
+            </ion-label>
         </ion-item>
         <ion-item>
-            <h5>Conclusion Created at</h5>
-            <p>{{ conclusion.conclusion_created_at }}</p>
+            <ion-label>
+                <h5>Conclusion Created at</h5>
+                <p>{{ conclusion.conclusion_created_at }}</p>
+            </ion-label>
         </ion-item>
         <ion-item>
-            <h5>Conclusion Updated at</h5>
-            <p>{{ conclusion.conclusion_updated_at }}</p>
+            <ion-label>
+                <h5>Conclusion Updated at</h5>
+                <p>{{ conclusion.conclusion_updated_at }}</p>
+            </ion-label>
         </ion-item>
 
         <ion-item-divider>
@@ -40,7 +52,9 @@
 
         <ng-container *ngFor="let candidateTag of conclusion.conclusionTags">
             <ion-item *ngIf="conclusionTag.tag">
-                <h5>{{ conclusionTag.tag.tag_name_en }}</h5>
+                <ion-label>
+                    <h5>{{ conclusionTag.tag.tag_name_en }}</h5>
+                </ion-label>
             </ion-item>
         </ng-container>
 

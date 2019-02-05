@@ -36,7 +36,9 @@ export class DegreeFormPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     // Load the passed model if available
     //this.model = params.get('model');
 
@@ -60,19 +62,19 @@ export class DegreeFormPage implements OnInit {
   }
 
   _initForm() {
-    if (!this.degree_uuid) { // Show Create Form
-      this.operation = "Create";
-      this.form = this._fb.group({
-        name_en: ["", Validators.required],
-        name_ar: ["", Validators.required],
-        sort_order: ["", Validators.required]
-      });
-    } else { // Show Update Form
+    if (this.model && this.model.degree_uuid) { // Show Create Form
       this.operation = "Update";
       this.form = this._fb.group({
         name_en: [this.model.degree_name_en, Validators.required],
         name_ar: [this.model.degree_name_en, Validators.required],
         sort_order: [this.model.degree_sort_order, Validators.required]
+      });
+    } else {
+      this.operation = "Create";
+      this.form = this._fb.group({
+        name_en: ["", Validators.required],
+        name_ar: ["", Validators.required],
+        sort_order: ["", Validators.required]
       });
     }
   }

@@ -28,7 +28,9 @@ export class JobReportedViewPage implements OnInit {
     ) {
     }
 
-    ngOnInit() {
+    ngOnInit() { }
+
+    ionViewDidEnter() {
         //this.model = this.navParams.get('model');
         this.job_reported_uuid = this.route.snapshot.paramMap.get('job_reported_uuid');
 

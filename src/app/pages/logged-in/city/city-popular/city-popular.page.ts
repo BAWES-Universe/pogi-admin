@@ -25,7 +25,9 @@ export class CityPopularPage implements OnInit {
     public cityService: CityService
   ) { }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     this.loadData(this.currentPage);
   }
 

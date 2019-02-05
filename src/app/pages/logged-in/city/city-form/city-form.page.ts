@@ -40,8 +40,9 @@ export class CityFormPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
 
+  ionViewDidEnter() { 
     this.city_uuid = this.route.snapshot.params.city_uuid;
     
     if(this.city_uuid && !this.model) { 
@@ -54,17 +55,7 @@ export class CityFormPage implements OnInit {
   }
 
   initForm() {
-    if (!this.model.city_uuid) { // Show Create Form
-      this.operation = "Create";
-      this.form = this._fb.group({
-        name_en: ["", Validators.required],
-        name_ar: ["", Validators.required],
-        country_uuid: ["", Validators.required],
-        latitude: ["", Validators.required],
-        longitude: ["", Validators.required],
-        popularity: [""]
-      });
-    } else { // Show Update Form
+    if (this.model && this.model.city_uuid) { // Show Create Form
       this.operation = "Update";
       this.form = this._fb.group({
         name_en: [this.model.city_name_en, Validators.required],
@@ -73,6 +64,16 @@ export class CityFormPage implements OnInit {
         latitude: [this.model.city_latitude, Validators.required],
         longitude: [this.model.city_longitude, Validators.required],
         popularity: [this.model.popularity]
+      });
+    } else {
+      this.operation = "Create";
+      this.form = this._fb.group({
+        name_en: ["", Validators.required],
+        name_ar: ["", Validators.required],
+        country_uuid: ["", Validators.required],
+        latitude: ["", Validators.required],
+        longitude: ["", Validators.required],
+        popularity: [""]
       });
     }
   }

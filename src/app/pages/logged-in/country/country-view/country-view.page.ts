@@ -24,7 +24,9 @@ export class CountryViewPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     this.country_uuid = this.route.snapshot.paramMap.get('country_uuid');
     //this.country = params.get('model');
 

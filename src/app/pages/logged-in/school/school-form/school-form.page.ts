@@ -39,16 +39,14 @@ export class SchoolFormPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
 
-    if(!this.model) { 
-      this.school_uuid = this.route.snapshot.params.school_uuid;
+  ionViewDidEnter() {
 
-      if (this.school_uuid) {
-        this.loadData();
-      } else {
-        this._initForm();
-      }
+    this.school_uuid = this.route.snapshot.params.school_uuid;
+
+    if(!this.model && this.school_uuid) {
+      this.loadData();
     } else {
       this._initForm();
     }
@@ -74,16 +72,7 @@ export class SchoolFormPage implements OnInit {
    * initialize form 
    */
   _initForm() {
-    if (!this.school_uuid) {
-      this.operation = "Create";
-      this.form = this._fb.group({
-        name_en: ["", Validators.required],
-        name_ar: ["", Validators.required],
-        domain: [""],
-        website: [""],
-        country: ["", Validators.required],
-      });
-    } else {
+    if (this.model && this.model.school_uuid) {
       this.operation = "Update";
       this.form = this._fb.group({
         name_en: [this.model.name_en, Validators.required],
@@ -91,6 +80,15 @@ export class SchoolFormPage implements OnInit {
         domain: [this.model.domain],
         website: [this.model.website],
         country: [this.model.country, Validators.required]
+      });
+    } else {
+      this.operation = "Create";
+      this.form = this._fb.group({
+        name_en: ["", Validators.required],
+        name_ar: ["", Validators.required],
+        domain: [""],
+        website: [""],
+        country: ["", Validators.required],
       });
     }
   }

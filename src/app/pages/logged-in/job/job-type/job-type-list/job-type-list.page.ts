@@ -86,6 +86,9 @@ export class JobTypeListPage implements OnInit {
   async create() {
     let modal = await this._modalCtrl.create({
       component: JobTypeFormPage,
+      componentProps: {
+        model: new JobType
+      }
     });
     // Refresh List if required
     modal.onDidDismiss().then(e => {

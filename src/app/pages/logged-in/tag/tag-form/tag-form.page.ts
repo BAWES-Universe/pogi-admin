@@ -35,7 +35,9 @@ export class TagFormPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     //this.model = params.get('model');
     //this.suggestedTag = params.get('text');
 
@@ -65,17 +67,17 @@ export class TagFormPage implements OnInit {
 
   _initForm() {
     // Init Form
-    if (this.model && !this.model.tag_uuid) { // Show Create Form
-      this.operation = "Create";
-      this.form = this._fb.group({
-        name_en: [this.suggestedTag, Validators.required],
-        description: [this.suggestedTag, Validators.required],
-      });
-    } else { // Show Update Form
+    if (this.model && this.model.tag_uuid) { // Show Create Form
       this.operation = "Update";
       this.form = this._fb.group({
         name_en: [this.model.tag_name_en, Validators.required],
         description: [this.model.tag_description, Validators.required]
+      });
+    } else {
+      this.operation = "Create";
+      this.form = this._fb.group({
+        name_en: [this.suggestedTag, Validators.required],
+        description: [this.suggestedTag, Validators.required],
       });
     }
   }

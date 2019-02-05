@@ -20,9 +20,11 @@
   <ion-list>
     <loading-modal [loading]="loading" type="text"></loading-modal>
     <ion-item-sliding *ngFor="let major of majors">
-      <button ion-item (click)="rowSelected(major)">
+      <ion-item tappable (click)="rowSelected(major)">
+          <ion-label>
         {{ major.major_name_en }}
-      </button>
+        </ion-label>
+      </ion-item>
 
       <ion-item-options side="end">
         <ion-button color="secondary" (click)="publish(major)" *ngIf="major.data_source != 0">

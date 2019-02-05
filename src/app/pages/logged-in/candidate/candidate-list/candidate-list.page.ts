@@ -7,6 +7,7 @@ import { CandidateService } from 'src/app/services/logged-in/candidate.service';
 //models
 import { Candidate } from 'src/app/models/candidate';
 import { CityPage } from '../../filter/city/city.page';
+import { City } from 'src/app/models/city';
 
 
 @Component({
@@ -43,7 +44,9 @@ export class CandidateListPage implements OnInit {
     private _modalCtrl: ModalController
   ) { }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() {
     this.loadData(this.currentPage);
   }
 
@@ -96,7 +99,10 @@ export class CandidateListPage implements OnInit {
    */
   async pickCity() {
     let mdl = await this._modalCtrl.create({
-      component: CityPage
+      component: CityPage,
+      componentProps: {
+        model: new City
+      }
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {

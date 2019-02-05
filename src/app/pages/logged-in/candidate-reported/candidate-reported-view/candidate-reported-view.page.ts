@@ -26,7 +26,9 @@ export class CandidateReportedViewPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() {
     this.candidate_reported_uuid = this.route.snapshot.paramMap.get('candidate_reported_uuid');
     this.loadData(this.candidate_reported_uuid);
   }

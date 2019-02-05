@@ -77,7 +77,7 @@ export class PaymentListPage implements OnInit {
    */
   async pickEmployer() {
     let mdl = await this.modalCtrl.create({
-      component: EmployerPage,
+      component: EmployerPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {

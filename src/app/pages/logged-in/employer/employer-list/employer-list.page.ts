@@ -29,7 +29,9 @@ export class EmployerListPage implements OnInit {
     public employerService: EmployerService
   ) { }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     this.loadData(this.currentPage);
   }
 

@@ -2,9 +2,9 @@
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-menu-toggle>
-          <ion-button>
-              <ion-icon slot="icon-only" name="menu"></ion-icon>
-            </ion-button>
+        <ion-button>
+          <ion-icon slot="icon-only" name="menu"></ion-icon>
+        </ion-button>
       </ion-menu-toggle>
     </ion-buttons>
     <ion-title>Pending Employer Access Request(s)</ion-title>
@@ -14,12 +14,14 @@
 
   <ion-list *ngIf="requests">
     <ion-item (click)="rowSelected(request)" tappable *ngFor="let request of requests">
-      <ion-avatar item-start *ngIf="request.employer.employer_logo_url">
+      <ion-avatar slot="start" *ngIf="request.employer.employer_logo_url">
         <img [src]="request.employer.employer_logo_url">
       </ion-avatar>
-      <h2>Employer : {{ request.employer.employer_company_name }}</h2>
-      <small *ngIf="request.agent">Requester : {{ request.agent.first_name }} {{ request.agent.last_name }}</small><br />
-      <small *ngIf="request">Sent On : {{ request.created_on | date }}</small>
+      <ion-label>
+        <h2>Employer : {{ request.employer.employer_company_name }}</h2>
+        <small *ngIf="request.agent">Requester : {{ request.agent.first_name }} {{ request.agent.last_name }}</small><br />
+        <small *ngIf="request">Sent On : {{ request.created_on | date }}</small>
+      </ion-label>
     </ion-item>
 
     <no-items *ngIf="(requests.length == 0)" message="~ {{ 'No Request yet' }} ~"></no-items>

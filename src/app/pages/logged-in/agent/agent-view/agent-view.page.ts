@@ -60,7 +60,9 @@ export class AgentViewPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     this.agent_uuid = this.route.snapshot.paramMap.get('agent_uuid');
 
     this.loadData();

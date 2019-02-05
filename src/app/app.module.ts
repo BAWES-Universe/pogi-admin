@@ -56,6 +56,7 @@ import { SchoolFormPageModule } from './pages/logged-in/school/school-form/schoo
 import { TagFormPageModule } from './pages/logged-in/tag/tag-form/tag-form.module';
 import { ForgotPasswordPageModule } from './pages/start-pages/forgot-password/forgot-password.module';
 import { UpdatePasswordPageModule } from './pages/start-pages/update-password/update-password.module';
+import { SchoolGroupPageModule } from './pages/logged-in/school/school-group/school-group.module';
 
 export function startupServiceFactory(authService: AuthService): Function {
   return () => authService.load();
@@ -110,7 +111,8 @@ export function startupServiceFactory(authService: AuthService): Function {
     SchoolFormPageModule,
     TagFormPageModule,
     ForgotPasswordPageModule,
-    UpdatePasswordPageModule
+    UpdatePasswordPageModule,
+    SchoolGroupPageModule,
   ],
   providers: [
     StatusBar,

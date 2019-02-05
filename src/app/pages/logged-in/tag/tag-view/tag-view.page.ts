@@ -40,7 +40,9 @@ constructor(
 ) {  
 }
 
-ngOnInit() {
+ngOnInit() { }
+
+ionViewDidEnter() { 
   //this.tag = params.get('model');
   this.tag_uuid = this.route.snapshot.paramMap.get('tag_uuid');
 

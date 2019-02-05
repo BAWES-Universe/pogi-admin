@@ -25,7 +25,9 @@ export class JobTypeViewPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() {
     //this.jobType = params.get('model');
     this.job_type_uuid = this.route.snapshot.paramMap.get('job_type_uuid');
 

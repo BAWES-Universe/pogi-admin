@@ -8,7 +8,7 @@
       </ion-menu-toggle>
     </ion-buttons>
     <ion-title>School </ion-title>
-    <ion-buttons end>
+    <ion-buttons slot="end">
       <ion-button icon-only (click)="group()">
         Group
       </ion-button>
@@ -35,10 +35,10 @@
 
   <ion-list>
     <ion-item-sliding *ngFor="let school of schools">
-      <button ion-item (click)="rowSelected(school)">
-        <span>{{ school.name_en }}</span><br />
-        <small>Total Candidates: {{ school.candidateEducationsCount}}</small>
-      </button>
+      <ion-item tappable (click)="rowSelected(school)">
+          <ion-label><span>{{ school.name_en }}</span><br /></ion-label>
+        <ion-badge slot="end">{{ school.candidateEducationsCount}} Candidates</ion-badge>
+      </ion-item>
 
       <ion-item-options side="end">
         <ion-button color="secondary" (click)="publish(school)" *ngIf="school.data_source == 1">

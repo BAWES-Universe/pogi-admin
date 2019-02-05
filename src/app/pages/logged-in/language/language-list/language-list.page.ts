@@ -86,6 +86,9 @@ export class LanguageListPage implements OnInit {
   async create() {
     let modal = await this._modalCtrl.create({
       component: LanguageFormPage,
+      componentProps: {
+        model: new Language
+      }
     });
     // Refresh List if required
     modal.onDidDismiss().then(ev => {

@@ -30,7 +30,9 @@ export class CandidateViewPage implements OnInit {
     public candidateService: CandidateService
   ) { }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() {
     if(!this.candidate) {
       this.candidate_uuid = this.route.snapshot.paramMap.get('candidate_uuid');
       this.loadData();

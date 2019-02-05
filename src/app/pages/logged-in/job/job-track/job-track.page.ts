@@ -31,7 +31,9 @@ export class JobTrackPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() {
     this.job_uuid = this.route.snapshot.paramMap.get('job_uuid');
     this.type = this.route.snapshot.paramMap.get('type');
 

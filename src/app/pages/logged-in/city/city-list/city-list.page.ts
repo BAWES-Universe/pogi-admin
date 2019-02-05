@@ -45,11 +45,14 @@ export class CityListPage implements OnInit {
       });
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     this.loadData(this.currentPage);
   }
 
   onSearchInput(ev: any) {
+    this.keyword = ev.target.value;
     this.cities = [];
     this.loadData(1);
   }

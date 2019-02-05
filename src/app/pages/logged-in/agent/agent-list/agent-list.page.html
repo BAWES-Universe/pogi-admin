@@ -21,19 +21,19 @@
           <ion-row>
             <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
               <ion-item>
-                <ion-label color="primary" floating>Name</ion-label>
+                <ion-label color="primary" position="floating">Name</ion-label>
                 <ion-input type="text" [(ngModel)]="filterParams.name"></ion-input>
               </ion-item>
             </ion-col>
             <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
               <ion-item>
-                <ion-label color="primary" floating>Contact no</ion-label>
+                <ion-label color="primary" position="floating">Contact no</ion-label>
                 <ion-input [(ngModel)]="filterParams.contact_no"></ion-input>
               </ion-item>
             </ion-col>
             <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
               <ion-item>
-                <ion-label color="primary" floating>Email</ion-label>
+                <ion-label color="primary" position="floating">Email</ion-label>
                 <ion-input [(ngModel)]="filterParams.email"></ion-input>
               </ion-item>
             </ion-col>
@@ -49,7 +49,7 @@
   
     <ion-list>
       <ion-item (click)="rowSelected(agent)" tappable *ngFor="let agent of agents">
-        <ion-avatar item-start>
+        <ion-avatar slot="start">
           <img defaultImage="assets/images/profile-male.jpg" [lazyLoad]="agent.profile_photo_url"
             [scrollObservable]="container.ionScroll">
         </ion-avatar>

@@ -6,8 +6,8 @@
 
         <ion-title>{{ operation }}</ion-title>
 
-        <ion-buttons end>
-            <ion-button color="primary" [disabled]="!form.valid" (click)="save()">
+        <ion-buttons slot="end">
+            <ion-button color="primary" [disabled]="!form || !form.valid" (click)="save()">
                 Save
             </ion-button>
         </ion-buttons>
@@ -15,10 +15,10 @@
 </ion-header>
 
 <ion-content padding>
-    <form [formGroup]="form">
+    <form [formGroup]="form" *ngIf="form">
         <ion-list>
             <ion-item>
-                <ion-label floating>Type</ion-label>
+                <ion-label position="floating">Type</ion-label>
                 <ion-select formControlName="type">
                     <ion-select-option value="1">Boolean</ion-select-option>
                     <ion-select-option value="2">Multiple Choice</ion-select-option>
@@ -30,12 +30,12 @@
             </ion-item>
 
             <ion-item>
-                <ion-label floating>Question</ion-label>
+                <ion-label position="floating">Question</ion-label>
                 <ion-input type="text" formControlName="text"></ion-input>
             </ion-item>
 
             <ion-item>
-                <ion-label floating>Question - Arabic</ion-label>
+                <ion-label position="floating">Question - Arabic</ion-label>
                 <ion-input type="text" formControlName="text_ar"></ion-input>
             </ion-item>
 
@@ -57,14 +57,14 @@
 
             <div *ngIf="form.value.type == 4">
                 <ion-item>
-                    <ion-label floating>File max size
+                    <ion-label position="floating">File max size
                         <small>1048576 == 1 MB</small>
                     </ion-label>
                     <ion-input [required]="form.value.type == 4" type="text" formControlName="file_maxsize"></ion-input>
                 </ion-item>
 
                 <ion-item>
-                    <ion-label floating>
+                    <ion-label position="floating">
                         File extensions
                         <small>Comma(,) separated</small>
                     </ion-label>
@@ -78,7 +78,7 @@
             </div>
 
             <ion-item>
-                <ion-label floating>Sort Order</ion-label>
+                <ion-label position="floating">Sort Order</ion-label>
                 <ion-input type="text" formControlName="sort_order"></ion-input>
             </ion-item>
 

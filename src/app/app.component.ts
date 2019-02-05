@@ -91,7 +91,7 @@ export class AppComponent {
         menu: [
            { title: 'Promo Codes', component: '/promo-code-list' },
            { title: 'Payment', component: '/payment-list' },
-           { title: 'Credit Cards', component: '/credit-card-list' },
+           { title: 'Credit Cards', component: '/card-list' },
            { title: 'Currencies', component: '/currency-list' },
         ]
       },

@@ -9,6 +9,7 @@ import { ConclusionService } from 'src/app/services/logged-in/conclusion.service
 import { Conclusion } from 'src/app/models/conclusion';
 import { ConclusionTag } from 'src/app/models/conclusion.tag';
 import { TagPage } from '../../filter/tag/tag.page';
+import { Tag } from 'src/app/models/tag';
 
 
 @Component({
@@ -40,24 +41,26 @@ export class ConclusionFormPage implements OnInit {
   }
 
   _initForm() {
-    if (!this.conclusion_uuid) { // Show Create Form
-      this.operation = "Create";
-      this.form = this._fb.group({
-        title: ["", Validators.required],
-        description: ["", Validators.required],
-        operator: ["", Validators.required]
-      });
-    } else { // Show Update Form
+    if (this.model && this.model.conclusion_uuid) { // Show Create Form
       this.operation = "Update";
       this.form = this._fb.group({
         title: [this.model.conclusion_title, Validators.required],
         description: [this.model.conclusion_description, Validators.required],
         operator: [this.model.conclusion_operator, Validators.required]
       });
-    }
+    } else { 
+      this.operation = "Create";
+      this.form = this._fb.group({
+        title: ["", Validators.required],
+        description: ["", Validators.required],
+        operator: ["", Validators.required]
+      });
+    } 
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     // Load the passed model if available
     //this.model = params.get('model');
 
@@ -120,7 +123,10 @@ export class ConclusionFormPage implements OnInit {
    */
   async pickTag() {
     let mdl = await this._modalCtrl.create({
-      component: TagPage
+      component: TagPage,
+      componentProps: {
+        model: new Tag
+      }
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {

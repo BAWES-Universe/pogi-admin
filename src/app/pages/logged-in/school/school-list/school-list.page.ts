@@ -42,6 +42,7 @@ export class SchoolListPage implements OnInit {
   }
 
   onSearchInput(ev: any) {
+    this.keyword = ev.target.value;
     this.schools = [];
     this.loadData(1);
   }
@@ -95,7 +96,10 @@ export class SchoolListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: SchoolFormPage
+      component: SchoolFormPage,
+      componentProps: {
+        model: new School
+      }
     });
     modal.onDidDismiss().then(e => {
       let data = e.data; 
@@ -130,10 +134,11 @@ export class SchoolListPage implements OnInit {
    * @param model 
    */
   async edit(model) {
+    console.log('school edit', model);
     let modal = await this._modalCtrl.create({
       component: SchoolFormPage,
       componentProps: {
-        model: model
+        'model': model
       }
     });
     modal.onDidDismiss().then(e => {

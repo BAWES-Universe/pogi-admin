@@ -7,7 +7,7 @@
     <ion-title>{{ operation }}</ion-title>
 
     <ion-buttons slot="end">
-      <ion-button clear color="primary" [disabled]="!form.valid" (click)="save()">
+      <ion-button clear color="primary" [disabled]="!form || !form.valid" (click)="save()">
         Save
       </ion-button>
     </ion-buttons>
@@ -15,22 +15,22 @@
 </ion-header>
 
 <ion-content padding>
-  <form [formGroup]="form">
+  <form [formGroup]="form" *ngIf="form">
     <ion-list>
       <ion-item>
-        <ion-label floating>Promo Code</ion-label>
+        <ion-label position="floating">Promo Code</ion-label>
         <ion-input type="text" formControlName="code_text"></ion-input>
       </ion-item>
       <ion-item>
-        <ion-label floating>Max Usage</ion-label>
+        <ion-label position="floating">Max Usage</ion-label>
         <ion-input type="text" formControlName="code_max_usage"></ion-input>
       </ion-item>
       <ion-item>
-        <ion-label floating>Credit </ion-label>
+        <ion-label position="floating">Credit </ion-label>
         <ion-input type="text" formControlName="code_credit"></ion-input>
       </ion-item>
       <ion-item>
-        <ion-label floating>Expiry Date</ion-label>
+        <ion-label position="floating">Expiry Date</ion-label>
         <ion-datetime displayFormat="YYYY/MM/DD" formControlName="code_expiry_date"></ion-datetime>
       </ion-item>
     </ion-list>
