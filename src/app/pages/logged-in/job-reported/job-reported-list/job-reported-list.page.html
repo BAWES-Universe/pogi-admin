@@ -1,0 +1,40 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-menu-toggle>
+                    <ion-button>
+                            <ion-icon slot="icon-only" name="menu"></ion-icon>
+                          </ion-button>
+            </ion-menu-toggle>
+        </ion-buttons>
+        <ion-title>Jobs Reported </ion-title>
+    </ion-toolbar>
+</ion-header>
+<ion-content>
+
+    <ion-list>
+        <ion-item-sliding #item *ngFor="let jobReported of jobReportedListData">
+            <ion-item (click)="rowSelected(jobReported)" tappable>
+                    <ion-label>
+                <h2>{{ jobReported.job.job_title }}</h2>
+                <p *ngIf="jobReported.job.job_status == 0">Status: Draft</p>
+                <p *ngIf="jobReported.job.job_status == 1">Status: Open</p>
+                <p *ngIf="jobReported.job.job_status == 2">Status: Closed</p>
+                <p *ngIf="jobReported.job.job_status == 3">Status: Pending</p>
+                </ion-label>
+            </ion-item>
+            <ion-item-options side="end">
+                <ion-button *ngIf="jobReported.job.job_status != 2" color="danger" (click)="close(jobReported)">
+                    Close
+                </ion-button>
+            </ion-item-options>
+        </ion-item-sliding>
+    </ion-list>
+
+    <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
+
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+
+</ion-content>

@@ -1,0 +1,16 @@
+ion-grid {
+    text-align: center; 
+    
+    ion-row {
+        line-height: 30px; 
+    }
+
+    ion-row:first-child {
+        font-weight: bold;
+        background: #ccc;
+    }
+
+    ion-row:nth-child(odd) {
+        background: #eee; 
+    }
+}

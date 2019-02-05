@@ -1,0 +1,51 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-menu-toggle>
+                    <ion-button>
+                            <ion-icon slot="icon-only" name="menu"></ion-icon>
+                          </ion-button>
+            </ion-menu-toggle>
+        </ion-buttons>
+        <ion-title>Conclusions </ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+    <ion-searchbar (ionInput)="onSearchInput($event)" [(value)]="keyword" placeholder="Search Conclusions..."></ion-searchbar>
+
+    <ion-list>
+        <ion-item-sliding *ngFor="let conclusion of conclusions">
+            <ion-item tappable (click)="rowSelected(conclusion)">
+                    <ion-label>
+                {{ conclusion.conclusion_title }}
+                <ion-badge float-right>{{ conclusion.conclusion_candidate_count }}</ion-badge>
+                </ion-label>
+            </ion-item>
+            <ion-item-options side="end">
+                <ion-button color="primary" (click)="edit(conclusion)">
+                    <ion-icon name="create"></ion-icon>
+                    Edit
+                </ion-button>
+                <ion-button color="danger" (click)="delete(conclusion)">
+                    <ion-icon name="trash"></ion-icon>
+                    Delete
+                </ion-button>
+            </ion-item-options>
+        </ion-item-sliding>
+    </ion-list>
+
+    <loading-modal [loading]="loading" type="text"></loading-modal>
+
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+
+</ion-content>
+
+<ion-footer>
+    <ion-button expand="full" (click)="create()">
+        Create
+    </ion-button>
+</ion-footer>

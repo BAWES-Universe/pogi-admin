@@ -1,65 +1,62 @@
+import { NgModule, ErrorHandler, APP_INITIALIZER } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { ErrorHandler, NgModule, APP_INITIALIZER } from '@angular/core';
-import { IonicApp, IonicModule, IonicErrorHandler } from 'ionic-angular';
-import { PathLocationStrategy, LocationStrategy } from '@angular/common';
-import { HttpModule } from '@angular/http';
+import { RouteReuseStrategy } from '@angular/router';
+//import { Geolocation } from '@ionic-native/geolocation';
+import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
+import { SplashScreen } from '@ionic-native/splash-screen/ngx';
+import { StatusBar } from '@ionic-native/status-bar/ngx';
 import { IonicStorageModule } from '@ionic/storage';
-import { Geolocation } from '@ionic-native/geolocation';
 
-import { MyApp } from './app.component';
+import { AppComponent } from './app.component';
+import { AppRoutingModule } from './app-routing.module';
 
-import { CityPopularPage } from '../pages/logged-in/city/city-popular/city-popular';
-
-import { StatusBar } from '@ionic-native/status-bar';
-import { SplashScreen } from '@ionic-native/splash-screen';
-
-
-// Providers / Services
-import { AuthService } from '../providers/auth.service';
-import { ConfigService } from '../providers/config.service';
-import { AuthHttpService } from '../providers/logged-in/authhttp.service';
-import { MajorService } from '../providers/logged-in/major.service';
-import { DegreeService } from '../providers/logged-in/degree.service';
-import { CityService } from '../providers/logged-in/city.service';
-import { CountryService } from '../providers/logged-in/country.service';
-import { AgentService } from '../providers/logged-in/agent.service';
-import { JobTypeService } from '../providers/logged-in/job.type.service';
-import { JobService } from '../providers/logged-in/job.service';
-import { QuestionService } from '../providers/logged-in/question.service';
-import { CandidateService } from '../providers/logged-in/candidate.service';
-import { TagService } from '../providers/logged-in/tag.service';
-import { SchoolService } from '../providers/logged-in/school.service';
-import { PaymentService } from '../providers/logged-in/payment.service';
-import { StatisticService } from '../providers/logged-in/statistic.service';
-import { EmployerService } from '../providers/logged-in/employer.service';
-import { BenefitSuggestionService } from "../providers/logged-in/benefit.suggestion.service";
-import { LanguageService } from '../providers/logged-in/language.service';
-import { IndustryService } from '../providers/logged-in/industry.service';
-import { JobPlaceholderService } from "../providers/logged-in/job.placeholder.service";
-import { DegreeGroupService } from '../providers/logged-in/degree.group.service';
-import { RoleService } from '../providers/logged-in/role.service';
-import { RoleGroupService } from '../providers/logged-in/role.group.service';
-import { EmployerPlaceholderService } from '../providers/logged-in/employer.placeholder.service';
-import { ConclusionService } from '../providers/logged-in/conclusion.service';
-import { InvoiceService } from '../providers/logged-in/invoice.service';
-import { PromoCodeService } from "../providers/logged-in/promo.code.service";
+import { AuthService } from './services/auth.service';
 
 // Error Handler using Sentry
-import { SentryErrorHandler } from '../providers/sentry.errorhandler';
+import { SentryErrorHandler } from './services/sentry.errorhandler';
 
 /**
  * Modules
  */
-import { LoadingModalModule } from '../components/loading-modal/loading-modal.module';
-import { MajorPageModule } from '../pages/logged-in/job/jobs/filters/pickers/major/major.module';
-import { TagPageModule } from '../pages/logged-in/job/jobs/filters/pickers/tag/tag.module';
-import { ApplicantFilterPageModule } from '../pages/logged-in/job/jobs/filters/filters.module';
-import { CountryPageModule } from '../pages/logged-in/job/jobs/filters/pickers/country/country.module';
-import { GenderPageModule } from '../pages/logged-in/job/jobs/filters/pickers/gender/gender.module';
-import { TrackPageModule } from '../pages/logged-in/job/jobs/track/track.module';
-import { LocationPageModule } from '../pages/logged-in/location/location.module';
-import { UpdateAlertModule } from '../components/update-alert/update-alert.module';
-import { CurrencyService } from '../providers/logged-in/currency.service';
+import { SharedModule } from './shared.module';
+import { UpdateAlertModule } from './components/update-alert/update-alert.module';
+import { HttpModule } from '@angular/http';
+import { ServiceWorkerModule } from '@angular/service-worker';
+import { environment } from '../environments/environment';
+import { CityFormPageModule } from './pages/logged-in/city/city-form/city-form.module';
+import { BenefitSuggestionFormPageModule } from './pages/logged-in/benefit-suggestion/benefit-suggestion-form/benefit-suggestion-form.module';
+import { ConclusionFormPageModule } from './pages/logged-in/conclusion/conclusion-form/conclusion-form.module';
+import { CurrencyPageModule } from './pages/logged-in/currency/currency.module';
+import { DegreeFormPageModule } from './pages/logged-in/degree-group/degree-form/degree-form.module';
+import { AgentPageModule } from './pages/logged-in/filter/agent/agent.module';
+import { CityPageModule } from './pages/logged-in/filter/city/city.module';
+import { CountryPageModule } from './pages/logged-in/filter/country/country.module';
+import { EmployerPageModule } from './pages/logged-in/filter/employer/employer.module';
+import { GenderPageModule } from './pages/logged-in/filter/gender/gender.module';
+import { JobPageModule } from './pages/logged-in/filter/job/job.module';
+import { MajorPageModule } from './pages/logged-in/filter/major/major.module';
+import { SchoolPageModule } from './pages/logged-in/filter/school/school.module';
+import { TagPageModule } from './pages/logged-in/filter/tag/tag.module';
+import { IndustryFormPageModule } from './pages/logged-in/industry/industry-form/industry-form.module';
+import { ApplicantFilterPageModule } from './pages/logged-in/job/applicant-filter/applicant-filter.module';
+import { LanguageFormPageModule } from './pages/logged-in/language/language-form/language-form.module';
+import { MajorFormPageModule } from './pages/logged-in/major/major-form/major-form.module';
+import { PromoCodeFormPageModule } from './pages/logged-in/promo-code/promo-code-form/promo-code-form.module';
+import { QuestionFormPageModule } from './pages/logged-in/question/question-form/question-form.module';
+import { QuestionRulePageModule } from './pages/logged-in/question/question-rule/question-rule.module';
+import { QuestionViewPageModule } from './pages/logged-in/question/question-view/question-view.module';
+import { QuestionChoicePageModule } from './pages/logged-in/question/question-choice/question-choice.module';
+import { QuestionTagPageModule } from './pages/logged-in/question/question-options/question-tag/question-tag.module';
+import { QuestionMajorPageModule } from './pages/logged-in/question/question-options/question-major/question-major.module';
+import { QuestionNationalityPageModule } from './pages/logged-in/question/question-options/question-nationality/question-nationality.module';
+import { QuestionGenderPageModule } from './pages/logged-in/question/question-options/question-gender/question-gender.module';
+import { QuestionConclusionPageModule } from './pages/logged-in/question/question-options/question-conclusion/question-conclusion.module';
+import { RoleGroupFormPageModule } from './pages/logged-in/role-group/role-group-form/role-group-form.module';
+import { SchoolFormPageModule } from './pages/logged-in/school/school-form/school-form.module';
+import { TagFormPageModule } from './pages/logged-in/tag/tag-form/tag-form.module';
+import { ForgotPasswordPageModule } from './pages/start-pages/forgot-password/forgot-password.module';
+import { UpdatePasswordPageModule } from './pages/start-pages/update-password/update-password.module';
+import { SchoolGroupPageModule } from './pages/logged-in/school/school-group/school-group.module';
 
 export function startupServiceFactory(authService: AuthService): Function {
   return () => authService.load();
@@ -67,31 +64,63 @@ export function startupServiceFactory(authService: AuthService): Function {
 
 @NgModule({
   declarations: [
-    MyApp,
-    CityPopularPage,
+    AppComponent
   ],
+  entryComponents: [],
   imports: [
     HttpModule,
     BrowserModule,
-    LoadingModalModule,
-    MajorPageModule,
-    TagPageModule,
-    ApplicantFilterPageModule,
-    CountryPageModule,
-    GenderPageModule,
-    TrackPageModule,
+    SharedModule,
     UpdateAlertModule,
-    // JobViewPageModule,
-    LocationPageModule,
-    IonicModule.forRoot(MyApp),
-    IonicStorageModule.forRoot(),
-  ],
-  bootstrap: [IonicApp],
-  entryComponents: [
-    MyApp,
-    CityPopularPage
+    IonicStorageModule.forRoot({
+      name: '__pogi_admin'
+    }),
+    IonicModule.forRoot(),
+    AppRoutingModule,
+    ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production }),
+    //modal pages 
+    CityFormPageModule,
+    BenefitSuggestionFormPageModule,
+    ConclusionFormPageModule,
+    CurrencyPageModule,
+    DegreeFormPageModule,
+    AgentPageModule,
+    CityPageModule,
+    CountryPageModule,
+    EmployerPageModule,
+    GenderPageModule,
+    JobPageModule,
+    MajorPageModule,
+    SchoolPageModule,
+    TagPageModule,
+    IndustryFormPageModule,
+    ApplicantFilterPageModule,
+    LanguageFormPageModule,
+    MajorFormPageModule,
+    PromoCodeFormPageModule,
+    QuestionFormPageModule,
+    QuestionRulePageModule,
+    QuestionViewPageModule,
+    QuestionChoicePageModule,
+    QuestionTagPageModule,
+    QuestionMajorPageModule,
+    QuestionNationalityPageModule,
+    QuestionGenderPageModule,
+    QuestionConclusionPageModule,
+    RoleGroupFormPageModule,
+    SchoolFormPageModule,
+    TagFormPageModule,
+    ForgotPasswordPageModule,
+    UpdatePasswordPageModule,
+    SchoolGroupPageModule,
   ],
   providers: [
+    StatusBar,
+    SplashScreen,
+    { 
+      provide: RouteReuseStrategy, 
+      useClass: IonicRouteStrategy 
+    },
     {
       // Provider for APP_INITIALIZER
       provide: APP_INITIALIZER,
@@ -99,41 +128,9 @@ export function startupServiceFactory(authService: AuthService): Function {
       deps: [AuthService],
       multi: true
     },
-    StatusBar,
-    SplashScreen,
-    Geolocation,
-    // { provide: LocationStrategy, useClass: PathLocationStrategy },
     //{ provide: ErrorHandler, useClass: IonicErrorHandler },
     { provide: ErrorHandler, useClass: SentryErrorHandler },
-    AuthService, // Handles all Authorization
-    ConfigService, // Handles Environment-specific Variables
-    CityService,
-    CountryService,
-    AuthHttpService,
-    MajorService,
-    DegreeService,
-    RoleService,
-    RoleGroupService,
-    AgentService,
-    JobTypeService,
-    JobService,
-    QuestionService,
-    CandidateService,
-    TagService,
-    SchoolService,
-    PaymentService,
-    StatisticService,
-    EmployerService,
-    BenefitSuggestionService,
-    LanguageService,
-    IndustryService,
-    JobPlaceholderService,
-    EmployerPlaceholderService,
-    DegreeGroupService,
-    ConclusionService,
-    InvoiceService,
-    PromoCodeService,
-    CurrencyService
-  ]
+  ],
+  bootstrap: [AppComponent]
 })
 export class AppModule {}
