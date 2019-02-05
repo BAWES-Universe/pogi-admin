@@ -8,6 +8,7 @@ import { DegreeGroupService } from 'src/app/services/logged-in/degree.group.serv
 //models
 import { DegreeGroup } from 'src/app/models/degree.group';
 import { DegreeFormPage } from '../degree-form/degree-form.page';
+import { Degree } from 'src/app/models/degree';
 
 
 @Component({
@@ -35,7 +36,9 @@ export class DegreeGroupViewPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     //this.degree_group = this.route.snapshot.paramMap.get('model');
     this.degree_group_uuid = this.route.snapshot.paramMap.get('degree_group_uuid');
 
@@ -80,6 +83,9 @@ export class DegreeGroupViewPage implements OnInit {
   async create() {
     let modal = await this._modalCtrl.create({
       component: DegreeFormPage,
+      componentProps: {
+        model: new Degree
+      }
     });
     modal.onDidDismiss().then(e => {
       if (e.data && e.data.refresh) {

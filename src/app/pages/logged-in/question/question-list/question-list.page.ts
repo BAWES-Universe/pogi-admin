@@ -97,7 +97,10 @@ export class QuestionListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: QuestionFormPage
+      component: QuestionFormPage,
+      componentProps: {
+        model: new Question
+      }
     });
     modal.onDidDismiss().then(e => {
       let data = e.data; 

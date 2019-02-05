@@ -7,7 +7,7 @@
         <ion-title>Question Choice</ion-title>
 
         <ion-buttons slot="end">
-            <ion-button clear color="primary" [disabled]="!form.valid" (click)="save()">
+            <ion-button clear color="primary" [disabled]="!form || !form.valid" (click)="save()">
                 Save
             </ion-button>
         </ion-buttons>
@@ -15,14 +15,14 @@
 </ion-header>
 
 <ion-content padding>
-    <form [formGroup]="form">
+    <form [formGroup]="form" *ngIf="form">
         <ion-list>
             <ion-item>
-                <ion-label floating>Value</ion-label>
+                <ion-label position="floating">Value</ion-label>
                 <ion-input type="text" formControlName="value"></ion-input>
             </ion-item>
             <ion-item>
-                <ion-label floating>Sort Order</ion-label>
+                <ion-label position="floating">Sort Order</ion-label>
                 <ion-input type="text" formControlName="sort_order"></ion-input>
             </ion-item>
         </ion-list>

@@ -50,7 +50,9 @@ export class JobViewPage implements OnInit {
         private storage: Storage
     ) { }
 
-    ngOnInit() {
+    ngOnInit() { }
+
+    ionViewDidEnter() {
         //this.job = this.params.get('model');
         this.job_uuid = this.route.snapshot.paramMap.get('job_uuid');
 

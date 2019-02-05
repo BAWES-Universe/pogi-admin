@@ -12,18 +12,25 @@
 
   <ion-list *ngIf="language">
     <ion-item>
-      <h5>Language ID</h5>
-      <p>{{ language.language_uuid }}</p>
+      <ion-label>
+        <h3>Language ID</h3>
+        <p>{{ language.language_uuid }}</p>
+      </ion-label>      
     </ion-item>
 
     <ion-item>
-      <h5>Language Name</h5>
-      <p>{{ language.language_name_en }}</p>
+      <ion-label>
+        <h3>Language Name</h3>
+        <p>{{ language.language_name_en }}</p>
+      </ion-label>      
     </ion-item>
 
     <ion-item>
-      <h5>Language Name - Arabic</h5>
-      <p>{{ language.language_name_ar }}</p>
+      <ion-label>
+        <h3>Language Name - Arabic</h3>
+        <p>{{ language.language_name_ar }}</p>
+      </ion-label>
+      
     </ion-item>
   </ion-list>
 

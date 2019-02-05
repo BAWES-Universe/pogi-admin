@@ -37,7 +37,9 @@ export class BenefitSuggestionFormPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     if(!this.model) {
       this.benefit_suggestion_uuid = this.route.snapshot.params['benefit_suggestion_uuid'];
       this.loadData();
@@ -57,17 +59,17 @@ export class BenefitSuggestionFormPage implements OnInit {
   }
 
   initForm() {
-    if (!this.model.benefit_suggestion_uuid) { // Show Create Form
-      this.operation = "Create";
-      this.form = this._fb.group({
-        name_en: ["", Validators.required],
-        name_ar: ["", Validators.required],
-      });
-    } else { // Show Update Form
+    if (this.model && this.model.benefit_suggestion_uuid) { // Show Create Form
       this.operation = "Update";
       this.form = this._fb.group({
         name_en: [this.model.benefit_name, Validators.required],
         name_ar: [this.model.benefit_name_ar, Validators.required]
+      });
+    } else {
+      this.operation = "Create";
+      this.form = this._fb.group({
+        name_en: ["", Validators.required],
+        name_ar: ["", Validators.required],
       });
     }
   }

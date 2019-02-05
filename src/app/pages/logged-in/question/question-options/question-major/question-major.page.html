@@ -1,7 +1,7 @@
 <ion-header>
   <ion-toolbar>
       <ion-searchbar (ionInput)="onSearchInput($event)" [(value)]="query" [debounce]="200" placeholder="Search Major"></ion-searchbar>    
-      <ion-buttons start>
+      <ion-buttons slot="start">
           <ion-button (click)="dismiss()">
               <ion-icon name="md-close"></ion-icon>
           </ion-button>
@@ -12,7 +12,7 @@
   
   <ion-list>
     <ion-item *ngFor="let major of majorListData;let i= index" tappable (click)="rowSelected(major)">
-        {{ major.major_name_en }}
+            <ion-label>{{ major.major_name_en }}</ion-label>
     </ion-item>        
   </ion-list>
   

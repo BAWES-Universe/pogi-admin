@@ -12,7 +12,7 @@
 
   <ion-list>
     <ion-item *ngFor="let major of majorListData;let i= index" tappable (click)="rowSelected(major)">
-      {{ major.major_name_en }}
+        <ion-label>{{ major.major_name_en }}</ion-label>
     </ion-item>
   </ion-list>
 

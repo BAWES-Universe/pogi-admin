@@ -11,32 +11,43 @@
 
     <ion-list *ngIf="model">
         <ion-item>
-            <h5>Job</h5>
-            <p tappable (click)="openJobPage(model.job)">
-                {{ model.job.job_title }} #{{ model.job.job_uuid }}
-            </p>
+            <ion-label>
+                <h5>Job</h5>
+                <p tappable (click)="openJobPage(model.job)">
+                    {{ model.job.job_title }} #{{ model.job.job_uuid }}
+                </p>
+            </ion-label>
         </ion-item>
 
         <ion-item>
-            <h5>Reported By</h5>
-            <p tappable (click)="openCandidatePage(model.candidate)">
-                {{ model.candidate.firstname }} {{ model.candidate.lastname }} #{{ model.candidate.candidate_uuid }}
-            </p>
+            <ion-label>
+                <h5>Reported By</h5>
+                <p tappable (click)="openCandidatePage(model.candidate)">
+                    {{ model.candidate.firstname }} {{ model.candidate.lastname }} #{{ model.candidate.candidate_uuid
+                    }}
+                </p>
+            </ion-label>
         </ion-item>
 
         <ion-item>
-            <h5>Note</h5>
-            <p>{{ model.Note }}</p>
+            <ion-label>
+                <h5>Note</h5>
+                <p>{{ model.Note }}</p>
+            </ion-label>
         </ion-item>
 
         <ion-item>
-            <h5>IP Address</h5>
-            <p>{{ model.ip_address }}</p>
+            <ion-label>
+                <h5>IP Address</h5>
+                <p>{{ model.ip_address }}</p>
+            </ion-label>
         </ion-item>
 
         <ion-item>
-            <h5>Reported At</h5>
-            <p>{{ model.job_reported_at }}</p>
+            <ion-label>
+                <h5>Reported At</h5>
+                <p>{{ model.job_reported_at }}</p>
+            </ion-label>
         </ion-item>
     </ion-list>
 

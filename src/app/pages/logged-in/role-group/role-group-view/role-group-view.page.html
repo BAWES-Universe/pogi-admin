@@ -35,14 +35,15 @@
     </ion-item-divider>
 
     <ion-item-sliding *ngFor="let role of role_group.roles">
-      <button ion-item (click)="rowSelected(role)">
-
+      <ion-item tappable (click)="rowSelected(role)">
+          <ion-label>
         <h5>Role Name</h5>
         <p>{{ role.role_name_en }} / {{ role.role_name_ar }} </p>
 
         <h5>Role Sort Order</h5>
         <p>{{ role.role_sort_order }}</p>
-      </button>
+        </ion-label>
+      </ion-item>
 
       <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(role)">

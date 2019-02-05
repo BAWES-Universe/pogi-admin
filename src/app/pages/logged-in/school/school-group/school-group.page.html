@@ -17,13 +17,16 @@
 <ion-content padding>
     <ion-list>
         <ion-item-divider color="light">Schools to group</ion-item-divider>
+
         <ion-item *ngFor="let school of schools">
-            {{ school.name_en }}
+            <ion-label>{{ school.name_en }}</ion-label>
         </ion-item>
 
         <ion-item tappable (click)="addSchool()">
-            <ion-icon name="add"></ion-icon>
-            Add School
+            <ion-label>
+                <ion-icon name="add"></ion-icon>
+                Add School
+            </ion-label>
         </ion-item>
 
         <ion-item-divider color="light">New School will take place of old</ion-item-divider>

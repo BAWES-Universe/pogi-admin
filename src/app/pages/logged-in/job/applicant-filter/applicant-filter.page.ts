@@ -71,7 +71,9 @@ export class ApplicantFilterPage implements OnInit {
   ) {
   }
 
-  ngOnInit() { 
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     
     if(!this.distanceFrom)
       this.distanceFrom = 0;

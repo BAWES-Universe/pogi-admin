@@ -37,7 +37,9 @@ export class MajorFormPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() {
     //this.model = params.get('model');
 
     this.major_uuid = this.route.snapshot.paramMap.get('major_uuid');
@@ -62,17 +64,17 @@ export class MajorFormPage implements OnInit {
   }
 
   _initForm() {
-    if (!this.major_uuid) { // Show Create Form
-      this.operation = "Create";
-      this.form = this._fb.group({
-        name_en: ["", Validators.required],
-        name_ar: ["", Validators.required],
-      });
-    } else { // Show Update Form
+    if (this.model && this.model.major_uuid) { // Show Create Form
       this.operation = "Update";
       this.form = this._fb.group({
         name_en: [this.model.major_name_en, Validators.required],
         name_ar: [this.model.major_name_en, Validators.required]
+      });
+    } else {
+      this.operation = "Create";
+      this.form = this._fb.group({
+        name_en: ["", Validators.required],
+        name_ar: ["", Validators.required],
       });
     }
   }

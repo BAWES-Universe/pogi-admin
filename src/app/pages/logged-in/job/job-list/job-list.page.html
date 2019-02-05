@@ -2,9 +2,9 @@
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-menu-toggle>
-          <ion-button>
-              <ion-icon slot="icon-only" name="menu"></ion-icon>
-            </ion-button>
+        <ion-button>
+          <ion-icon slot="icon-only" name="menu"></ion-icon>
+        </ion-button>
       </ion-menu-toggle>
     </ion-buttons>
     <ion-title>Jobs</ion-title>
@@ -24,13 +24,13 @@
         <ion-row>
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
             <ion-item>
-              <ion-label color="primary" floating>Job Title</ion-label>
+              <ion-label color="primary" position="floating">Job Title</ion-label>
               <ion-input type="text" [(ngModel)]="filterParams.job_title"></ion-input>
             </ion-item>
           </ion-col>
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
             <ion-item>
-              <ion-label color="primary" floating>Job Type</ion-label>
+              <ion-label color="primary" position="floating">Job Type</ion-label>
               <ion-select [(ngModel)]="filterParams.job_type_uuid">
                 <ion-select-option>All</ion-select-option>
                 <ion-select-option value="{{ job_type.job_type_uuid }}" *ngFor="let job_type of jobTypeListData">
@@ -41,7 +41,7 @@
           </ion-col>
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
             <ion-item>
-              <ion-label color="primary" floating>Job Status</ion-label>
+              <ion-label color="primary" position="floating">Job Status</ion-label>
               <ion-select [(ngModel)]="filterParams.job_status">
                 <ion-select-option>All</ion-select-option>
                 <ion-select-option value="0">Draft</ion-select-option>
@@ -80,19 +80,21 @@
   <ion-list>
 
     <ion-item-sliding *ngFor="let job of jobs">
-      <button ion-item (click)="rowSelected(job)">
-        {{ job.job_title }}
-        <br />
-        <small>
-          <p *ngIf="job.job_status == 0">Status: Draft</p>
-          <p *ngIf="job.job_status == 1">Status:Open</p>
-          <p *ngIf="job.job_status == 2">Status:Closed</p>
-          <p *ngIf="job.job_status == 3">Status:Pending</p>
-        </small>
-        <small>
-          <p *ngIf="job.jobType">Type : {{ job.jobType.job_type_name_en }}</p>
-        </small>
-      </button>
+      <ion-item tappable (click)="rowSelected(job)">
+        <ion-label>
+          {{ job.job_title }}
+          <br />
+          <small>
+            <p *ngIf="job.job_status == 0">Status: Draft</p>
+            <p *ngIf="job.job_status == 1">Status:Open</p>
+            <p *ngIf="job.job_status == 2">Status:Closed</p>
+            <p *ngIf="job.job_status == 3">Status:Pending</p>
+          </small>
+          <small>
+            <p *ngIf="job.jobType">Type : {{ job.jobType.job_type_name_en }}</p>
+          </small>
+        </ion-label>
+      </ion-item>
     </ion-item-sliding>
 
     <loading-modal [loading]="loading" type="text"></loading-modal>

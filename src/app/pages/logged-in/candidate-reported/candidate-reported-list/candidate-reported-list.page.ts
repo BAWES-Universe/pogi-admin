@@ -41,7 +41,9 @@ export class CandidateReportedListPage implements OnInit {
     this.loadData(refresher);
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() {
     this.loadData();
   }
 

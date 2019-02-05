@@ -15,7 +15,7 @@
 
   <ion-list>
       <ion-item *ngFor="let m of schoolListData;let i= index" tappable (click)="rowSelected(m)">
-          {{ m.name_en }}
+        <ion-label>{{ m.name_en }}</ion-label>
       </ion-item>
 
       <loading-modal [loading]="loading" type="text"></loading-modal>

@@ -41,6 +41,7 @@ export class TagListPage implements OnInit {
   onSearchInput(ev: any) {
     this.tags = [];
     this.loadData(1);
+    this.keyword = ev.target.value;
   }
 
   /**
@@ -92,7 +93,10 @@ export class TagListPage implements OnInit {
    */
   async create() {
     let modal = await this._modalCtrl.create({
-      component: TagFormPage
+      component: TagFormPage,
+      componentProps: {
+        model: new Tag
+      }
     });
     modal.onDidDismiss().then(e => {
       let data = e.data; 

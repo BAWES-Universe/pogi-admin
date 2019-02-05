@@ -2,9 +2,9 @@
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-menu-toggle>
-          <ion-button>
-              <ion-icon slot="icon-only" name="menu"></ion-icon>
-            </ion-button>
+        <ion-button>
+          <ion-icon slot="icon-only" name="menu"></ion-icon>
+        </ion-button>
       </ion-menu-toggle>
     </ion-buttons>
     <ion-title>Cards</ion-title>
@@ -20,7 +20,7 @@
         <ion-row>
           <ion-col size-lg="12" size-md="12" size-sm="12" size-xs="12">
             <ion-item>
-              <ion-label color="primary" floating>Card Number (last 4 digit)</ion-label>
+              <ion-label color="primary" position="floating">Card Number (last 4 digit)</ion-label>
               <ion-input [(ngModel)]="filterParams.card"></ion-input>
             </ion-item>
           </ion-col>
@@ -36,11 +36,13 @@
 
   <ion-list>
     <ion-item (click)="rowSelected(card)" tappable *ngFor="let card of cards">
-      <h5>XXXX XXXX XXXX {{card.card_last4}}</h5><br>
-      <h3>Expiry Month/Year : {{ card.card_exp_month }}/{{ card.card_exp_year }}</h3><br />
-      <small>First Time Used On : {{card.date_created | date}}</small>
-      <br />
-      <small *ngIf="card.agent"> Fist Time Used By : {{card.agent.first_name}} {{card.agent.last_name}}</small>
+      <ion-label>
+        <h5>XXXX XXXX XXXX {{card.card_last4}}</h5><br>
+        <h3>Expiry Month/Year : {{ card.card_exp_month }}/{{ card.card_exp_year }}</h3><br />
+        <small>First Time Used On : {{card.date_created | date}}</small>
+        <br />
+        <small *ngIf="card.agent"> Fist Time Used By : {{card.agent.first_name}} {{card.agent.last_name}}</small>
+      </ion-label>
     </ion-item>
 
     <loading-modal [loading]="loading" type="text"></loading-modal>

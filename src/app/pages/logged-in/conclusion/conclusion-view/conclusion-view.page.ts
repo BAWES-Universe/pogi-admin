@@ -24,7 +24,9 @@ export class ConclusionViewPage implements OnInit {
         private conclusionService: ConclusionService
     ) { }
 
-    ngOnInit() {
+    ngOnInit() { }
+
+    ionViewDidEnter() { 
         this.conclusion_uuid = this.route.snapshot.paramMap.get('conclusion_uuid');
         //this.conclusion = params.get('model');
 

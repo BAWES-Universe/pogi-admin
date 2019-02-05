@@ -31,7 +31,9 @@ export class CountryPage implements OnInit {
   ) {
   }
   
-  ngOnInit() {  
+  ngOnInit() {  }
+
+  ionViewDidEnter() {
 
     this.countrySelected = this.route.snapshot.paramMap.get('countrySelected');
 

@@ -7,7 +7,7 @@
         <ion-title>{{ operation }}</ion-title>
 
         <ion-buttons slot="end">
-            <ion-button clear color="primary" [disabled]="!form.valid" (click)="save()">
+            <ion-button clear color="primary" [disabled]="!form || !form.valid" (click)="save()">
                 Save
             </ion-button>
         </ion-buttons>
@@ -15,18 +15,18 @@
 </ion-header>
 
 <ion-content padding>
-    <form [formGroup]="form">
+    <form [formGroup]="form" *ngIf="form">
         <ion-list>
             <ion-item>
-                <ion-label floating>Title</ion-label>
+                <ion-label position="floating">Title</ion-label>
                 <ion-input type="text" formControlName="title"></ion-input>
             </ion-item>
             <ion-item>
-                <ion-label floating>Description</ion-label>
+                <ion-label position="floating">Description</ion-label>
                 <ion-textarea formControlName="description"></ion-textarea>
             </ion-item>
             <ion-item>
-                <ion-label floating>Operator</ion-label>
+                <ion-label position="floating">Operator</ion-label>
                 <ion-select formControlName="operator">
                     <ion-select-option value="AND"> AND</ion-select-option>
                     <ion-select-option value="OR"> OR</ion-select-option>

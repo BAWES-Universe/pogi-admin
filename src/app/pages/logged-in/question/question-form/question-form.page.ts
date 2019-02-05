@@ -45,7 +45,9 @@ export class QuestionFormPage implements OnInit {
     private _modalCtrl: ModalController
   ) { }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     // Load the passed model if available
     //this.model = params.get('model');
 
@@ -71,7 +73,18 @@ export class QuestionFormPage implements OnInit {
   }
 
   _initForm() {
-    if (!this.question_uuid) { // Show Create Form
+    if (this.model && this.model.question_uuid) { // Show Create Form
+      this.operation = "Update";
+      this.form = this._fb.group({
+        common_to_all: [this.model.question_common_to_all],
+        type: [this.model.question_type, Validators.required],
+        text: [this.model.question_text, Validators.required],
+        text_ar: [this.model.question_text_ar, Validators.required],
+        file_maxsize: [this.model.question_file_maxsize],
+        file_extensions: [this.model.question_file_extensions ? this.model.question_file_extensions : 'pdf,doc,docx,png,jpg'],
+        sort_order: [this.model.question_sort_order]
+      });
+    } else {
       this.operation = "Create";
       this.form = this._fb.group({
         required: [""],
@@ -82,17 +95,6 @@ export class QuestionFormPage implements OnInit {
         file_maxsize: [""],
         file_extensions: ['pdf,doc,docx,png,jpg'],
         sort_order: [""]
-      });
-    } else { // Show Update Form
-      this.operation = "Update";
-      this.form = this._fb.group({
-        common_to_all: [this.model.question_common_to_all],
-        type: [this.model.question_type, Validators.required],
-        text: [this.model.question_text, Validators.required],
-        text_ar: [this.model.question_text_ar, Validators.required],
-        file_maxsize: [this.model.question_file_maxsize],
-        file_extensions: [this.model.question_file_extensions ? this.model.question_file_extensions : 'pdf,doc,docx,png,jpg'],
-        sort_order: [this.model.question_sort_order]
       });
     }
   }

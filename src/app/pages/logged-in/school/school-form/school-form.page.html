@@ -7,7 +7,7 @@
     <ion-title>{{ operation }}</ion-title>
 
     <ion-buttons slot="end">
-      <ion-button clear color="primary" [disabled]="!form.valid" (click)="save()">
+      <ion-button clear color="primary" [disabled]="!form || !form.valid" (click)="save()">
         Save
       </ion-button>
     </ion-buttons>
@@ -15,22 +15,22 @@
 </ion-header>
 
 <ion-content padding>
-  <form [formGroup]="form">
+  <form [formGroup]="form" *ngIf="form">
     <ion-list>
       <ion-item>
-        <ion-label floating>Name</ion-label>
+        <ion-label position="floating">Name</ion-label>
         <ion-input type="text" formControlName="name_en"></ion-input>
       </ion-item>
       <ion-item>
-        <ion-label floating>Name - Arabic</ion-label>
+        <ion-label position="floating">Name - Arabic</ion-label>
         <ion-input type="text" formControlName="name_ar"></ion-input>
       </ion-item>
       <ion-item>
-        <ion-label floating>Domain</ion-label>
+        <ion-label position="floating">Domain</ion-label>
         <ion-input type="text" formControlName="domain"></ion-input>
       </ion-item>
       <ion-item>
-        <ion-label floating>Website</ion-label>
+        <ion-label position="floating">Website</ion-label>
         <ion-input type="text" formControlName="website"></ion-input>
       </ion-item>
       <select-search-input formControlName="country" placeholder="Select Country" label="Country" [collection]="countries"

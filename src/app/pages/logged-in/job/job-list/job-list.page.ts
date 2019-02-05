@@ -44,7 +44,9 @@ export class JobListPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     this.filterParams.job_status = this.route.snapshot.paramMap.get('job_status');
 
     this.loadData(this.currentPage);

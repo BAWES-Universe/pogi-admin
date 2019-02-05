@@ -37,7 +37,9 @@ export class IndustryFormPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     // Load the passed model if available
     //this.model = params.get('model');
     this.industry_uuid = this.route.snapshot.params.industry_uuid;
@@ -65,18 +67,18 @@ export class IndustryFormPage implements OnInit {
    * initialize form 
    */
   _initForm() {
-    if (!this.industry_uuid) { // Show Create Form
+    if (this.model && this.model.industry_uuid) { // Show Create Form
+      this.operation = "Update";
+      this.form = this._fb.group({
+        name_en: [this.model.industry_name_en, Validators.required],
+        name_ar: [this.model.industry_name_en, Validators.required],
+      });
+    } else {
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
         name_ar: ["", Validators.required],
         icon: ["", Validators.required],
-      });
-    } else { // Show Update Form
-      this.operation = "Update";
-      this.form = this._fb.group({
-        name_en: [this.model.industry_name_en, Validators.required],
-        name_ar: [this.model.industry_name_en, Validators.required],
       });
     }
   }

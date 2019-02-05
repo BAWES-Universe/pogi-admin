@@ -17,10 +17,12 @@
 
   <ion-list>
     <ion-item-sliding *ngFor="let tag of tags">
-      <button ion-item (click)="rowSelected(tag)">
+      <ion-item tappable (click)="rowSelected(tag)">
+          <ion-label>
         {{ tag.tag_name_en }}
         <ion-badge float-right>{{ tag.tag_candidate_count }}</ion-badge>
-      </button>
+        </ion-label>
+      </ion-item>
 
       <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(tag)">

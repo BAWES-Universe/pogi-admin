@@ -30,7 +30,9 @@ export class CardDetailPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() {
     //this.card = params.get('card');
 
     this.stripe_source_uuid = this.route.snapshot.paramMap.get('stripe_source_uuid');

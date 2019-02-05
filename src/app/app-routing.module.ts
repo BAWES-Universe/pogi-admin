@@ -17,7 +17,7 @@ const routes: Routes = [
   { path: 'not-found', loadChildren: './pages/errors/not-found/not-found.module#NotFoundPageModule' },
   { path: 'no-internet', loadChildren: './pages/errors/no-internet/no-internet.module#NoInternetPageModule' },
   { path: 'server-error', loadChildren: './pages/errors/server-error/server-error.module#ServerErrorPageModule' },
-  { path: 'currency', loadChildren: './pages/logged-in/currency/currency.module#CurrencyPageModule' },
+  { path: 'currency-list', loadChildren: './pages/logged-in/currency/currency.module#CurrencyPageModule' },
   { path: 'agent-list', loadChildren: './pages/logged-in/agent/agent-list/agent-list.module#AgentListPageModule' },
   { path: 'agent-view/:agent_uuid', loadChildren: './pages/logged-in/agent/agent-view/agent-view.module#AgentViewPageModule' },
   { path: 'benefit-suggestion-form/:benefit_suggestion_uuid', loadChildren: './pages/logged-in/benefit-suggestion/benefit-suggestion-form/benefit-suggestion-form.module#BenefitSuggestionFormPageModule' },

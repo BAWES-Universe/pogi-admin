@@ -36,7 +36,9 @@ export class PromoCodeFormPage implements OnInit {
     private _alertCtrl: AlertController
   ) { }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() {
     // Load the passed model if available
     //this.model = params.get('model');
 
@@ -62,15 +64,7 @@ export class PromoCodeFormPage implements OnInit {
   }
 
   _initForm() {
-    if (!this.code_uuid) { // Show Create Form
-      this.operation = "Create";
-      this.form = this._fb.group({
-        code_text: ["", Validators.required],
-        code_max_usage: ["", Validators.required],
-        code_expiry_date: ["", Validators.required],
-        code_credit: ["", Validators.required]
-      });
-    } else { // Show Update Form
+    if (this.model && this.model.code_uuid) { // Show Create Form
       this.operation = "Update";
       this.form = this._fb.group({
         code_text: [this.model.code_text, Validators.required],
@@ -78,7 +72,16 @@ export class PromoCodeFormPage implements OnInit {
         code_expiry_date: [this.model.code_expiry_date, Validators.required],
         code_credit: [this.model.code_credit, Validators.required]
       });
-    }
+      
+    } else {
+      this.operation = "Create";
+      this.form = this._fb.group({
+        code_text: ["", Validators.required],
+        code_max_usage: ["", Validators.required],
+        code_expiry_date: ["", Validators.required],
+        code_credit: ["", Validators.required]
+      });
+    } 
   }
 
   /**

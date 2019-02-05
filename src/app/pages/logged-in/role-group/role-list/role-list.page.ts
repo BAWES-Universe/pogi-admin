@@ -50,6 +50,7 @@ export class RoleListPage implements OnInit {
     // Load new set of items based on user input
     this.roles = [];
     this.loadData(1);
+    this.query = ev.target.value;
   }
 
   /**
@@ -96,6 +97,9 @@ export class RoleListPage implements OnInit {
   async create() {
     let modal = await this._modalCtrl.create({
       component: RoleFormPage,
+      componentProps: {
+        model: new Role
+      }
     });
     // Refresh List if required
     modal.onDidDismiss().then(e => {

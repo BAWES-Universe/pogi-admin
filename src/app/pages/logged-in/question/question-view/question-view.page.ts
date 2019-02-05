@@ -36,7 +36,9 @@ export class QuestionViewPage implements OnInit {
   }
 
   ngOnInit() {
+  }
 
+  ionViewDidEnter() {
     //this.question = this.route.snapshot.params.question_uuid;
     this.question_uuid = this.route.snapshot.params.question_uuid;
 

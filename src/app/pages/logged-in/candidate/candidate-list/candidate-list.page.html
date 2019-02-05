@@ -2,16 +2,16 @@
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-menu-toggle>
-          <ion-button>
-              <ion-icon slot="icon-only" name="menu"></ion-icon>
-            </ion-button>
+        <ion-button>
+          <ion-icon slot="icon-only" name="menu"></ion-icon>
+        </ion-button>
       </ion-menu-toggle>
     </ion-buttons>
     <ion-title>Candidates </ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content>
+<ion-content #container>
 
   <!-- Filter -->
   <ion-card>
@@ -23,25 +23,25 @@
         <ion-row>
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
             <ion-item>
-              <ion-label color="primary" floating>Name</ion-label>
+              <ion-label color="primary" position="floating">Name</ion-label>
               <ion-input type="text" [(ngModel)]="filterParams.name"></ion-input>
             </ion-item>
           </ion-col>
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
             <ion-item>
-              <ion-label color="primary" floating>Email</ion-label>
+              <ion-label color="primary" position="floating">Email</ion-label>
               <ion-input type="text" [(ngModel)]="filterParams.email"></ion-input>
             </ion-item>
           </ion-col>
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
             <ion-item>
-              <ion-label color="primary" floating>Contact no</ion-label>
+              <ion-label color="primary" position="floating">Contact no</ion-label>
               <ion-input [(ngModel)]="filterParams.contact_number"></ion-input>
             </ion-item>
           </ion-col>
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
             <ion-item>
-              <ion-label color="primary" floating>Gender</ion-label>
+              <ion-label color="primary" position="floating">Gender</ion-label>
               <ion-select [(ngModel)]="filterParams.gender">
                 <ion-select-option>All</ion-select-option>
                 <ion-select-option value="0">Female</ion-select-option>
@@ -51,7 +51,7 @@
           </ion-col>
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
             <ion-item>
-              <ion-label color="primary" floating>City</ion-label>
+              <ion-label color="primary" position="floating">City</ion-label>
               <ion-input [(ngModel)]="filterParams.city" (click)="pickCity()" readonly></ion-input>
             </ion-item>
           </ion-col>
@@ -74,22 +74,24 @@
   <ion-list>
 
     <ion-item-sliding *ngFor="let candidate of candidates">
-      <ion-button (click)="rowSelected(candidate)">
-        <ion-avatar item-start>
-          <img [defaultImage]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
+      <ion-item tappable (click)="rowSelected(candidate)">
+        <ion-avatar slot="start">
+          <img [scrollObservable]="container.ionSlideWillChange" [defaultImage]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
             [lazyLoad]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
             class="circle" width="100">
         </ion-avatar>
-        <h2>{{ candidate.firstname }} {{ candidate.lastname }}</h2>
-        <h3 class="tag-line" *ngIf="candidate.objective">{{ candidate.objective }}</h3>
-        <small *ngIf="candidate.city" class="city">
-          <ion-icon name="pin"></ion-icon>
-          {{ candidate.city.city_name_en }}
-          <span *ngIf="candidate._rankingInfo && candidate._rankingInfo.geoDistance">
-            , {{ transform(candidate._rankingInfo.geoDistance) }}
-          </span>
-        </small>
-      </ion-button>
+        <ion-label>
+          <h2>{{ candidate.firstname }} {{ candidate.lastname }}</h2>
+          <h3 class="tag-line" *ngIf="candidate.objective">{{ candidate.objective }}</h3>
+          <small *ngIf="candidate.city" class="city">
+            <ion-icon name="pin"></ion-icon>
+            {{ candidate.city.city_name_en }}
+            <span *ngIf="candidate._rankingInfo && candidate._rankingInfo.geoDistance">
+              , {{ transform(candidate._rankingInfo.geoDistance) }}
+            </span>
+          </small>
+        </ion-label>
+      </ion-item>
 
       <ion-item-options side="end">
         <ion-button color="danger" (click)="deleteCandidate(candidate)">

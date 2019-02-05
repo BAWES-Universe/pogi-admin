@@ -49,6 +49,7 @@ export class MajorListPage implements OnInit {
    */
   onSearchInput(ev: any) {
     // Load new set of items based on user input 
+    this.query = ev.target.value;
     this.majors = [];
     this.loadData(1);
   }
@@ -105,6 +106,9 @@ export class MajorListPage implements OnInit {
   async create() {
     let modal = await this._modalCtrl.create({
       component: MajorFormPage,
+      componentProps: {
+        model: new Major
+      }
     });
     modal.onDidDismiss().then(e => {
       if (e.data && e.data['refresh']) {

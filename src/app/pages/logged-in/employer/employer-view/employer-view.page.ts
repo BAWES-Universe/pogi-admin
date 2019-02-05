@@ -32,7 +32,9 @@ export class EmployerViewPage implements OnInit {
   ) {
   }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() { 
     //this.employer = params.get('model');
     this.employer_uuid = this.route.snapshot.paramMap.get('employer_uuid');
 

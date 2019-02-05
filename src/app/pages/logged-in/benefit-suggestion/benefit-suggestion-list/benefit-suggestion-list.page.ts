@@ -32,7 +32,9 @@ export class BenefitSuggestionListPage implements OnInit {
     private _modalCtrl: ModalController
   ) { }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewDidEnter() {
     this.loadData(this.currentPage);
   }
 

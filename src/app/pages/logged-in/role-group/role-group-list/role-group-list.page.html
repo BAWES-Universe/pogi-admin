@@ -20,9 +20,9 @@
 
   <ion-list>
     <ion-item-sliding *ngFor="let roleGroup of roleGroups">
-      <button ion-item (click)="rowSelected(roleGroup)">
-        {{ roleGroup.role_group_name_en }}
-      </button>
+      <ion-item tappable (click)="rowSelected(roleGroup)">
+          <ion-label> {{ roleGroup.role_group_name_en }}</ion-label>
+      </ion-item>
 
       <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(roleGroup)">

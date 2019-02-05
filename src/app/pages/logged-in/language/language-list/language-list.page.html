@@ -15,9 +15,11 @@
 
   <ion-list>
     <ion-item-sliding *ngFor="let language of languages">
-      <button ion-item (click)="rowSelected(language)">
+      <ion-item tappable (click)="rowSelected(language)">
+          <ion-label>
         {{ language.language_name_en }}
-      </button>
+        </ion-label>
+      </ion-item>
 
       <ion-item-options side="end">
         <ion-button color="primary" (click)="edit(language)">
