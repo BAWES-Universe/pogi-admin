@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-toggle>
+          <ion-button>
+              <ion-icon slot="icon-only" name="menu"></ion-icon>
+            </ion-button>
+      </ion-menu-toggle>
+    </ion-buttons>
+    <ion-title>School </ion-title>
+    <ion-buttons slot="end">
+      <ion-button icon-only (click)="group()">
+        Group
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-card>
+    <ion-card-header>
+      Filter
+    </ion-card-header>
+    <ion-card-content>
+      <ion-searchbar (ionInput)="onSearchInput($event)" [(value)]="keyword" placeholder="Search School"></ion-searchbar>
+      <ion-item>
+        <ion-label>Added by candidates</ion-label>
+        <ion-checkbox [(ngModel)]="data_source" (ionChange)="loadData(1)" value="1"></ion-checkbox>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <loading-modal [loading]="loading" type="text"></loading-modal>
+
+  <ion-list>
+    <ion-item-sliding *ngFor="let school of schools">
+      <ion-item tappable (click)="rowSelected(school)">
+          <ion-label><span>{{ school.name_en }}</span><br /></ion-label>
+        <ion-badge slot="end">{{ school.candidateEducationsCount}} Candidates</ion-badge>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-button color="secondary" (click)="publish(school)" *ngIf="school.data_source == 1">
+          <ion-icon name="globe"></ion-icon>
+          Publish
+        </ion-button>
+        <ion-button color="primary" (click)="edit(school)">
+          <ion-icon name="create"></ion-icon>
+          Edit
+        </ion-button>
+        <ion-button color="danger" (click)="remove(school)">
+          <ion-icon name="trash"></ion-icon>
+          Delete
+        </ion-button>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>
+<ion-footer>
+  <ion-button expand="full" (click)="create()"> Create</ion-button>
+</ion-footer>

@@ -1,7 +1,7 @@
 {
-  "name": "studenthub-admin",
+  "name": "pogi-admin",
   "integrations": {
     "cordova": {}
   },
-  "type": "ionic-angular"
+  "type": "angular"
 }
