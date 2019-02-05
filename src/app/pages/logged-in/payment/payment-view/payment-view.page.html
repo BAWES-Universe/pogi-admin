@@ -1,0 +1,183 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Payment Detail #{{ payment_uuid }}</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content padding>
+
+  <ion-segment [(ngModel)]="segment">
+    <ion-segment-button value="detail">
+      Payment Detail
+    </ion-segment-button>
+    <ion-segment-button value="agent">
+      Agent Detail
+    </ion-segment-button>
+    <ion-segment-button value="card">
+      Card Detail
+    </ion-segment-button>
+  </ion-segment>
+
+  <!--------- general detail -------------->
+
+  <div *ngIf="payment && segment == 'detail'">
+    <ion-item *ngIf="payment.job">
+      <ion-label>
+        <h5>Job ID </h5>
+        <p>{{ payment.job_uuid }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item *ngIf="payment.job">
+      <ion-label>
+        <h5>Job title</h5>
+        <p>{{ payment.job.job_title }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h5>Total</h5>
+        <p>{{ payment.payment_total }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h5>Notes</h5>
+        <p>{{ payment.payment_note }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item *ngIf="payment.payment_employer_credit_before">
+      <ion-label>
+        <h5>Credit Before</h5>
+        <p>{{ payment.payment_employer_credit_before }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h5>Credit Change</h5>
+        <p>{{ payment.payment_employer_credit_change }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item *ngIf="payment.payment_employer_credit_after">
+      <ion-label>
+        <h5>Credit After</h5>
+        <p>{{ payment.payment_employer_credit_after }}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h5>Payment Type</h5>
+        <p>{{ payment.paymentType.payment_type_name_en}}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item *ngIf="payment.stripePayment">
+      <ion-label>
+        <h5>Stripe Payment </h5>
+        <p>
+          {{ payment.stripePayment.id }} - {{ payment.stripePayment.amount/100 }} {{ payment.stripePayment.currency }}
+          - {{ payment.stripePayment.status
+          }}
+        </p>
+      </ion-label>
+    </ion-item>
+
+    <div *ngIf="payment.stripeRefund">
+      <ion-label>
+        <h5>Stripe Refund</h5>
+        <p>{{ payment.stripeRefund.id }} - {{ payment.stripeRefund.status }} </p>
+      </ion-label>
+    </div>
+
+    <ion-item>
+      <ion-label>
+        <h5>Payment Datetime</h5>
+        <p>{{ payment.payment_datetime }}</p>
+      </ion-label>
+    </ion-item>
+  </div>
+
+  <!--------- card detail -------------->
+
+  <div *ngIf="payment && payment.stripeSource && segment == 'card'">
+    <ion-item>
+      <ion-label>
+        <h5>Last 4 Digits </h5>
+        <p>{{ payment.stripeSource.card_last4 }} </p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h5>Expiry date </h5>
+        <p>{{ payment.stripeSource.card_exp_month }} / {{ payment.stripeSource.card_exp_year }} </p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h5>Brand </h5>
+        <p> {{ payment.stripeSource.card_brand }} </p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h5>Country </h5>
+        <p> {{ payment.stripeSource.card_country }} </p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h5>Card Funding</h5>
+        <p>{{ payment.stripeSource.card_funding }} </p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h5>3D Secure</h5>
+        <p> {{ payment.stripeSource.card_three_d_secure }} </p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h5>Livemode?</h5>
+        <p *ngIf="payment.stripeSource.livemode">Yes</p>
+        <p *ngIf="!payment.stripeSource.livemode">No</p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h5>Status</h5>
+        <p>{{ payment.stripeSource.status }} </p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h5>Usage</h5>
+        <p>{{ payment.stripeSource.usage }} </p>
+      </ion-label>
+    </ion-item>
+  </div>
+
+  <!----------- agent detail ---------------->
+
+  <div *ngIf="payment && segment == 'agent'">
+    <ion-item *ngIf="payment.employer">
+      <ion-label>
+        <h5>Employer Name</h5>
+        <p>{{ payment.employer.employer_company_name}}</p>
+      </ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>
+        <h5>Agent Name</h5>
+        <p>{{ payment.agent.first_name}} {{ payment.agent.last_name}}</p>
+      </ion-label>
+    </ion-item>
+  </div>
+
+</ion-content>
+<ion-footer *ngIf="payment && payment.stripePayment && !payment.stripeRefund">
+  <ion-button expand="full" (click)="refund()">
+    Refund {{ payment.stripePayment.amount/100 }} {{ payment.stripePayment.currency }}
+  </ion-button>
+</ion-footer>
