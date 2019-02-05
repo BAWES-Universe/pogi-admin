@@ -1,0 +1,56 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-toggle>
+          <ion-button>
+              <ion-icon slot="icon-only" name="menu"></ion-icon>
+            </ion-button>
+      </ion-menu-toggle>
+    </ion-buttons>
+    <ion-title>Promo Codes </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-searchbar (ionInput)="onSearchInput($event)" [(value)]="keyword" placeholder="Search Code"></ion-searchbar>
+
+  <loading-modal [loading]="loading" type="text"></loading-modal>
+
+  <ion-list>
+    <ion-item-sliding *ngFor="let row of promoCodes">
+      <ion-item (click)="rowSelected(row)">
+        <ion-label>
+        {{ row.code_text }}<br>
+        <small><span>Credit</span> {{ row.code_credit }} USD</small><br>
+        <small><span>Expiry date</span> {{ row.code_expiry_date | date }}</small><br>
+        <small><span>Max Usage </span>{{ row.code_max_usage }}</small><br>
+        <small><span>Last Updated @ </span>{{ row.code_updated_datetime }}</small>
+      </ion-label>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-button color="primary" (click)="edit(row)">
+          <ion-icon name="create"></ion-icon>
+          Edit
+        </ion-button>
+        <ion-button color="danger" (click)="delete(row)">
+          <ion-icon name="trash"></ion-icon>
+          Delete
+        </ion-button>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>
+
+<ion-footer>
+  <ion-button expand="full" (click)="create()">
+    Create
+  </ion-button>
+</ion-footer>

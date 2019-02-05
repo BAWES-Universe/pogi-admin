@@ -1,0 +1,51 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-menu-toggle>
+                <ion-button>
+                    <ion-icon slot="icon-only" name="menu"></ion-icon>
+                </ion-button>
+            </ion-menu-toggle>
+        </ion-buttons>
+        <ion-title>Candidates Reported </ion-title>
+    </ion-toolbar>
+</ion-header>
+<ion-content #container>
+    <ion-refresher *ngIf="isMobile" (ionRefresh)="doRefresh($event)">
+        <ion-refresher-content pullingIcon="arrow-dropdown" pullingText="Pull to refresh" refreshingSpinner="circles"
+            refreshingText="Refreshing...">
+        </ion-refresher-content>
+    </ion-refresher>
+
+    <ion-list>
+        <ion-item-sliding #item *ngFor="let candidateReported of candidateReportedListData">
+            <ion-item (click)="rowSelected(candidateReported)" tappable>
+                <ion-avatar slot="start">
+                    <img [scrollObservable]="container.ionSlideWillChange" [defaultImage]="candidateReported.candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
+                        [lazyLoad]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidateReported.candidate.profile_photo"
+                        class="circle" width="100">
+                </ion-avatar>
+                <ion-label>
+                    <h2>{{ candidateReported.candidate.firstname }} {{ candidateReported.candidate.lastname }}</h2>
+                    <p *ngIf="candidateReported.candidate.banned">Blocked</p>
+                    <p *ngIf="!candidateReported.candidate.banned">Unblocked</p>
+                </ion-label>
+            </ion-item>
+            <ion-item-options side="end">
+                <ion-button *ngIf="candidateReported.candidate.banned" color="danger" (click)="unblock(candidateReported)">
+                    Unblock
+                </ion-button>
+                <ion-button *ngIf="!candidateReported.candidate.banned" color="danger" (click)="block(candidateReported)">
+                    Block
+                </ion-button>
+            </ion-item-options>
+        </ion-item-sliding>
+    </ion-list>
+
+    <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
+
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+
+</ion-content>
