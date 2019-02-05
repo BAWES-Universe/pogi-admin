@@ -1,0 +1,220 @@
+<ion-header>
+    <ion-navbar>
+        <button ion-button menuToggle="left">
+            <ion-icon name="menu"></ion-icon>
+        </button>
+        <ion-title *ngIf="agent">{{ agent.first_name }} {{ agent.last_name }}</ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+
+    <ion-segment [(ngModel)]="segment">
+        <ion-segment-button selected value="details">
+            Details
+        </ion-segment-button>
+        <ion-segment-button value="cards">
+            Cards
+        </ion-segment-button>
+        <ion-segment-button value="employers">
+            Employers
+        </ion-segment-button>
+        <ion-segment-button value="invoices">
+            Invoices
+        </ion-segment-button>
+        <ion-segment-button value="source_search">
+            Source Search
+        </ion-segment-button>
+    </ion-segment>
+
+    <div *ngIf="agent && segment == 'details'">
+
+        <ion-avatar *ngIf="agent.profile_photo">
+            <img src="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/agent-photo/{{ agent.profile_photo }}"
+                class="circle profile-photo">
+        </ion-avatar>
+
+        <div *ngIf="!agent.profile_photo" item-start [style.backgroundColor]="bgColorWhenNoPhoto" class="no-profile-pic circle agent-photo">
+            <span>{{initials}}</span>
+        </div>
+
+        <ion-list>
+            <ion-item>
+                <h5>Agent ID</h5>
+                <p>{{ agent.agent_uuid }}</p>
+            </ion-item>
+            <ion-item>
+                <h5>Agent Name</h5>
+                <p>{{ agent.first_name }} {{ agent.last_name }}</p>
+            </ion-item>
+            <ion-item>
+                <h5>Contact number</h5>
+                <p>{{ agent.contact_number }}</p>
+            </ion-item>
+            <ion-item>
+                <h5>Email</h5>
+                <p>{{ agent.email }}</p>
+            </ion-item>
+            <ion-item>
+                <h5>Is email verified?</h5>
+                <p *ngIf="agent.email_verification">Yes</p>
+                <p *ngIf="!agent.email_verification">No</p>
+            </ion-item>
+            <ion-item>
+                <h5>Account Status</h5>
+                <p *ngIf="agent.status">Active</p>
+                <p *ngIf="!agent.status">In Active</p>
+            </ion-item>
+            <ion-item>
+                <h5>Email preference</h5>
+                <p>{{ agent.email_preference }}</p>
+            </ion-item>
+            <ion-item>
+                <h5>Created at</h5>
+                <p>{{ agent.created_at }}</p>
+            </ion-item>
+            <ion-item>
+                <h5>Updated at</h5>
+                <p>{{ agent.updated_at }}</p>
+            </ion-item>
+            <ion-item>
+                <h5>Last Active</h5>
+                <p>{{ agent.last_active }}</p>
+            </ion-item>            
+        </ion-list>
+    </div>
+
+    <div *ngIf="segment == 'cards'">
+        <ion-list>
+            <ion-item tappable (click)="cardSelected(card)" *ngFor="let card of cardList">
+                <div tappble class="card-detail">
+                    <img src="assets/images/cards/{{ card.card_brand}}.png" lazyLoad="assets/images/cards/{{card.card_brand}}.png">
+                    <span class="card-number">
+                        <span>XXXX XXXX XXXX</span>
+                        {{ card.card_last4 }}
+                    </span>
+                </div>
+            </ion-item>
+        </ion-list>
+
+        <no-items message="~ No Cards ~" *ngIf="!cardList || cardList.length == 0"></no-items>
+    </div>
+
+    <div *ngIf="agent && agent.employers && segment == 'employers'">
+        <ion-list>
+            <ion-item (click)="showEmployerDetail(employer)" tappable *ngFor="let employer of agent.employers">
+                <ion-avatar item-start>
+                    <img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo">
+                    <img [src]="employer.employer_logo_url" *ngIf="employer.employer_logo">
+                </ion-avatar>
+                <h2>{{ employer.employer_company_name }}</h2>
+            </ion-item>
+        </ion-list>
+
+        <no-items message="~ No Employers ~" *ngIf="!agent.employers || agent.employers.length == 0"></no-items>
+    </div>
+
+    <div *ngIf="agent && agent.sourceSearch && segment == 'source_search'">
+
+        <ion-list>
+            <ion-card *ngFor="let sourceSearch of agent.sourceSearch">
+                <ion-item>
+                    <h5>Search UUID</h5>
+                    <p>{{ sourceSearch.search_uuid }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Agent UUID</h5>
+                    <p>{{ sourceSearch.agent_uuid }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Employer UUID</h5>
+                    <p>{{ sourceSearch.employer_uuid }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Search Params</h5>
+                    <p>{{ sourceSearch.search_params }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Created At</h5>
+                    <p>{{ sourceSearch.search_datetime }}</p>
+                </ion-item>
+            </ion-card>
+        </ion-list>
+
+        <no-items message="~ No Source Search ~" *ngIf="!agent.sourceSearch || agent.sourceSearch.length == 0"></no-items>
+
+    </div>
+
+    <div *ngIf="segment == 'invoices'">
+
+        <no-items message="~ No Invoices ~" *ngIf="!loadingInvoice && (!invoices || invoices.length == 0)"></no-items>
+
+        <ion-card (click)="invoiceSelected(invoice)" tappable *ngFor="let invoice of invoices">
+            <ion-item>
+                <h5>Invoice ID</h5>
+                <p>{{ invoice.invoice_uuid }}</p>
+            </ion-item>
+            <ion-item *ngIf="invoice.employer">
+                <h5>Employer</h5>
+                <p>{{ invoice.employer.employer_company_name }}</p>
+            </ion-item>
+            <ion-item *ngIf="invoice.job">
+                <h5>Job</h5>
+                <p>{{ invoice.job.job_title }}</p>
+            </ion-item>
+            <ion-item>
+                <h5>Invoice Total</h5>
+                <p>{{ invoice.invoice_total }}</p>
+            </ion-item>
+
+            <!-- 
+            <ion-list *ngFor="let payment of invoice.payments">                
+                <ion-item>
+                    <h5>Payment Total</h5>
+                    <p>{{ payment.payment_total }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Payment Type</h5>
+                    <p>{{ payment.paymentType.payment_type_name_en }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Payment Note</h5>
+                    <p>{{ payment.payment_note }}</p>
+                </ion-item>
+            </ion-list>
+            -->
+
+            <div *ngIf="invoice.creditPayment">
+                <ion-item>
+                    <h5>Credit Before</h5>
+                    <p>{{ invoice.creditPayment.payment_employer_credit_before }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Credit Change</h5>
+                    <p>{{ invoice.creditPayment.payment_employer_credit_change }}</p>
+                </ion-item>
+                <ion-item>
+                    <h5>Credit After</h5>
+                    <p>{{ invoice.creditPayment.payment_employer_credit_after }}</p>
+                </ion-item>
+            </div>
+
+            <ion-item>
+                <h5>Created At</h5>
+                <p>{{ invoice.invoice_created_at }}</p>
+            </ion-item>
+        </ion-card>
+
+        <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+            <ion-infinite-scroll-content></ion-infinite-scroll-content>
+        </ion-infinite-scroll>
+    </div>
+
+
+</ion-content>
+<ion-footer>
+    <button ion-button color="danger" *ngIf="agent && agent.status" full (click)="changeStatus(0)" full>Ban Agent
+        Temporary</button>
+    <button ion-button color="secondary" *ngIf="agent && !agent.status" full (click)="changeStatus(1)" full>Re Activate
+        Agent</button>
+</ion-footer>

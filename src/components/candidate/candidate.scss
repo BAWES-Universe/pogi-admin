@@ -1,0 +1,102 @@
+candidate {
+
+    .item ion-avatar ion-img, 
+    .item ion-avatar img {
+        width: 70px;
+        height: 70px;
+        padding: 1px;
+        border: 1px solid #f2f2f2;
+        margin: 1px 0;
+    }
+
+    .item {
+        border-radius: 4px;
+        background-color: #ffffff;
+        box-shadow: 0 0 2px 0 rgba(0, 0, 0, 0.2)!important;
+    }
+
+    .item-inner {
+        border: none !important;
+    }
+    
+    .item ,
+    .item-wrapper {
+        border-radius: 4px;
+        
+        @include margin(0, 10px, 10px, 0);
+
+        @include ltr() {
+            box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
+        }
+        
+        @include rtl() {
+            box-shadow: 0 0px 4px 2px rgba(0, 0, 0, 0.08);
+        }
+
+        .item-inner {
+            border: none !important;
+        }
+    }
+
+    .item {
+        margin-bottom: 3px;
+        margin-top: 0px;
+    }
+
+    .label {
+
+        @include ltr() {
+            margin: 0px 8px 2px 0 !important;
+        }
+
+        @include rtl() {
+            margin: 0px 0px 2px 8px !important;
+        }
+
+        ion-avatar ion-img,
+        ion-avatar img {
+            width: 70px;
+            height: 70px;
+        }
+
+        h2.name{
+            font-size: 16px;
+            font-weight: bold;
+            color: #4a4a4a;
+        }
+
+        h3.tag-line{
+            opacity: 0.8;
+            font-size: 14px;
+            color: #4a4a4a;
+            text-overflow: ellipsis;
+            overflow: hidden;
+        }
+
+        small {
+            opacity: 0.5;
+            color: #4a4a4a;
+        }
+    }
+
+    .btn-checkbox {
+        position: relative;
+        top: -20px;
+        @include float(end);            
+        
+        .icon {
+            font-size: 24px;
+    
+            @include margin(null, 10px, null, null);
+        }
+    
+        .icon[name="checkbox-empty"] {
+            display: table;
+            width: 18px;
+            height: 18px;
+            border: 1px solid #292f38;
+            opacity: 0.2;
+            top: -2px;
+        }
+    }    
+}

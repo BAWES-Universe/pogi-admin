@@ -1,0 +1,82 @@
+<ion-header>
+    <ion-navbar>
+        <button ion-button menuToggle="left">
+            <ion-icon name="menu"></ion-icon>
+        </button>
+        <ion-title>Invoice #{{ invoice_uuid }}</ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+    <ion-segment [(ngModel)]="segment">
+        <ion-segment-button value="detail">
+            Detail
+        </ion-segment-button>
+        <ion-segment-button value="payments">
+            Payments
+        </ion-segment-button>
+    </ion-segment>
+
+    <!--------- general detail -------------->
+
+    <div *ngIf="invoice && segment == 'detail'">
+
+        <ion-item>
+            <h5>Invoice ID</h5>
+            <p>{{ invoice.invoice_uuid }}</p>
+        </ion-item>
+        <ion-item *ngIf="invoice.employer">
+            <h5>Employer</h5>
+            <p>{{ invoice.employer.employer_company_name }}</p>
+        </ion-item>
+        <ion-item *ngIf="invoice.job">
+            <h5>Job</h5>
+            <p>{{ invoice.job.job_title }}</p>
+        </ion-item>
+        <ion-item>
+            <h5>Invoice Total</h5>
+            <p>{{ invoice.invoice_total }}</p>
+        </ion-item>
+
+        <div *ngIf="invoice.creditPayment">
+            <ion-item>
+                <h5>Credit Before</h5>
+                <p>{{ invoice.creditPayment.payment_employer_credit_before }}</p>
+            </ion-item>
+            <ion-item>
+                <h5>Credit Change</h5>
+                <p>{{ invoice.creditPayment.payment_employer_credit_change }}</p>
+            </ion-item>
+            <ion-item>
+                <h5>Credit After</h5>
+                <p>{{ invoice.creditPayment.payment_employer_credit_after }}</p>
+            </ion-item>
+        </div>
+
+        <ion-item>
+            <h5>Created At</h5>
+            <p>{{ invoice.invoice_created_at }}</p>
+        </ion-item>
+    </div>
+
+    <!--------- payments detail -------------->
+
+    <div *ngIf="invoice && invoice.payments && segment == 'payments'">
+
+        <ion-card *ngFor="let payment of invoice.payments" tappable (click)="paymentSelected(payment)">
+            <ion-item>
+                <h2>Payment Type</h2>
+                <p>{{ payment.paymentType.payment_type_name_en }}</p>
+            </ion-item>
+            <ion-item>
+                <h2>Total</h2>
+                <p>{{ payment.payment_total }}</p>
+            </ion-item>
+            <ion-item>
+                <h2>Note</h2>
+                <p>{{ payment.payment_note }}</p>
+            </ion-item>
+        </ion-card>
+    </div>
+
+</ion-content>

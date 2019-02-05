@@ -1,0 +1,90 @@
+<ion-header>
+    <ion-navbar>
+      <button ion-button menuToggle="left">
+        <ion-icon name="menu"></ion-icon>
+      </button>  
+      <ion-title>Questions </ion-title>
+    </ion-navbar>
+  </ion-header>
+  
+  <ion-content>
+
+    <ion-card>
+      <ion-list>
+        <ion-list-header>
+          Filter by
+        </ion-list-header>
+
+        <!-- Filter by Major -->
+        <ion-item>
+          <ion-label color="primary" stacked>Major</ion-label>
+          <ion-input type="text" placeholder="Select Major" [(ngModel)]="major.major_name_en" (click)="selectMajor()" disabled></ion-input>
+        </ion-item>
+  
+        <!-- Filter by Tag -->
+        <ion-item>
+          <ion-label color="primary" stacked>Tag</ion-label>
+          <ion-input type="text" placeholder="Select Tag" [(ngModel)]="tag.tag_name_en" (click)="selectTag()" disabled></ion-input>
+        </ion-item>
+
+        <ion-item>
+          <button ion-button (click)="loadData(1);">Submit</button>
+          <button ion-button (click)="resetFilter();" color="secondary">Reset</button>
+        </ion-item>
+      </ion-list>
+    </ion-card>
+
+    <ion-list>
+      <loading-modal [loading]="loading" type="text"></loading-modal>
+      <ion-item-sliding *ngFor="let question of questions">
+        <button ion-item (click)="rowSelected(question)">
+          <h4>{{ question.question_text }}</h4>
+
+          <p *ngIf="question.question_type == '4'">
+              File Max size : {{ question.question_file_maxsize/1024 }} KB<br />
+              File Extensions : {{ question.question_file_extensions }}
+            </p>
+  
+          <ion-badge color="dark" item-right>
+            <span *ngIf="question.question_type == '1'">Boolean</span>
+            <span *ngIf="question.question_type == '2'">Multiple Choice</span>
+            <span *ngIf="question.question_type == '3'">Text Input</span>
+            <span *ngIf="question.question_type == '4'">File</span>
+            <span *ngIf="question.question_type == '5'">Integer</span>
+            <span *ngIf="question.question_type == '6'">Decimal</span>
+          </ion-badge>
+          
+          <ion-badge color="dark" item-right *ngIf="question.question_required">
+            Required Question 
+          </ion-badge>
+          
+          <ion-badge color="dark" item-right *ngIf="question.question_common_to_all">
+            Common Question
+          </ion-badge>
+        </button>  
+  
+        <ion-item-options side="right">
+          <button ion-button color="primary" (click)="edit(question)">
+            <ion-icon name="create"></ion-icon>
+            Edit
+          </button>
+          <button ion-button color="danger" (click)="delete(question)">
+            <ion-icon name="trash"></ion-icon>
+            Delete
+          </button>
+        </ion-item-options>
+  
+      </ion-item-sliding>
+    </ion-list>
+  
+    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+      <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    </ion-infinite-scroll>
+  
+  </ion-content>
+  
+  <ion-footer>
+    <button ion-button full (click)="create()">
+      Create
+    </button>
+  </ion-footer>

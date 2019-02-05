@@ -1,0 +1,53 @@
+<ion-header>
+  <ion-navbar>
+    <ion-buttons left>
+      <button ion-button icon-only (click)="close()">
+        <ion-icon name="close"></ion-icon>
+      </button>
+    </ion-buttons>
+
+    <ion-title>{{ operation }}</ion-title>
+
+    <ion-buttons right>
+      <button ion-button clear color="primary" 
+        [disabled]="!form.valid"
+        (click)="save()">
+        Save
+      </button>
+    </ion-buttons>
+  </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+  <form [formGroup]="form">
+    <ion-list>
+        <ion-item>
+          <ion-label floating>Name</ion-label>
+          <ion-input type="text" formControlName="name_en"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label floating>Name - Arabic</ion-label>
+          <ion-input type="text" formControlName="name_ar"></ion-input>
+        </ion-item>        
+        <ion-item>
+          <ion-label floating>Latitude</ion-label>
+          <ion-input type="text" formControlName="latitude"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label floating>Longitude</ion-label>
+          <ion-input type="text" formControlName="longitude"></ion-input>
+        </ion-item>
+        <ion-item>
+          <ion-label floating>Popularity Score</ion-label>
+          <ion-input type="text" formControlName="popularity"></ion-input>
+        </ion-item>
+        <select-search-input formControlName="country_uuid"
+          placeholder="Select Country"
+          label="Country"  
+          [collection]="countrylistData" 
+          valueAttr="country_uuid" 
+          labelAttr="country_nationality_name_en">
+        </select-search-input>
+    </ion-list>
+  </form>
+</ion-content>

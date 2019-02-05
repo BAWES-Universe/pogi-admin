@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+
+    <ion-title>Cities </ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher  *ngIf="isMobile" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content
+            pullingIcon="arrow-dropdown"
+            pullingText="Pull to refresh"
+            refreshingSpinner="circles"
+            refreshingText="Refreshing..."
+    >
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search City"></ion-searchbar>
+
+  <loading-modal [loading]="loading" type="text"></loading-modal>
+  <ion-list>
+    <ion-item-sliding *ngFor="let city of cities">
+      <button ion-item (click)="rowSelected(city)">
+        {{ city.city_name_en }} <br />
+        <span class="location">
+          <ion-icon name="pin"></ion-icon> 
+          {{ city.city_latitude }} - {{ city.city_longitude }}
+        </span>
+      </button>
+
+      <ion-item-options side="right">
+        <button ion-button color="primary" (click)="edit(city)">
+          <ion-icon name="create"></ion-icon>
+          Edit
+        </button>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>
+
+<ion-footer>
+  <button ion-button full (click)="create()"> Create</button>
+</ion-footer>

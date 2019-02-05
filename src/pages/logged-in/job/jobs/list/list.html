@@ -1,0 +1,97 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>Jobs</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Filter -->
+  <ion-card>
+    <ion-list> 
+      <ion-list-header>
+        Filter by
+      </ion-list-header>
+
+      <ion-grid>
+        <ion-row>
+          <ion-col col-lg-4 col-md-6 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary" floating>Job Title</ion-label>
+              <ion-input type="text" [(ngModel)]="filterParams.job_title"></ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col col-lg-4 col-md-4 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary" floating>Job Type</ion-label>
+              <ion-select [(ngModel)]="filterParams.job_type_uuid">
+                <ion-option>All</ion-option>
+                <ion-option value="{{ job_type.job_type_uuid }}" *ngFor="let job_type of jobTypeListData">
+                  {{ job_type.job_type_name_en }}
+                </ion-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          <ion-col col-lg-4 col-md-4 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary" floating>Job Status</ion-label>
+              <ion-select [(ngModel)]="filterParams.job_status">
+                <ion-option>All</ion-option>
+                <ion-option value="0">Draft</ion-option>
+                <ion-option value="1">Open</ion-option>
+                <ion-option value="2">Closed</ion-option>
+                <ion-option value="3">Pending</ion-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          <ion-col col-lg-4 col-md-4 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary">Remote Jobs</ion-label>
+              <ion-checkbox [(ngModel)]="filterParams.job_is_remote_work"></ion-checkbox>
+            </ion-item>
+          </ion-col>
+          <ion-col col-lg-4 col-md-4 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary">Job paying</ion-label>
+              <ion-checkbox [(ngModel)]="filterParams.job_pay"></ion-checkbox>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <!--job_location 
+      employer_uuid 
+      agent_uuid-->
+
+      <ion-item>
+        <button ion-button (click)="loadData(1);">Submit</button>
+        <button ion-button (click)="resetFilter();" color="secondary">Reset</button>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+
+  <ion-list>
+    <loading-modal [loading]="loading" type="text"></loading-modal>
+    <ion-item-sliding *ngFor="let job of jobs">
+      <button ion-item (click)="rowSelected(job)">
+        {{ job.job_title }}
+        <br/>
+        <small>
+          <p *ngIf="job.job_status == 0">Status: Draft</p>
+          <p *ngIf="job.job_status == 1">Status:Open</p>
+          <p *ngIf="job.job_status == 2">Status:Closed</p>
+          <p *ngIf="job.job_status == 3">Status:Pending</p>
+        </small>
+        <small>
+          <p *ngIf="job.jobType">Type : {{ job.jobType.job_type_name_en }}</p>
+        </small>
+      </button>
+    </ion-item-sliding>
+  </ion-list>
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

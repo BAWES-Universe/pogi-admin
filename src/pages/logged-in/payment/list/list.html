@@ -1,0 +1,79 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>Payments</ion-title>
+  </ion-navbar>
+</ion-header>
+
+<ion-content>
+
+  <ion-card>
+    <ion-list>
+      <ion-list-header>
+        Filter by
+      </ion-list-header>
+      <ion-grid>
+        <ion-row>
+          <!--
+          <ion-col col-lg-4 col-md-6 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary" floating>Payment Type</ion-label>
+              <ion-select [(ngModel)]="filterParams.payment_type_uuid">
+                <ion-option>All</ion-option>
+                <ion-option value="{{ type.payment_type_uuid }}" *ngFor="let type of paymentTypeListData">{{ type.payment_type_name_en }}</ion-option>
+              </ion-select>
+            </ion-item>
+          </ion-col>
+          -->
+          <ion-col col-lg-4 col-md-6 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary" floating>Employer</ion-label>
+              <ion-input readonly [(ngModel)]="filterParams.employer" (click)="pickEmployer()"></ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col col-lg-4 col-md-6 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary" floating>Agent</ion-label>
+              <ion-input readonly [(ngModel)]="filterParams.agent" (click)="pickAgent()"></ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col col-lg-4 col-md-6 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary" floating>Job</ion-label>
+              <ion-input readonly [(ngModel)]="filterParams.job" (click)="pickJob()"></ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col col-lg-4 col-md-6 col-sm-12 col-xs-12>
+            <ion-item>
+              <ion-label color="primary" floating>Date</ion-label>
+              <ion-datetime displayFormat="MM/DD/YYYY" [(ngModel)]="filterParams.date"></ion-datetime>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <ion-item>
+        <button ion-button (click)="loadData(1);">Submit</button>
+        <button ion-button (click)="resetFilter();" color="secondary">Reset</button>
+      </ion-item>
+    </ion-list>
+  </ion-card>
+
+  <ion-list>
+    <loading-modal [loading]="loading" type="text"></loading-modal>
+    <ion-item (click)="rowSelected(payment)" tappable *ngFor="let payment of payments">
+      <h5>ID : {{ payment.payment_uuid }}</h5>
+      <h3>Total : {{ payment.payment_total }}</h3>
+      <small>{{payment.payment_note}}</small>
+      <br/>
+      <small>Date : {{payment.payment_datetime | date}}</small>
+    </ion-item>
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+
+</ion-content>

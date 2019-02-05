@@ -1,0 +1,48 @@
+<ion-header>
+    <ion-navbar>
+        <button ion-button menuToggle="left">
+            <ion-icon name="menu"></ion-icon>
+        </button>
+        <ion-title *ngIf="conclusion">{{ conclusion.conclusion_title }}</ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+    <ion-list *ngIf="conclusion">
+        <ion-item>
+            <h5>Conclusion ID</h5>
+            <p>{{ conclusion.conclusion_uuid }}</p>
+        </ion-item>
+        <ion-item>
+            <h5>Conclusion Title</h5>
+            <p>{{ conclusion.conclusion_title }}</p>
+        </ion-item>
+        <ion-item>
+            <h5>Conclusion Description</h5>
+            <p>{{ conclusion.conclusion_description }}</p>
+        </ion-item>
+        <ion-item>
+            <h5>Conclusion Operator</h5>
+            <p>{{ conclusion.conclusion_operator }}</p>
+        </ion-item>
+        <ion-item>
+            <h5>Conclusion Created at</h5>
+            <p>{{ conclusion.conclusion_created_at }}</p>
+        </ion-item>
+        <ion-item>
+            <h5>Conclusion Updated at</h5>
+            <p>{{ conclusion.conclusion_updated_at }}</p>
+        </ion-item>
+
+        <ion-item-divider>
+            Conclusion Tags
+        </ion-item-divider>
+
+        <ng-container *ngFor="let candidateTag of conclusion.conclusionTags">
+            <ion-item *ngIf="conclusionTag.tag">
+                <h5>{{ conclusionTag.tag.tag_name_en }}</h5>
+            </ion-item>
+        </ng-container>
+
+    </ion-list>
+</ion-content>

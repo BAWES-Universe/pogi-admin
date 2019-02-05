@@ -1,0 +1,189 @@
+<ion-header>
+    <ion-navbar>
+        <button ion-button menuToggle="left">
+            <ion-icon name="menu"></ion-icon>
+        </button>
+        <ion-title *ngIf="employer">{{ employer.employer_company_name }}</ion-title>
+    </ion-navbar>
+</ion-header>
+
+<ion-content padding>
+
+    <ion-segment [(ngModel)]="segment">
+        <ion-segment-button selected value="details">
+            Details
+        </ion-segment-button>
+        <ion-segment-button value="agents">
+            Agents
+        </ion-segment-button>
+        <ion-segment-button value="jobs">
+            Jobs
+        </ion-segment-button>
+        <ion-segment-button value="source_search">
+           Source Search
+        </ion-segment-button>
+    </ion-segment>
+
+    <loading-modal *ngIf="loading" type="text"></loading-modal>
+
+    <div *ngIf="employer && segment == 'details'">
+
+        <ion-avatar class="employer-logo">
+            <img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo">
+            <img [src]="employer.employer_logo_url" *ngIf="employer.employer_logo">
+        </ion-avatar>
+
+        <ion-list>
+            <ion-item>
+                <h5>ID</h5>
+                <p>{{ employer.employer_uuid }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Company Name</h5>
+                <p>{{ employer.employer_company_name }}</p>
+            </ion-item>
+
+            <ion-item *ngIf="employer.industry">
+                <h5>Industry</h5>
+                <p>{{ employer.industry.industry_name_en }}</p>
+            </ion-item>
+
+            <ion-item *ngIf="employer.city">
+                <h5>City</h5>
+                <p>{{ employer.city.city_name_en }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Credit</h5>
+                <p>{{ employer.credit }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Website</h5>
+                <p>{{ employer.employer_website }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>Description</h5>
+                <p>{{ employer.employer_company_desc }}</p>
+            </ion-item>
+
+            <ion-item>
+                <h5>No. of Employees</h5>
+                <p>{{ employer.employer_num_employees?employer.employer_num_employees:0 }}</p>
+            </ion-item>
+
+            <ion-item *ngIf="employer.employer_social_twitter">
+                <h5>Twitter</h5>
+                <p>https://twitter.com/{{ employer.employer_social_twitter }}</p>
+            </ion-item>
+
+            <ion-item *ngIf="employer.employer_social_facebook">
+                <h5>Facebook</h5>
+                <p>https://facebook.com/{{ employer.employer_social_facebook }}</p>
+            </ion-item>
+
+            <ion-item *ngIf="employer.employer_social_instagram">
+                <h5>Instagram</h5>
+                <p>https://instagram.com/{{ employer.employer_social_instagram }}</p>
+            </ion-item>
+        </ion-list>
+    </div>
+    <!-- END of details -->
+
+    <div *ngIf="employer && segment == 'agents'">
+
+        <div *ngIf="employer.ownerAgent && employer.ownerAgent.length > 0">
+            <ion-list-header>
+                Owners
+            </ion-list-header>
+
+            <ion-item *ngFor="let agent of employer.ownerAgent">
+                <h5></h5>
+                <p>
+                    <a (click)="openAgentDetail(agent)">
+                        {{ agent.first_name }} {{ agent.last_name }}
+                    </a>
+                </p>
+            </ion-item>
+        </div> 
+
+        <div *ngIf="employer.adminAgent && employer.adminAgent.length > 0">
+            <ion-list-header>
+                Admins
+            </ion-list-header>
+
+            <ion-item *ngFor="let agent of employer.adminAgent">
+                <h5></h5>
+                <p>
+                    <a (click)="openAgentDetail(agent)">
+                        {{ agent.first_name }} {{ agent.last_name }}
+                    </a>
+                </p>
+            </ion-item>
+        </div>
+
+        <div *ngIf="employer.childAgentDetail && employer.childAgentDetail.length > 0">
+            <ion-list-header>
+                Members
+            </ion-list-header>
+
+            <ion-item *ngFor="let agent of employer.childAgentDetail">
+                <h5></h5>
+                <p>
+                    <a (click)="openAgentDetail(agent)">
+                        {{ agent.first_name }} {{ agent.last_name }}
+                    </a>
+                </p>
+            </ion-item>
+        </div>
+    </div>
+    <!-- END of agents -->
+
+    <div *ngIf="employer && segment == 'jobs'">
+        <ion-list>
+            <ion-item (click)="jobSelected(job)" tappable *ngFor="let job of employer.jobs">
+                <h2>{{ job.job_title }}</h2>
+            </ion-item>
+        </ion-list>
+
+        <no-items message="~ No Jobs ~" *ngIf="!employer.jobs || employer.jobs.length == 0"></no-items>
+    </div>
+    <!-- END of jobs -->
+
+    <div *ngIf="employer && employer.sourceSearch && segment == 'source_search'">
+
+            <ion-list>
+                <ion-card *ngFor="let sourceSearch of employer.sourceSearch">
+                    <ion-item>
+                        <h5>Search UUID</h5>
+                        <p>{{ sourceSearch.search_uuid }}</p>
+                    </ion-item>
+                    <ion-item>
+                        <h5>Agent UUID</h5>
+                        <p>{{ sourceSearch.agent_uuid }}</p>
+                    </ion-item>
+                    <ion-item>
+                        <h5>Employer UUID</h5>
+                        <p>{{ sourceSearch.employer_uuid }}</p>
+                    </ion-item>
+                    <ion-item>
+                        <h5>Search Params</h5>
+                        <p>{{ sourceSearch.search_params }}</p>
+                    </ion-item>
+                    <ion-item>
+                        <h5>Created At</h5>
+                        <p>{{ sourceSearch.search_datetime }}</p>
+                    </ion-item>
+                </ion-card>
+            </ion-list>
+    
+            <no-items message="~ No Source Search ~" *ngIf="!employer.sourceSearch || employer.sourceSearch.length == 0"></no-items>
+    
+        </div>
+            <!-- END of Source Search -->
+</ion-content>
+<ion-footer>
+    <button ion-button full (click)="addCredits()" full>Add Credits</button>
+</ion-footer>

@@ -1,0 +1,5 @@
+page-major {
+    .label .icon {
+        @include float(end);
+    }
+}

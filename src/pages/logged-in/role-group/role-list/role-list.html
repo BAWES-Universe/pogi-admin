@@ -1,0 +1,43 @@
+<ion-header>
+  <ion-navbar>
+    <button ion-button menuToggle="left">
+      <ion-icon name="menu"></ion-icon>
+    </button>
+    <ion-title>All Role </ion-title>
+  </ion-navbar>
+  <ion-toolbar>
+    <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="query" [debounce]="1000" placeholder="Search Role"></ion-searchbar>
+    <ion-item>
+      <ion-label>Added by employer</ion-label>
+      <ion-checkbox [(ngModel)]="data_source" (ionChange)="loadData(1)" value="1"></ion-checkbox>
+    </ion-item>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <loading-modal [loading]="loading" type="text"></loading-modal>
+  <ion-list>
+    <ion-item-sliding *ngFor="let role of roles">
+      <button ion-item >
+        {{ role.role_name_en }} <br/>
+        <small *ngIf="role.roleGroup">{{role.roleGroup.role_group_name_en}}</small>
+      </button>
+      <ion-item-options side="right">
+        <button ion-button color="primary" (click)="edit(role)">
+          <ion-icon name="create"></ion-icon>
+          Edit
+        </button>
+
+        <button ion-button color="danger" (click)="delete(role)">
+          <ion-icon name="trash"></ion-icon>
+          Delete
+        </button>
+
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>
