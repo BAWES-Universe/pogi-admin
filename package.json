@@ -9,7 +9,12 @@
     "build": "ng build",
     "test": "ng test",
     "lint": "ng lint",
-    "e2e": "ng e2e"
+    "e2e": "ng e2e",
+    "clean": "ng clean",
+    "build:devserver": "npm run build --configuration=dev",
+    "ionic:build": "ng build",
+    "ionic:serve": "ng serve",
+    "ionic:serve:khalid": "ionic serve --configuration=khalid"
   },
   "private": true,
   "dependencies": {
