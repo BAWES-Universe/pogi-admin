@@ -1,9 +1,9 @@
 <ion-header>
   <ion-toolbar>
     <ion-menu-toggle>
-        <ion-button>
-            <ion-icon slot="icon-only" name="menu"></ion-icon>
-          </ion-button>
+      <ion-button>
+        <ion-icon slot="icon-only" name="menu"></ion-icon>
+      </ion-button>
     </ion-menu-toggle>
     <ion-title>Agents</ion-title>
   </ion-toolbar>
@@ -13,62 +13,61 @@
 
   <!-- Filter -->
   <ion-card>
-      <ion-list>
-        <ion-list-header>
-          Filter by
-        </ion-list-header>
-        <ion-grid>
-          <ion-row>
-            <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
-              <ion-item>
-                <ion-label color="primary" position="floating">Name</ion-label>
-                <ion-input type="text" [(ngModel)]="filterParams.name"></ion-input>
-              </ion-item>
-            </ion-col>
-            <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
-              <ion-item>
-                <ion-label color="primary" position="floating">Contact no</ion-label>
-                <ion-input [(ngModel)]="filterParams.contact_no"></ion-input>
-              </ion-item>
-            </ion-col>
-            <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
-              <ion-item>
-                <ion-label color="primary" position="floating">Email</ion-label>
-                <ion-input [(ngModel)]="filterParams.email"></ion-input>
-              </ion-item>
-            </ion-col>
-          </ion-row>
-        </ion-grid>
-  
-        <ion-item>
-          <ion-button (click)="loadData(1);">Submit</ion-button>
-          <ion-button (click)="resetFilter();" color="secondary">Reset</ion-button>
-        </ion-item>
-      </ion-list>
-    </ion-card>
-  
     <ion-list>
-      <ion-item (click)="rowSelected(agent)" tappable *ngFor="let agent of agents">
-        <ion-avatar slot="start">
-          <img defaultImage="assets/images/profile-male.jpg" [lazyLoad]="agent.profile_photo_url"
-            [scrollObservable]="container.ionScroll">
-        </ion-avatar>
-        <h2>
-          {{ agent.first_name }} {{ agent.last_name }}<br/>
-          <small>Status:
-            <span *ngIf="agent.status">Active</span>
-            <span *ngIf="!agent.status">In Active</span>
-          </small>
-        </h2>
+      <ion-list-header>
+        Filter by
+      </ion-list-header>
+      <ion-grid>
+        <ion-row>
+          <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
+            <ion-item>
+              <ion-label color="primary" position="floating">Name</ion-label>
+              <ion-input type="text" [(ngModel)]="filterParams.name"></ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
+            <ion-item>
+              <ion-label color="primary" position="floating">Contact no</ion-label>
+              <ion-input [(ngModel)]="filterParams.contact_no"></ion-input>
+            </ion-item>
+          </ion-col>
+          <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
+            <ion-item>
+              <ion-label color="primary" position="floating">Email</ion-label>
+              <ion-input [(ngModel)]="filterParams.email"></ion-input>
+            </ion-item>
+          </ion-col>
+        </ion-row>
+      </ion-grid>
+
+      <ion-item>
+        <ion-button (click)="loadData(1);">Submit</ion-button>
+        <ion-button (click)="resetFilter();" color="secondary">Reset</ion-button>
       </ion-item>
     </ion-list>
-    
-    <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
-  
-    <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-      <ion-infinite-scroll-content
-        loadingSpinner="bubbles"
-        loadingText="Loading more data...">
-      </ion-infinite-scroll-content>
-    </ion-infinite-scroll>
+  </ion-card>
+
+  <ion-list>
+    <ion-item (click)="rowSelected(agent)" tappable *ngFor="let agent of agents">
+      <ion-avatar slot="start">
+        <img defaultImage="assets/images/profile-male.jpg" [lazyLoad]="agent.profile_photo_url" [scrollObservable]="container.ionScroll">
+      </ion-avatar>
+      <ion-label>
+        <h3>
+          {{ agent.first_name }} {{ agent.last_name }}
+        </h3>
+        <p>Status:
+          <span *ngIf="agent.status">Active</span>
+          <span *ngIf="!agent.status">In Active</span>
+        </p>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
+
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Loading more data...">
+    </ion-infinite-scroll-content>
+  </ion-infinite-scroll>
 </ion-content>

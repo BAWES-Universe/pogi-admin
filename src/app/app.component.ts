@@ -78,7 +78,7 @@ export class AppComponent {
         title: 'Employer',
         menu: [
           { title: 'Employer', component: '/employer-list' },
-          { title: 'Employer Access Request', component: '/employer-access-request-list' },
+          { title: 'Employer Access Request', component: '/access-request-list' },
           { title: 'Agents', component: '/agent-list' },
           { title: 'Job Type', component: '/job-type-list' },
           { title: 'Jobs', component: '/job-list' },
@@ -175,14 +175,14 @@ export class AppComponent {
      * Display error page on http 500 error
      */
     this._events.subscribe('error:500', (userEventData) => {
-      this.router.navigate(['error-500']);
+      this.router.navigate(['server-error']);
     });
 
     /**
      * Display error page on http 404 error
      */
     this._events.subscribe('error:404', (userEventData) => {
-      this.router.navigate(['error-404']);
+      this.router.navigate(['not-found']);
     });
 
     // On Login Event, set root to Internal app page
