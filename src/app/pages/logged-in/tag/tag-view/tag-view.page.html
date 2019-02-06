@@ -10,7 +10,7 @@
 <ion-content padding #container>
 
   <div *ngIf="tag">
-    <ion-segment [(value)]="segment">
+    <ion-segment [(ngModel)]="segment">
       <ion-segment-button value="detail">
         Detail
       </ion-segment-button>

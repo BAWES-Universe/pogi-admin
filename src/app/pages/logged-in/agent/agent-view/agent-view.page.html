@@ -70,13 +70,13 @@
 
     <div *ngIf="agent && segment == 'details'">
 
-        <ion-avatar>
+        <ion-avatar *ngIf="agent.profile_photo">
             <img [scrollObservable]="container.ionSlideWillChange" defaultImage="assets/images/profile-male.jpg"
               [lazyLoad]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/agent-photo/' + agent.profile_photo"
               class="circle" width="100">
           </ion-avatar>
 
-        <div *ngIf="!agent.profile_photo" float-left [style.backgroundColor]="bgColorWhenNoPhoto" class="no-profile-pic circle agent-photo">>
+        <div *ngIf="!agent.profile_photo" [style.backgroundColor]="bgColorWhenNoPhoto" class="no-profile-pic circle agent-photo">
             <span>{{initials}}</span>
         </div>
 
