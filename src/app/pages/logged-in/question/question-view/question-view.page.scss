@@ -2,24 +2,24 @@ ion-segment {
     margin-bottom: 20px;
 }
 
-.icon[name="close"] {
+ion-icon[name="close"] {
     cursor: pointer;
 }
 
-.row:first-child .col {
+ion-row:first-child ion-col {
     border-top: 1px solid #ccc;
     background: #eee;
 }
 
-.row {
+ion-row {
     border-bottom: 1px solid #ccc;
 }
 
-.col {
+ion-col {
     border-right: 1px solid #ccc;
 }
 
-.col:first-child {
+ion-col:first-child {
     border-left: 1px solid #ccc;
 } 
 

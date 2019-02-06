@@ -12,7 +12,7 @@
 
   <div *ngIf="job">
     <div class="segment-wrapper" id="segment-wrapper">
-      <ion-segment [(value)]="sections" (ionChange)="segmentChanged($event)">
+      <ion-segment [(ngModel)]="sections" (ionChange)="segmentChanged($event)">
         <ion-segment-button value="description">
           <span>{{ "Description" }}</span>
         </ion-segment-button>
