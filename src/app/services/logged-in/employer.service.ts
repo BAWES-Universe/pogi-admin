@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
 //services
 import { AuthHttpService } from './authhttp.service';
+import { Employer } from 'src/app/models/employer';
 
 /**
  * Manages Employer Functionality on the server
@@ -29,4 +30,20 @@ export class EmployerService {
         let url = this._employerEndpoint + '/' + employer_uuid + '?expand=sourceSearch,ownerAgent,adminAgent,childAgentDetail,industry,city,jobs';
         return this._authhttp.get(url);
     }
+
+    /**
+    * Update EmployerReachOutLimit 
+    * @returns {Observable<any>}
+    */
+   updateEmployerReachOutLimit(employer: Employer): Observable<any> {
+    const url = this._employerEndpoint + '/' + employer.employer_uuid;
+    let params = {
+        'employer_reach_out_limit': employer.employer_reach_out_limit
+    };
+
+    console.log('URL-> '+JSON.stringify(url));return;
+    
+    return this._authhttp.patch(url, params);
+}
+
 }

@@ -101,7 +101,8 @@ const routes: Routes = [
   { path: 'question-gender', loadChildren: './pages/logged-in/question/question-options/question-gender/question-gender.module#QuestionGenderPageModule' },
   { path: 'question-major', loadChildren: './pages/logged-in/question/question-options/question-major/question-major.module#QuestionMajorPageModule' },
   { path: 'question-nationality', loadChildren: './pages/logged-in/question/question-options/question-nationality/question-nationality.module#QuestionNationalityPageModule' },
-  { path: 'question-tag', loadChildren: './pages/logged-in/question/question-options/question-tag/question-tag.module#QuestionTagPageModule' }
+  { path: 'question-tag', loadChildren: './pages/logged-in/question/question-options/question-tag/question-tag.module#QuestionTagPageModule' },
+  { path: 'employer-view/employer-reach-out-limit-form:employer_uuid', loadChildren: './pages/logged-in/employer/employer-reach-out-limit-form/employer-reach-out-limit-form.module#EmployerReachOutLimitFormPageModule' },
 ];
 
 @NgModule({
