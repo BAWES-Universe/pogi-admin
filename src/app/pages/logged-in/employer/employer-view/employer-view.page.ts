@@ -1,11 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
-import { AlertController, ToastController } from '@ionic/angular';
+import { AlertController, ToastController, ModalController } from '@ionic/angular';
 //services
 import { PaymentService } from 'src/app/services/logged-in/payment.service';
 import { EmployerService } from 'src/app/services/logged-in/employer.service';
 //models
 import { Employer } from 'src/app/models/employer';
+import { EmployerReachOutLimitFormPage } from '../employer-reach-out-limit-form/employer-reach-out-limit-form.page';
 
 
 @Component({
@@ -28,17 +29,38 @@ export class EmployerViewPage implements OnInit {
     public alertCtrl: AlertController,
     public toastCtrl: ToastController,
     public paymentService: PaymentService,
-    public employerService: EmployerService
+    public employerService: EmployerService,
+    public _modalCtrl: ModalController
   ) {
   }
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewDidEnter() {
     //this.employer = params.get('model');
     this.employer_uuid = this.route.snapshot.paramMap.get('employer_uuid');
 
     this.loadDetail();
+  }
+
+
+/**
+ * Update employer_reach_out_limit
+ */
+  async updateEmployerReachOutLimit() {
+    let modal = await this._modalCtrl.create({
+      component: EmployerReachOutLimitFormPage,
+      componentProps: {
+        model: this.employer
+      }
+    });
+    // Refresh List if required
+    modal.onDidDismiss().then(e => {
+      if (e.data && e.data.refresh) {
+        this.loadDetail();//load first page
+      }
+    });
+    modal.present();
   }
 
   /**
