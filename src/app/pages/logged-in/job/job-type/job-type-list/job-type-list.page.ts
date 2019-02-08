@@ -77,7 +77,7 @@ export class JobTypeListPage implements OnInit {
    * When its selected
    */
   rowSelected(model) {
-    this.router.navigate(['job-type-view',model.job_type_uuid]);
+    this.router.navigate(['job-type-view', model.job_type_uuid]);
   }
 
   /**

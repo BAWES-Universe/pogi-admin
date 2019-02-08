@@ -40,6 +40,7 @@ export class CardListPage implements OnInit {
     };
     this.loadData(1);
   }
+  
   /**
    * Filter parameter for api endpoint
    */

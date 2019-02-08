@@ -10,25 +10,26 @@
 
 <ion-content padding>
 
-    <ion-item>
-        <ion-label>
-            <h5>Job Type ID</h5>
-            <p>{{ jobType.job_type_uuid }}</p>
-        </ion-label>
-    </ion-item>
+    <ng-container *ngIf="jobType">
+        <ion-item>
+            <ion-label>
+                <h5>Job Type ID</h5>
+                <p>{{ jobType.job_type_uuid }}</p>
+            </ion-label>
+        </ion-item>
 
-    <ion-item>
-        <ion-label>
-            <h5>Job Type Name</h5>
-            <p>{{ jobType.job_type_name_en }}</p>
-        </ion-label>
-    </ion-item>
+        <ion-item>
+            <ion-label>
+                <h5>Job Type Name</h5>
+                <p>{{ jobType.job_type_name_en }}</p>
+            </ion-label>
+        </ion-item>
 
-    <ion-item>
-        <ion-label>
-            <h5>Job Type Name - Arabic</h5>
-            <p>{{ jobType.job_type_name_ar }}</p>
-        </ion-label>
-    </ion-item>
-
+        <ion-item>
+            <ion-label>
+                <h5>Job Type Name - Arabic</h5>
+                <p>{{ jobType.job_type_name_ar }}</p>
+            </ion-label>
+        </ion-item>
+    </ng-container>
 </ion-content>

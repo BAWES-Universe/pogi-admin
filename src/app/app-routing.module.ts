@@ -50,9 +50,9 @@ const routes: Routes = [
   { path: 'job', loadChildren: './pages/logged-in/filter/job/job.module#JobPageModule' },
   { path: 'school', loadChildren: './pages/logged-in/filter/school/school.module#SchoolPageModule' },
   { path: 'industry-list', loadChildren: './pages/logged-in/industry/industry-list/industry-list.module#IndustryListPageModule' },
-  { path: 'industry-view', loadChildren: './pages/logged-in/industry/industry-view/industry-view.module#IndustryViewPageModule' },
+  { path: 'industry-view/:industry_uuid', loadChildren: './pages/logged-in/industry/industry-view/industry-view.module#IndustryViewPageModule' },
   { path: 'industry-form/:industry_uuid', loadChildren: './pages/logged-in/industry/industry-form/industry-form.module#IndustryFormPageModule' },
-  { path: 'invoice-view', loadChildren: './pages/logged-in/invoice/invoice-view/invoice-view.module#InvoiceViewPageModule' },
+  { path: 'invoice-view/:invoice_uuid', loadChildren: './pages/logged-in/invoice/invoice-view/invoice-view.module#InvoiceViewPageModule' },
   { path: 'job-type-form/:job_type_uuid', loadChildren: './pages/logged-in/job/job-type/job-type-form/job-type-form.module#JobTypeFormPageModule' },
   { path: 'job-type-list', loadChildren: './pages/logged-in/job/job-type/job-type-list/job-type-list.module#JobTypeListPageModule' },
   { path: 'job-type-view/:job_type_uuid', loadChildren: './pages/logged-in/job/job-type/job-type-view/job-type-view.module#JobTypeViewPageModule' },
@@ -73,7 +73,7 @@ const routes: Routes = [
   { path: 'major-list', loadChildren: './pages/logged-in/major/major-list/major-list.module#MajorListPageModule' },
   { path: 'major-view/:major_uuid', loadChildren: './pages/logged-in/major/major-view/major-view.module#MajorViewPageModule' },
   { path: 'major-form/:major_uuid', loadChildren: './pages/logged-in/major/major-form/major-form.module#MajorFormPageModule' },
-  { path: 'card-detail/:card_uuid', loadChildren: './pages/logged-in/payment/card/card-detail/card-detail.module#CardDetailPageModule' },
+  { path: 'card-detail/:stripe_source_uuid', loadChildren: './pages/logged-in/payment/card/card-detail/card-detail.module#CardDetailPageModule' },
   { path: 'card-list', loadChildren: './pages/logged-in/payment/card/card-list/card-list.module#CardListPageModule' },
   { path: 'payment-list', loadChildren: './pages/logged-in/payment/payment-list/payment-list.module#PaymentListPageModule' },
   { path: 'payment-view/:payment_uuid', loadChildren: './pages/logged-in/payment/payment-view/payment-view.module#PaymentViewPageModule' },
@@ -102,7 +102,7 @@ const routes: Routes = [
   { path: 'question-major', loadChildren: './pages/logged-in/question/question-options/question-major/question-major.module#QuestionMajorPageModule' },
   { path: 'question-nationality', loadChildren: './pages/logged-in/question/question-options/question-nationality/question-nationality.module#QuestionNationalityPageModule' },
   { path: 'question-tag', loadChildren: './pages/logged-in/question/question-options/question-tag/question-tag.module#QuestionTagPageModule' },
-  { path: 'employer-view/employer-reach-out-limit-form:employer_uuid', loadChildren: './pages/logged-in/employer/employer-reach-out-limit-form/employer-reach-out-limit-form.module#EmployerReachOutLimitFormPageModule' },
+  { path: 'employer-view/employer-reach-out-limit-form/:employer_uuid', loadChildren: './pages/logged-in/employer/employer-reach-out-limit-form/employer-reach-out-limit-form.module#EmployerReachOutLimitFormPageModule' },
 ];
 
 @NgModule({
