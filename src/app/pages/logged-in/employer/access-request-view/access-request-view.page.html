@@ -4,7 +4,7 @@
             <ion-back-button></ion-back-button>
         </ion-buttons>
 
-        <ion-title *ngIf="request.employer">{{ request.employer.employer_company_name }}</ion-title>
+        <ion-title *ngIf="request && request.employer">{{ request.employer.employer_company_name }}</ion-title>
     </ion-toolbar>
 </ion-header>
 
@@ -118,7 +118,7 @@
     </div>
     <!-- END of details -->
 
-    <div *ngIf="request.agent && segment == 'agents'">
+    <div *ngIf="request && request.agent && segment == 'agents'">
         <ion-list>
             <ion-item>
                 <ion-label>
