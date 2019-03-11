@@ -1,22 +1,26 @@
 import { Component, OnInit } from '@angular/core';
 import { Validators, FormBuilder, FormGroup } from '@angular/forms';
 import { ModalController, AlertController, LoadingController } from '@ionic/angular';
+import { ActivatedRoute } from '@angular/router';
+//services
 import { QuestionService } from 'src/app/services/logged-in/question.service';
 import { CommonService } from 'src/app/services/common.service';
+//models
 import { Question } from 'src/app/models/question';
-import { ActivatedRoute } from '@angular/router';
 import { TagQuestion } from 'src/app/models/tag.question';
 import { MajorQuestion } from 'src/app/models/major.question';
 import { QuestionConclusion } from 'src/app/models/question.conclusion';
 import { QuestionGender } from 'src/app/models/question.gender';
 import { QuestionNationality } from 'src/app/models/question.nationality';
 import { QuestionChoice } from 'src/app/models/question.choice';
+//pages
 import { QuestionMajorPage } from '../question-options/question-major/question-major.page';
 import { QuestionConclusionPage } from '../question-options/question-conclusion/question-conclusion.page';
 import { QuestionTagPage } from '../question-options/question-tag/question-tag.page';
 import { QuestionGenderPage } from '../question-options/question-gender/question-gender.page';
 import { QuestionNationalityPage } from '../question-options/question-nationality/question-nationality.page';
 import { QuestionChoicePage } from '../question-choice/question-choice.page';
+
 
 @Component({
   selector: 'app-question-form',
@@ -359,7 +363,7 @@ export class QuestionFormPage implements OnInit {
    */
   updateModelDataFromForm() {
     this.model.question_uuid = this.model.question_uuid;
-    this.model.question_common_to_all = parseInt(this.form.value.common_to_all);
+    this.model.question_common_to_all = this.form.value.common_to_all ? 1: 0;
     this.model.question_type = this.form.value.type;
     this.model.question_text = this.form.value.text;
     this.model.question_text_ar = this.form.value.text_ar;
