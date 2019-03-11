@@ -78,7 +78,7 @@ export class AppComponent {
         title: 'Employer',
         menu: [
           { title: 'Employer', component: '/employer-list' },
-          { title: 'Employer Access Request', component: '/access-request-list' },
+          { title: 'Pending Employer Access Request', component: '/access-request-list' },
           { title: 'Agents', component: '/agent-list' },
           { title: 'Job Type', component: '/job-type-list' },
           { title: 'Jobs', component: '/job-list' },
