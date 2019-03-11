@@ -8,6 +8,7 @@ import { Question } from 'src/app/models/question';
 //services
 import { CommonService } from 'src/app/services/common.service';
 import { QuestionService } from 'src/app/services/logged-in/question.service';
+//pages
 import { QuestionFormPage } from '../question-form/question-form.page';
 import { QuestionMajorPage } from '../question-options/question-major/question-major.page';
 import { QuestionTagPage } from '../question-options/question-tag/question-tag.page';
@@ -106,6 +107,7 @@ export class QuestionListPage implements OnInit {
       let data = e.data; 
 
       if (data && data['refresh']) {
+        this.questions = [];
         this.loadData(1);//load first page
       }
     });
@@ -129,6 +131,7 @@ export class QuestionListPage implements OnInit {
       let data = e.data; 
 
       if (data && data['refresh']) {
+        this.questions = [];
         this.loadData(1);//load first page
       }
     });
@@ -183,6 +186,7 @@ export class QuestionListPage implements OnInit {
           duration: 3000
         }).then(toast => toast.present());
 
+        this.questions = [];
         this.loadData(1);//load first page
       }
     });
@@ -211,6 +215,8 @@ export class QuestionListPage implements OnInit {
     this.major.major_name_en = null;
     this.tag.tag_uuid = null;
     this.tag.tag_name_en = null;
+
+    this.questions = [];
     this.loadData(1);//reload all result
   }
 
