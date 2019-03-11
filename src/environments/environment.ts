@@ -5,7 +5,7 @@
 export const environment = {
   production: false,
   envName: 'dev',
-  apiEndpoint: 'http://localhost/bewas/pogi/pogi/admin/web/v1',
+  apiEndpoint: 'https://admin.api.dev.pogi.io/v1',
   environmentName: 'Dev Server'
 };
 
