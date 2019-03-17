@@ -1,0 +1,26 @@
+<ion-header>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-back-button></ion-back-button>
+      </ion-buttons>
+  
+      <ion-title>Update Employer Reach Out Limit</ion-title>
+  
+      <ion-buttons slot="end">
+        <ion-button clear color="primary" [disabled]="!form || !form.valid" (click)="save()">
+          Save
+        </ion-button>
+      </ion-buttons>
+    </ion-toolbar>
+  </ion-header>
+  
+  <ion-content padding>
+    <form [formGroup]="form" *ngIf="form">
+      <ion-list>
+        <ion-item>
+          <ion-label position="floating">Employer reach out limit</ion-label>
+          <ion-input type="text" formControlName="employer_reach_out_limit"></ion-input>
+        </ion-item>
+      </ion-list>
+    </form>
+  </ion-content>

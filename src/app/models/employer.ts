@@ -21,9 +21,11 @@ export class Employer {
     employer_updated_by: string;
     employer_created_at: string;
     employer_updated_at: string;
+    profile_photo_url: string;
     adminAgent: Agent;
     agents: Agent[];
     city: City;
+    employer_reach_out_limit: number;
     jobs: Job[];
     sourceSearch: SourceSearch;
 }

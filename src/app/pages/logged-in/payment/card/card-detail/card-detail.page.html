@@ -10,29 +10,62 @@
 <ion-content padding>
 
   <ng-container *ngIf="card">
-    <h5>Stripe Source ID : {{ card.stripe_source_uuid }}</h5>
 
-    <div>
-      <h5>Card Number : XXXX XXXX XXXX {{ card.card_last4 }}</h5>
+    <ion-item>
+      <ion-label>
+        <h5>Stripe Source ID</h5>
+        <p>{{ card.stripe_source_uuid }}</p>
+      </ion-label>
+    </ion-item>
 
-      <h5>Card Brand</h5>
-      <p>{{ card.card_brand }}</p>
-    </div>
+    <ion-item>
+      <ion-label>
+        <h5>Card Number</h5>
+        <p>XXXX XXXX XXXX {{ card.card_last4 }}</p>
+      </ion-label>
+    </ion-item>
 
-    <h5>Card Country : {{ card.card_country }}</h5>
+    <ion-item>
+      <ion-label>
+        <h5>Card Brand</h5>
+        <p>{{ card.card_brand }}</p>
+      </ion-label>
+    </ion-item>
 
-    <h5>Card Cvc Check</h5>
-    <p>{{ card.card_cvc_check }}</p>
+    <ion-item>
+      <ion-label>
+        <h5>Card Country</h5>
+        <p>{{ card.card_country }}</p>
+      </ion-label>
+    </ion-item>
 
-    <h5>Exp Month:</h5>
-    <p>{{ card.card_exp_month }}</p>
+    <ion-item>
+      <ion-label>
+        <h5>Card Cvc Check</h5>
+        <p>{{ card.card_cvc_check }}</p>
+      </ion-label>
+    </ion-item>
 
-    <h5>Exp Year:</h5>
-    <p>{{ card.card_exp_year }}</p>
+    <ion-item>
+      <ion-label>
+        <h5>Exp Month:</h5>
+        <p>{{ card.card_exp_month }}</p>
+      </ion-label>
+    </ion-item>
 
-    <h5>Stripe ID </h5>
-    <p>{{ card.stripe_id }}</p>
+    <ion-item>
+      <ion-label>
+        <h5>Exp Year:</h5>
+        <p>{{ card.card_exp_year }}</p>
+      </ion-label>
+    </ion-item>
 
+    <ion-item>
+      <ion-label>
+        <h5>Stripe ID </h5>
+        <p>{{ card.stripe_id }}</p>
+      </ion-label>
+    </ion-item>
 
     <ion-item-divider color="light" *ngIf="card.payments && card.payments.length > 0">
       Payment List Done with this card
@@ -47,8 +80,9 @@
           <ion-card-content>
             payment_uuid : {{payment.payment_uuid}}<br />
             datetime : {{payment.payment_datetime}}<br />
-            <span *ngIf="payment.payment.agent.first_name">Agent : {{payment.payment.agent.first_name}}
-              {{payment.payment.agent.last_name}}</span>
+            <span *ngIf="payment.payment.agent">
+              Agent : {{payment.payment.agent.first_name}} {{payment.payment.agent.last_name}}
+            </span>
           </ion-card-content>
         </ion-card>
       </ion-item>

@@ -1,6 +1,6 @@
 export const environment = {
   production: true,
   envName: 'prod',
-  apiEndpoint: 'https://admin.studenthub.co/v1',
+  apiEndpoint: 'https://admin99811042.api.pogi.io/v1',
   environmentName: 'Production Server'
 }

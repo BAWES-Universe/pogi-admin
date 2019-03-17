@@ -1,8 +1,8 @@
 {
   "name": "pogi-admin",
-  "version": "0.0.1",
-  "author": "Ionic Framework",
-  "homepage": "https://ionicframework.com/",
+  "version": "0.0.3",
+  "author": "Pogi inc",
+  "homepage": "https://pogi.io/",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",

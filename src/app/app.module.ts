@@ -58,6 +58,8 @@ import { ForgotPasswordPageModule } from './pages/start-pages/forgot-password/fo
 import { UpdatePasswordPageModule } from './pages/start-pages/update-password/update-password.module';
 import { SchoolGroupPageModule } from './pages/logged-in/school/school-group/school-group.module';
 import { DegreeGroupFormPageModule } from './pages/logged-in/degree-group/degree-group-form/degree-group-form.module';
+import { EmployerReachOutLimitFormPageModule } from './pages/logged-in/employer/employer-reach-out-limit-form/employer-reach-out-limit-form.module';
+import { JobTypeFormPageModule } from './pages/logged-in/job/job-type/job-type-form/job-type-form.module';
 
 export function startupServiceFactory(authService: AuthService): Function {
   return () => authService.load();
@@ -114,7 +116,9 @@ export function startupServiceFactory(authService: AuthService): Function {
     ForgotPasswordPageModule,
     UpdatePasswordPageModule,
     SchoolGroupPageModule,
-    DegreeGroupFormPageModule
+    DegreeGroupFormPageModule,
+    EmployerReachOutLimitFormPageModule,
+    JobTypeFormPageModule
   ],
   providers: [
     StatusBar,
@@ -130,7 +134,7 @@ export function startupServiceFactory(authService: AuthService): Function {
       deps: [AuthService],
       multi: true
     },
-    //{ provide: ErrorHandler, useClass: IonicErrorHandler },
+    //{ provide: ErrorHandler, useClass: ErrorHandler },
     { provide: ErrorHandler, useClass: SentryErrorHandler },
   ],
   bootstrap: [AppComponent]

@@ -21,7 +21,7 @@ export class HomePage {
   ) {
   }
   
-  ngAfterViewInit(){
+  ionViewDidEnter() {
     //jQuery(document).ready(function(){
 
       this.statisticService.map().subscribe(json => { 

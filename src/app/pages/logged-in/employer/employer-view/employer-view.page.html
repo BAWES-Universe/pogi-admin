@@ -90,6 +90,13 @@
                 </ion-label>
             </ion-item>
 
+            <ion-item  (click)="updateEmployerReachOutLimit()" tappable>
+                <ion-label>
+                    <h5>Employer reach out limit</h5>
+                    <p>{{ employer.employer_reach_out_limit }}</p>
+                </ion-label>
+            </ion-item>
+
             <ion-item *ngIf="employer.employer_social_twitter">
                 <ion-label>
                     <h5>Twitter</h5>
@@ -139,11 +146,11 @@
             </ion-list-header>
 
             <ion-item *ngFor="let agent of employer.adminAgent">
-                    <ion-label>
+                <ion-label>
                     <a (click)="openAgentDetail(agent)">
                         {{ agent.first_name }} {{ agent.last_name }}
                     </a>
-                    </ion-label>
+                </ion-label>
             </ion-item>
         </div>
 
@@ -153,7 +160,7 @@
             </ion-list-header>
 
             <ion-item *ngFor="let agent of employer.childAgentDetail">
-               <ion-label>
+                <ion-label>
                     <a (click)="openAgentDetail(agent)">
                         {{ agent.first_name }} {{ agent.last_name }}
                     </a>
