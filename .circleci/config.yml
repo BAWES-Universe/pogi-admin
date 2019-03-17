@@ -64,7 +64,7 @@ jobs:
               key: dependencies-v3-{{ checksum "package.json" }}
 
           # Build Ionic app
-          - run: npm run build:devserver
+          - run: npm run build:production
 
           # Persist the output build for further jobs in workflow
           - persist_to_workspace:
