@@ -1,0 +1,80 @@
+<ion-header>
+    <ion-toolbar>
+      <ion-buttons slot="start">
+        <ion-menu-toggle>
+            <ion-button>
+                <ion-icon slot="icon-only" name="menu"></ion-icon>
+              </ion-button>
+        </ion-menu-toggle>
+      </ion-buttons>
+  
+      <ion-title>Conversations </ion-title>
+    </ion-toolbar>
+  </ion-header>
+<ion-content #container class="md">
+
+    <ion-searchbar placeholder="Search" *ngIf="query.length > 0 || !noConversationsToList" (ionChange)="search($event)"></ion-searchbar>
+
+    <div *ngIf="conversations && conversations.length > 0 && !loading" class="main-div">
+
+        <ng-container *ngFor="let msg of conversations">
+            <ion-item class="candidate-detail" *ngIf="msg && msg.candidate" (click)="detail(msg)" tappable no-lines>
+                <div class="employer-detail">
+                    <div class="pull-left logo">
+                        <ion-thumbnail *ngIf="msg.candidate && msg.candidate.profile_photo">
+                            <img class="circle" [scrollObservable]="container.ionScroll" lazyLoad="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/{{ msg.candidate.profile_photo }}"
+                                 width="45">
+                        </ion-thumbnail>
+                        <div *ngIf="msg.candidate && !msg.candidate.profile_photo">
+                            <div [style.backgroundColor]="initialsColor(msg.candidate)" class="no-profile-pic circle">
+                                <span>{{ initials(msg.candidate) }}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="msg-content pull-left">
+                        <div class="name">{{ msg.candidate.firstname }} {{ msg.candidate.lastname }}</div>
+
+                        <div class="badge" *ngIf="msg.applicationTrack">
+                            <span>{{ msg.applicationTrack.status }}</span>
+                        </div>
+
+                        <div class="badge" *ngIf="msg.applicationTrack && msg.applicationTrack.job">
+                            <span>
+                                {{ msg.applicationTrack.job.job_title }}
+                            </span>
+                        </div>
+                    
+                        <div class="clearfix"></div>
+                        
+                        <div class="msg" *ngIf="msg.recentEmail">
+                            <span>
+                                {{ msg.recentEmail }}
+                            </span>
+                        </div>
+
+                        <div class="time-notice-count">
+                            <p>{{ msg.conversation_created_at | timeAgo }}</p><br/>
+                        </div>
+                        
+                        <div class="unread-count" *ngIf="msg && msg.unreadEmailCount && msg.unreadEmailCount != 0">{{ msg.unreadEmailCount }}</div>
+                    </div>
+                </div>
+
+            </ion-item>
+        </ng-container>
+
+        <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+            <ion-infinite-scroll-content></ion-infinite-scroll-content>
+        </ion-infinite-scroll>
+
+    </div>
+
+    <section *ngIf="noConversationsToList" class="no-conversations">
+            <img  src="assets/images/no-conversation-img.svg">
+            <h1>You need to match with a candidate to talk to them.</h1>
+            <p>Pogi lets companies and candidates that show mutual interest in each other talk directly one to one to speed up the recruitment</p>
+    </section>
+
+    <loading-modal [loading]="loading" type="messages"></loading-modal>
+
+</ion-content>

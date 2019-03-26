@@ -103,6 +103,8 @@ const routes: Routes = [
   { path: 'question-nationality', loadChildren: './pages/logged-in/question/question-options/question-nationality/question-nationality.module#QuestionNationalityPageModule' },
   { path: 'question-tag', loadChildren: './pages/logged-in/question/question-options/question-tag/question-tag.module#QuestionTagPageModule' },
   { path: 'employer-view/employer-reach-out-limit-form/:employer_uuid', loadChildren: './pages/logged-in/employer/employer-reach-out-limit-form/employer-reach-out-limit-form.module#EmployerReachOutLimitFormPageModule' },
+  { path: 'conversation-list', loadChildren: './pages/logged-in/conversation/conversation-list/conversation-list.module#ConversationListPageModule' },
+  { path: 'conversation-view/:conversation_uuid', loadChildren: './pages/logged-in/conversation/conversation-view/conversation-view.module#ConversationViewPageModule' },
 ];
 
 @NgModule({

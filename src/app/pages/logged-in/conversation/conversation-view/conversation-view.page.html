@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>Conversation Detail</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content padding>
+
+  <div class="email-wrapper">
+    <ng-container *ngFor="let emailGroup of emailGroups">
+
+      <div class="date">{{ toDate(emailGroup.date) | date:longDate }}</div>
+
+      <ng-container *ngFor="let email of emailGroup.emails">
+        <div [class.sent]="email.email_sender_type == 1" [class.received]="email.email_sender_type == 0">
+
+          <div class="author" *ngIf="email.email_sender_type == 0" (click)="viewCandidateDetail(email)">
+            {{ email.candidate.firstname }} {{ email.candidate.lastname }}
+          </div>
+
+          <div class="author" *ngIf="email.email_sender_type == 1" (click)="viewAgentDetail(email)">
+            {{ email.agent.first_name }} {{ email.agent.last_name }}
+          </div>
+
+          <div class="conversation-content">
+            <pre class="email-text">{{ email.email_text }}</pre>
+            <span class="email-attachment clearfix" *ngFor="let attachment of email.emailAttachments">
+              <div class="text pull-left">
+                <ion-icon name="attach"></ion-icon>
+                {{ attachment.attachment_file_name }}
+              </div>
+              <div class="download-btn pull-right">
+                <a href="{{ 'https://' + environment.s3Domain + '.s3.amazonaws.com/' + attachment.attachment_s3_path }}"
+                  target="_blank">
+                  <ion-icon name="arrow-round-down"></ion-icon>
+                </a>
+              </div>
+            </span>
+            <span class="email-created_at">{{ email.email_created_at+'+0000' | date:'shortTime'}}</span>
+          </div>
+
+          <div class="clearfix"></div>
+        </div>
+      </ng-container>
+    </ng-container>
+    <no-items *ngIf="emailGroups.length == 0 && !loadingEmails" message="~ {{ 'No Conversation yet' }} ~"></no-items>
+  </div>
+</ion-content>

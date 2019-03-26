@@ -5,6 +5,9 @@ import { LoadingModalModule } from './components/loading-modal/loading-modal.mod
 import { NoItemsModule } from './components/no-items/no-items.module';
 import { CandidateModule } from './components/candidate/candidate.module';
 import { SelectSearchModule } from './components/select-search/select-search.module';
+//pipes
+import { TimeAgoPipe } from './pipes/timeago.pipe';
+
 
 /**
  * Common module to import for ionic pages 
@@ -12,7 +15,7 @@ import { SelectSearchModule } from './components/select-search/select-search.mod
 @NgModule({
   declarations: [
  //   DistancePipe,
- //   TimeAgoPipe
+    TimeAgoPipe
   ],
   imports: [
     LoadingModalModule,
@@ -24,7 +27,7 @@ import { SelectSearchModule } from './components/select-search/select-search.mod
   exports: [
     LazyLoadImageModule,
   //  DistancePipe,
-  //  TimeAgoPipe,
+    TimeAgoPipe,
     LoadingModalModule,
     NoItemsModule,
     CandidateModule,
