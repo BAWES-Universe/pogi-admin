@@ -71,7 +71,8 @@ export class AppComponent {
           menu: [
             { title: 'Candidate', component: '/candidate-list' },
             { title: 'Degrees', component: '/degree-group-list' },
-            { title: 'Major', component: '/major-list' }
+            { title: 'Major', component: '/major-list' },
+            { title: 'Conversations', component: '/conversation-list' }
           ]
       },
       {

@@ -12,7 +12,9 @@
 </ion-header>
 
 <ion-content>
+  
   <loading-modal [loading]="loading" type="text"></loading-modal>
+
   <ion-list>
     <ion-item-sliding *ngFor="let degreeGroup of degreeGroups">
       <ion-item tappable (click)="rowSelected(degreeGroup)">
