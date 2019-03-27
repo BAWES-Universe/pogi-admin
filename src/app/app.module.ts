@@ -1,4 +1,4 @@
-import { NgModule, ErrorHandler, APP_INITIALIZER } from '@angular/core';
+import { NgModule, ErrorHandler, APP_INITIALIZER, Injector } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouteReuseStrategy } from '@angular/router';
 //import { Geolocation } from '@ionic-native/geolocation';
@@ -60,6 +60,8 @@ import { SchoolGroupPageModule } from './pages/logged-in/school/school-group/sch
 import { DegreeGroupFormPageModule } from './pages/logged-in/degree-group/degree-group-form/degree-group-form.module';
 import { EmployerReachOutLimitFormPageModule } from './pages/logged-in/employer/employer-reach-out-limit-form/employer-reach-out-limit-form.module';
 import { JobTypeFormPageModule } from './pages/logged-in/job/job-type/job-type-form/job-type-form.module';
+import { SelectiveLoadingStrategy } from './util/SelectiveLoadingStrategy';
+import { RoleFormPageModule } from './pages/logged-in/role-group/role-form/role-form.module';
 
 export function startupServiceFactory(authService: AuthService): Function {
   return () => authService.load();
@@ -118,11 +120,13 @@ export function startupServiceFactory(authService: AuthService): Function {
     SchoolGroupPageModule,
     DegreeGroupFormPageModule,
     EmployerReachOutLimitFormPageModule,
-    JobTypeFormPageModule
+    JobTypeFormPageModule,
+    RoleFormPageModule
   ],
   providers: [
     StatusBar,
     SplashScreen,
+    SelectiveLoadingStrategy,
     { 
       provide: RouteReuseStrategy, 
       useClass: IonicRouteStrategy 
@@ -139,4 +143,10 @@ export function startupServiceFactory(authService: AuthService): Function {
   ],
   bootstrap: [AppComponent]
 })
-export class AppModule {}
+export class AppModule {
+  static injector: Injector;
+
+  constructor(private injector: Injector) {
+    AppModule.injector = injector;
+  }
+}

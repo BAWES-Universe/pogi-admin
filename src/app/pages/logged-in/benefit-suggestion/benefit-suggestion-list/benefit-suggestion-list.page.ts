@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { AlertController, ToastController, ModalController, LoadingController } from '@ionic/angular';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //models 
 import { BenefitSuggestion } from 'src/app/models/benefit.suggestion';
 //services 
@@ -14,6 +15,8 @@ import { BenefitSuggestionFormPage } from '../benefit-suggestion-form/benefit-su
   templateUrl: './benefit-suggestion-list.page.html',
   styleUrls: ['./benefit-suggestion-list.page.scss'],
 })
+@PreLoad('BenefitSuggestionFormPage')
+@PreLoad('BenefitSuggestionViewPage')
 export class BenefitSuggestionListPage implements OnInit {
 
   public currentPage = 1;

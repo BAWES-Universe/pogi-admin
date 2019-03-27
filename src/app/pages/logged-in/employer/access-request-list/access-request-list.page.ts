@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //services
 import { EmployerAccessRequestService } from 'src/app/services/logged-in/employer.access.request.service';
 //models
@@ -11,6 +12,7 @@ import { EmployerAccessRequest } from 'src/app/models/employer.access.request';
   templateUrl: './access-request-list.page.html',
   styleUrls: ['./access-request-list.page.scss'],
 })
+@PreLoad('AccessRequestViewPage')
 export class AccessRequestListPage implements OnInit {
 
   public currentPage = 1;

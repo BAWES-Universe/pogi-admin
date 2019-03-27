@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //services
 import { EmployerService } from 'src/app/services/logged-in/employer.service';
 //models
@@ -11,6 +12,7 @@ import { Employer } from 'src/app/models/employer';
   templateUrl: './employer-list.page.html',
   styleUrls: ['./employer-list.page.scss'],
 })
+@PreLoad('EmployerViewPage')
 export class EmployerListPage implements OnInit {
 
   public currentPage = 1;

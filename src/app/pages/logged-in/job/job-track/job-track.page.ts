@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { ModalController } from '@ionic/angular';
+import { PreLoad } from 'src/app/util/preLoad';
 //services
 import { JobService } from 'src/app/services/logged-in/job.service';
 
@@ -10,6 +11,7 @@ import { JobService } from 'src/app/services/logged-in/job.service';
   templateUrl: './job-track.page.html',
   styleUrls: ['./job-track.page.scss'],
 })
+@PreLoad('CandidateViewPage')
 export class JobTrackPage implements OnInit {
 
   public pageCount = 0;

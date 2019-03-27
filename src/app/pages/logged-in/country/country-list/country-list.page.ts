@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //service
 import { CountryService } from 'src/app/services/logged-in/country.service';
 //models
@@ -11,6 +12,7 @@ import { Country } from 'src/app/models/country';
   templateUrl: './country-list.page.html',
   styleUrls: ['./country-list.page.scss'],
 })
+@PreLoad('CountryViewPage')
 export class CountryListPage implements OnInit {
 
   public currentPage = 1;

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoadingController, ToastController, AlertController, ModalController } from '@ionic/angular';
+import { PreLoad } from 'src/app/util/preLoad';
 //services
 import { CommonService } from 'src/app/services/common.service';
 import { CandidateService } from 'src/app/services/logged-in/candidate.service';
@@ -15,6 +16,7 @@ import { City } from 'src/app/models/city';
   templateUrl: './candidate-list.page.html',
   styleUrls: ['./candidate-list.page.scss'],
 })
+@PreLoad('CandidateViewPage')
 export class CandidateListPage implements OnInit {
 
   public currentPage = 1;

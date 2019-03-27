@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //models
 import { Agent } from 'src/app/models/agent';
 //services
@@ -11,6 +12,7 @@ import { AgentService } from 'src/app/services/logged-in/agent.service';
   templateUrl: './agent-list.page.html',
   styleUrls: ['./agent-list.page.scss'],
 })
+@PreLoad('AgentViewPage')
 export class AgentListPage implements OnInit {
 
   public currentPage = 1;

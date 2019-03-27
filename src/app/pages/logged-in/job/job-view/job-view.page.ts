@@ -11,6 +11,7 @@ import { JobFilter } from 'src/app/models/job.filter';
 import { Job } from 'src/app/models/job';
 //pages
 import { ApplicantFilterPage } from '../applicant-filter/applicant-filter.page';
+import { PreLoad } from 'src/app/util/preLoad';
 
 
 @Component({
@@ -18,6 +19,7 @@ import { ApplicantFilterPage } from '../applicant-filter/applicant-filter.page';
     templateUrl: './job-view.page.html',
     styleUrls: ['./job-view.page.scss'],
 })
+@PreLoad('JobTrackPage')
 export class JobViewPage implements OnInit {
 
     public job_uuid: string;

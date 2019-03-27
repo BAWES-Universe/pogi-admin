@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertController, ToastController, ModalController } from '@ionic/angular';
+import { PreLoad } from 'src/app/util/preLoad';
 //models
 import { Language } from 'src/app/models/language';
 //services
@@ -14,6 +15,8 @@ import { LanguageFormPage } from '../language-form/language-form.page';
   templateUrl: './language-list.page.html',
   styleUrls: ['./language-list.page.scss'],
 })
+@PreLoad('LanguageViewPage')
+@PreLoad('LanguageFormPage')
 export class LanguageListPage implements OnInit {
 
   public currentPage = 1;

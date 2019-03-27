@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ModalController, ToastController, LoadingController, AlertController } from '@ionic/angular';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //models
 import { Industry } from 'src/app/models/industry';
 //services
@@ -14,6 +15,8 @@ import { IndustryFormPage } from '../industry-form/industry-form.page';
   templateUrl: './industry-list.page.html',
   styleUrls: ['./industry-list.page.scss'],
 })
+@PreLoad('IndustryViewPage')
+@PreLoad('IndustryFormPage')
 export class IndustryListPage implements OnInit {
 
   public currentPage = 1;
