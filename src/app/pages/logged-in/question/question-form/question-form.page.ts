@@ -81,6 +81,7 @@ export class QuestionFormPage implements OnInit {
       this.operation = "Update";
       this.form = this._fb.group({
         common_to_all: [this.model.question_common_to_all],
+        hide_from_employer: [this.model.question_hide_from_employer],
         type: [this.model.question_type, Validators.required],
         text: [this.model.question_text, Validators.required],
         text_ar: [this.model.question_text_ar, Validators.required],
@@ -93,6 +94,7 @@ export class QuestionFormPage implements OnInit {
       this.form = this._fb.group({
         required: [""],
         common_to_all: [false],
+        hide_from_employer: [false],
         type: ["", Validators.required],
         text: ["", Validators.required],
         text_ar: ["", Validators.required],
@@ -364,6 +366,7 @@ export class QuestionFormPage implements OnInit {
   updateModelDataFromForm() {
     this.model.question_uuid = this.model.question_uuid;
     this.model.question_common_to_all = this.form.value.common_to_all ? 1: 0;
+    this.model.question_hide_from_employer = this.form.value.hide_from_employer? 1: 0;
     this.model.question_type = this.form.value.type;
     this.model.question_text = this.form.value.text;
     this.model.question_text_ar = this.form.value.text_ar;

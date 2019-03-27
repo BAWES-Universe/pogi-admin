@@ -6,6 +6,7 @@ import { AuthHttpService } from './authhttp.service';
 import { Question } from '../../models/question';
 import { Rule } from '../../models/rule';
 
+
 /**
  * Manages Question Functionality on the server
  */
@@ -75,6 +76,7 @@ export class QuestionService {
         const url = this._questionEndpoint;
         let params = {
             'common_to_all': question.question_common_to_all,
+            'hide_from_employer': question.question_hide_from_employer,
             'type': question.question_type,
             'text': question.question_text,
             'text_ar': question.question_text_ar,
@@ -100,6 +102,7 @@ export class QuestionService {
         const url = this._questionEndpoint + '/' + question.question_uuid;
         let params = {
             'common_to_all': question.question_common_to_all,
+            'hide_from_employer': question.question_hide_from_employer,
             'type': question.question_type,
             'text': question.question_text,
             'text_ar': question.question_text_ar,
