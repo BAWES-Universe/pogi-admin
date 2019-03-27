@@ -54,8 +54,12 @@ export class RoleFormPage implements OnInit {
       this.model.role_group_uuid = this.role_group_uuid;
     }
 
-    //this.model.role_uuid = this.route.snapshot.paramMap.get('role_uuid');
-    //this.loadData();
+    this.model.role_uuid = this.route.snapshot.paramMap.get('role_uuid');
+    
+    if(this.model.role_uuid && this.model.role_uuid.length > 0)
+      this.loadData();
+    else 
+      this._initForm(); 
   }
 
   loadData() {

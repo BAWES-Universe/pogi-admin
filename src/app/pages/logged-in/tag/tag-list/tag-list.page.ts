@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { LoadingController, AlertController, ToastController, ModalController } from '@ionic/angular';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //services 
 import { CommonService } from 'src/app/services/common.service';
 import { TagService } from 'src/app/services/logged-in/tag.service';
 //models 
 import { Tag } from 'src/app/models/tag';
+//pages
 import { TagFormPage } from '../tag-form/tag-form.page';
 
 
@@ -14,6 +16,8 @@ import { TagFormPage } from '../tag-form/tag-form.page';
   templateUrl: './tag-list.page.html',
   styleUrls: ['./tag-list.page.scss'],
 })
+@PreLoad('TagFormPage')
+@PreLoad('TagViewPage')
 export class TagListPage implements OnInit {
 
   public currentPage = 1;

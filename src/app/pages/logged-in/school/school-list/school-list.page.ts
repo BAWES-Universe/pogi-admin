@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { LoadingController, AlertController, ToastController, ModalController } from '@ionic/angular';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //models
 import { School } from 'src/app/models/school';
 //services 
 import { CommonService } from 'src/app/services/common.service';
 import { SchoolService } from 'src/app/services/logged-in/school.service';
+//pages
 import { SchoolFormPage } from '../school-form/school-form.page';
 import { SchoolGroupPage } from '../school-group/school-group.page';
 
@@ -15,6 +17,9 @@ import { SchoolGroupPage } from '../school-group/school-group.page';
   templateUrl: './school-list.page.html',
   styleUrls: ['./school-list.page.scss'],
 })
+@PreLoad('SchoolViewPage')
+@PreLoad('SchoolFormPage')
+@PreLoad('SchoolGroupPage')
 export class SchoolListPage implements OnInit {
 
   public currentPage = 1;

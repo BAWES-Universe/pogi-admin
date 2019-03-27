@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ModalController, ToastController, AlertController, LoadingController } from '@ionic/angular';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //models
 import { PromoCode } from 'src/app/models/promo.code';
 //services
@@ -14,6 +15,8 @@ import { PromoCodeFormPage } from '../promo-code-form/promo-code-form.page';
   templateUrl: './promo-code-list.page.html',
   styleUrls: ['./promo-code-list.page.scss'],
 })
+@PreLoad('PromoCodeViewPage')
+@PreLoad('PromoCodeFormPage')
 export class PromoCodeListPage implements OnInit {
 
   public currentPage = 1;

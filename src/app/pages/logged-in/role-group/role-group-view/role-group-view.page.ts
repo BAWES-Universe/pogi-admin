@@ -1,13 +1,16 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { LoadingController, AlertController, ToastController, ModalController } from '@ionic/angular';
 //models
 import { RoleGroup } from 'src/app/models/role.group';
+import { Role } from 'src/app/models/role';
+//services
 import { RoleService } from 'src/app/services/logged-in/role.service';
 import { CommonService } from 'src/app/services/common.service';
 import { RoleGroupService } from 'src/app/services/logged-in/role.group.service';
-import { LoadingController, AlertController, ToastController, ModalController } from '@ionic/angular';
-import { Role } from 'src/app/models/role';
+//page
 import { RoleFormPage } from '../role-form/role-form.page';
+
 
 @Component({
   selector: 'app-role-group-view',

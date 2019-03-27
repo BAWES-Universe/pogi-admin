@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ModalController } from '@ionic/angular';
+import { PreLoad } from 'src/app/util/preLoad';
 //models
 import { DegreeGroup } from 'src/app/models/degree.group';
 //services
@@ -13,6 +14,9 @@ import { DegreeGroupFormPage } from '../degree-group-form/degree-group-form.page
   templateUrl: './degree-group-list.page.html',
   styleUrls: ['./degree-group-list.page.scss'],
 })
+@PreLoad('DegreeGroupViewPage')
+@PreLoad('DegreeGroupFormPage')
+@PreLoad('DegreeFormPage')
 export class DegreeGroupListPage implements OnInit {
 
   public currentPage = 1;

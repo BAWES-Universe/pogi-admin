@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //models
 import { Conversation } from '../../../../models/conversation';
 import { LoadingController, Events } from '@ionic/angular';
@@ -12,6 +13,7 @@ import { ConversationService } from 'src/app/services/logged-in/conversation.ser
     templateUrl: './conversation-list.page.html',
     styleUrls: ['./conversation-list.page.scss'],
 })
+@PreLoad('ConversationViewPage')
 export class ConversationListPage implements OnInit {
 
     public random_txt: string;

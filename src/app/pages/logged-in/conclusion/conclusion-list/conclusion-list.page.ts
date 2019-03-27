@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoadingController, AlertController, ToastController, ModalController } from '@ionic/angular';
+import { PreLoad } from 'src/app/util/preLoad';
 //services
 import { CommonService } from 'src/app/services/common.service';
 import { ConclusionService } from 'src/app/services/logged-in/conclusion.service';
@@ -14,6 +15,8 @@ import { ConclusionFormPage } from '../conclusion-form/conclusion-form.page';
   templateUrl: './conclusion-list.page.html',
   styleUrls: ['./conclusion-list.page.scss'],
 })
+@PreLoad('ConclusionViewPage')
+@PreLoad('ConclusionFormPage')
 export class ConclusionListPage implements OnInit {
 
   public currentPage = 1;

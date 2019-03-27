@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { LoadingController, AlertController, ToastController, ModalController } from '@ionic/angular';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //models
 import { Major } from 'src/app/models/major';
 import { Tag } from 'src/app/models/tag';
@@ -19,6 +20,7 @@ import { QuestionTagPage } from '../question-options/question-tag/question-tag.p
   templateUrl: './question-list.page.html',
   styleUrls: ['./question-list.page.scss'],
 })
+@PreLoad('QuestionViewPage')
 export class QuestionListPage implements OnInit {
 
   public currentPage = 1;
