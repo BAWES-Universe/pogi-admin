@@ -48,7 +48,7 @@ export class CardListPage implements OnInit {
     let url = '';
 
     if (this.filterParams.card)
-      url += '&card=' + this.filterParams.card;
+      url += '&card=' + encodeURIComponent(this.filterParams.card);
 
     return url;
   }

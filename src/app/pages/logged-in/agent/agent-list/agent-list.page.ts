@@ -79,13 +79,13 @@ export class AgentListPage implements OnInit {
     let url = '';
     
     if(this.filterParams.name)
-      url += '&name=' + this.filterParams.name;    
+      url += '&name=' + encodeURIComponent(this.filterParams.name);    
 
     if(this.filterParams.contact_no)
-      url += '&contact_no=' + this.filterParams.contact_no;    
+      url += '&contact_no=' + encodeURIComponent(this.filterParams.contact_no);    
       
     if(this.filterParams.email)
-      url += '&email=' + this.filterParams.email;    
+      url += '&email=' + encodeURIComponent(this.filterParams.email);    
 
     return url;
   }

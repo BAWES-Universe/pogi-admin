@@ -54,7 +54,7 @@ export class EmployerListPage implements OnInit {
     let url = '';
 
     if (this.filterParams.name)
-      url += '&name=' + this.filterParams.name;
+      url += '&name=' + encodeURIComponent(this.filterParams.name);
 
     return url;
   }

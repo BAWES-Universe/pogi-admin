@@ -133,7 +133,7 @@ export class PaymentListPage implements OnInit {
       url += '&payment_type_uuid=' + this.filterParams.payment_type_uuid;
 
     if (this.filterParams.date)
-      url += '&date=' + this.filterParams.date;
+      url += '&date=' + encodeURIComponent(this.filterParams.date);
 
     if (this.filterParams.employer_uuid)
       url += '&employer_uuid=' + this.filterParams.employer_uuid;
