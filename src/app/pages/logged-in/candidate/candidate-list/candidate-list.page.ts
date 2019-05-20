@@ -138,10 +138,10 @@ export class CandidateListPage implements OnInit {
     let url = '';
 
     if (this.filterParams.name)
-      url += '&name=' + this.filterParams.name;
+      url += '&name=' + encodeURIComponent(this.filterParams.name);
 
     if (this.filterParams.email)
-      url += '&email=' + this.filterParams.email;
+      url += '&email=' + encodeURIComponent(this.filterParams.email);
 
     if (this.filterParams.contact_number)
       url += '&contact_number=' + this.filterParams.contact_number;
@@ -154,6 +154,8 @@ export class CandidateListPage implements OnInit {
 
     if (this.filterParams.city_uuid)
       url += '&city_uuid=' + this.filterParams.city_uuid;
+
+    console.log(url); 
 
     return url;
   }

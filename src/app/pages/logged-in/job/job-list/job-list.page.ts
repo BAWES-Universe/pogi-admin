@@ -94,10 +94,10 @@ export class JobListPage implements OnInit {
     let url = '';
 
     if (this.filterParams.job_title)
-      url += '&job_title=' + this.filterParams.job_title;
+      url += '&job_title=' + encodeURIComponent(this.filterParams.job_title);
 
     if (this.filterParams.job_type_uuid && this.filterParams.job_type_uuid != 'All')
-      url += '&job_type_uuid=' + this.filterParams.job_type_uuid;
+      url += '&job_type_uuid=' + encodeURIComponent(this.filterParams.job_type_uuid);
 
     if (this.filterParams.job_is_remote_work)
       url += '&job_is_remote_work=1';
