@@ -88,7 +88,7 @@ export class ConversationListPage implements OnInit {
     doInfinite(infiniteScroll) {
 
         if (this.currentPage >= this.pageCount) {
-            return infiniteScroll.complete();
+            return infiniteScroll.target.complete();
         }
 
         this.currentPage += 1;
@@ -96,9 +96,11 @@ export class ConversationListPage implements OnInit {
             for (let item of items.json()) {
                 this.conversations.push(item);
             }
-            infiniteScroll.complete();
+            infiniteScroll.target.complete();
         },
-            error => { infiniteScroll.complete(); });
+        error => { 
+            infiniteScroll.target.complete(); 
+        });
     }
 
     /**
