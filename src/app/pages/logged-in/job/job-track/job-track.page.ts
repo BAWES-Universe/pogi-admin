@@ -83,9 +83,11 @@ export class JobTrackPage implements OnInit {
       for (let item of items.json()) {
         this.shorlisted.push(item);
       }
-      infiniteScroll.complete();
+      infiniteScroll.target.complete();
     },
-      error => { infiniteScroll.target.complete(); });
+    error => { 
+      infiniteScroll.target.complete(); 
+    });
   }
 
   /**

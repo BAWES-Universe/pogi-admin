@@ -292,7 +292,7 @@ export class JobViewPage implements OnInit {
         }
 
         if (this.currentPageApplicant >= this.pageCountApplicant) {
-            return infiniteScroll.complete();
+            return infiniteScroll.target.complete();
         }
 
         this.currentPageApplicant += 1;

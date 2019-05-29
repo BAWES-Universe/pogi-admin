@@ -71,14 +71,13 @@ export class IndustryFormPage implements OnInit {
       this.operation = "Update";
       this.form = this._fb.group({
         name_en: [this.model.industry_name_en, Validators.required],
-        name_ar: [this.model.industry_name_en, Validators.required],
+        name_ar: [this.model.industry_name_en, Validators.required]
       });
     } else {
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
-        name_ar: ["", Validators.required],
-        icon: ["", Validators.required],
+        name_ar: ["", Validators.required]
       });
     }
   }
