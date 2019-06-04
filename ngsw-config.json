@@ -2,6 +2,19 @@
   "index": "/index.html",
   "assetGroups": [
     {
+      "installMode": "lazy",
+      "name": "api",
+      "resources" : {
+        "urls": ["!/**/*.*"],
+        "cacheConfig": {
+            "strategy": "freshness",
+            "maxSize": 20,
+            "maxAge": "0u",
+            "timeout": "5s"
+        }
+      }
+    },
+    {
       "name": "app",
       "installMode": "prefetch",
       "resources": {
