@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import {ModalController, AlertController, ToastController, LoadingController} from '@ionic/angular';
-//services
+import {ModalController, AlertController, ToastController, LoadingController, NavController} from '@ionic/angular';
+// services
 import { EmployerAccessRequestService } from 'src/app/services/logged-in/employer.access.request.service';
-//models
+// models
 import { EmployerAccessRequest } from 'src/app/models/employer.access.request';
 
 
@@ -20,7 +20,7 @@ export class AccessRequestViewPage implements OnInit {
 
     public request: EmployerAccessRequest;
 
-    public loading:any;
+    public loading: any;
 
     constructor(
         public route: ActivatedRoute,
@@ -28,7 +28,8 @@ export class AccessRequestViewPage implements OnInit {
         public alertCtrl: AlertController,
         public toastCtrl: ToastController,
         public employerAccessRequestService: EmployerAccessRequestService,
-        public _loadingCtrl: LoadingController
+        public _loadingCtrl: LoadingController,
+        public _nav: NavController
     ) {
 
     }
@@ -36,7 +37,7 @@ export class AccessRequestViewPage implements OnInit {
     ngOnInit() { }
 
     ionViewDidEnter() {
-        //this.request = params.get('model');
+        // this.request = params.get('model');
         this.request_uuid = this.route.snapshot.paramMap.get('request_uuid');
         this.loadData();
     }
@@ -60,7 +61,7 @@ export class AccessRequestViewPage implements OnInit {
      *
      */
     async approveSave() {
-        let alert = await this.alertCtrl.create({
+        const alert = await this.alertCtrl.create({
             header: 'Approve Access Request?',
             buttons: [
                 {
@@ -71,13 +72,12 @@ export class AccessRequestViewPage implements OnInit {
                     text: 'Yes',
                     handler: data => {
                         this.employerAccessRequestService.approve(this.request).subscribe(response => {
-                            if (response.operation == 'success') {
+                            if (response.operation === 'success') {
                                 this.toastCtrl.create({
                                     message: response.message,
                                     duration: 3000
                                 }).then(toast => toast.present());
-
-                                this.modalCtrl.dismiss();
+                                this._nav.navigateBack(['access-request-list']);
                             }
                         });
                     }

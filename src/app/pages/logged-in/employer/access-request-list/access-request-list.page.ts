@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { PreLoad } from 'src/app/util/preLoad';
-//services
+// services
 import { EmployerAccessRequestService } from 'src/app/services/logged-in/employer.access.request.service';
-//models
+// models
 import { EmployerAccessRequest } from 'src/app/models/employer.access.request';
 
 
@@ -18,7 +18,7 @@ export class AccessRequestListPage implements OnInit {
   public currentPage = 1;
   public totalPage = 0;
   public totalEmployers: number;
-  public loading: boolean = false;
+  public loading = false;
 
   public filterParams = {
     name: null
@@ -31,7 +31,9 @@ export class AccessRequestListPage implements OnInit {
     public employerAccessRequestService: EmployerAccessRequestService
   ) { }
 
-  ngOnInit() {
+  ngOnInit() { }
+
+  ionViewWillEnter() {
     this.loadData(this.currentPage);
   }
 
@@ -47,7 +49,7 @@ export class AccessRequestListPage implements OnInit {
 
   /**
    * load agent list
-   * @param page 
+   * @param page
    */
   loadData(page: number) {
 
@@ -68,7 +70,7 @@ export class AccessRequestListPage implements OnInit {
 
   /**
    * Infinite scoll functionality
-   * @param infiniteScroll 
+   * @param infiniteScroll
    */
   doInfinite(infiniteScroll) {
 
@@ -79,7 +81,7 @@ export class AccessRequestListPage implements OnInit {
     this.currentPage++;
 
     this.employerAccessRequestService.list(this.currentPage).subscribe(response => {
-      for (let request of response.json()) {
+      for (const request of response.json()) {
         this.requests.push(request);
       }
       infiniteScroll.target.complete();
