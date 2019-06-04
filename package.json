@@ -11,8 +11,8 @@
     "lint": "ng lint",
     "e2e": "ng e2e",
     "clean": "ng clean",
-    "build:devserver": "npm run build --configuration=dev",
-    "build:production": "npm run build --configuration=prod",
+    "build:devserver": "ng build --configuration=dev",
+    "build:production": "ng build --configuration=prod",
     "ionic:build": "ng build",
     "ionic:serve": "ng serve",
     "ionic:serve:khalid": "ionic serve --configuration=khalid"
