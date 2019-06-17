@@ -25,7 +25,8 @@ export class AgentListPage implements OnInit {
   public filterParams = {
     name: null,
     contact_no: null,
-    email: null
+    email: null,
+    deleted: null
   };
 
   constructor(
@@ -72,7 +73,8 @@ export class AgentListPage implements OnInit {
     this.filterParams = {
       name: null,
       contact_no: null,
-      email: null
+      email: null,
+      deleted: null
     };
     this.loadData(1);
   }
@@ -94,6 +96,10 @@ export class AgentListPage implements OnInit {
 
     if (this.filterParams.email) {
       url += '&email=' + encodeURIComponent(this.filterParams.email);
+    }
+
+    if (this.filterParams.deleted) {
+      url += '&deleted=' + encodeURIComponent(this.filterParams.deleted);
     }
 
     return url;
