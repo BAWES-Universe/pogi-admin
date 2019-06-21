@@ -148,28 +148,28 @@ const routes: Routes = [
     }
   },
   {
-    path: 'city-popular', 
+    path: 'city-popular',
     loadChildren: './pages/logged-in/city/city-popular/city-popular.module#CityPopularPageModule',
     data: {
       name: 'CityPopularPage'
     }
   },
   {
-    path: 'city-view/:city_uuid', 
+    path: 'city-view/:city_uuid',
     loadChildren: './pages/logged-in/city/city-view/city-view.module#CityViewPageModule',
     data: {
       name: 'CityViewPage'
     }
   },
   {
-    path: 'conclusion-form/:conclusion_uuid', 
+    path: 'conclusion-form/:conclusion_uuid',
     loadChildren: './pages/logged-in/conclusion/conclusion-form/conclusion-form.module#ConclusionFormPageModule',
     data: {
       name: 'ConclusionFormPage'
     }
   },
   {
-    path: 'conclusion-list', 
+    path: 'conclusion-list',
     loadChildren: './pages/logged-in/conclusion/conclusion-list/conclusion-list.module#ConclusionListPageModule',
     data: {
       name: 'ConclusionListPage',
@@ -177,14 +177,14 @@ const routes: Routes = [
     }
   },
   {
-    path: 'conclusion-view/:conclusion_uuid', 
+    path: 'conclusion-view/:conclusion_uuid',
     loadChildren: './pages/logged-in/conclusion/conclusion-view/conclusion-view.module#ConclusionViewPageModule',
     data: {
       name: 'ConclusionViewPage'
     }
   },
   {
-    path: 'country-list', 
+    path: 'country-list',
     loadChildren: './pages/logged-in/country/country-list/country-list.module#CountryListPageModule',
     data: {
       name: 'CountryListPage',
@@ -192,21 +192,21 @@ const routes: Routes = [
     }
   },
   {
-    path: 'country-view/:country_uuid', 
+    path: 'country-view/:country_uuid',
     loadChildren: './pages/logged-in/country/country-view/country-view.module#CountryViewPageModule',
     data: {
       name: 'CountryViewPage'
     }
   },
   {
-    path: 'degree-group-form/:degree_group_uuid', 
+    path: 'degree-group-form/:degree_group_uuid',
     loadChildren: './pages/logged-in/degree-group/degree-group-form/degree-group-form.module#DegreeGroupFormPageModule',
     data: {
       name: 'DegreeGroupFormPage'
     }
   },
   {
-    path: 'degree-group-list', 
+    path: 'degree-group-list',
     loadChildren: './pages/logged-in/degree-group/degree-group-list/degree-group-list.module#DegreeGroupListPageModule',
     data: {
       name: 'DegreeGroupListPage',
@@ -214,21 +214,21 @@ const routes: Routes = [
     }
   },
   {
-    path: 'degree-group-view/:degree_group_uuid', 
+    path: 'degree-group-view/:degree_group_uuid',
     loadChildren: './pages/logged-in/degree-group/degree-group-view/degree-group-view.module#DegreeGroupViewPageModule',
     data: {
       name: 'DegreeGroupViewPage'
     }
   },
   {
-    path: 'degree-form/:degree_uuid', 
+    path: 'degree-form/:degree_uuid',
     loadChildren: './pages/logged-in/degree-group/degree-form/degree-form.module#DegreeFormPageModule',
     data: {
       name: 'DegreeFormPage'
     }
   },
   {
-    path: 'access-request-list', 
+    path: 'access-request-list',
     loadChildren: './pages/logged-in/employer/access-request-list/access-request-list.module#AccessRequestListPageModule',
     data: {
       name: 'AccessRequestListPage',
@@ -236,14 +236,14 @@ const routes: Routes = [
     }
   },
   {
-    path: 'access-request-view/:request_uuid', 
+    path: 'access-request-view/:request_uuid',
     loadChildren: './pages/logged-in/employer/access-request-view/access-request-view.module#AccessRequestViewPageModule',
     data: {
       name: 'AccessRequestViewPage',
     }
   },
   {
-    path: 'employer-list', 
+    path: 'employer-list',
     loadChildren: './pages/logged-in/employer/employer-list/employer-list.module#EmployerListPageModule',
     data: {
       name: 'EmployerListPage',
@@ -251,49 +251,49 @@ const routes: Routes = [
     }
   },
   {
-    path: 'employer-view/:employer_uuid', 
+    path: 'employer-view/:employer_uuid',
     loadChildren: './pages/logged-in/employer/employer-view/employer-view.module#EmployerViewPageModule',
     data: {
       name: 'EmployerViewPage'
     }
   },
   {
-    path: 'agent', 
+    path: 'agent',
     loadChildren: './pages/logged-in/filter/agent/agent.module#AgentPageModule',
     data: {
       name: 'AgentPage'
     }
   },
   {
-    path: 'city', 
+    path: 'city',
     loadChildren: './pages/logged-in/filter/city/city.module#CityPageModule',
     data: {
       name: 'CityPage'
     }
   },
   {
-    path: 'employer', 
+    path: 'employer',
     loadChildren: './pages/logged-in/filter/employer/employer.module#EmployerPageModule',
     data: {
       name: 'EmployerPage'
     }
   },
   {
-    path: 'job', 
+    path: 'job',
     loadChildren: './pages/logged-in/filter/job/job.module#JobPageModule',
     data: {
       name: 'JobPage'
     }
   },
   {
-    path: 'school', 
+    path: 'school',
     loadChildren: './pages/logged-in/filter/school/school.module#SchoolPageModule',
     data: {
       name: 'SchoolPage'
     }
   },
   {
-    path: 'industry-list', 
+    path: 'industry-list',
     loadChildren: './pages/logged-in/industry/industry-list/industry-list.module#IndustryListPageModule',
     data: {
       name: 'IndustryListPage',
@@ -301,35 +301,35 @@ const routes: Routes = [
     }
   },
   {
-    path: 'industry-view/:industry_uuid', 
+    path: 'industry-view/:industry_uuid',
     loadChildren: './pages/logged-in/industry/industry-view/industry-view.module#IndustryViewPageModule',
     data: {
       name: 'IndustryViewPage'
     }
   },
   {
-    path: 'industry-form/:industry_uuid', 
+    path: 'industry-form/:industry_uuid',
     loadChildren: './pages/logged-in/industry/industry-form/industry-form.module#IndustryFormPageModule',
     data: {
       name: 'IndustryFormPage'
     }
   },
   {
-    path: 'invoice-view/:invoice_uuid', 
+    path: 'invoice-view/:invoice_uuid',
     loadChildren: './pages/logged-in/invoice/invoice-view/invoice-view.module#InvoiceViewPageModule',
     data: {
       name: 'InvoiceViewPage'
     }
   },
   {
-    path: 'job-type-form/:job_type_uuid', 
+    path: 'job-type-form/:job_type_uuid',
     loadChildren: './pages/logged-in/job/job-type/job-type-form/job-type-form.module#JobTypeFormPageModule',
     data: {
       name: 'JobTypeFormPage'
     }
   },
   {
-    path: 'job-type-list', 
+    path: 'job-type-list',
     loadChildren: './pages/logged-in/job/job-type/job-type-list/job-type-list.module#JobTypeListPageModule',
     data: {
       name: 'JobTypeListPage',
@@ -337,21 +337,21 @@ const routes: Routes = [
     }
   },
   {
-    path: 'job-type-view/:job_type_uuid', 
+    path: 'job-type-view/:job_type_uuid',
     loadChildren: './pages/logged-in/job/job-type/job-type-view/job-type-view.module#JobTypeViewPageModule',
     data: {
       name: 'JobTypeViewPage'
     }
   },
   {
-    path: 'job-view/:job_uuid', 
+    path: 'job-view/:job_uuid',
     loadChildren: './pages/logged-in/job/job-view/job-view.module#JobViewPageModule',
     data: {
       name: 'JobViewPage'
     }
   },
   {
-    path: 'job-list', 
+    path: 'job-list',
     loadChildren: './pages/logged-in/job/job-list/job-list.module#JobListPageModule',
     data: {
       name: 'JobListPage',
@@ -359,49 +359,49 @@ const routes: Routes = [
     }
   },
   {
-    path: 'job-track', 
+    path: 'job-track',
     loadChildren: './pages/logged-in/job/job-track/job-track.module#JobTrackPageModule',
     data: {
       name: 'JobTrackPage'
     }
   },
   {
-    path: 'applicant-filter', 
+    path: 'applicant-filter',
     loadChildren: './pages/logged-in/job/applicant-filter/applicant-filter.module#ApplicantFilterPageModule',
     data: {
       name: 'ApplicantFilterPage'
     }
   },
   {
-    path: 'country', 
+    path: 'country',
     loadChildren: './pages/logged-in/filter/country/country.module#CountryPageModule',
     data: {
       name: 'CountryPage'
     }
   },
   {
-    path: 'gender', 
+    path: 'gender',
     loadChildren: './pages/logged-in/filter/gender/gender.module#GenderPageModule',
     data: {
       name: 'GenderPage'
     }
   },
   {
-    path: 'major', 
+    path: 'major',
     loadChildren: './pages/logged-in/filter/major/major.module#MajorPageModule',
     data: {
       name: 'MajorPage'
     }
   },
   {
-    path: 'tag', 
+    path: 'tag',
     loadChildren: './pages/logged-in/filter/tag/tag.module#TagPageModule',
     data: {
       name: 'TagPage'
     }
   },
   {
-    path: 'job-reported-list', 
+    path: 'job-reported-list',
     loadChildren: './pages/logged-in/job-reported/job-reported-list/job-reported-list.module#JobReportedListPageModule',
     data: {
       name: 'JobReportedListPage',
@@ -409,14 +409,14 @@ const routes: Routes = [
     }
   },
   {
-    path: 'job-reported-view/:job_reported_uuid', 
+    path: 'job-reported-view/:job_reported_uuid',
     loadChildren: './pages/logged-in/job-reported/job-reported-view/job-reported-view.module#JobReportedViewPageModule',
     data: {
       name: 'JobReportedViewPage'
     }
   },
   {
-    path: 'language-list', 
+    path: 'language-list',
     loadChildren: './pages/logged-in/language/language-list/language-list.module#LanguageListPageModule',
     data: {
       name: 'LanguageListPage',
@@ -424,28 +424,28 @@ const routes: Routes = [
     }
   },
   {
-    path: 'language-form/:language_uuid', 
+    path: 'language-form/:language_uuid',
     loadChildren: './pages/logged-in/language/language-form/language-form.module#LanguageFormPageModule',
     data: {
       name: 'LanguageFormPage'
     }
   },
   {
-    path: 'language-view/:language_uuid', 
+    path: 'language-view/:language_uuid',
     loadChildren: './pages/logged-in/language/language-view/language-view.module#LanguageViewPageModule',
     data: {
       name: 'LanguageViewPage'
     }
   },
   {
-    path: 'location', 
+    path: 'location',
     loadChildren: './pages/logged-in/location/location.module#LocationPageModule',
     data: {
       name: 'LocationPage'
     }
   },
   {
-    path: 'major-list', 
+    path: 'major-list',
     loadChildren: './pages/logged-in/major/major-list/major-list.module#MajorListPageModule',
     data: {
       name: 'MajorListPage',
@@ -453,28 +453,28 @@ const routes: Routes = [
     }
   },
   {
-    path: 'major-view/:major_uuid', 
+    path: 'major-view/:major_uuid',
     loadChildren: './pages/logged-in/major/major-view/major-view.module#MajorViewPageModule',
     data: {
       name: 'MajorViewPage'
     }
   },
   {
-    path: 'major-form/:major_uuid', 
+    path: 'major-form/:major_uuid',
     loadChildren: './pages/logged-in/major/major-form/major-form.module#MajorFormPageModule',
     data: {
       name: 'MajorFormPage'
     }
   },
   {
-    path: 'card-detail/:stripe_source_uuid', 
+    path: 'card-detail/:stripe_source_uuid',
     loadChildren: './pages/logged-in/payment/card/card-detail/card-detail.module#CardDetailPageModule',
     data: {
       name: 'CardDetailPage'
     }
   },
   {
-    path: 'card-list', 
+    path: 'card-list',
     loadChildren: './pages/logged-in/payment/card/card-list/card-list.module#CardListPageModule',
     data: {
       name: 'CardListPage',
@@ -482,7 +482,7 @@ const routes: Routes = [
     }
   },
   {
-    path: 'payment-list', 
+    path: 'payment-list',
     loadChildren: './pages/logged-in/payment/payment-list/payment-list.module#PaymentListPageModule',
     data: {
       name: 'PaymentListPage',
@@ -490,14 +490,14 @@ const routes: Routes = [
     }
   },
   {
-    path: 'payment-view/:payment_uuid', 
+    path: 'payment-view/:payment_uuid',
     loadChildren: './pages/logged-in/payment/payment-view/payment-view.module#PaymentViewPageModule',
     data: {
       name: 'PaymentViewPage'
     }
   },
   {
-    path: 'promo-code-list', 
+    path: 'promo-code-list',
     loadChildren: './pages/logged-in/promo-code/promo-code-list/promo-code-list.module#PromoCodeListPageModule',
     data: {
       name: 'PromoCodeListPage',
@@ -505,35 +505,35 @@ const routes: Routes = [
     }
   },
   {
-    path: 'promo-code-view/:code_uuid', 
+    path: 'promo-code-view/:code_uuid',
     loadChildren: './pages/logged-in/promo-code/promo-code-view/promo-code-view.module#PromoCodeViewPageModule',
     data: {
       name: 'PromoCodeViewPage'
     }
   },
   {
-    path: 'promo-code-form/:code_uuid', 
+    path: 'promo-code-form/:code_uuid',
     loadChildren: './pages/logged-in/promo-code/promo-code-form/promo-code-form.module#PromoCodeFormPageModule',
     data: {
       name: 'PromoCodeFormPage'
     }
   },
   {
-    path: 'question-choice', 
+    path: 'question-choice',
     loadChildren: './pages/logged-in/question/question-choice/question-choice.module#QuestionChoicePageModule',
     data: {
       name: 'QuestionChoicePage'
     }
   },
   {
-    path: 'question-form/:question_uuid', 
+    path: 'question-form/:question_uuid',
     loadChildren: './pages/logged-in/question/question-form/question-form.module#QuestionFormPageModule',
     data: {
       name: 'QuestionFormPage'
     }
   },
   {
-    path: 'question-list', 
+    path: 'question-list',
     loadChildren: './pages/logged-in/question/question-list/question-list.module#QuestionListPageModule',
     data: {
       name: 'QuestionListPage',
@@ -541,35 +541,35 @@ const routes: Routes = [
     }
   },
   {
-    path: 'question-rule', 
+    path: 'question-rule',
     loadChildren: './pages/logged-in/question/question-rule/question-rule.module#QuestionRulePageModule',
     data: {
       name: 'QuestionRulePage'
     }
   },
   {
-    path: 'question-view/:question_uuid', 
+    path: 'question-view/:question_uuid',
     loadChildren: './pages/logged-in/question/question-view/question-view.module#QuestionViewPageModule',
     data: {
       name: 'QuestionViewPage'
     }
   },
   {
-    path: 'role-form/:role_uuid', 
+    path: 'role-form/:role_uuid',
     loadChildren: './pages/logged-in/role-group/role-form/role-form.module#RoleFormPageModule',
     data: {
       name: 'RoleFormPage'
     }
   },
   {
-    path: 'role-group-form/:role_group_uuid', 
+    path: 'role-group-form/:role_group_uuid',
     loadChildren: './pages/logged-in/role-group/role-group-form/role-group-form.module#RoleGroupFormPageModule',
     data: {
       name: 'RoleGroupFormPage'
     }
   },
   {
-    path: 'role-group-list', 
+    path: 'role-group-list',
     loadChildren: './pages/logged-in/role-group/role-group-list/role-group-list.module#RoleGroupListPageModule',
     data: {
       name: 'RoleGroupListPage',
@@ -577,14 +577,14 @@ const routes: Routes = [
     }
   },
   {
-    path: 'role-group-view/:role_group_uuid', 
+    path: 'role-group-view/:role_group_uuid',
     loadChildren: './pages/logged-in/role-group/role-group-view/role-group-view.module#RoleGroupViewPageModule',
     data: {
       name: 'RoleGroupViewPage'
     }
   },
   {
-    path: 'role-list', 
+    path: 'role-list',
     loadChildren: './pages/logged-in/role-group/role-list/role-list.module#RoleListPageModule',
     data: {
       name: 'RoleListPage',
@@ -592,14 +592,14 @@ const routes: Routes = [
     }
   },
   {
-    path: 'school-form/:school_uuid', 
+    path: 'school-form/:school_uuid',
     loadChildren: './pages/logged-in/school/school-form/school-form.module#SchoolFormPageModule',
     data: {
       name: 'SchoolFormPage'
     }
   },
   {
-    path: 'school-list', 
+    path: 'school-list',
     loadChildren: './pages/logged-in/school/school-list/school-list.module#SchoolListPageModule',
     data: {
       name: 'SchoolListPage',
@@ -607,28 +607,28 @@ const routes: Routes = [
     }
   },
   {
-    path: 'school-view/:school_uuid', 
+    path: 'school-view/:school_uuid',
     loadChildren: './pages/logged-in/school/school-view/school-view.module#SchoolViewPageModule',
     data: {
       name: 'SchoolViewPage'
     }
   },
   {
-    path: 'school-group', 
+    path: 'school-group',
     loadChildren: './pages/logged-in/school/school-group/school-group.module#SchoolGroupPageModule',
     data: {
       name: 'SchoolGroupPage'
     }
   },
   {
-    path: 'tag-form/:tag_uuid', 
+    path: 'tag-form/:tag_uuid',
     loadChildren: './pages/logged-in/tag/tag-form/tag-form.module#TagFormPageModule',
     data: {
       name: 'TagFormPage'
     }
   },
   {
-    path: 'tag-list', 
+    path: 'tag-list',
     loadChildren: './pages/logged-in/tag/tag-list/tag-list.module#TagListPageModule',
     data: {
       name: 'TagListPage',
@@ -636,56 +636,56 @@ const routes: Routes = [
     }
   },
   {
-    path: 'tag-view/:tag_uuid', 
+    path: 'tag-view/:tag_uuid',
     loadChildren: './pages/logged-in/tag/tag-view/tag-view.module#TagViewPageModule',
     data: {
       name: 'TagViewPage'
     }
   },
   {
-    path: 'question-conclusion', 
+    path: 'question-conclusion',
     loadChildren: './pages/logged-in/question/question-options/question-conclusion/question-conclusion.module#QuestionConclusionPageModule',
     data: {
       name: 'QuestionConclusionPage'
     }
   },
   {
-    path: 'question-gender', 
+    path: 'question-gender',
     loadChildren: './pages/logged-in/question/question-options/question-gender/question-gender.module#QuestionGenderPageModule',
     data: {
       name: 'QuestionGenderPage'
     }
   },
   {
-    path: 'question-major', 
+    path: 'question-major',
     loadChildren: './pages/logged-in/question/question-options/question-major/question-major.module#QuestionMajorPageModule',
     data: {
       name: 'QuestionMajorPage'
     }
   },
   {
-    path: 'question-nationality', 
+    path: 'question-nationality',
     loadChildren: './pages/logged-in/question/question-options/question-nationality/question-nationality.module#QuestionNationalityPageModule',
     data: {
       name: 'QuestionNationalityPage'
     }
   },
   {
-    path: 'question-tag', 
+    path: 'question-tag',
     loadChildren: './pages/logged-in/question/question-options/question-tag/question-tag.module#QuestionTagPageModule',
     data: {
       name: 'QuestionTagPage'
     }
   },
   {
-    path: 'employer-view/employer-reach-out-limit-form/:employer_uuid', 
+    path: 'employer-view/employer-reach-out-limit-form/:employer_uuid',
     loadChildren: './pages/logged-in/employer/employer-reach-out-limit-form/employer-reach-out-limit-form.module#EmployerReachOutLimitFormPageModule',
     data: {
       name: 'EmployerReachOutLimitFormPage'
     }
   },
   {
-    path: 'conversation-list', 
+    path: 'conversation-list',
     loadChildren: './pages/logged-in/conversation/conversation-list/conversation-list.module#ConversationListPageModule',
     data: {
       name: 'ConversationListPage',
@@ -693,11 +693,15 @@ const routes: Routes = [
     }
   },
   {
-    path: 'conversation-view/:conversation_uuid', 
+    path: 'conversation-view/:conversation_uuid',
     loadChildren: './pages/logged-in/conversation/conversation-view/conversation-view.module#ConversationViewPageModule',
     data: {
       name: 'ConversationViewPage'
     }
+  },
+  {
+    path: '**',
+    redirectTo: 'not-found'
   },
 ];
 
@@ -706,10 +710,10 @@ const routes: Routes = [
     RouterModule.forRoot(
       routes,
       {
-        preloadingStrategy: SelectiveLoadingStrategy,// PreloadAllModules
+        preloadingStrategy: SelectiveLoadingStrategy, // PreloadAllModules
       }
     )
-    //RouterModule.forRoot(routes)
+    // RouterModule.forRoot(routes)
   ],
   exports: [RouterModule]
 })

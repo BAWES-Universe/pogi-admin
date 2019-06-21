@@ -23,7 +23,8 @@ export class EmployerListPage implements OnInit {
   public loading = false;
 
   public filterParams = {
-    name: null
+    name: null,
+    deleted: null,
   };
 
   public employers: Employer[];
@@ -48,7 +49,8 @@ export class EmployerListPage implements OnInit {
    */
   resetFilter() {
     this.filterParams = {
-      name: null
+      name: null,
+      deleted: null
     };
     this.loadData(1);
   }
@@ -61,6 +63,10 @@ export class EmployerListPage implements OnInit {
 
     if (this.filterParams.name) {
       url += '&name=' + encodeURIComponent(this.filterParams.name);
+    }
+
+    if (this.filterParams.deleted) {
+      url += '&deleted=' + encodeURIComponent(this.filterParams.deleted);
     }
 
     return url;
