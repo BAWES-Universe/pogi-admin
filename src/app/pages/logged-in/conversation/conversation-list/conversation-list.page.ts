@@ -22,9 +22,9 @@ export class ConversationListPage implements OnInit {
     public currentPage = 1;
     public loading: boolean = false;
 
-    private query: string = ''; 
+    public query: string = ''; 
 
-    private noConversationsToList: boolean = false; 
+    public noConversationsToList: boolean = false; 
      
     public bgColorsAvailable: string[] = [
         "#39ca74",
