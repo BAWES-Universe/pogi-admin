@@ -13,15 +13,15 @@ import { ConversationService } from 'src/app/services/logged-in/conversation.ser
 })
 export class ConversationViewPage implements OnInit {
 
-  private emailGroups = [];//group messages by date
+  public emailGroups = [];//group messages by date
 
-  private emailSubscription;
+  public emailSubscription;
 
-  private conversation_uuid;
+  public conversation_uuid;
 
-  private loadingEmails: boolean = false;
+  public loadingEmails: boolean = false;
 
-  @ViewChild('content') private content: any;
+  @ViewChild('content') public content: any;
 
   constructor(
     private router: Router,
