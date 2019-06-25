@@ -22,6 +22,8 @@ const routes: Routes = [
     IonicModule,
     RouterModule.forChild(routes)
   ],
-  declarations: [RoleFormPage]
+  declarations: [
+    RoleFormPage
+  ]
 })
 export class RoleFormPageModule {}

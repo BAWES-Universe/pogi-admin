@@ -1,12 +1,14 @@
 import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ModalController, LoadingController, AlertController, ToastController } from '@ionic/angular';
+//models
 import { Tag } from 'src/app/models/tag';
 import { Candidate } from 'src/app/models/candidate';
+//services
 import { CommonService } from 'src/app/services/common.service';
-import { ModalController, LoadingController, AlertController, ToastController } from '@ionic/angular';
 import { TagService } from 'src/app/services/logged-in/tag.service';
 import { CandidateService } from 'src/app/services/logged-in/candidate.service';
-import { ActivatedRoute } from '@angular/router';
-import { CandidateViewPage } from '../../candidate/candidate-view/candidate-view.page';
+
 
 @Component({
   selector: 'page-tag-view',
@@ -29,6 +31,7 @@ public noCandidates: boolean = false;
 public candidates: Candidate[];
 
 constructor(
+  private router: Router,
   public route: ActivatedRoute,
   public commonService: CommonService,
   public _modalCtrl: ModalController,
@@ -129,14 +132,7 @@ urlParams() {
  * When its selected
  */
 async rowSelected(model) {
-  var modal = await this._modalCtrl.create({
-    component: CandidateViewPage, 
-    componentProps:  {
-      candidate: model,
-      'candidate_uuid': model.candidate_uuid
-    }
-  });
-  modal.present();
+  this.router.navigate(['candidate-view', model.candidate_uuid]);
 }
 
 /**

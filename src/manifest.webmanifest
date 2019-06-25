@@ -1,6 +1,6 @@
 {
-  "name": "app",
-  "short_name": "app",
+  "name": "Pogi - Admin",
+  "short_name": "Pogi - Admin",
   "theme_color": "#1976d2",
   "background_color": "#fafafa",
   "display": "standalone",

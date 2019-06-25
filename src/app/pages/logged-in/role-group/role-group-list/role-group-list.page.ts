@@ -1,11 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { AlertController, LoadingController, ToastController, ModalController } from '@ionic/angular';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //models
 import { RoleGroup } from 'src/app/models/role.group';
 //services
 import { RoleGroupService } from 'src/app/services/logged-in/role.group.service';
 import { CommonService } from 'src/app/services/common.service';
+//pages
 import { RoleGroupFormPage } from '../role-group-form/role-group-form.page';
 
 
@@ -14,6 +16,8 @@ import { RoleGroupFormPage } from '../role-group-form/role-group-form.page';
   templateUrl: './role-group-list.page.html',
   styleUrls: ['./role-group-list.page.scss'],
 })
+@PreLoad('RoleGroupViewPage')
+@PreLoad('RoleGroupFormPage')
 export class RoleGroupListPage implements OnInit {
 
   public currentPage = 1;

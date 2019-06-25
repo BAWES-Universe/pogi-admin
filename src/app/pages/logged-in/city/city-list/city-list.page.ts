@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Platform, ModalController, ToastController, AlertController } from '@ionic/angular';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //models
 import { City } from 'src/app/models/city';
 //services
@@ -15,6 +16,9 @@ import { CityFormPage } from '../city-form/city-form.page';
   templateUrl: './city-list.page.html',
   styleUrls: ['./city-list.page.scss'],
 })
+@PreLoad('CityViewPage')
+@PreLoad('CityFormPage')
+@PreLoad('CityPopularPage')
 export class CityListPage implements OnInit {
 
   public currentPage = 1;

@@ -1,10 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoadingController, ToastController, AlertController, ModalController } from '@ionic/angular';
-//services
+import { PreLoad } from 'src/app/util/preLoad';
+// services
 import { CommonService } from 'src/app/services/common.service';
 import { CandidateService } from 'src/app/services/logged-in/candidate.service';
-//models
+// models
 import { Candidate } from 'src/app/models/candidate';
 import { CityPage } from '../../filter/city/city.page';
 import { City } from 'src/app/models/city';
@@ -15,12 +16,13 @@ import { City } from 'src/app/models/city';
   templateUrl: './candidate-list.page.html',
   styleUrls: ['./candidate-list.page.scss'],
 })
+@PreLoad('CandidateViewPage')
 export class CandidateListPage implements OnInit {
 
   public currentPage = 1;
   public totalPage = 0;
   public totalCandidates = 0;
-  public loading: boolean = false;
+  public loading = false;
 
   public candidates: Candidate[];
 
@@ -31,7 +33,8 @@ export class CandidateListPage implements OnInit {
     gender: null,
     transportation: null,
     city_uuid: null,
-    city: null
+    city: null,
+    deleted: null
   };
 
   constructor(
@@ -52,7 +55,7 @@ export class CandidateListPage implements OnInit {
 
   /**
    * load agent list
-   * @param page 
+   * @param page
    */
   loadData(page: number) {
 
@@ -76,7 +79,7 @@ export class CandidateListPage implements OnInit {
 
   /**
    * Infinite scroll functionality
-   * @param infiniteScroll 
+   * @param infiniteScroll
    */
   doInfinite(infiniteScroll) {
 
@@ -87,7 +90,7 @@ export class CandidateListPage implements OnInit {
     this.currentPage++;
 
     this.candidateService.list(this.currentPage, this.urlParams()).subscribe(response => {
-      for (let candidate of response.json()) {
+      for (const candidate of response.json()) {
         this.candidates.push(candidate);
       }
       infiniteScroll.target.complete();
@@ -95,10 +98,10 @@ export class CandidateListPage implements OnInit {
   }
 
   /**
-   * Pick city to filter 
+   * Pick city to filter
    */
   async pickCity() {
-    let mdl = await this._modalCtrl.create({
+    const mdl = await this._modalCtrl.create({
       component: CityPage,
       componentProps: {
         model: new City
@@ -124,7 +127,8 @@ export class CandidateListPage implements OnInit {
       gender: null,
       transportation: null,
       city_uuid: null,
-      city: null
+      city: null,
+      deleted: null
     };
     this.loadData(1);
   }
@@ -135,23 +139,33 @@ export class CandidateListPage implements OnInit {
   urlParams() {
     let url = '';
 
-    if (this.filterParams.name)
-      url += '&name=' + this.filterParams.name;
+    if (this.filterParams.name) {
+      url += '&name=' + encodeURIComponent(this.filterParams.name);
+    }
 
-    if (this.filterParams.email)
-      url += '&email=' + this.filterParams.email;
+    if (this.filterParams.email) {
+      url += '&email=' + encodeURIComponent(this.filterParams.email);
+    }
 
-    if (this.filterParams.contact_number)
+    if (this.filterParams.contact_number) {
       url += '&contact_number=' + this.filterParams.contact_number;
+    }
 
-    if (this.filterParams.gender && this.filterParams.gender != 'All')
+    if (this.filterParams.gender && this.filterParams.gender != 'All') {
       url += '&gender=' + this.filterParams.gender;
+    }
 
-    if (this.filterParams.transportation)
+    if (this.filterParams.transportation) {
       url += '&transportation=' + this.filterParams.transportation;
+    }
 
-    if (this.filterParams.city_uuid)
+    if (this.filterParams.city_uuid) {
       url += '&city_uuid=' + this.filterParams.city_uuid;
+    }
+
+    if (this.filterParams.deleted) {
+      url += '&deleted=' + this.filterParams.deleted;
+    }
 
     return url;
   }
@@ -165,11 +179,11 @@ export class CandidateListPage implements OnInit {
 
   /**
    * Delete Candidate
-   * @param model 
+   * @param model
    */
   async deleteCandidate(model) {
 
-    let confirm = await this._alertCtrl.create({
+    const confirm = await this._alertCtrl.create({
       header: 'Delete Candidate?',
       message: 'Are you sure you want to delete this Candidate?',
       buttons: [
@@ -186,11 +200,11 @@ export class CandidateListPage implements OnInit {
   }
 
   /**
-   * Delete confirmed 
-   * @param model 
+   * Delete confirmed
+   * @param model
    */
   async deleteConfirmed(model) {
-    let loader = await this._loadingCtrl.create();
+    const loader = await this._loadingCtrl.create();
     loader.present();
 
     this.candidateService.delete(model.candidate_uuid).subscribe(jsonResp => {
@@ -211,7 +225,7 @@ export class CandidateListPage implements OnInit {
           duration: 3000
         }).then(toast => toast.present());
       }
-      this.loadData(1);//load first page
+      this.loadData(1); // load first page
     }, _ => {
       loader.dismiss();
     });

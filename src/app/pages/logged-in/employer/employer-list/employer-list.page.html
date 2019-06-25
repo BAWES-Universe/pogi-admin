@@ -27,6 +27,12 @@
               <ion-input type="text" [(ngModel)]="filterParams.name"></ion-input>
             </ion-item>
           </ion-col>
+          <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
+            <ion-item>
+              <ion-label color="primary">Show Deleted Records Also</ion-label>
+              <ion-checkbox [(ngModel)]="filterParams.deleted"></ion-checkbox>
+            </ion-item>
+          </ion-col>
         </ion-row>
       </ion-grid>
       <ion-item>
@@ -37,13 +43,14 @@
   </ion-card>
 
   <ion-list *ngIf="employers">
-    <ion-item *ngFor="let employer of employers">
+    <ion-item-sliding *ngFor="let employer of employers">
+    <ion-item (click)="rowSelected(employer)" tappable>
       <ion-avatar slot="start">
         <img [scrollObservable]="container.ionSlideWillChange" defaultImage="assets/images/company-logo.png"
           [lazyLoad]="employer.employer_logo_url" class="circle" width="100">
       </ion-avatar>
       <ion-label>
-        <h2 (click)="rowSelected(employer)" tappable>{{ employer.employer_company_name }}</h2>
+        <h2>{{ employer.employer_company_name }}</h2>
         <small *ngIf="employer.adminAgent">
           <h6>Owner</h6>
           <p *ngFor="let agent of employer.ownerAgent">
@@ -54,6 +61,15 @@
         </small>
       </ion-label>
     </ion-item>
+
+      <ion-item-options side="end">
+        <ion-button color="danger" (click)="delete(employer)">
+          <ion-icon name="trash"></ion-icon>
+          Delete
+        </ion-button>
+      </ion-item-options>
+
+    </ion-item-sliding>
   </ion-list>
 
   <loading-modal [loading]="loading" type="thumb-text"></loading-modal>

@@ -1,10 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { Router } from '@angular/router';
+import { PreLoad } from 'src/app/util/preLoad';
 //models
 import { Payment } from 'src/app/models/payment';
 //services
 import { PaymentService } from 'src/app/services/logged-in/payment.service';
+//pages
 import { JobPage } from '../../filter/job/job.page';
 import { EmployerPage } from '../../filter/employer/employer.page';
 import { AgentViewPage } from '../../agent/agent-view/agent-view.page';
@@ -15,6 +17,7 @@ import { AgentViewPage } from '../../agent/agent-view/agent-view.page';
   templateUrl: './payment-list.page.html',
   styleUrls: ['./payment-list.page.scss'],
 })
+@PreLoad('PaymentViewPage')
 export class PaymentListPage implements OnInit {
 
   public currentPage = 1;
@@ -130,7 +133,7 @@ export class PaymentListPage implements OnInit {
       url += '&payment_type_uuid=' + this.filterParams.payment_type_uuid;
 
     if (this.filterParams.date)
-      url += '&date=' + this.filterParams.date;
+      url += '&date=' + encodeURIComponent(this.filterParams.date);
 
     if (this.filterParams.employer_uuid)
       url += '&employer_uuid=' + this.filterParams.employer_uuid;

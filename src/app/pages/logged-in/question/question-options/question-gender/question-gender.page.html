@@ -1,13 +1,22 @@
+<ion-header>
+    <ion-toolbar>
+        <ion-buttons slot="start">
+            <ion-button (click)="dismiss()">
+                <ion-icon name="md-close"></ion-icon>
+            </ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+</ion-header>
 <ion-content padding>
-  <ion-list>
-      <ion-item tappable (click)="rowSelected(0,'Male')">
-          Male
-      </ion-item>
-      <ion-item tappable (click)="rowSelected(1,'Female')">
-          Female
-      </ion-item>
-      <ion-item tappable (click)="rowSelected(2,'Other')">
-          Other
-      </ion-item>
-  </ion-list>
+    <ion-list>
+        <ion-item tappable (click)="rowSelected(0,'Male')">
+            Male
+        </ion-item>
+        <ion-item tappable (click)="rowSelected(1,'Female')">
+            Female
+        </ion-item>
+        <ion-item tappable (click)="rowSelected(2,'Other')">
+            Other
+        </ion-item>
+    </ion-list>
 </ion-content>

@@ -1,6 +1,7 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ModalController, ToastController, AlertController, LoadingController } from '@ionic/angular';
+import { Location } from '@angular/common';
 //model 
 import { Candidate } from 'src/app/models/candidate';
 //services 
@@ -22,6 +23,7 @@ export class CandidateViewPage implements OnInit {
 
   constructor(
     public route: ActivatedRoute,
+    private location: Location,
     public _loadingCtrl: LoadingController,
     public _alertCtrl: AlertController,
     public _toastCtrl: ToastController,
@@ -119,6 +121,6 @@ export class CandidateViewPage implements OnInit {
    * dismiss view 
    */
   dismiss() {
-    this._modalCtrl.dismiss();
+    this.location.back();
   }
 }

@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoadingController, AlertController, ToastController, ModalController } from '@ionic/angular';
+import { PreLoad } from 'src/app/util/preLoad';
 //models
 import { Major } from 'src/app/models/major';
 //services 
@@ -14,6 +15,8 @@ import { MajorFormPage } from '../major-form/major-form.page';
   templateUrl: './major-list.page.html',
   styleUrls: ['./major-list.page.scss'],
 })
+@PreLoad('MajorViewPage')
+@PreLoad('MajorFormPage')
 export class MajorListPage implements OnInit {
 
   public currentPage = 1;

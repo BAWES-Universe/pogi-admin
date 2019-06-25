@@ -1,12 +1,14 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { LoadingController, ToastController, AlertController, ModalController } from '@ionic/angular';
+import { PreLoad } from 'src/app/util/preLoad';
+//pages
+import { JobTypeFormPage } from '../job-type-form/job-type-form.page';
 //models
 import { JobType } from 'src/app/models/job.type';
 //services
 import { JobTypeService } from 'src/app/services/logged-in/job.type.service';
 import { CommonService } from 'src/app/services/common.service';
-import { JobTypeFormPage } from '../job-type-form/job-type-form.page';
 
 
 @Component({
@@ -14,6 +16,8 @@ import { JobTypeFormPage } from '../job-type-form/job-type-form.page';
   templateUrl: './job-type-list.page.html',
   styleUrls: ['./job-type-list.page.scss'],
 })
+@PreLoad('JobTypeViewPage')
+@PreLoad('JobTypeFormPage')
 export class JobTypeListPage implements OnInit {
 
   public currentPage = 1;

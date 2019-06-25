@@ -24,10 +24,11 @@
       </ion-label>
     </ion-item>
 
-    <no-items *ngIf="(requests.length == 0)" message="~ {{ 'No Request yet' }} ~"></no-items>
+    <no-items *ngIf="!loading && (requests.length == 0)" message="~ {{ 'No Request yet' }} ~"></no-items>
 
   </ion-list>
 
+  <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
   <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
 
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)">

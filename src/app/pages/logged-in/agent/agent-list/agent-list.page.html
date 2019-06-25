@@ -1,11 +1,13 @@
 <ion-header>
   <ion-toolbar>
-    <ion-menu-toggle>
-      <ion-button>
-        <ion-icon slot="icon-only" name="menu"></ion-icon>
-      </ion-button>
-    </ion-menu-toggle>
-    <ion-title>Agents</ion-title>
+    <ion-buttons slot="start">
+      <ion-menu-toggle>
+        <ion-button>
+          <ion-icon slot="icon-only" name="menu"></ion-icon>
+        </ion-button>
+      </ion-menu-toggle>
+    </ion-buttons>
+    <ion-title>Agents </ion-title>
   </ion-toolbar>
 </ion-header>
 
@@ -37,6 +39,12 @@
               <ion-input [(ngModel)]="filterParams.email"></ion-input>
             </ion-item>
           </ion-col>
+          <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
+            <ion-item>
+              <ion-label color="primary">Show Deleted Records Also</ion-label>
+              <ion-checkbox [(ngModel)]="filterParams.deleted"></ion-checkbox>
+            </ion-item>
+          </ion-col>
         </ion-row>
       </ion-grid>
 
@@ -48,20 +56,30 @@
   </ion-card>
 
   <ion-list>
-    <ion-item (click)="rowSelected(agent)" tappable *ngFor="let agent of agents">
-      <ion-avatar slot="start">
-        <img defaultImage="assets/images/profile-male.jpg" [lazyLoad]="agent.profile_photo_url" [scrollObservable]="container.ionScroll">
-      </ion-avatar>
-      <ion-label>
-        <h3>
-          {{ agent.first_name }} {{ agent.last_name }}
-        </h3>
-        <p>Status:
-          <span *ngIf="agent.status">Active</span>
-          <span *ngIf="!agent.status">In Active</span>
-        </p>
-      </ion-label>
-    </ion-item>
+    <ion-item-sliding *ngFor="let agent of agents">
+      <ion-item (click)="rowSelected(agent)" tappable >
+        <ion-avatar slot="start">
+          <img defaultImage="assets/images/profile-male.jpg" [lazyLoad]="agent.profile_photo_url" [scrollObservable]="container.ionScroll">
+        </ion-avatar>
+        <ion-label>
+          <h3>
+            {{ agent.first_name }} {{ agent.last_name }}
+          </h3>
+          <p>Status:
+            <span *ngIf="agent.status && !agent.is_deleted">Active</span>
+            <span *ngIf="!agent.status && !agent.is_deleted">In Active</span>
+            <span *ngIf="agent.is_deleted">Deleted</span>
+          </p>
+        </ion-label>
+      </ion-item>
+      <ion-item-options side="end">
+        <ion-button color="danger" (click)="delete(agent)">
+          <ion-icon name="trash"></ion-icon>
+          Delete
+        </ion-button>
+      </ion-item-options>
+
+    </ion-item-sliding>
   </ion-list>
 
   <loading-modal [loading]="loading" type="thumb-text"></loading-modal>

@@ -1,9 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-//models
+import { PreLoad } from 'src/app/util/preLoad';
+// models
 import { Agent } from 'src/app/models/agent';
-//services
+// services
 import { AgentService } from 'src/app/services/logged-in/agent.service';
+import { AlertController, LoadingController, ToastController } from '@ionic/angular';
+import { CommonService } from '../../../../services/common.service';
 
 
 @Component({
@@ -11,22 +14,28 @@ import { AgentService } from 'src/app/services/logged-in/agent.service';
   templateUrl: './agent-list.page.html',
   styleUrls: ['./agent-list.page.scss'],
 })
+@PreLoad('AgentViewPage')
 export class AgentListPage implements OnInit {
 
   public currentPage = 1;
   public totalPage = 0;
-  public loading : boolean = false;
+  public loading = false;
   public agents: Agent[];
 
   public filterParams = {
     name: null,
     contact_no: null,
-    email: null
+    email: null,
+    deleted: null
   };
 
   constructor(
     public router: Router,
-    public agentService: AgentService
+    public _alertCtrl: AlertController,
+    public _loadingCtrl: LoadingController,
+    public _toastCtrl: ToastController,
+    public agentService: AgentService,
+    public commonService: CommonService
   ) { }
 
   ngOnInit() {
@@ -38,7 +47,7 @@ export class AgentListPage implements OnInit {
 
   /**
    * load agent list
-   * @param page 
+   * @param page
    */
   loadData(page: number) {
 
@@ -48,7 +57,7 @@ export class AgentListPage implements OnInit {
     this.loading = true;
     this.agentService.list(page, this.urlParams()).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count'); 
+      this.totalPage = response.headers.get('X-Pagination-Page-Count');
       this.agents = response.json();
     },
     error => {},
@@ -64,44 +73,52 @@ export class AgentListPage implements OnInit {
     this.filterParams = {
       name: null,
       contact_no: null,
-      email: null
+      email: null,
+      deleted: null
     };
-    this.loadData(1);    
+    this.loadData(1);
   }
 
-  
+
   /**
    * Filter parameter for api endpoint
    */
   urlParams() {
     let url = '';
-    
-    if(this.filterParams.name)
-      url += '&name=' + this.filterParams.name;    
 
-    if(this.filterParams.contact_no)
-      url += '&contact_no=' + this.filterParams.contact_no;    
-      
-    if(this.filterParams.email)
-      url += '&email=' + this.filterParams.email;    
+    if (this.filterParams.name) {
+      url += '&name=' + encodeURIComponent(this.filterParams.name);
+    }
+
+    if (this.filterParams.contact_no) {
+      url += '&contact_no=' + encodeURIComponent(this.filterParams.contact_no);
+    }
+
+    if (this.filterParams.email) {
+      url += '&email=' + encodeURIComponent(this.filterParams.email);
+    }
+
+    if (this.filterParams.deleted) {
+      url += '&deleted=' + encodeURIComponent(this.filterParams.deleted);
+    }
 
     return url;
   }
 
   /**
    * Infinite scoll functionality
-   * @param infiniteScroll 
+   * @param infiniteScroll
    */
-  doInfinite(infiniteScroll) {    
-    
+  doInfinite(infiniteScroll) {
+
     if (this.currentPage == this.totalPage) {
       return infiniteScroll.target.complete();
     }
-    
+
     this.currentPage++;
 
-    this.agentService.list(this.currentPage, this.urlParams()).subscribe(response => {      
-      for(let agent of response.json()) {
+    this.agentService.list(this.currentPage, this.urlParams()).subscribe(response => {
+      for (const agent of response.json()) {
         this.agents.push(agent);
       }
       infiniteScroll.target.complete();
@@ -111,8 +128,62 @@ export class AgentListPage implements OnInit {
   /**
    * When its selected
    */
-  rowSelected(model){
+  rowSelected(model) {
     this.router.navigate(['agent-view', model.agent_uuid]);
+  }
+
+  /**
+   * Delete Agent
+   * @param model
+   */
+  async delete(model) {
+
+    const confirm = await this._alertCtrl.create({
+      header: 'Delete Agent?',
+      message: 'Are you sure you want to delete this Agent?',
+      buttons: [
+        {
+          text: 'Yes',
+          handler: () => this.deleteConfirmed(model)
+        },
+        {
+          text: 'No'
+        }
+      ]
+    });
+    confirm.present();
+  }
+
+  /**
+   * Delete confirmed
+   * @param model
+   */
+  async deleteConfirmed(model) {
+    const loader = await this._loadingCtrl.create();
+    loader.present();
+
+    this.agentService.delete(model.agent_uuid).subscribe(jsonResp => {
+      loader.dismiss();
+
+      if (jsonResp.operation === 'error') {
+
+        this._alertCtrl.create({
+          header: 'Deletion Error!',
+          message: this.commonService.errorMessage(jsonResp.message),
+          buttons: ['OK']
+        }).then(alert => alert.present());
+      }
+
+      if (jsonResp.operation === 'success') {
+        this._toastCtrl.create({
+          message: jsonResp.message,
+          duration: 3000
+        }).then(toast => toast.present());
+      }
+      this.loadData(1);
+    }, _ => {
+      loader.dismiss();
+    });
   }
 }
 

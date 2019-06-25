@@ -1,9 +1,12 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-//services
+import { PreLoad } from 'src/app/util/preLoad';
+// services
 import { EmployerService } from 'src/app/services/logged-in/employer.service';
-//models
+// models
 import { Employer } from 'src/app/models/employer';
+import {AlertController, LoadingController, ToastController} from '@ionic/angular';
+import {CommonService} from '../../../../services/common.service';
 
 
 @Component({
@@ -11,27 +14,33 @@ import { Employer } from 'src/app/models/employer';
   templateUrl: './employer-list.page.html',
   styleUrls: ['./employer-list.page.scss'],
 })
+@PreLoad('EmployerViewPage')
 export class EmployerListPage implements OnInit {
 
   public currentPage = 1;
   public totalPage = 0;
   public totalEmployers: number;
-  public loading: boolean = false;
+  public loading = false;
 
   public filterParams = {
-    name: null
+    name: null,
+    deleted: null,
   };
 
   public employers: Employer[];
 
   constructor(
     public router: Router,
-    public employerService: EmployerService
+    public employerService: EmployerService,
+    public _alertCtrl: AlertController,
+    public _toastCtrl: ToastController,
+    public _loadingCtrl: LoadingController,
+    public commonService: CommonService
   ) { }
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewDidEnter() {
     this.loadData(this.currentPage);
   }
 
@@ -40,7 +49,8 @@ export class EmployerListPage implements OnInit {
    */
   resetFilter() {
     this.filterParams = {
-      name: null
+      name: null,
+      deleted: null
     };
     this.loadData(1);
   }
@@ -51,15 +61,20 @@ export class EmployerListPage implements OnInit {
   urlParams() {
     let url = '';
 
-    if (this.filterParams.name)
-      url += '&name=' + this.filterParams.name;
+    if (this.filterParams.name) {
+      url += '&name=' + encodeURIComponent(this.filterParams.name);
+    }
+
+    if (this.filterParams.deleted) {
+      url += '&deleted=' + encodeURIComponent(this.filterParams.deleted);
+    }
 
     return url;
   }
 
   /**
    * load agent list
-   * @param page 
+   * @param page
    */
   loadData(page: number) {
 
@@ -80,7 +95,7 @@ export class EmployerListPage implements OnInit {
 
   /**
    * Infinite scoll functionality
-   * @param infiniteScroll 
+   * @param infiniteScroll
    */
   doInfinite(infiniteScroll) {
 
@@ -91,7 +106,7 @@ export class EmployerListPage implements OnInit {
     this.currentPage++;
 
     this.employerService.list(this.currentPage).subscribe(response => {
-      for (let employer of response.json()) {
+      for (const employer of response.json()) {
         this.employers.push(employer);
       }
       infiniteScroll.target.complete();
@@ -106,10 +121,64 @@ export class EmployerListPage implements OnInit {
   }
 
   /**
-   * open agent detail page 
-   * @param agent 
+   * open agent detail page
+   * @param agent
    */
   openAgentDetail(agent) {
     this.router.navigate(['agent-view', agent.agent_uuid]);
+  }
+
+  /**
+   * Delete Employer
+   * @param model
+   */
+  async delete(model) {
+
+    const confirm = await this._alertCtrl.create({
+      header: 'Delete Employer?',
+      message: 'Are you sure you want to delete this Employer?',
+      buttons: [
+        {
+          text: 'Yes',
+          handler: () => this.deleteConfirmed(model)
+        },
+        {
+          text: 'No'
+        }
+      ]
+    });
+    confirm.present();
+  }
+
+  /**
+   * Delete confirmed
+   * @param model
+   */
+  async deleteConfirmed(model) {
+    const loader = await this._loadingCtrl.create();
+    loader.present();
+
+    this.employerService.delete(model.employer_uuid).subscribe(jsonResp => {
+      loader.dismiss();
+
+      if (jsonResp.operation === 'error') {
+
+        this._alertCtrl.create({
+          header: 'Deletion Error!',
+          message: this.commonService.errorMessage(jsonResp.message),
+          buttons: ['OK']
+        }).then(alert => alert.present());
+      }
+
+      if (jsonResp.operation === 'success') {
+        this._toastCtrl.create({
+          message: jsonResp.message,
+          duration: 3000
+        }).then(toast => toast.present());
+      }
+      this.loadData(1);
+    }, _ => {
+      loader.dismiss();
+    });
   }
 }
