@@ -48,6 +48,7 @@ export class AppComponent {
         title: 'Dashboard',
         menu: [
           { title: 'Stat', component: '/home'},
+          { title: 'Admin', component: '/admin-list'},
         ]
       },
       {

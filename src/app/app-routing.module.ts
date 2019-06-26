@@ -700,6 +700,20 @@ const routes: Routes = [
     }
   },
   {
+    path: 'admin-list',
+    loadChildren: './pages/logged-in/admin/admin-list/admin-list.module#AdminListPageModule',
+    data: {
+      name: 'AdminListPage'
+    }
+  },
+  {
+    path: 'admin-form',
+    loadChildren: './pages/logged-in/admin/admin-form/admin-form.module#AdminFormPageModule',
+    data: {
+      name: 'AdminFormPage'
+    }
+  },
+  {
     path: '**',
     redirectTo: 'not-found'
   },
