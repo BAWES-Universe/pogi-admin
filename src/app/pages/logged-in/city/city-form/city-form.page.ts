@@ -42,7 +42,7 @@ export class CityFormPage implements OnInit {
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewWillEnter() {
     this.city_uuid = this.route.snapshot.params.city_uuid;
     
     if(this.city_uuid && !this.model) { 
