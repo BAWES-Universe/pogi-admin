@@ -164,7 +164,7 @@ export class AdminListPage implements OnInit {
         }).then(toast => toast.present());
       }
       this.loadData(1);
-    }, _ => {
+    }, _ => {}, () => {
       loader.dismiss();
     });
   }
