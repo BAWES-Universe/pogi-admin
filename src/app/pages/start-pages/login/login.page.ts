@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
-import { AlertController, MenuController } from '@ionic/angular';
+import { AlertController, MenuController, Events } from '@ionic/angular';
 //services 
 import { CommonService } from 'src/app/services/common.service';
 import { AuthService } from 'src/app/services/auth.service';
@@ -33,6 +33,7 @@ export class LoginPage implements OnInit {
     public _auth: AuthService,
     public _alertCtrl: AlertController,
     public menuCtrl: MenuController,
+    public _events: Events,
     ){
       // Initialize the Login Form
       this.loginForm = this._fb.group({
@@ -42,7 +43,7 @@ export class LoginPage implements OnInit {
   }
 
   ngOnInit() {
-    this.menuCtrl.enable(false);
+    this._events.publish('menu:toggle', false );
   }
 
   /**
