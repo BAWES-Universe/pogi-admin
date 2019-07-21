@@ -75,7 +75,7 @@ jobs:
     # Job: Deploy completed build on Dev S3 Bucket
     deploy_on_dev_server:
         docker:
-          - image: circleci/python:2.7-jessie
+          - image: circleci/python:3.6.8-jessie
         steps:
             # Get persisted workspace from build
             - attach_workspace:
@@ -93,7 +93,7 @@ jobs:
     # Job: Deploy completed build on Staging S3 Bucket
     deploy_on_staging_server:
         docker:
-          - image: circleci/python:2.7-jessie
+          - image: circleci/python:3.6.8-jessie
         steps:
             # Get persisted workspace from build
             - attach_workspace:
