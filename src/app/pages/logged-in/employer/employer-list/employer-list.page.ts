@@ -165,7 +165,7 @@ export class EmployerListPage implements OnInit {
 
         this._alertCtrl.create({
           header: 'Deletion Error!',
-          message: this.commonService.errorMessage(jsonResp.message),
+          message: this.commonService.errorMessage(jsonResp.errors),
           buttons: ['OK']
         }).then(alert => alert.present());
       }
