@@ -21,7 +21,7 @@ export class ConversationViewPage implements OnInit {
 
   public loadingEmails: boolean = false;
 
-  @ViewChild('content') public content: any;
+  @ViewChild('content',{ read: true, static: false }) public content: any;
 
   constructor(
     private router: Router,
@@ -74,7 +74,7 @@ export class ConversationViewPage implements OnInit {
 
   /**
    * Make date readable by Safari
-   * @param date 
+   * @param date
    */
   toDate(date) {
     return new Date(date.replace(/-/g, "/"));
@@ -116,16 +116,16 @@ export class ConversationViewPage implements OnInit {
   }
 
   /**
-   * view candidate detail page 
-   * @param candidate 
+   * view candidate detail page
+   * @param candidate
    */
   viewCandidateDetail(candidate) {
     this.router.navigate(['candidate-view', candidate.candidate_uuid]);
   }
 
   /**
-   * view agent detail page 
-   * @param agent 
+   * view agent detail page
+   * @param agent
    */
   viewAgentDetail(agent) {
     this.router.navigate(['agent-view', agent.agent_uuid]);
