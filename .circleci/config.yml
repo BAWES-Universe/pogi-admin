@@ -6,6 +6,9 @@ jobs:
           # specify the version you desire here
           - image: circleci/node:10.15
 
+        # Specify Server Type. Keep it as small as possible to reduce costs
+        resource_class: medium
+
         working_directory: ~/repo
 
         steps:
@@ -42,6 +45,9 @@ jobs:
           # specify the version you desire here
           - image: circleci/node:10.15
 
+        # Specify Server Type. Keep it as small as possible to reduce costs
+        resource_class: medium
+
         working_directory: ~/repo
 
         steps:
@@ -76,6 +82,10 @@ jobs:
     deploy_on_dev_server:
         docker:
           - image: circleci/python:3.6.8-jessie
+
+        # Specify Server Type. Keep it as small as possible to reduce costs
+        resource_class: small
+
         steps:
             # Get persisted workspace from build
             - attach_workspace:
@@ -94,6 +104,10 @@ jobs:
     deploy_on_staging_server:
         docker:
           - image: circleci/python:3.6.8-jessie
+
+        # Specify Server Type. Keep it as small as possible to reduce costs
+        resource_class: small
+
         steps:
             # Get persisted workspace from build
             - attach_workspace:
