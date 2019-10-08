@@ -33,8 +33,14 @@
         <ion-label position="floating">Website</ion-label>
         <ion-input type="text" formControlName="website"></ion-input>
       </ion-item>
-      <select-search-input formControlName="country" placeholder="Select Country" label="Country" [collection]="countries"
-        valueAttr="country_nationality_name_en" labelAttr="country_nationality_name_en">
+      <ion-item (click)="selectCountry()" tappable>
+        <ion-label position="floating">Country</ion-label>
+        <ion-input type="text" formControlName="country"></ion-input>
+      </ion-item>
+
+
+      <select-search-input formControlName="country" placeholder="Select Country" label="Country"
+        [collection]="countries" valueAttr="country_nationality_name_en" labelAttr="country_nationality_name_en">
       </select-search-input>
     </ion-list>
   </form>
