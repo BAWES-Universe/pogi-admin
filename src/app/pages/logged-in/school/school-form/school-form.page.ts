@@ -22,7 +22,6 @@ export class SchoolFormPage implements OnInit {
   @Input() model: School;
 
   public operation: string;
-  public countries;
 
   public form: FormGroup;
 
@@ -50,9 +49,7 @@ export class SchoolFormPage implements OnInit {
       this.loadData();
     } else {
       this._initForm();
-    }
-    
-    this.loadCountries();
+    } 
   }
 
   /**
@@ -111,16 +108,7 @@ export class SchoolFormPage implements OnInit {
         this.form.updateValueAndValidity();
       }
     });
-  }
-  
-  /**
-   * Load countries 
-   */
-  loadCountries() {
-    this.countryService.listAll().subscribe(result => { 
-      this.countries = result;
-    });
-  }
+  } 
 
   /**
    * Update Model Data based on Form Input
