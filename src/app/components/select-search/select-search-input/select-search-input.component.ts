@@ -58,6 +58,10 @@ export class SelectSearchInputComponent implements OnInit, ControlValueAccessor 
   async onClick(ev) {
     const popover = await this._popoverCtrl.create({
       component: SelectSearchPageComponent,
+      componentProps: {
+        labelAttr: this.labelAttr,
+        collection: this.collection
+      },
       event: ev,
       translucent: true
     });
@@ -74,7 +78,8 @@ export class SelectSearchInputComponent implements OnInit, ControlValueAccessor 
    * Update the collection and place the selected "value" as first item
    */
   putSelectedValueAsFirst() {
-    if (!this.collection || !this.value) return;
+    if (!this.collection || !this.value) 
+      return;
 
     for (var i = 0; i < this.collection.length; i++) {
       if (this.collection[i][this.valueAttr] === this.value) {

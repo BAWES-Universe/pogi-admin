@@ -69,7 +69,7 @@
 
     </div>
 
-    <section *ngIf="noConversationsToList" class="no-conversations">
+    <section *ngIf="noConversationsToList && !loading" class="no-conversations">
             <img  src="assets/images/no-conversation-img.svg">
             <h1>You need to match with a candidate to talk to them.</h1>
             <p>Pogi lets companies and candidates that show mutual interest in each other talk directly one to one to speed up the recruitment</p>

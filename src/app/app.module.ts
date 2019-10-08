@@ -121,7 +121,8 @@ export function startupServiceFactory(authService: AuthService): Function {
     DegreeGroupFormPageModule,
     EmployerReachOutLimitFormPageModule,
     JobTypeFormPageModule,
-    RoleFormPageModule
+    RoleFormPageModule,
+    CountryPageModule
   ],
   providers: [
     StatusBar,

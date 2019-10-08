@@ -1,3 +1,5 @@
+import { Country } from "./country";
+
 export class City {
     city_uuid: string;
     country_uuid: number;
@@ -6,4 +8,5 @@ export class City {
     city_latitude: number;
     city_longitude: number;
     popularity: number;
+    country: Country;
 }
