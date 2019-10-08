@@ -24,8 +24,7 @@ export class CityFormPage implements OnInit {
 
   @Input() model: City;
 
-  public operation: string;
-  public countrylistData;
+  public operation: string; 
 
   public form: FormGroup;
 
@@ -50,9 +49,7 @@ export class CityFormPage implements OnInit {
       this.loadData();
     } else {
       this.initForm();
-    }
-    
-    this.loadCountryList();
+    } 
   }
 
   initForm() {
@@ -93,13 +90,7 @@ export class CityFormPage implements OnInit {
     }, _ => {
       this.loading = false;
     });
-  }
-
-  loadCountryList() {
-    this.countryService.listAll().subscribe(result => {
-      this.countrylistData = result;
-    });
-  }
+  } 
 
   /**
    * Update Model Data based on Form Input

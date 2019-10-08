@@ -47,7 +47,7 @@ export class ConversationViewPage implements OnInit {
    * loading conversation
    */
   loadConversation(scrollToBottom = false) {
-    this.loadData();
+    this.loadData(scrollToBottom, false);
   }
 
   /**
@@ -81,11 +81,14 @@ export class ConversationViewPage implements OnInit {
   }
 
   loadData(scrollToBottom = false, loader = false) {
+
+    if (loader) {
+      this.loadingEmails = true;
+    }
+
     this._conversationService.emails(this.conversation_uuid).subscribe(response => {
 
-      if (loader) {
-        this.loadingEmails = false;
-      }
+      this.loadingEmails = false;
 
       let emailGroups = {};
 
