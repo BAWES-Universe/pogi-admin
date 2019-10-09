@@ -46,7 +46,7 @@
     <ion-item-sliding *ngFor="let question of questions">
       <ion-item tappable (click)="rowSelected(question)">
         <ion-label>
-          {{ question.question_text }} 
+          {{ question.question_text }}
           <ng-container *ngIf="question.question_type == '4'">
               <br />
               <small>File Max size : {{ question.question_file_maxsize/1024 }} KB<br />
@@ -54,7 +54,7 @@
           </ng-container>
         </ion-label>
 
-        <ion-badge color="dark" float-right>
+        <ion-badge color="dark"  class="ion-float-right">
           <span *ngIf="question.question_type == '1'">Boolean</span>
           <span *ngIf="question.question_type == '2'">Multiple Choice</span>
           <span *ngIf="question.question_type == '3'">Text Input</span>
@@ -63,15 +63,15 @@
           <span *ngIf="question.question_type == '6'">Decimal</span>
         </ion-badge>
 
-        <ion-badge color="dark" float-right *ngIf="question.question_required">
+        <ion-badge color="dark"  class="ion-float-right" *ngIf="question.question_required">
           Required
         </ion-badge>
 
-        <ion-badge color="dark" float-right *ngIf="question.question_common_to_all">
+        <ion-badge color="dark"  class="ion-float-right" *ngIf="question.question_common_to_all">
           Common
         </ion-badge>
 
-        <ion-badge color="dark" float-right *ngIf="question.question_hide_from_employer">
+        <ion-badge color="dark"  class="ion-float-right" *ngIf="question.question_hide_from_employer">
           Hidden
         </ion-badge>
       </ion-item>

@@ -2,9 +2,9 @@ import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
-//models 
+//models
 import { BenefitSuggestion } from 'src/app/models/benefit.suggestion';
-//services 
+//services
 import { CommonService } from 'src/app/services/common.service';
 import { BenefitSuggestionService } from 'src/app/services/logged-in/benefit.suggestion.service';
 
@@ -22,9 +22,9 @@ export class BenefitSuggestionFormPage implements OnInit {
 
   public form: FormGroup;
 
-  public benefit_suggestion_uuid: string; 
+  public benefit_suggestion_uuid: string;
 
-  public loading: boolean = false; 
+  public loading: boolean = false;
 
   constructor(
     public commonService: CommonService,
@@ -39,19 +39,21 @@ export class BenefitSuggestionFormPage implements OnInit {
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewDidEnter() {
     if(!this.model) {
       this.benefit_suggestion_uuid = this.route.snapshot.params['benefit_suggestion_uuid'];
       this.loadData();
+    } else {
+      this.initForm();
     }
   }
 
   loadData() {
-    
-    this.loading = true; 
+
+    this.loading = true;
 
     this.benefitService.view(this.benefit_suggestion_uuid).subscribe(response => {
-      this.loading = false; 
+      this.loading = false;
       this.model = response;
 
       this.initForm();
@@ -127,8 +129,8 @@ export class BenefitSuggestionFormPage implements OnInit {
       }
 
       loader.dismiss();
-    }, _ => { 
-      loader.dismiss(); 
+    }, _ => {
+      loader.dismiss();
     });
   }
 }

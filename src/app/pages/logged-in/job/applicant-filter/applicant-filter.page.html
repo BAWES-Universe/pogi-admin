@@ -3,13 +3,13 @@
         <ion-buttons slot="start">
             <ion-back-button></ion-back-button>
         </ion-buttons>
-        <ion-title text-center> {{ title }}</ion-title>
+        <ion-title  class="ion-text-center"> {{ title }}</ion-title>
     </ion-toolbar>
 </ion-header>
 
 <ion-content>
     <ion-list>
-      
+
         <div class="distance-filter">
           <div class="location-wrapper">
               <div class="location-label">{{ "Auto Detect My Location" }} </div>
@@ -25,7 +25,7 @@
           </div>
 
           <h3 class="range-title">{{ "Search Range" }}</h3>
-          
+
           <div class="range-wrapper">
               <div class="range-label">
                   {{ distanceRange.lower }} Kms - {{ distanceRange.upper }} Kms
@@ -39,15 +39,15 @@
 
               <div class="clearfix"></div>
           </div>
-        </div> 
+        </div>
         <form [formGroup]="form">
-                
+
           <div class="picker">
             <div class="picker-name" (click)="pickMajor()">
               {{ "Major" }} <ion-icon name="add"></ion-icon>
             </div>
             <div class="major" *ngFor="let major of majorSelected">
-              {{ major.major_name_en }}              
+              {{ major.major_name_en }}
               <ion-icon name="close" (click)="removeMajor(major)"></ion-icon>
             </div>
           </div>
@@ -71,7 +71,7 @@
               <ion-icon name="close" (click)="removeCountry(country)"></ion-icon>
             </div>
           </div>
-                    
+
           <div class="picker">
             <div class="picker-name" (click)="pickGender()">
                 {{ "Gender" }} <ion-icon name="add"></ion-icon>

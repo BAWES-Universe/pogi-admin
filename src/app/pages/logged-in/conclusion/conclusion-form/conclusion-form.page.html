@@ -14,7 +14,7 @@
     </ion-toolbar>
 </ion-header>
 
-<ion-content padding>
+<ion-content  class="ion-padding" >
     <form [formGroup]="form" *ngIf="form">
         <ion-list>
             <ion-item>
@@ -45,7 +45,7 @@
 
                     {{ conclusionTag.tag.tag_name_en }}
 
-                    <button float-right (click)="removeTag(conclusionTag)">
+                    <button  class="ion-float-right" (click)="removeTag(conclusionTag)">
                         <ion-icon name="close"></ion-icon>
                     </button>
                 </ion-item>

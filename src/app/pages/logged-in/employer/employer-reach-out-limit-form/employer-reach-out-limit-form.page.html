@@ -3,9 +3,9 @@
       <ion-buttons slot="start">
         <ion-back-button></ion-back-button>
       </ion-buttons>
-  
+
       <ion-title>Update Employer Reach Out Limit</ion-title>
-  
+
       <ion-buttons slot="end">
         <ion-button clear color="primary" [disabled]="!form || !form.valid" (click)="save()">
           Save
@@ -13,8 +13,8 @@
       </ion-buttons>
     </ion-toolbar>
   </ion-header>
-  
-  <ion-content padding>
+
+  <ion-content  class="ion-padding" >
     <form [formGroup]="form" *ngIf="form">
       <ion-list>
         <ion-item>

@@ -9,7 +9,7 @@
     </ion-toolbar>
 </ion-header>
 
-<ion-content padding>
+<ion-content  class="ion-padding" >
 
     <div *ngIf="candidate">
         <ion-segment [(ngModel)]="segment">
@@ -321,7 +321,7 @@
     <br />
 </ion-content>
 
-<ion-footer no-padding>
+<ion-footer class="ion-no-padding">
     <ion-button *ngIf="candidate && candidate.status == 2" color="secondary" (click)="changeStatus(10)" expand="full">
         Activate Candidate
     </ion-button>

@@ -7,7 +7,7 @@
     </ion-toolbar>
 </ion-header>
 
-<ion-content padding #container>
+<ion-content  class="ion-padding"  #container>
 
     <ion-segment [(ngModel)]="segment">
         <ion-segment-button checked value="details">
@@ -208,8 +208,8 @@
                 </ion-label>
             </ion-item>
 
-            <!-- 
-            <ion-list *ngFor="let payment of invoice.payments">                
+            <!--
+            <ion-list *ngFor="let payment of invoice.payments">
                 <ion-item>
                     <h5>Payment Total</h5>
                     <p>{{ payment.payment_total }}</p>
