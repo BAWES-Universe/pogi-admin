@@ -46,7 +46,8 @@
 
                 <ion-list>
                     <ion-item *ngFor="let questionChoice of model.questionChoices;let i = index">
-                        {{ questionChoice.question_choice_value}}
+                        {{ questionChoice.question_choice_value}}<br/>
+                        <small>{{ questionChoice.question_choice_value_ar}}</small>
                         <ion-icon name="close"  class="ion-float-right" (click)="removeQuestionChoice(i)"></ion-icon>
                     </ion-item>
                     <ion-item>
