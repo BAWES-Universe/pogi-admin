@@ -19,7 +19,7 @@ export class ConversationViewPage implements OnInit {
 
   public conversation_uuid;
 
-  public loadingEmails: boolean = false;
+  public loadingEmails: boolean = true;
 
   @ViewChild('content',{ read: true, static: false }) public content: any;
 
