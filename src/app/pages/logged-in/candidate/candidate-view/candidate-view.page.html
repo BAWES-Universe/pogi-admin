@@ -9,7 +9,7 @@
     </ion-toolbar>
 </ion-header>
 
-<ion-content  class="ion-padding" >
+<ion-content class="ion-padding">
 
     <div *ngIf="candidate">
         <ion-segment [(ngModel)]="segment">
@@ -135,8 +135,9 @@
             <ion-item>
                 <ion-label>
                     <h5>Language</h5>
-                    <p *ngFor="let candidateLanguage of candidate.candidateLanguages">{{
-                        candidateLanguage.language.language_name_en }}</p>
+                    <ng-container *ngFor="let candidateLanguage of candidate.candidateLanguages">
+                        <p *ngIf="candidateLanguage.language">{{ candidateLanguage.language.language_name_en }}</p>
+                    </ng-container>
                 </ion-label>
             </ion-item>
 
@@ -285,7 +286,8 @@
 
         <div *ngIf="segment == 'conclusion'">
 
-            <no-items *ngIf="!candidate.candidateTags && !candidate.candidateConclusions" message="- Nothing yet! -"></no-items>
+            <no-items *ngIf="!candidate.candidateTags && !candidate.candidateConclusions" message="- Nothing yet! -">
+            </no-items>
 
             <div *ngIf="candidate.candidateTags && candidate.candidateTags.length > 0">
                 <ion-list-header>
