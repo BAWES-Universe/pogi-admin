@@ -15,7 +15,8 @@
     "build:production": "ng build --prod",
     "ionic:build": "ng build",
     "ionic:serve": "ng serve",
-    "ionic:serve:khalid": "ionic serve --configuration=khalid"
+    "ionic:serve:khalid": "ionic serve --configuration=khalid",
+    "ionic:serve:production": "ionic serve --configuration=production"
   },
   "private": true,
   "dependencies": {
