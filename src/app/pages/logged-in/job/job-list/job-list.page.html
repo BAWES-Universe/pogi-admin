@@ -31,7 +31,7 @@
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
             <ion-item>
               <ion-label color="primary" position="floating">Job Type</ion-label>
-              <ion-select [(ngModel)]="filterParams.job_type_uuid">
+              <ion-select interface="popover" [(ngModel)]="filterParams.job_type_uuid">
                 <ion-select-option>All</ion-select-option>
                 <ion-select-option value="{{ job_type.job_type_uuid }}" *ngFor="let job_type of jobTypeListData">
                   {{ job_type.job_type_name_en }}
@@ -42,7 +42,7 @@
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
             <ion-item>
               <ion-label color="primary" position="floating">Job Status</ion-label>
-              <ion-select [(ngModel)]="filterParams.job_status">
+              <ion-select interface="popover" [(ngModel)]="filterParams.job_status">
                 <ion-select-option>All</ion-select-option>
                 <ion-select-option value="0">Draft</ion-select-option>
                 <ion-select-option value="1">Open</ion-select-option>

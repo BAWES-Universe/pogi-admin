@@ -12,10 +12,9 @@ export class CommonService {
      */
     errorMessage(message): string {
         
-        if (message instanceof String) 
-        {
+        if (!this.isArray(message)) {
             return message + '';
-		}
+        }
 
         let a = [];
 
@@ -32,5 +31,9 @@ export class CommonService {
         }
 
         return a.join('<br />');
+    }
+    
+    isArray (value) {
+        return value && typeof value === 'object' || value.constructor === Array;
     }
 }

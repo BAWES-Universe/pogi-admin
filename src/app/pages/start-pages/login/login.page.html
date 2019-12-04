@@ -1,4 +1,4 @@
-<ion-content class='contentArea' padding>
+<ion-content class='contentArea ion-padding'>
 
   <div class='brand'>
       <img src="assets/images/logo@2x.png" />
@@ -11,7 +11,7 @@
       <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="classicInput" novalidate>
         <ion-input type="text" #usernameInput formControlName="username" placeholder="Your Username"></ion-input>
         <ion-input type="password" #passwordInput formControlName="password" placeholder="Your Password"></ion-input>
-        <div text-center>
+        <div  class="ion-text-center">
           <ion-button expand="full" type="submit"
             [disabled]="!loginForm.valid || isLoading ||
                         (usernameInput.value == oldUsernameInput && passwordInput.value == oldPasswordInput)"

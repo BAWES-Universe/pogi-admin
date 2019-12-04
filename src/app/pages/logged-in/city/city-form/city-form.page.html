@@ -3,11 +3,11 @@
         <ion-buttons slot="start">
           <ion-back-button></ion-back-button>
         </ion-buttons>
-        
+
       <ion-title>{{ operation }}</ion-title>
-  
+
       <ion-buttons slot="end">
-        <ion-button clear color="primary" 
+        <ion-button clear color="primary"
           [disabled]="!form || !form.valid"
           (click)="save()">
           Save
@@ -15,8 +15,8 @@
       </ion-buttons>
     </ion-toolbar>
   </ion-header>
-  
-  <ion-content padding>
+
+  <ion-content  class="ion-padding" >
     <form [formGroup]="form" *ngIf="form">
       <ion-list>
           <ion-item>
@@ -26,7 +26,7 @@
           <ion-item>
             <ion-label position="floating">Name - Arabic</ion-label>
             <ion-input type="text" formControlName="name_ar"></ion-input>
-          </ion-item>        
+          </ion-item>
           <ion-item>
             <ion-label position="floating">Latitude</ion-label>
             <ion-input type="text" formControlName="latitude"></ion-input>
@@ -39,14 +39,11 @@
             <ion-label position="floating">Popularity Score</ion-label>
             <ion-input type="text" formControlName="popularity"></ion-input>
           </ion-item>
-          <select-search-input formControlName="country_uuid"
-            placeholder="Select Country"
-            label="Country"  
-            [collection]="countrylistData" 
-            valueAttr="country_uuid" 
-            labelAttr="country_nationality_name_en">
-          </select-search-input>
+
+          <ion-item (click)="selectCountry()" tappable>
+              <ion-label position="floating">Country</ion-label>
+              <ion-input type="text" formControlName="countryName"></ion-input>
+            </ion-item>
       </ion-list>
     </form>
   </ion-content>
-  

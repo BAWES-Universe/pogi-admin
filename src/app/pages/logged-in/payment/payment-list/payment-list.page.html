@@ -24,7 +24,7 @@
           <ion-col col-lg-4 col-md-6 col-sm-12 col-xs-12>
             <ion-item>
               <ion-label color="primary" position="floating">Payment Type</ion-label>
-              <ion-select [(ngModel)]="filterParams.payment_type_uuid">
+              <ion-select interface="popover" [(ngModel)]="filterParams.payment_type_uuid">
                 <ion-select-option>All</ion-select-option>
                 <ion-select-option value="{{ type.payment_type_uuid }}" *ngFor="let type of paymentTypeListData">{{ type.payment_type_name_en }}</ion-select-option>
               </ion-select>

@@ -14,7 +14,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content padding>
+<ion-content  class="ion-padding" >
   <form [formGroup]="form" *ngIf="form">
     <ion-list>
       <ion-item>
@@ -35,7 +35,7 @@
       </ion-item>
       <ion-item *ngIf="roleGroups && !model.role_group_uuid">
         <ion-label position="floating">Degree Group</ion-label>
-        <ion-select formControlName="group_id">
+        <ion-select interface="popover" formControlName="group_id">
           <ion-select-option value="{{group.role_group_uuid}}" *ngFor="let group of roleGroups">{{group.role_group_name_en}}</ion-select-option>
         </ion-select>
       </ion-item>

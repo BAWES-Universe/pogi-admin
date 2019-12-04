@@ -1,7 +1,9 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-button clear color="primary" (click)="close()">
+        <ion-icon role="img" name="arrow-back"></ion-icon>
+      </ion-button>
     </ion-buttons>
 
     <ion-title>{{ operation }}</ion-title>
@@ -14,7 +16,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content padding>
+<ion-content  class="ion-padding" >
   <form [formGroup]="form" *ngIf="form">
     <ion-list>
       <ion-item>
@@ -33,9 +35,10 @@
         <ion-label position="floating">Website</ion-label>
         <ion-input type="text" formControlName="website"></ion-input>
       </ion-item>
-      <select-search-input formControlName="country" placeholder="Select Country" label="Country" [collection]="countries"
-        valueAttr="country_nationality_name_en" labelAttr="country_nationality_name_en">
-      </select-search-input>
+      <ion-item (click)="selectCountry()" tappable>
+        <ion-label position="floating">Country</ion-label>
+        <ion-input type="text" formControlName="country"></ion-input>
+      </ion-item> 
     </ion-list>
   </form>
 </ion-content>

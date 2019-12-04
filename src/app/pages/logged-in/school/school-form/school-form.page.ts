@@ -7,6 +7,7 @@ import { ActivatedRoute } from '@angular/router';
 import { CommonService } from 'src/app/services/common.service';
 import { SchoolService } from 'src/app/services/logged-in/school.service';
 import { CountryService } from 'src/app/services/logged-in/country.service';
+import { CountryPage } from '../../filter/country/country.page';
 
 
 @Component({
@@ -21,7 +22,6 @@ export class SchoolFormPage implements OnInit {
   @Input() model: School;
 
   public operation: string;
-  public countries;
 
   public form: FormGroup;
 
@@ -49,9 +49,7 @@ export class SchoolFormPage implements OnInit {
       this.loadData();
     } else {
       this._initForm();
-    }
-    
-    this.loadCountries();
+    } 
   }
 
   /**
@@ -94,13 +92,23 @@ export class SchoolFormPage implements OnInit {
   }
 
   /**
-   * Load countries 
+   * select country
    */
-  loadCountries() {
-    this.countryService.listAll().subscribe(result => {
-      this.countries = result;
+  async selectCountry() {
+    const mdl = await this._modalCtrl.create({
+      component: CountryPage,
+      componentProps: {
+        canSelectMultple: false 
+      }
     });
-  }
+    mdl.present();
+    mdl.onDidDismiss().then(e => {
+      if (e.data && e.data['country']) {
+        this.form.controls.country.setValue(e.data['country'].country_name_en);
+        this.form.updateValueAndValidity();
+      }
+    });
+  } 
 
   /**
    * Update Model Data based on Form Input

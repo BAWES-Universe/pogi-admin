@@ -7,7 +7,7 @@
   </ion-toolbar>
 </ion-header>
 
-<ion-content padding>
+<ion-content  class="ion-padding" >
 
   <div *ngIf="question">
     <ion-segment [(ngModel)]="tab">
@@ -190,7 +190,7 @@
           <ion-col>
             Tag
           </ion-col>
-          <ion-col text-center>
+          <ion-col  class="ion-text-center">
             Action
           </ion-col>
         </ion-row>
@@ -204,8 +204,8 @@
           <ion-col>
             {{ rule.tag?rule.tag.tag_name_en:'-' }}
           </ion-col>
-          <ion-col text-center>
-            <ion-icon name="close" tappable float-right (click)="removeRule(rule)"></ion-icon>
+          <ion-col  class="ion-text-center">
+            <ion-icon name="close" tappable  class="ion-float-right" (click)="removeRule(rule)"></ion-icon>
           </ion-col>
         </ion-row>
         <ion-row>

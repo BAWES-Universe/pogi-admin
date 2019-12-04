@@ -6,7 +6,7 @@
         <ion-searchbar (ionInput)="onSearchInput($event)" [(value)]="query" [debounce]="200" placeholder="Search {{tagListData && tagListData.length}} Tags"></ion-searchbar>
     </ion-toolbar>
 </ion-header>
-<ion-content padding>
+<ion-content  class="ion-padding" >
 
     <ion-list *ngIf="!loading && tagListData">
         <ion-item *ngFor="let tag of tagListData;let i= index" tappable (click)="rowSelected(tag)">

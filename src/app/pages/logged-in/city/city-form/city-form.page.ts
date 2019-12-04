@@ -8,6 +8,7 @@ import { CommonService } from 'src/app/services/common.service';
 import { CountryService } from 'src/app/services/logged-in/country.service';
 //models 
 import { City } from 'src/app/models/city';
+import { CountryPage } from '../../filter/country/country.page';
 
 
 @Component({
@@ -23,8 +24,7 @@ export class CityFormPage implements OnInit {
 
   @Input() model: City;
 
-  public operation: string;
-  public countrylistData;
+  public operation: string; 
 
   public form: FormGroup;
 
@@ -42,16 +42,14 @@ export class CityFormPage implements OnInit {
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewWillEnter() {
     this.city_uuid = this.route.snapshot.params.city_uuid;
     
     if(this.city_uuid && !this.model) { 
       this.loadData();
     } else {
       this.initForm();
-    }
-    
-    this.loadCountryList();
+    } 
   }
 
   initForm() {
@@ -61,6 +59,7 @@ export class CityFormPage implements OnInit {
         name_en: [this.model.city_name_en, Validators.required],
         name_ar: [this.model.city_name_en, Validators.required],
         country_uuid: [this.model.country_uuid, Validators.required],
+        countryName: [this.model.country? this.model.country.country_name_en: null, Validators.required],
         latitude: [this.model.city_latitude, Validators.required],
         longitude: [this.model.city_longitude, Validators.required],
         popularity: [this.model.popularity]
@@ -71,6 +70,7 @@ export class CityFormPage implements OnInit {
         name_en: ["", Validators.required],
         name_ar: ["", Validators.required],
         country_uuid: ["", Validators.required],
+        countryName: ["", Validators.required],
         latitude: ["", Validators.required],
         longitude: ["", Validators.required],
         popularity: [""]
@@ -90,13 +90,7 @@ export class CityFormPage implements OnInit {
     }, _ => {
       this.loading = false;
     });
-  }
-
-  loadCountryList() {
-    this.countryService.listAll().subscribe(result => {
-      this.countrylistData = result;
-    });
-  }
+  } 
 
   /**
    * Update Model Data based on Form Input
@@ -108,6 +102,26 @@ export class CityFormPage implements OnInit {
     this.model.city_latitude = this.form.value.latitude;
     this.model.city_longitude = this.form.value.longitude;
     this.model.popularity = this.form.value.popularity;
+  }
+
+  /**
+   * select country
+   */
+  async selectCountry() {
+    const mdl = await this.modalCtrl.create({
+      component: CountryPage,
+      componentProps: {
+        canSelectMultple: false 
+      }
+    });
+    mdl.present();
+    mdl.onDidDismiss().then(e => {
+      if (e.data && e.data['country']) {
+        this.form.controls.countryName.setValue(e.data['country'].country_name_en);
+        this.form.controls.country_uuid.setValue(e.data['country'].country_uuid);
+        this.form.updateValueAndValidity();
+      }
+    });
   }
 
   /**

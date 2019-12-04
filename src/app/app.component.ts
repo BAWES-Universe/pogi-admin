@@ -48,6 +48,7 @@ export class AppComponent {
         title: 'Dashboard',
         menu: [
           { title: 'Stat', component: '/home'},
+          { title: 'Admin', component: '/admin-list'},
         ]
       },
       {
@@ -194,7 +195,7 @@ export class AppComponent {
 
     this._events.subscribe('internet:online', _ => {
       this.router.navigate(['home']);
-      this.menuCtrl.enable(true);
+      this._events.publish('menu:toggle', true );
     });
 
     /**
@@ -202,7 +203,7 @@ export class AppComponent {
      */
     this._events.subscribe('internet:offline', _ => {
       this.router.navigate(['no-internet']);
-      this.menuCtrl.enable(false);
+      this._events.publish('menu:toggle', false );
 
       ///let popover = this.popoverCtrl.create(NoInternet);
       //popover.present();
