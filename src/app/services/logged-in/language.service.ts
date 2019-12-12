@@ -41,6 +41,7 @@ export class LanguageService {
     create(language: Language): Observable<any> {
         const url = this._languageEndpoint;
         let params = {
+            'name': language.language_name,
             'name_en': language.language_name_en,
             'name_ar': language.language_name_ar
         };
