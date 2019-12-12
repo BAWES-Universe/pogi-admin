@@ -69,12 +69,14 @@ export class LanguageFormPage implements OnInit {
     if (this.model && this.model.language_uuid) { // Show Create Form
       this.operation = "Update";
       this.form = this._fb.group({
+        name: [this.model.language_name, Validators.required],
         name_en: [this.model.language_name_en, Validators.required],
         name_ar: [this.model.language_name_en, Validators.required]
       });
     } else {
       this.operation = "Create";
       this.form = this._fb.group({
+        name: ["", Validators.required],
         name_en: ["", Validators.required],
         name_ar: ["", Validators.required],
       });
@@ -85,6 +87,7 @@ export class LanguageFormPage implements OnInit {
    * Update Model Data based on Form Input
    */
   updateModelDataFromForm() {
+    this.model.language_name = this.form.value.name;
     this.model.language_name_en = this.form.value.name_en;
     this.model.language_name_ar = this.form.value.name_ar;
   }
