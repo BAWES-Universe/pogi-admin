@@ -166,7 +166,8 @@
         <ion-grid class="filter-btns">
           <ion-row>
             <ion-col size="10">
-              <ion-searchbar [(ngModel)]="applicantQuery" (ionInput)="onApplicantSearch($event)" placeholder="{{ 'Search Applicants' }}">
+              <ion-searchbar [(ngModel)]="applicantQuery" (ionInput)="onApplicantSearch($event)"
+                placeholder="{{ 'Search Applicants' }}">
               </ion-searchbar>
             </ion-col>
             <ion-col size="2">
@@ -179,7 +180,8 @@
         </ion-grid>
 
         <ion-list class="applicants-list">
-          <candidate [candidate]="candidate" selectable="1" *ngFor="let candidate of job.applicants" [job_id]="this.job.job_uuid"></candidate>
+          <candidate [candidate]="candidate" selectable="1" *ngFor="let candidate of job.applicants"
+            [job_id]="this.job.job_uuid"></candidate>
 
           <loading-modal [loading]="loadingApplicants" type="applicant-thumb-text"></loading-modal>
         </ion-list>
@@ -193,58 +195,59 @@
 
       <div *ngSwitchCase="'track'" class="track-cv">
         <div *ngIf="stats">
-          <ion-card tappable [class.disabled]="!stats.shortlisted" (click)="showTrackPage('shortlisted',stats.shortlisted)">
+          <ion-card tappable [class.disabled]="!stats.shortlisted"
+            (click)="showTrackPage('shortlisted',stats.shortlisted)">
             <ion-item>
-                <ion-label>
-              <h2 class="name">
-                <ion-icon name="eye"></ion-icon> &nbsp;&nbsp; {{ "ShortList" }}
-              </h2>
-              <div item-end class="navigation-btn">
-                {{ stats.shortlisted }} Total Applicants &nbsp;&nbsp;
-                <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
-              </div>
+              <ion-label>
+                <h2 class="name">
+                  <ion-icon name="eye"></ion-icon> &nbsp;&nbsp; {{ "ShortList" }}
+                </h2>
+                <div item-end class="navigation-btn">
+                  {{ stats.shortlisted }} Total Applicants &nbsp;&nbsp;
+                  <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
+                </div>
               </ion-label>
             </ion-item>
           </ion-card>
 
           <ion-card tappable [class.disabled]="!stats.hired" (click)="showTrackPage('hired',stats.hired)">
             <ion-item>
-                <ion-label>
-              <h2 class="name">
-                <ion-icon name="clipboard"></ion-icon> &nbsp;&nbsp; {{ "Hired" }}
-              </h2>
-              <div item-end class="navigation-btn">
-                {{ stats.hired }} Total Applicants &nbsp;&nbsp;
-                <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
-              </div>
+              <ion-label>
+                <h2 class="name">
+                  <ion-icon name="clipboard"></ion-icon> &nbsp;&nbsp; {{ "Hired" }}
+                </h2>
+                <div item-end class="navigation-btn">
+                  {{ stats.hired }} Total Applicants &nbsp;&nbsp;
+                  <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
+                </div>
               </ion-label>
             </ion-item>
           </ion-card>
 
           <ion-card tappable [class.disabled]="!stats.rejected" (click)="showTrackPage('rejected', stats.rejected)">
             <ion-item>
-                <ion-label>
-              <h2 class="name">
-                <ion-icon name="clipboard"></ion-icon> &nbsp;&nbsp; {{ "Rejected" }}
-              </h2>
-              <div item-end class="navigation-btn">
-                {{ stats.rejected }} Total Applicants &nbsp;&nbsp;
-                <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
-              </div>
+              <ion-label>
+                <h2 class="name">
+                  <ion-icon name="clipboard"></ion-icon> &nbsp;&nbsp; {{ "Rejected" }}
+                </h2>
+                <div item-end class="navigation-btn">
+                  {{ stats.rejected }} Total Applicants &nbsp;&nbsp;
+                  <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
+                </div>
               </ion-label>
             </ion-item>
           </ion-card>
 
           <ion-card tappable [class.disabled]="!stats.invited" (click)="showTrackPage('invited',stats.invited)">
             <ion-item>
-                <ion-label>
-              <h2 class="name">
-                <ion-icon name="mail"></ion-icon> &nbsp;&nbsp; {{ "Invited" }}
-              </h2>
-              <div item-end class="navigation-btn">
-                {{ stats.invited }} Total Applicants &nbsp;&nbsp;
-                <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
-              </div>
+              <ion-label>
+                <h2 class="name">
+                  <ion-icon name="mail"></ion-icon> &nbsp;&nbsp; {{ "Invited" }}
+                </h2>
+                <div item-end class="navigation-btn">
+                  {{ stats.invited }} Total Applicants &nbsp;&nbsp;
+                  <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
+                </div>
               </ion-label>
             </ion-item>
           </ion-card>
@@ -258,15 +261,17 @@
 
         <div id="tab-timeline">
           <ul class="timeline">
-            <li *ngFor="let item of candidateTimeline">
-              <div class="title">
-                {{ item.candidate.firstname }} {{ item.candidate.lastname }} - {{ item.title }}
-              </div>
-              <div class="time">
-                {{ item.candidate_timeline_created_at }} by {{ item.agent.first_name + ' ' + item.agent.last_name }}
-              </div>
-              <div class="message" *ngIf="item.message">{{ item.message }}</div>
-            </li>
+            <ng-container *ngFor="let item of candidateTimeline">
+              <li *ngIf="item.candidate && item.agent">
+                <div class="title">
+                  {{ item.candidate.firstname }} {{ item.candidate.lastname }} - {{ item.title }}
+                </div>
+                <div class="time">
+                  {{ item.candidate_timeline_created_at }} by {{ item.agent.first_name + ' ' + item.agent.last_name }}
+                </div>
+                <div class="message" *ngIf="item.message">{{ item.message }}</div>
+              </li>
+            </ng-container>
 
             <loading-modal [loading]="loading" type="job-activity"></loading-modal>
 
@@ -280,12 +285,12 @@
 
       <div *ngSwitchCase="'payment'">
         <ion-item (click)="viewPaymentDetail(payment)" tappable *ngFor="let payment of job.payments">
-            <ion-label>
-              <h5>ID : {{ payment.payment_uuid }}</h5>
-          <h3>Total : {{ payment.payment_total }}</h3>
-          <small>{{payment.payment_note}}</small>
-          <br />
-          <small>Date : {{payment.payment_datetime | date}}</small>
+          <ion-label>
+            <h5>ID : {{ payment.payment_uuid }}</h5>
+            <h3>Total : {{ payment.payment_total }}</h3>
+            <small>{{payment.payment_note}}</small>
+            <br />
+            <small>Date : {{payment.payment_datetime | date}}</small>
           </ion-label>
         </ion-item>
       </div>
