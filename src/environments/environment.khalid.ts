@@ -4,5 +4,6 @@ export const environment = {
     envName: 'khalid',
     apiEndpoint: 'https://admin.dev.studenthub.co/api/v1',
     environmentName: 'Khalid Dev Server on Local Machine',
-    s3Domain: 'pogi-uploads-dev-server'
+    s3Domain: 'pogi-uploads-dev-server',
+    serviceWorker: false
 }

@@ -9,6 +9,8 @@ import { AuthService } from './services/auth.service';
 import { SwUpdate } from '@angular/service-worker';
 import { concat, interval } from 'rxjs';
 import { first } from 'rxjs/operators';
+import { environment } from 'src/environments/environment';
+
 
 @Component({
   selector: 'app-root',
@@ -18,7 +20,7 @@ export class AppComponent {
   
   public isLogin = false;
   
-  public serviceWorker;
+  public updatesAvailable;
 
   public pages = [];
 
@@ -115,27 +117,36 @@ export class AppComponent {
       }
     ];
 
-    if (!this.platform.is('cordova')) { 
-      this.updates.available.subscribe(event => {
-        console.log('current version is', event.current);
-        console.log('available version is', event.available);
-        this.serviceWorker = true;
-      });
 
-      this.updates.activated.subscribe(event => {
-        console.log('old version was', event.previous);
-        console.log('new version is', event.current);
-        this.serviceWorker = false;
-      });
+    // service worker watcher
+
+    if (!this.platform.is('cordova')) {
+
+      if ('serviceWorker' in navigator && environment.serviceWorker) {
+
+        navigator.serviceWorker.register('./ngsw-worker.js');
 
         // Allow the app to stabilize first, before starting polling for updates with `interval()`.
-      const appIsStable$ = this.appRef.isStable.pipe(first(isStable => isStable === true));
-      const everySixHours$ = interval(6 * 60 * 60 * 1000);
-      const everySixHoursOnceAppIsStable$ = concat(appIsStable$, everySixHours$);
+        const appIsStable$ = this.appRef.isStable.pipe(first(isStable => isStable === true));
+        const updateInterval$ = interval(60 * 1000);// every minute 
+        const updateIntervalOnceAppIsStable$ = concat(appIsStable$, updateInterval$);
 
-      if(this.updates.isEnabled) { 
-        everySixHoursOnceAppIsStable$.subscribe(() => this.updates.checkForUpdate());
-      };
+        updateIntervalOnceAppIsStable$.subscribe(() => { 
+          this.updates.checkForUpdate().then(value => {
+            console.log('new update available');
+          });
+        });
+
+        this.updates.available.subscribe(() => {
+          this.updatesAvailable = true;
+        });
+
+        this.updates.activated.subscribe(() => {
+          this.updatesAvailable = false;
+        }, reason => {
+          console.error('service worker update activation failed', reason);
+        });
+      } 
     }
 
     // Initiate the access token request which determines login status.
@@ -147,8 +158,8 @@ export class AppComponent {
    */
   onUpdateAlertRefresh() {
 
-    if (!this.serviceWorker) {
-      return this.serviceWorker = null; 
+    if (!this.updatesAvailable) {
+      return this.updatesAvailable = null; 
     }
       
     this.updates.activateUpdate().then(() => document.location.reload());
@@ -158,7 +169,7 @@ export class AppComponent {
    * When user select close on udpate available prompt 
    */
   onUpdateAlertClose() {
-    this.serviceWorker = false;
+    this.updatesAvailable = false;
   }
 
   /**

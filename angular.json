@@ -57,7 +57,9 @@
                   "replace": "src/environments/environment.ts",
                   "with": "src/environments/environment.dev.ts"
                 }
-              ]
+              ],
+              "serviceWorker": true,
+              "ngswConfigPath": "./src/ngsw-config.json"
             },
             "khalid": {
               "fileReplacements": [
@@ -115,7 +117,8 @@
                   "maximumError": "5mb"
                 }
               ],
-              "serviceWorker": true
+              "serviceWorker": true,
+              "ngswConfigPath": "./src/ngsw-config.json"
             },
             "ci": {
               "progress": false

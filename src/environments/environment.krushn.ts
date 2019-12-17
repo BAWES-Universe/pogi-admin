@@ -4,5 +4,6 @@ export const environment = {
     envName: 'khalid',
     apiEndpoint: 'http://localhost:8888/pogi/admin/web/v1',
     environmentName: 'Krushn Local Machine',
-    s3Domain: 'pogi-uploads-dev-server'
+    s3Domain: 'pogi-uploads-dev-server',
+    serviceWorker: false
 }
