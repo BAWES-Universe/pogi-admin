@@ -4,5 +4,6 @@ export const environment = {
     envName: 'anil',
     apiEndpoint: 'http://localhost/bewas/pogi/pogi/admin/web/v1',
     environmentName: 'Anil Local Machine',
-    s3Domain: 'pogi-uploads-dev-server'
+    s3Domain: 'pogi-uploads-dev-server',
+    serviceWorker: false
 }

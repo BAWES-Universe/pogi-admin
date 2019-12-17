@@ -1,0 +1,43 @@
+{
+    "configVersion": 1,
+    "version": 1,
+    "index": "/index.html",
+    "assetGroups": [
+      {
+        "installMode": "lazy",
+        "name": "api",
+        "resources" : {
+          "urls": ["!/**/*.*"],
+          "cacheConfig": {
+              "strategy": "freshness",
+              "maxSize": 20,
+              "maxAge": "0u",
+              "timeout": "5s"
+          }
+        }
+      },
+      {
+        "name": "app",
+        "installMode": "prefetch",
+        "resources": {
+          "files": [
+            "/favicon.ico",
+            "/index.html",
+            "/*.css",
+            "/*.js"
+          ]
+        }
+      },
+      {
+        "name": "assets",
+        "installMode": "lazy",
+        "updateMode": "prefetch",
+        "resources": {
+          "files": [
+            "/assets/**",
+            "/*.(eot|svg|cur|jpg|png|webp|gif|otf|ttf|woff|woff2|ani)"
+          ]
+        }
+      }
+    ]
+  }

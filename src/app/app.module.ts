@@ -82,7 +82,7 @@ export function startupServiceFactory(authService: AuthService): Function {
     }),
     IonicModule.forRoot(),
     AppRoutingModule,
-    ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.production }),
+    ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.serviceWorker }),
     //modal pages 
     CityFormPageModule,
     BenefitSuggestionFormPageModule,
