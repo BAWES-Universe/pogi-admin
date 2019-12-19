@@ -35,7 +35,13 @@
         <div *ngIf="segment == 'details'">
 
             <ion-avatar item-left *ngIf="candidate.profile_photo">
-                <img [src]="candidate.profile_photo_url">
+
+                <img  *ngIf="!candidate.profile_photo" [src]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
+                class="circle" width="100">
+      
+                <img  *ngIf=" candidate.profile_photo" [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
+                class="circle" width="100">
+
             </ion-avatar>
 
             <ion-item>

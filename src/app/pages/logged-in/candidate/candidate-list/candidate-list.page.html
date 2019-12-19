@@ -82,9 +82,12 @@
     <ion-item-sliding *ngFor="let candidate of candidates">
       <ion-item tappable (click)="rowSelected(candidate)">
         <ion-avatar slot="start">
-          <img [scrollObservable]="container.ionSlideWillChange" [defaultImage]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
-            [lazyLoad]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
-            class="circle" width="100">
+          <img  *ngIf="!candidate.profile_photo" [src]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
+          class="circle" width="100">
+
+          <img  *ngIf=" candidate.profile_photo" [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
+          class="circle" width="100">
+
         </ion-avatar>
         <ion-label>
           <h2>{{ candidate.firstname }} {{ candidate.lastname }}</h2>
