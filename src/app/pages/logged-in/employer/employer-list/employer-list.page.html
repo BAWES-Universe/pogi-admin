@@ -46,8 +46,13 @@
     <ion-item-sliding *ngFor="let employer of employers">
     <ion-item (click)="rowSelected(employer)" tappable>
       <ion-avatar slot="start">
-        <img [scrollObservable]="container.ionSlideWillChange" defaultImage="assets/images/company-logo.png"
-          [lazyLoad]="employer.employer_logo_url" class="circle" width="100">
+        <img *ngIf="employer.employer_logo"
+          [src]="employer.employer_logo_url" class="circle" width="100">
+
+        <img *ngIf="!employer.employer_logo" src="assets/images/company-logo.png"
+          class="circle" width="100">
+
+
       </ion-avatar>
       <ion-label>
         <h2>{{ employer.employer_company_name }}</h2>
