@@ -20,7 +20,7 @@
       <ion-item tappable (click)="rowSelected(tag)">
           <ion-label>
         {{ tag.tag_name_en }}
-        <ion-badge  class="ion-float-right">>{{ tag.tag_candidate_count }}</ion-badge>
+        <ion-badge  class="ion-float-right" *ngIf="tag_candidate_count > 0">>{{ tag.tag_candidate_count }}</ion-badge>
         </ion-label>
       </ion-item>
 
