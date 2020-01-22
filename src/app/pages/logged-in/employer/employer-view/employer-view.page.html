@@ -190,9 +190,9 @@
 
     <div *ngIf="employer && employer.sourceSearch && segment == 'source_search'">
 
-        <ion-list>
-            <ion-card *ngFor="let sourceSearch of employer.sourceSearch">
-                <ion-item *ngFor="let search_param of sourceSearch.search_params">
+        <ion-list *ngFor="let sourceSearch of employer.sourceSearch">
+            <ion-card *ngFor="let search_param of sourceSearch.search_params">
+                <ion-item>
                     <ion-label>
                         <h5>Agent:</h5>
                         <p>{{ sourceSearch.agent.first_name }} {{ sourceSearch.agent.last_name }}</p>
