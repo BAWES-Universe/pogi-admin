@@ -193,23 +193,18 @@
         <ion-list>
             <ion-card *ngFor="let sourceSearch of employer.sourceSearch">
                 <ion-item>
-                    <h5>Search UUID</h5>
-                    <p>{{ sourceSearch.search_uuid }}</p>
+                    <h5>Agent: </h5>
+                    <p>{{ sourceSearch.agent.first_name }} {{ sourceSearch.agent.last_name }}</p>
                 </ion-item>
                 <ion-item>
-                    <h5>Agent UUID</h5>
-                    <p>{{ sourceSearch.agent_uuid }}</p>
+                    <h5>Search Params: </h5>
+                    <label *ngFor="let search_param of sourceSearch.search_params; let i = index;">
+                        {{search_param.param_key}}: {{search_param.param_value}}
+                        <span *ngIf="i + 1 < sourceSearch.search_params.length">,&nbsp;</span>
+                    </label>
                 </ion-item>
                 <ion-item>
-                    <h5>Employer UUID</h5>
-                    <p>{{ sourceSearch.employer_uuid }}</p>
-                </ion-item>
-                <ion-item>
-                    <h5>Search Params</h5>
-                    <p>{{ sourceSearch.search_params }}</p>
-                </ion-item>
-                <ion-item>
-                    <h5>Created At</h5>
+                    <h5>Created At: </h5>
                     <p>{{ sourceSearch.search_datetime }}</p>
                 </ion-item>
             </ion-card>
