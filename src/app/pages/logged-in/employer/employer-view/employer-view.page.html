@@ -192,7 +192,7 @@
 
         <ion-list>
             <ion-card *ngFor="let sourceSearch of employer.sourceSearch">
-                <ion-item>
+                <ion-item *ngFor="let search_param of sourceSearch.search_params">
                     <ion-label>
                         <h5>Agent:</h5>
                         <p>{{ sourceSearch.agent.first_name }} {{ sourceSearch.agent.last_name }}</p>
@@ -201,10 +201,9 @@
                 <ion-item>
                     <ion-label>
                         <h5>Search Params: </h5>
-                        <label *ngFor="let search_param of sourceSearch.search_params; let i = index;">
+                        <p>
                             {{search_param.param_key}}: {{search_param.param_value}}
-                            <span *ngIf="i + 1 < sourceSearch.search_params.length">,&nbsp;</span>
-                        </label>
+                        </p>
                     </ion-label>
                 </ion-item>
                 <ion-item>
