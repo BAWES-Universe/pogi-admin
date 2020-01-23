@@ -25,11 +25,13 @@
   <ion-list>
     <ion-item-sliding *ngFor="let city of cities">
       <ion-item (click)="rowSelected(city)">
-        {{ city.city_name_en }} <br />
+        <ion-label>
+          {{ city.city_name_en }} <br />
         <span class="location">
           <ion-icon name="pin"></ion-icon>
           {{ city.city_latitude }} - {{ city.city_longitude }}
         </span>
+        </ion-label>
       </ion-item>
 
       <ion-item-options side="end">

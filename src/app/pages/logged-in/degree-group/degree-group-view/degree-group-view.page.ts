@@ -7,8 +7,9 @@ import { DegreeService } from 'src/app/services/logged-in/degree.service';
 import { DegreeGroupService } from 'src/app/services/logged-in/degree.group.service';
 //models
 import { DegreeGroup } from 'src/app/models/degree.group';
-import { DegreeFormPage } from '../degree-form/degree-form.page';
 import { Degree } from 'src/app/models/degree';
+//pages
+import { DegreeFormPage } from '../degree-form/degree-form.page';
 
 
 @Component({
@@ -81,10 +82,13 @@ export class DegreeGroupViewPage implements OnInit {
    * Loads the create page
    */
   async create() {
+    let model = new Degree;
+    model.degree_group_uuid = this.degree_group_uuid;
+    
     let modal = await this._modalCtrl.create({
       component: DegreeFormPage,
       componentProps: {
-        model: new Degree
+        model: model
       }
     });
     modal.onDidDismiss().then(e => {

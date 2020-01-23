@@ -16,7 +16,9 @@
   <ion-list>
     <ion-item-sliding *ngFor="let benefit of benefits">
       <ion-item tappable (click)="rowSelected(benefit)">
-        {{ benefit.benefit_name }}
+        <ion-label>
+          {{ benefit.benefit_name }}
+        </ion-label>
       </ion-item>
 
       <ion-item-options side="end">

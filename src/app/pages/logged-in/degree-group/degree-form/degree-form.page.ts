@@ -106,6 +106,7 @@ export class DegreeFormPage implements OnInit {
     this.updateModelDataFromForm();
 
     let action;
+    
     if (!this.model.degree_uuid) {
       // Create
       action = this.degreeService.create(this.model);
