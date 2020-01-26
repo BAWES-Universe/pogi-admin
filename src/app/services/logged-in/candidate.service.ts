@@ -55,6 +55,7 @@ export class CandidateService {
         return this._authHttp.get(url);
     }
 
+
     /**
      * List reported candidates 
      * @param page 
@@ -62,6 +63,14 @@ export class CandidateService {
     listReported(page: number): Observable<any> {
         let url = this._endpoint + '/reported?expand=candidate,agent';
         return this._authHttp.getResponse(url);
+    }
+
+    /**
+     * return job seeking preference
+     */
+    getJobSeekingPref(candidate_uuid): Observable<any> {
+        let url = this._endpoint + '/job-seeking-pref/' + candidate_uuid;
+        return this._authHttp.get(url);
     }
 
     /**

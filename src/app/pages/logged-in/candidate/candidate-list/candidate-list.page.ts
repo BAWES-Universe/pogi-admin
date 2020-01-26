@@ -31,7 +31,6 @@ export class CandidateListPage implements OnInit {
     email: null,
     contact_number: null,
     gender: null,
-    transportation: null,
     city_uuid: null,
     city: null,
     deleted: null
@@ -125,7 +124,6 @@ export class CandidateListPage implements OnInit {
       email: null,
       contact_number: null,
       gender: null,
-      transportation: null,
       city_uuid: null,
       city: null,
       deleted: null
@@ -153,10 +151,6 @@ export class CandidateListPage implements OnInit {
 
     if (this.filterParams.gender && this.filterParams.gender != 'All') {
       url += '&gender=' + this.filterParams.gender;
-    }
-
-    if (this.filterParams.transportation) {
-      url += '&transportation=' + this.filterParams.transportation;
     }
 
     if (this.filterParams.city_uuid) {

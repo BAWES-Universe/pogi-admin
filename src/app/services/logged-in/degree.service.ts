@@ -41,6 +41,7 @@ export class DegreeService {
     create(degree: Degree): Observable<any> {
         const url = this._degreeEndpoint;
         let params = {
+            'degree_group_uuid': degree.degree_group_uuid,
             'name_en': degree.degree_name_en,
             'name_ar': degree.degree_name_ar,
             'sort_order': degree.degree_sort_order
@@ -55,6 +56,7 @@ export class DegreeService {
     update(degree: Degree): Observable<any> {
         const url = this._degreeEndpoint + '/' + degree.degree_uuid;
         let params = {
+            'degree_group_uuid': degree.degree_group_uuid,
             'name_en': degree.degree_name_en,
             'name_ar': degree.degree_name_ar,
             'sort_order': degree.degree_sort_order

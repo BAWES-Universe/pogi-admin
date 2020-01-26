@@ -25,6 +25,13 @@ export class Candidate {
     profile_video: string;
     latitude: number;
     longitude: number;
+    preference_remote: number;
+    is_preference_set: number;
+    preferedCities: any;
+    preferedAreas: any;
+    preferedIndustries: any;
+    preferedJobRoles: any;
+    preferedJobTypes: any;
     city_uuid: string;
     nationality_country_uuid: string;
     status: number;

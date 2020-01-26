@@ -18,8 +18,14 @@ export class CandidateViewPage implements OnInit {
 
   public segment = 'details';
 
+  public JOBSEEK_ACTIVELY_LOOKING_FOR_JOB = '🔥 Actively Looking for a job';
+  public JOBSEEK_NOT_LOOKING_BUT_OPEN_TO_OFFERS = '🙊 Not looking but open to offers';
+  public JOBSEEK_NOT_LOOKING_AND_CLOSED_TO_OFFERS = '🙈 Not looking and closed to offers';
+
   @Input() candidate_uuid: string;
   @Input() candidate: Candidate;
+
+  public tasks: any = [];
 
   constructor(
     public route: ActivatedRoute,
@@ -35,7 +41,7 @@ export class CandidateViewPage implements OnInit {
   ngOnInit() { }
 
   ionViewDidEnter() {
-    if(!this.candidate) {
+    if (!this.candidate) {
       this.candidate_uuid = this.route.snapshot.paramMap.get('candidate_uuid');
       this.loadData();
     }
@@ -52,33 +58,50 @@ export class CandidateViewPage implements OnInit {
     candidate.candidate_uuid = this.candidate_uuid;
 
     this.candidateService.detail(candidate).subscribe(data => {
-      loader.dismiss();
       this.candidate = data;
+      this.loadCandidateJobSeeking(loader);
+
     }, _ => {
       loader.dismiss();
     })
   }
+
+  loadCandidateJobSeeking(loader) {
+
+    this.candidateService.getJobSeekingPref(this.candidate.candidate_uuid).subscribe(jobListingData => {
+      loader.dismiss();
+      if (this.candidate && jobListingData.preference) {
+        this.candidate.preference_remote = jobListingData.preference.preference_remote;
+        this.candidate.preferedCities = jobListingData.preference.cities;
+        this.candidate.preferedAreas = jobListingData.preference.areas;
+        this.candidate.preferedIndustries = jobListingData.preference.industries;
+        this.candidate.preferedJobRoles = jobListingData.preference.jobRoles;
+        this.candidate.preferedJobTypes = jobListingData.preference.jobTypes;
+      }
+    });
+  }
+
 
   /**
    * change status change
    * @param {number} status
    */
   async changeStatus(status: number) {
-    let confirm = await this._alertCtrl.create({
-      header: 'Change Status?',
-      message: 'Are you sure you want to change Candidate Status?',
-      buttons: [
-        {
-          text: 'Yes',
-          handler: () => this.changeStatusConfirmed(status)
-        },
-        {
-          text: 'No'
-        }
-      ]
-    });
-    confirm.present();
-  }
+      let confirm = await this._alertCtrl.create({
+        header: 'Change Status?',
+        message: 'Are you sure you want to change Candidate Status?',
+        buttons: [
+          {
+            text: 'Yes',
+            handler: () => this.changeStatusConfirmed(status)
+          },
+          {
+            text: 'No'
+          }
+        ]
+      });
+      confirm.present();
+    }
 
   /**
    * on status change confirmed 
@@ -86,41 +109,41 @@ export class CandidateViewPage implements OnInit {
    */
   async changeStatusConfirmed(status) {
 
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+      let loader = await this._loadingCtrl.create();
+      loader.present();
 
-    this.candidateService.changeStatus(this.candidate, status).subscribe(jsonResp => {
+      this.candidateService.changeStatus(this.candidate, status).subscribe(jsonResp => {
 
-      if (jsonResp.operation == 'error') {
+        if (jsonResp.operation == 'error') {
 
-        this._alertCtrl.create({
-          header: 'Error!',
-          message: this.commonService.errorMessage(jsonResp.message),
-          buttons: ['OK']
-        }).then(alert => alert.present());
-      }
+          this._alertCtrl.create({
+            header: 'Error!',
+            message: this.commonService.errorMessage(jsonResp.message),
+            buttons: ['OK']
+          }).then(alert => alert.present());
+        }
 
-      if (jsonResp.operation == 'success') {
-        this._toastCtrl.create({
-          message: jsonResp.message,
-          duration: 3000
-        }).then(toast => toast.present());
-      }
+        if (jsonResp.operation == 'success') {
+          this._toastCtrl.create({
+            message: jsonResp.message,
+            duration: 3000
+          }).then(toast => toast.present());
+        }
 
-      loader.dismiss();
+        loader.dismiss();
 
-      this.dismiss();
+        this.dismiss();
 
-    }, _ => {
+      }, _ => {
 
-      loader.dismiss();
-    });
-  }
+        loader.dismiss();
+      });
+    }
 
   /**
    * dismiss view 
    */
   dismiss() {
-    this.location.back();
-  }
+      this.location.back();
+    }
 }

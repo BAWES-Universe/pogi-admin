@@ -97,6 +97,93 @@
 
             <ion-item>
                 <ion-label>
+                    <h5>Job seeking status</h5>
+                    <p>
+                        <span *ngIf="candidate.candidate_job_search_status == 1">
+                            {{ JOBSEEK_ACTIVELY_LOOKING_FOR_JOB }}
+                        </span>
+                        <span *ngIf="candidate.candidate_job_search_status == 2">
+                            {{ JOBSEEK_NOT_LOOKING_BUT_OPEN_TO_OFFERS }}
+                        </span>
+                        <span *ngIf="candidate.candidate_job_search_status == 3">
+                            {{ JOBSEEK_NOT_LOOKING_AND_CLOSED_TO_OFFERS }}
+                        </span>
+                    </p>
+                </ion-label>
+            </ion-item>
+
+            <ion-item>
+                <ion-label>
+                    <h5>Job seeking Pref</h5>
+                    <p class="margin-0">
+                        <span class="prefered-cities"
+                            *ngIf="candidate && candidate.preference_remote">
+                            <label
+                                *ngIf="candidate.preference_remote == 1">{{ "Open for remote work opportunities" }}</label>
+                            <label
+                                *ngIf="candidate.preference_remote == 2">{{ "Not open for remote work opportunities" }}</label>
+                            <span class="separator-pipe"> | </span>
+                        </span>
+
+                        <span class="prefered-cities" *ngIf="
+                                (candidate && candidate.preferedAreas && candidate.preferedAreas.length > 0) || 
+                                (candidate && candidate.preferedCities && candidate.preferedCities.length > 0)
+                            ">
+                            <!--{{"Cities" | translate }}-->
+                            <label *ngFor="let city of candidate.preferedCities; let i = index;">
+                                {{city.city_name_en}}
+                                <span class="separator-comma"
+                                    *ngIf="candidate.preferedAreas.length == 0 && i + 1 < candidate.preferedCities.length">,&nbsp;</span>
+                            </label>
+
+                            <label *ngFor="let area of candidate.preferedAreas; let i = index;">
+                                {{area.area_name_en}}<span
+                                    class="separator-comma"
+                                    *ngIf="i + 1 < candidate.preferedAreas.length">,&nbsp;</span>
+                            </label>
+
+                            <span class="separator-pipe"> | </span>
+                        </span>
+
+                        <span class="prefered-industries"
+                            *ngIf="candidate && candidate.preferedIndustries && candidate.preferedIndustries.length > 0">
+                            <!--{{"Industries" | translate }}-->
+                            <label
+                                *ngFor="let industry of candidate.preferedIndustries; let i = index;">
+                                {{industry.industry_name_en}}<span
+                                    class="separator-comma"
+                                    *ngIf="i + 1 < candidate.preferedIndustries.length">,&nbsp;</span>
+                            </label>
+                            <span class="separator-pipe"> | </span>
+                        </span>
+
+                        <span
+                            *ngIf="candidate && candidate.preferedJobRoles && candidate.preferedJobRoles.length > 0">
+                            <!--{{"Job Roles" | translate }}-->
+                            <label *ngFor="let role of candidate.preferedJobRoles; let i = index;">
+                                {{role.role_name_en}}<span
+                                    class="separator-comma"
+                                    *ngIf="i + 1 < candidate.preferedJobRoles.length">,&nbsp;</span>
+                            </label>
+                            <span class="separator-pipe"> | </span>
+                        </span>
+
+                        <span
+                            *ngIf="candidate && candidate.preferedJobTypes && candidate.preferedJobTypes.length > 0">
+                            <!--{{"Job Types" | translate }}-->
+                            <label
+                                *ngFor="let jobType of candidate.preferedJobTypes; let i = index;">
+                                {{jobType.job_type_name_en}}<span
+                                    class="separator-comma"
+                                    *ngIf="i + 1 < candidate.preferedJobTypes.length">,&nbsp;</span>
+                            </label>
+                        </span>
+                    </p>
+                </ion-label>
+            </ion-item>
+
+            <ion-item>
+                <ion-label>
                     <h5>Language Pref.</h5>
                     <p>{{ candidate.language_pref }}</p>
                 </ion-label>

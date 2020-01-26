@@ -12,23 +12,31 @@
 
   <ion-list *ngIf="degree_group">
     <ion-item>
-      <h5>Degree Group UUID</h5>
+      <ion-label>
+        <h5>Degree Group UUID</h5>
       <p>{{ degree_group.degree_group_uuid }}</p>
+      </ion-label>
     </ion-item>
 
     <ion-item>
-      <h5>Degree Group Name</h5>
+      <ion-label>
+        <h5>Degree Group Name</h5>
       <p>{{ degree_group.degree_group_name_en }}</p>
+      </ion-label>
     </ion-item>
 
     <ion-item>
-      <h5>Degree Group Name - Arabic</h5>
+      <ion-label>
+        <h5>Degree Group Name - Arabic</h5>
       <p>{{ degree_group.degree_group_name_ar }}</p>
+      </ion-label>
     </ion-item>
 
     <ion-item>
+     <ion-label>
       <h5>Degree Group Sort Order</h5>
       <p>{{ degree_group.degree_group_sort_order }}</p>
+     </ion-label>
     </ion-item>
   </ion-list>
 
