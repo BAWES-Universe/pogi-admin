@@ -11,6 +11,38 @@
 
 <ion-content class="ion-padding">
 
+    <ion-card class="alert alert-warning" *ngIf="inCompleteRequiredTasks.length > 0 || inCompleteOptionalTasks.length > 0">
+        <ion-card-header>
+            <ion-card-title>
+                Incomplete details
+            </ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+            <ion-list>
+
+                <ion-list-header *ngIf="inCompleteOptionalTasks.length > 0">
+                    Optional Tasks ({{ inCompleteOptionalTasks.length }})
+                </ion-list-header>
+
+                <ion-item *ngFor="let inCompleteOptionalTask of inCompleteOptionalTasks">
+                    <ion-label>
+                        {{ inCompleteOptionalTask }}
+                    </ion-label>
+                </ion-item>
+
+                <ion-list-header *ngIf="inCompleteRequiredTasks.length > 0">
+                    Required Tasks ({{ inCompleteRequiredTasks.length }})
+                </ion-list-header>
+
+                <ion-item *ngFor="let inCompleteRequiredTask of inCompleteRequiredTasks">
+                    <ion-label>
+                        {{ inCompleteRequiredTask }}
+                    </ion-label>
+                </ion-item>
+            </ion-list>
+        </ion-card-content>
+    </ion-card>
+
     <div *ngIf="candidate">
         <ion-segment [(ngModel)]="segment">
             <ion-segment-button value="details">
@@ -36,11 +68,13 @@
 
             <ion-avatar item-left *ngIf="candidate.profile_photo">
 
-                <img  *ngIf="!candidate.profile_photo" [src]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
-                class="circle" width="100">
-      
-                <img  *ngIf=" candidate.profile_photo" [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
-                class="circle" width="100">
+                <img *ngIf="!candidate.profile_photo"
+                    [src]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
+                    class="circle" width="100">
+
+                <img *ngIf=" candidate.profile_photo"
+                    [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
+                    class="circle" width="100">
 
             </ion-avatar>
 
@@ -116,8 +150,7 @@
                 <ion-label>
                     <h5>Job seeking Pref</h5>
                     <p class="margin-0">
-                        <span class="prefered-cities"
-                            *ngIf="candidate && candidate.preference_remote">
+                        <span class="prefered-cities" *ngIf="candidate && candidate.preference_remote">
                             <label
                                 *ngIf="candidate.preference_remote == 1">{{ "Open for remote work opportunities" }}</label>
                             <label
@@ -137,8 +170,7 @@
                             </label>
 
                             <label *ngFor="let area of candidate.preferedAreas; let i = index;">
-                                {{area.area_name_en}}<span
-                                    class="separator-comma"
+                                {{area.area_name_en}}<span class="separator-comma"
                                     *ngIf="i + 1 < candidate.preferedAreas.length">,&nbsp;</span>
                             </label>
 
@@ -148,33 +180,26 @@
                         <span class="prefered-industries"
                             *ngIf="candidate && candidate.preferedIndustries && candidate.preferedIndustries.length > 0">
                             <!--{{"Industries" | translate }}-->
-                            <label
-                                *ngFor="let industry of candidate.preferedIndustries; let i = index;">
-                                {{industry.industry_name_en}}<span
-                                    class="separator-comma"
+                            <label *ngFor="let industry of candidate.preferedIndustries; let i = index;">
+                                {{industry.industry_name_en}}<span class="separator-comma"
                                     *ngIf="i + 1 < candidate.preferedIndustries.length">,&nbsp;</span>
                             </label>
                             <span class="separator-pipe"> | </span>
                         </span>
 
-                        <span
-                            *ngIf="candidate && candidate.preferedJobRoles && candidate.preferedJobRoles.length > 0">
+                        <span *ngIf="candidate && candidate.preferedJobRoles && candidate.preferedJobRoles.length > 0">
                             <!--{{"Job Roles" | translate }}-->
                             <label *ngFor="let role of candidate.preferedJobRoles; let i = index;">
-                                {{role.role_name_en}}<span
-                                    class="separator-comma"
+                                {{role.role_name_en}}<span class="separator-comma"
                                     *ngIf="i + 1 < candidate.preferedJobRoles.length">,&nbsp;</span>
                             </label>
                             <span class="separator-pipe"> | </span>
                         </span>
 
-                        <span
-                            *ngIf="candidate && candidate.preferedJobTypes && candidate.preferedJobTypes.length > 0">
+                        <span *ngIf="candidate && candidate.preferedJobTypes && candidate.preferedJobTypes.length > 0">
                             <!--{{"Job Types" | translate }}-->
-                            <label
-                                *ngFor="let jobType of candidate.preferedJobTypes; let i = index;">
-                                {{jobType.job_type_name_en}}<span
-                                    class="separator-comma"
+                            <label *ngFor="let jobType of candidate.preferedJobTypes; let i = index;">
+                                {{jobType.job_type_name_en}}<span class="separator-comma"
                                     *ngIf="i + 1 < candidate.preferedJobTypes.length">,&nbsp;</span>
                             </label>
                         </span>
