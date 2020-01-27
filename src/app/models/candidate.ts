@@ -6,6 +6,8 @@ import { CandidateTag } from './candidate.tag';
 import { City } from "./city";
 import { CandidateBookmark } from './candidate.bookmark';
 import { CandidateConclusion } from './candidate.conclusion';
+import { CandidateSkill } from './candidate.skill';
+import { CandidateLanguage } from './candidate.language';
 
 export class Candidate {
     candidate_uuid: string;
@@ -35,15 +37,18 @@ export class Candidate {
     city_uuid: string;
     nationality_country_uuid: string;
     status: number;
+    isProfileCompleted: boolean;
     candidate_created_at: string;
     candidate_updated_at: number;
     country: Country;
     city: City;
     nationality: Country;
+    candidateLanguages: CandidateLanguage[];
+    candidateSkills: CandidateSkill[];
     candidateConclusions: CandidateConclusion[];
     candidateBookmarks: CandidateBookmark[];
-    candidateEducation: CandidateEducation[];
-    candidateExperience: CandidateExperience[];
+    candidateEducations: CandidateEducation[];
+    candidateExperiences: CandidateExperience[];
     candidateJobApplication: CandidateJobApplication[];
     candidateTag: CandidateTag[];
 }
