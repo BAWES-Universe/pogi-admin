@@ -46,10 +46,12 @@ export class CandidateListPage implements OnInit {
     public _modalCtrl: ModalController
   ) { }
 
-  ngOnInit() { }
+  ngOnInit() { 
+    this.loadData(this.currentPage);
+  }
 
   ionViewDidEnter() {
-    this.loadData(this.currentPage);
+    
   }
 
   /**
