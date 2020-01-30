@@ -180,6 +180,7 @@
         </ion-grid>
 
         <ion-list class="applicants-list">
+          
           <candidate [candidate]="candidate" selectable="1" *ngFor="let candidate of job.applicants"
             [job_id]="this.job.job_uuid"></candidate>
 
