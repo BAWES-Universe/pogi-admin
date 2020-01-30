@@ -1,6 +1,11 @@
 
-    .item ion-avatar ion-img, 
-    .item ion-avatar img {
+    ion-item ion-avatar {
+        width: 70px;
+        height: 70px;
+    }    
+    
+    ion-item ion-avatar ion-img, 
+    ion-item ion-avatar img {
         width: 70px;
         height: 70px;
         padding: 1px;
@@ -8,7 +13,8 @@
         margin: 1px 0;
     }
 
-    .item {
+    ion-item {
+        --inner-border-width: 0;
         border-radius: 4px;
         background-color: #ffffff;
         box-shadow: 0 0 2px 0 rgba(0, 0, 0, 0.2)!important;
@@ -18,10 +24,10 @@
         border: none !important;
     }
     
-    .item ,
+    ion-item ,
     .item-wrapper {
         border-radius: 4px;
-        margin: 0 10px 10px 0;
+        margin: 0 5px 3px 5px;
         box-shadow: 0 2px 4px 0 rgba(0, 0, 0, 0.08);
         
         .item-inner {
@@ -29,12 +35,7 @@
         }
     }
 
-    .item {
-        margin-bottom: 3px;
-        margin-top: 0px;
-    }
-
-    .label {
+    ion-label {
 
         margin: 0px 8px 2px 0 !important;
         
