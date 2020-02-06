@@ -714,6 +714,13 @@ const routes: Routes = [
     }
   },
   {
+    path: 'image-error',
+    loadChildren: './pages/logged-in/image-error/image-error.module#ImageErrorPageModule',
+    data: {
+      name: 'ImageErrorPage'
+    }
+  },
+  {
     path: '**',
     redirectTo: 'not-found'
   }

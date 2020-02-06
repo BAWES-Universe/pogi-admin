@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-toggle>
+          <ion-button>
+              <ion-icon slot="icon-only" name="menu"></ion-icon>
+            </ion-button>
+      </ion-menu-toggle>
+    </ion-buttons>
+    <ion-title>Image Errors </ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-refresher *ngIf="isMobile" (ionRefresh)="doRefresh($event)">
+    <ion-refresher-content pullingIcon="arrow-dropdown" pullingText="Pull to refresh" refreshingSpinner="circles"
+      refreshingText="Refreshing...">
+    </ion-refresher-content>
+  </ion-refresher>
+
+  <loading-modal [loading]="loading" type="text"></loading-modal>
+
+  <ion-list>
+    <ion-item-sliding *ngFor="let row of errorsList">
+      <ion-item (click)="rowSelected(row)">
+        <ion-label>
+          {{ row.user_image }} <br />
+        <span class="location">
+          {{ row.user_type }} - {{ row.user_uuid }}
+        </span>
+        </ion-label>
+      </ion-item>
+
+      <ion-item-options side="end">
+        <ion-button color="danger" (click)="delete(row)">
+          <ion-icon name="trash"></ion-icon>
+          Delete
+        </ion-button>
+      </ion-item-options>
+
+    </ion-item-sliding>
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+  <div class="no-data ion-text-center" *ngIf="errorsList && errorsList.length == 0">No Error Image Found</div>
+</ion-content>
