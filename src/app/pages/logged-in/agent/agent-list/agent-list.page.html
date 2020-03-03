@@ -57,7 +57,7 @@
 
   <ion-list>
     <ion-item-sliding *ngFor="let agent of agents">
-      <ion-item (click)="rowSelected(agent)" tappable >
+      <ion-item (click)="rowSelected(agent)" tappable>
         <ion-avatar slot="start">
           <img *ngIf="agent.profile_photo" [src]="agent.profile_photo_url">
           <img *ngIf="!agent.profile_photo" src="assets/images/profile-male.jpg">
@@ -66,10 +66,19 @@
           <h3>
             {{ agent.first_name }} {{ agent.last_name }}
           </h3>
+          <p>Email:
+            <span>{{agent.email}}</span>
+          </p>
+          <p *ngIf="agent.contact_number">Contact number:
+            <span>{{agent.contact_number}}</span>
+          </p>
           <p>Status:
             <span *ngIf="agent.status && !agent.is_deleted">Active</span>
             <span *ngIf="!agent.status && !agent.is_deleted">In Active</span>
             <span *ngIf="agent.is_deleted">Deleted</span>
+          </p>
+          <p>Created at:
+            <span>{{agent.created_at}}</span>
           </p>
         </ion-label>
       </ion-item>

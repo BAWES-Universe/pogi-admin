@@ -8,7 +8,7 @@
   <div class='loginCard'>
     <div class='authArea'>
       <!-- Login Form -->
-      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="classicInput" novalidate>
+      <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" (keyup.enter)="onSubmit()" class="classicInput" novalidate>
         <ion-input type="text" #usernameInput formControlName="username" placeholder="Your Username"></ion-input>
         <ion-input type="password" #passwordInput formControlName="password" placeholder="Your Password"></ion-input>
         <div  class="ion-text-center">

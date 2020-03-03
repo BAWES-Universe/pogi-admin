@@ -17,9 +17,9 @@ import { environment } from 'src/environments/environment';
   templateUrl: 'app.component.html'
 })
 export class AppComponent {
-  
+
   public isLogin = false;
-  
+
   public updatesAvailable;
 
   public pages = [];
@@ -43,7 +43,7 @@ export class AppComponent {
       this.statusBar.styleDefault();
       this.splashScreen.hide();
     });
-  
+
     // used for an example of ngFor and navigation
     this.pages = [
       {
@@ -51,6 +51,7 @@ export class AppComponent {
         menu: [
           { title: 'Stat', component: '/home'},
           { title: 'Admin', component: '/admin-list'},
+          { title: 'Image Errors', component: '/image-error'},
         ]
       },
       {
@@ -128,10 +129,10 @@ export class AppComponent {
 
         // Allow the app to stabilize first, before starting polling for updates with `interval()`.
         const appIsStable$ = this.appRef.isStable.pipe(first(isStable => isStable === true));
-        const updateInterval$ = interval(60 * 1000);// every minute 
+        const updateInterval$ = interval(60 * 1000);// every minute
         const updateIntervalOnceAppIsStable$ = concat(appIsStable$, updateInterval$);
 
-        updateIntervalOnceAppIsStable$.subscribe(() => { 
+        updateIntervalOnceAppIsStable$.subscribe(() => {
           this.updates.checkForUpdate().then(value => {
             console.log('new update available');
           });
@@ -146,7 +147,7 @@ export class AppComponent {
         }, reason => {
           console.error('service worker update activation failed', reason);
         });
-      } 
+      }
     }
 
     // Initiate the access token request which determines login status.
@@ -154,27 +155,27 @@ export class AppComponent {
   }
 
   /**
-   * When user select refresh on udpate available prompt 
+   * When user select refresh on udpate available prompt
    */
   onUpdateAlertRefresh() {
 
     if (!this.updatesAvailable) {
-      return this.updatesAvailable = null; 
+      return this.updatesAvailable = null;
     }
-      
+
     this.updates.activateUpdate().then(() => document.location.reload());
   }
 
   /**
-   * When user select close on udpate available prompt 
+   * When user select close on udpate available prompt
    */
   onUpdateAlertClose() {
     this.updatesAvailable = false;
   }
 
   /**
-   * open page 
-   * @param page 
+   * open page
+   * @param page
    */
   openPage(page) {
     // Reset the content nav to have just this page

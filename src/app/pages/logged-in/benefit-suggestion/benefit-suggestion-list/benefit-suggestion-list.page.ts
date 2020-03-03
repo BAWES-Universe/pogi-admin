@@ -2,9 +2,9 @@ import { Component, OnInit } from '@angular/core';
 import { AlertController, ToastController, ModalController, LoadingController } from '@ionic/angular';
 import { Router } from '@angular/router';
 import { PreLoad } from 'src/app/util/preLoad';
-//models 
+//models
 import { BenefitSuggestion } from 'src/app/models/benefit.suggestion';
-//services 
+//services
 import { CommonService } from 'src/app/services/common.service';
 import { BenefitSuggestionService } from 'src/app/services/logged-in/benefit.suggestion.service';
 import { BenefitSuggestionFormPage } from '../benefit-suggestion-form/benefit-suggestion-form.page';
@@ -43,7 +43,7 @@ export class BenefitSuggestionListPage implements OnInit {
 
   /**
    * load list
-   * @param page 
+   * @param page
    */
   loadData(page: number) {
     this.loading = true;
@@ -59,7 +59,7 @@ export class BenefitSuggestionListPage implements OnInit {
 
   /**
    * Infinite scroll functionality
-   * @param infiniteScroll 
+   * @param infiniteScroll
    */
   doInfinite(infiniteScroll) {
 
@@ -104,7 +104,7 @@ export class BenefitSuggestionListPage implements OnInit {
 
   /**
    * Edit
-   * @param model 
+   * @param model
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
@@ -123,17 +123,17 @@ export class BenefitSuggestionListPage implements OnInit {
 
   /**
    * Delete degree
-   * @param model 
+   * @param model
    */
   async delete(model) {
-    
+
     let confirm = await this._alertCtrl.create({
-      header: 'Delete Degree?',
-      message: 'Are you sure you want to delete this Degree?',
+      header: 'Delete Benefit?',
+      message: 'Are you sure you want to delete this Benefit?',
       buttons: [
         {
           text: 'Yes',
-          handler: () => this.confirmDelete(model)             
+          handler: () => this.confirmDelete(model)
         },
         {
           text: 'No'

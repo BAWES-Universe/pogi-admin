@@ -62,6 +62,7 @@ import { EmployerReachOutLimitFormPageModule } from './pages/logged-in/employer/
 import { JobTypeFormPageModule } from './pages/logged-in/job/job-type/job-type-form/job-type-form.module';
 import { SelectiveLoadingStrategy } from './util/SelectiveLoadingStrategy';
 import { RoleFormPageModule } from './pages/logged-in/role-group/role-form/role-form.module';
+import {ImageErrorPageModule} from "./pages/logged-in/image-error/image-error.module";
 
 export function startupServiceFactory(authService: AuthService): Function {
   return () => authService.load();
@@ -83,7 +84,7 @@ export function startupServiceFactory(authService: AuthService): Function {
     IonicModule.forRoot(),
     AppRoutingModule,
     ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.serviceWorker }),
-    //modal pages 
+    //modal pages
     CityFormPageModule,
     BenefitSuggestionFormPageModule,
     ConclusionFormPageModule,
@@ -122,15 +123,16 @@ export function startupServiceFactory(authService: AuthService): Function {
     EmployerReachOutLimitFormPageModule,
     JobTypeFormPageModule,
     RoleFormPageModule,
-    CountryPageModule
+    CountryPageModule,
+    ImageErrorPageModule
   ],
   providers: [
     StatusBar,
     SplashScreen,
     SelectiveLoadingStrategy,
-    { 
-      provide: RouteReuseStrategy, 
-      useClass: IonicRouteStrategy 
+    {
+      provide: RouteReuseStrategy,
+      useClass: IonicRouteStrategy
     },
     {
       // Provider for APP_INITIALIZER

@@ -209,6 +209,14 @@
 
             <ion-item>
                 <ion-label>
+                    <h5>Is email verified?</h5>
+                    <p *ngIf="candidate.email_verification">Yes</p>
+                    <p *ngIf="!candidate.email_verification">No</p>
+                </ion-label>
+            </ion-item>
+
+            <ion-item>
+                <ion-label>
                     <h5>Language Pref.</h5>
                     <p>{{ candidate.language_pref }}</p>
                 </ion-label>
