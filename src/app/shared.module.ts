@@ -7,14 +7,16 @@ import { CandidateModule } from './components/candidate/candidate.module';
 import { SelectSearchModule } from './components/select-search/select-search.module';
 //pipes
 import { TimeAgoPipe } from './pipes/timeago.pipe';
+import {ConvertToBoldPipe} from "./pipes/convert-to-bold";
 
 
 /**
- * Common module to import for ionic pages 
+ * Common module to import for ionic pages
  */
 @NgModule({
   declarations: [
  //   DistancePipe,
+    ConvertToBoldPipe,
     TimeAgoPipe
   ],
   imports: [
@@ -28,6 +30,7 @@ import { TimeAgoPipe } from './pipes/timeago.pipe';
     LazyLoadImageModule,
   //  DistancePipe,
     TimeAgoPipe,
+    ConvertToBoldPipe,
     LoadingModalModule,
     NoItemsModule,
     CandidateModule,

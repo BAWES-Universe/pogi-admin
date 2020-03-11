@@ -4,5 +4,5 @@ export const environment = {
   apiEndpoint: 'https://admin99811042.api.pogi.io/v1',
   environmentName: 'Production Server',
   s3Domain: 'pogi-uploads-server',
-  serviceWorker: true
+  serviceWorker: false
 }
