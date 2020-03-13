@@ -10,7 +10,7 @@
     <ion-title>Majors </ion-title>
     </ion-toolbar>
 
-    <ion-searchbar (ionInput)="onSearchInput($event)" [(value)]="query" [debounce]="1000" placeholder="Search Majors"></ion-searchbar>
+    <ion-searchbar (ionChange)="onSearchInput($event)" [(value)]="query" [debounce]="1000" placeholder="Search Majors"></ion-searchbar>
     <ion-item>
       <ion-label>Added by candidates</ion-label>
       <ion-checkbox [(ngModel)]="data_source" (ionChange)="loadData(1)" value="1"></ion-checkbox>

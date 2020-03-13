@@ -1,6 +1,6 @@
 <ion-searchbar
     [(value)]="searchInput"
-    (ionInput)="searchFilter($event)"
+    (ionChange)="searchFilter($event)"
     debounce=250>
 </ion-searchbar>
 

@@ -13,7 +13,7 @@
 
 <ion-content>
 
-    <ion-searchbar (ionInput)="onSearchInput($event)" [(value)]="keyword" placeholder="Search Conclusions..."></ion-searchbar>
+    <ion-searchbar (ionChange)="onSearchInput($event)" [(value)]="keyword" placeholder="Search Conclusions..."></ion-searchbar>
 
     <ion-list>
         <ion-item-sliding *ngFor="let conclusion of conclusions">

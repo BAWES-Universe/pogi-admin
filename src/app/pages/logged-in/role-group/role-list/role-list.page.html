@@ -10,7 +10,7 @@
     <ion-title>All Role </ion-title>
   </ion-toolbar>
 
-  <ion-searchbar (ionInput)="onSearchInput($event)" [(value)]="query" [debounce]="1000" placeholder="Search Role"></ion-searchbar>
+  <ion-searchbar (ionChange)="onSearchInput($event)" [(value)]="query" [debounce]="1000" placeholder="Search Role"></ion-searchbar>
 
   <ion-item>
     <ion-label>Added by employer</ion-label>

@@ -9,7 +9,7 @@
           Choose Agent
       </ion-title>
   </ion-toolbar>
-  <ion-searchbar (ionInput)="onSearchInput($event)" [(value)]="query" placeholder="Search Agent"></ion-searchbar>
+  <ion-searchbar (ionChange)="onSearchInput($event)" [(value)]="query" placeholder="Search Agent"></ion-searchbar>
 </ion-header>
 <ion-content  class="ion-padding" >
 

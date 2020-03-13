@@ -18,7 +18,7 @@
     </ion-refresher-content>
   </ion-refresher>
 
-  <ion-searchbar (ionInput)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search City"></ion-searchbar>
+  <ion-searchbar (ionChange)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search City"></ion-searchbar>
 
   <loading-modal [loading]="loading" type="text"></loading-modal>
 

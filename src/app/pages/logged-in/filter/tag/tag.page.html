@@ -3,7 +3,7 @@
         <ion-buttons slot="start">
             <ion-back-button></ion-back-button>
         </ion-buttons>
-        <ion-searchbar (ionInput)="onSearchInput($event)" [(value)]="query" [debounce]="200" placeholder="Search {{tagListData && tagListData.length}} Tags"></ion-searchbar>
+        <ion-searchbar (ionChange)="onSearchInput($event)" [(value)]="query" [debounce]="200" placeholder="Search {{tagListData && tagListData.length}} Tags"></ion-searchbar>
     </ion-toolbar>
 </ion-header>
 <ion-content  class="ion-padding" >
