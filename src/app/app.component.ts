@@ -237,6 +237,7 @@ export class AppComponent {
    */
   logout()
   {
+    this.menuCtrl.close();
     this._auth.logout('Logged out by admin');
   }
 }

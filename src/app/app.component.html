@@ -1,40 +1,41 @@
 <ion-app>
-  <ion-split-pane>
-    <ion-menu *ngIf="isLogin">
+  <ion-split-pane contentId="main">
+    <ion-menu contentId="main" *ngIf="isLogin">
       <ion-header>
         <ion-toolbar>
           <ion-title>Menu</ion-title>
         </ion-toolbar>
       </ion-header>
       <ion-content>
-        <ion-list *ngFor="let a of pages" lines="none">
-          <ion-list-header>
-            {{ a.title }}
-          </ion-list-header>
-          <ion-menu-toggle auto-hide="false" *ngFor="let page of a.menu">
-            <ion-item [routerDirection]="'root'" [routerLink]="[page.component]">
-              <ion-label>
-                {{page.title}}
-              </ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-        </ion-list>
+        <ion-list lines="none">
+          <ng-container *ngFor="let a of pages">
+            <ion-list-header>
+              {{ a.title }}
+            </ion-list-header>
+            <ion-menu-toggle auto-hide="false" *ngFor="let page of a.menu">
+              <ion-item [routerDirection]="'root'" [routerLink]="[page.component]">
+                <ion-label>
+                  {{page.title}}
+                </ion-label>
+              </ion-item>
+            </ion-menu-toggle>
+          </ng-container>
 
-         <ion-menu-toggle>
-            <ion-item tappable (click)="logout()">
-             <ion-label>
+          <ion-item tappable (click)="logout()">
+            <ion-label>
               Sign Out
-             </ion-label>
-            </ion-item>
-          </ion-menu-toggle>
-
+            </ion-label>
+          </ion-item> 
+        </ion-list>
       </ion-content>
     </ion-menu>
-    <ion-router-outlet main></ion-router-outlet>
+
+    <ion-router-outlet id="main"></ion-router-outlet>
 
     <!-- service worker update message -->
 
-    <update-alert *ngIf="updatesAvailable" (onRefresh)="onUpdateAlertRefresh()" (onClose)="onUpdateAlertClose()"></update-alert>
+    <update-alert *ngIf="updatesAvailable" (onRefresh)="onUpdateAlertRefresh()" (onClose)="onUpdateAlertClose()">
+    </update-alert>
 
   </ion-split-pane>
 </ion-app>
