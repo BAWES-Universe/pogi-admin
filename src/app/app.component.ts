@@ -128,14 +128,16 @@ export class AppComponent {
         navigator.serviceWorker.register('./ngsw-worker.js');
 
         // Allow the app to stabilize first, before starting polling for updates with `interval()`.
-        const appIsStable$ = this.appRef.isStable.pipe(first(isStable => isStable === true));
+        //const appIsStable$ = this.appRef.isStable.pipe(first(isStable => isStable === true));
         const updateInterval$ = interval(60 * 1000);// every minute
-        const updateIntervalOnceAppIsStable$ = concat(appIsStable$, updateInterval$);
+        //const updateIntervalOnceAppIsStable$ = concat(appIsStable$, updateInterval$);
 
-        updateIntervalOnceAppIsStable$.subscribe(() => {
-          this.updates.checkForUpdate().then(value => {
-            console.log('new update available');
-          });
+        updateInterval$.subscribe(() => {
+          if (this.updates.isEnabled) {
+            this.updates.checkForUpdate().then(value => {
+              //console.log('cheked for update available', value);
+            });
+          }
         });
 
         this.updates.available.subscribe(() => {
