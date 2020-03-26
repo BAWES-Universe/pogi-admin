@@ -4,7 +4,7 @@
             <ion-back-button defaultHref="home"></ion-back-button>
         </ion-buttons>
 
-        <ion-title>{{ jobType.job_type_name_en }}</ion-title>
+        <ion-title *ngIf="jobType">{{ jobType.job_type_name_en }}</ion-title>
     </ion-toolbar>
 </ion-header>
 
