@@ -1,9 +1,7 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-button clear color="primary" (click)="close()">
-        <ion-icon role="img" name="arrow-back"></ion-icon>
-      </ion-button>
+      <ion-back-button (click)="close()"></ion-back-button>
     </ion-buttons>
 
     <ion-title>{{ operation }}</ion-title>
@@ -38,7 +36,7 @@
       <ion-item (click)="selectCountry()" tappable>
         <ion-label position="floating">Country</ion-label>
         <ion-input type="text" formControlName="country"></ion-input>
-      </ion-item> 
+      </ion-item>
     </ion-list>
   </form>
 </ion-content>

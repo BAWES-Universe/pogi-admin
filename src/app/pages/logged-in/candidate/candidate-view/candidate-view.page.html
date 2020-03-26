@@ -1,7 +1,7 @@
 <ion-header>
     <ion-toolbar>
         <ion-buttons slot="start">
-            <ion-back-button></ion-back-button>
+            <ion-back-button defaultHref="home"></ion-back-button>
         </ion-buttons>
         <ion-title *ngIf="candidate">
             {{ candidate.firstname }} {{ candidate.lastname }}
@@ -161,7 +161,7 @@
                         </span>
 
                         <span class="prefered-cities" *ngIf="
-                                (candidate && candidate.preferedAreas && candidate.preferedAreas.length > 0) || 
+                                (candidate && candidate.preferedAreas && candidate.preferedAreas.length > 0) ||
                                 (candidate && candidate.preferedCities && candidate.preferedCities.length > 0)
                             ">
                             <!--{{"Cities" | translate }}-->
