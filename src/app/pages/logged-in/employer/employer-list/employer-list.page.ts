@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { PreLoad } from 'src/app/util/preLoad';
+import {AlertController, LoadingController, ToastController} from '@ionic/angular';
 // services
 import { EmployerService } from 'src/app/services/logged-in/employer.service';
+import {CommonService} from '../../../../services/common.service';
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 // models
 import { Employer } from 'src/app/models/employer';
-import {AlertController, LoadingController, ToastController} from '@ionic/angular';
-import {CommonService} from '../../../../services/common.service';
 
 
 @Component({
@@ -31,6 +32,7 @@ export class EmployerListPage implements OnInit {
 
   constructor(
     public router: Router,
+    public imageErrorService: ImageErrorService,
     public employerService: EmployerService,
     public _alertCtrl: AlertController,
     public _toastCtrl: ToastController,
@@ -180,5 +182,20 @@ export class EmployerListPage implements OnInit {
     }, _ => {
       loader.dismiss();
     });
+  }
+
+  /**
+   * log image load error in backend 
+   * @param employer 
+   */
+  onImageLoadError(employer) {
+
+    this.imageErrorService.create(
+      employer.employer_uuid,
+      employer.employer_logo,
+      'employer'
+    );
+
+    employer.employer_logo = null;
   }
 }

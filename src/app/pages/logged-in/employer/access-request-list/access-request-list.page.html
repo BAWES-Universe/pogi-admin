@@ -14,8 +14,9 @@
 
   <ion-list *ngIf="requests">
     <ion-item (click)="rowSelected(request)" tappable *ngFor="let request of requests">
-      <ion-avatar slot="start" *ngIf="request.employer.employer_logo_url">
-        <img [src]="request.employer.employer_logo_url">
+      <ion-avatar slot="start">
+        <ion-img *ngIf="request.employer.employer_logo_url" (ionError)="onImageLoadError(request.employer)" [src]="request.employer.employer_logo_url"></ion-img>
+        <ion-img *ngIf="!request.employer.employer_logo_url" src="assets/images/company-logo.png"></ion-img>
       </ion-avatar>
       <ion-label>
         <h2>Employer : {{ request.employer.employer_company_name }}</h2>

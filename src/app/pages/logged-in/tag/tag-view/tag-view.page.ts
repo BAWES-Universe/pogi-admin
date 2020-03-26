@@ -8,6 +8,7 @@ import { Candidate } from 'src/app/models/candidate';
 import { CommonService } from 'src/app/services/common.service';
 import { TagService } from 'src/app/services/logged-in/tag.service';
 import { CandidateService } from 'src/app/services/logged-in/candidate.service';
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 
 
 @Component({
@@ -39,6 +40,7 @@ constructor(
   public _alertCtrl: AlertController,
   public _toastCtrl: ToastController,
   public tagService: TagService,
+  public imageErrorService: ImageErrorService,
   public candidateService: CandidateService
 ) {  
 }
@@ -186,5 +188,20 @@ async deleteConfirmed(model) {
         this.loadCandidates(1);//load first page
       }      
     });
+  }
+
+  /**
+   * log image load error in backend 
+   * @param candidate 
+   */
+  onImageLoadError(candidate) {
+
+    this.imageErrorService.create(
+      candidate.candidate_uuid,
+      candidate.profile_photo,
+      'candidate'
+    );
+
+    candidate.profile_photo = null;
   }
 }

@@ -6,6 +6,7 @@ import { AgentService } from 'src/app/services/logged-in/agent.service';
 import { PaymentService } from 'src/app/services/logged-in/payment.service';
 import { CommonService } from 'src/app/services/common.service';
 import { InvoiceService } from 'src/app/services/logged-in/invoice.service';
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 //models
 import { Agent } from 'src/app/models/agent';
 import { StripeSource } from 'src/app/models/stripe.source';
@@ -56,7 +57,8 @@ export class AgentViewPage implements OnInit {
     public agentService: AgentService,
     public commonService: CommonService,
     public paymentService: PaymentService,
-    public invoiceService: InvoiceService
+    public invoiceService: InvoiceService,
+    public imageErrorService: ImageErrorService
   ) {
   }
 
@@ -224,5 +226,33 @@ export class AgentViewPage implements OnInit {
    */
   showEmployerDetail(employer) {
     this.router.navigate(['employer-view', employer.employer_uuid]);
+  }
+
+  onCardLoadError() {
+
+  }
+
+  onEmployerLogoError(employer) {
+
+    this.imageErrorService.create(
+      employer.employer_uuid,
+      employer.employer_logo,
+      'employer'
+    );    
+     
+    employer.employer_logo = null; 
+  }
+
+  onImageLoadError() { 
+
+    this.imageErrorService.create(
+      this.agent.agent_uuid,
+      this.agent.profile_photo,
+      'agent'
+    );    
+    
+    this.agent.profile_photo = null; 
+
+    this.getInitials();
   }
 }

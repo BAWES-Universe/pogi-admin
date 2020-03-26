@@ -5,10 +5,12 @@ import { PreLoad } from 'src/app/util/preLoad';
 // services
 import { CommonService } from 'src/app/services/common.service';
 import { CandidateService } from 'src/app/services/logged-in/candidate.service';
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 // models
 import { Candidate } from 'src/app/models/candidate';
-import { CityPage } from '../../filter/city/city.page';
 import { City } from 'src/app/models/city';
+//pages
+import { CityPage } from '../../filter/city/city.page';
 
 
 @Component({
@@ -42,16 +44,17 @@ export class CandidateListPage implements OnInit {
     public _toastCtrl: ToastController,
     public _alertCtrl: AlertController,
     public commonService: CommonService,
+    public imageErrorService: ImageErrorService,
     public candidateService: CandidateService,
     public _modalCtrl: ModalController
   ) { }
 
-  ngOnInit() { 
+  ngOnInit() {
     this.loadData(this.currentPage);
   }
 
   ionViewDidEnter() {
-    
+
   }
 
   /**
@@ -225,6 +228,21 @@ export class CandidateListPage implements OnInit {
     }, _ => {
       loader.dismiss();
     });
+  }
+
+  /**
+   * log image load error in backend 
+   * @param candidate 
+   */
+  onImageLoadError(candidate) {
+
+    this.imageErrorService.create(
+      candidate.candidate_uuid,
+      candidate.profile_photo,
+      'candidate'
+    );
+
+    candidate.profile_photo = null;
   }
 }
 

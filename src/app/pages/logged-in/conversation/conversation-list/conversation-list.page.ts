@@ -6,6 +6,7 @@ import { Conversation } from '../../../../models/conversation';
 import { LoadingController, Events } from '@ionic/angular';
 //service
 import { ConversationService } from 'src/app/services/logged-in/conversation.service';
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 
 
 @Component({
@@ -41,6 +42,7 @@ export class ConversationListPage implements OnInit {
         public _loadingCtrl: LoadingController,
         public events: Events,
         public router: Router,
+        public imageErrorService: ImageErrorService,
         public _conversationService: ConversationService
     ) { 
     }
@@ -137,5 +139,16 @@ export class ConversationListPage implements OnInit {
             let colorNumber = (initialsFinal.charCodeAt(0)) % this.bgColorsAvailable.length;
             return this.bgColorsAvailable[colorNumber];
         }
+    }
+    
+    onImageLoadError(candidate) {
+
+        this.imageErrorService.create(
+          candidate.candidate_uuid,
+          candidate.profile_photo,
+          'candidate'
+        );
+    
+        candidate.profile_photo = null;
     }
 }

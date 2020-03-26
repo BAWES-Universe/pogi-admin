@@ -7,7 +7,7 @@
     </ion-toolbar>
 </ion-header>
 
-<ion-content  class="ion-padding"  #container>
+<ion-content class="ion-padding" #container>
 
     <ion-segment [(ngModel)]="segment">
         <ion-segment-button checked value="details">
@@ -64,19 +64,21 @@
             </ion-card>
         </ion-list>
 
-        <no-items message="~ No Source Search ~" *ngIf="!agent.sourceSearch || agent.sourceSearch.length == 0"></no-items>
+        <no-items message="~ No Source Search ~" *ngIf="!agent.sourceSearch || agent.sourceSearch.length == 0">
+        </no-items>
 
     </div>
 
     <div *ngIf="agent && segment == 'details'">
 
-        <ion-avatar *ngIf="agent.profile_photo">
-            <img [scrollObservable]="container.ionSlideWillChange" defaultImage="assets/images/profile-male.jpg"
-              [lazyLoad]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/agent-photo/' + agent.profile_photo"
-              class="circle" width="100">
-          </ion-avatar>
+        <ion-avatar *ngIf="agent.profile_photo" class="agent-photo">
+            <ion-img (ionError)="onImageLoadError()"
+                [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/agent-photo/' + agent.profile_photo"
+                class="circle"></ion-img>
+        </ion-avatar>
 
-        <div *ngIf="!agent.profile_photo" [style.backgroundColor]="bgColorWhenNoPhoto" class="no-profile-pic circle agent-photo">
+        <div *ngIf="!agent.profile_photo" [style.backgroundColor]="bgColorWhenNoPhoto"
+            class="no-profile-pic circle agent-photo">
             <span>{{initials}}</span>
         </div>
 
@@ -150,7 +152,8 @@
         <ion-list>
             <ion-item tappable (click)="cardSelected(card)" *ngFor="let card of cardList">
                 <div tappble class="card-detail">
-                    <img src="assets/images/cards/{{ card.card_brand}}.png" lazyLoad="assets/images/cards/{{card.card_brand}}.png">
+                    <ion-img src="assets/images/cards/{{ card.card_brand}}.png" 
+                        (ionError)="onCardLoadError()"></ion-img>
                     <span class="card-number">
                         <span>XXXX XXXX XXXX</span>
                         {{ card.card_last4 }}
@@ -166,8 +169,11 @@
         <ion-list>
             <ion-item (click)="showEmployerDetail(employer)" tappable *ngFor="let employer of agent.employers">
                 <ion-avatar slot="start">
-                    <img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo">
-                    <img [src]="employer.employer_logo_url" *ngIf="employer.employer_logo">
+                    <ion-img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo"></ion-img>
+                    <ion-img 
+                        (ionError)="onEmployerLogoError(employer)" 
+                        [src]="employer.employer_logo_url"
+                        *ngIf="employer.employer_logo"></ion-img>
                 </ion-avatar>
                 <ion-label>
                     <h2>{{ employer.employer_company_name }}</h2>
