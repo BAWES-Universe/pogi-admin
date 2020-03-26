@@ -7,6 +7,7 @@ import { Candidate } from 'src/app/models/candidate';
 //services 
 import { CandidateService } from 'src/app/services/logged-in/candidate.service';
 import { CommonService } from 'src/app/services/common.service';
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 
 
 @Component({
@@ -38,6 +39,7 @@ export class CandidateViewPage implements OnInit {
     public _toastCtrl: ToastController,
     public _modalCtrl: ModalController,
     public commonService: CommonService,
+    public imageErrorService: ImageErrorService,
     public candidateService: CandidateService
   ) { }
 
@@ -259,6 +261,20 @@ export class CandidateViewPage implements OnInit {
     }
 
     return inCompleteOptionalTasks;
+  }
+
+  /**
+   * log image load error in backend 
+   */
+  onImageLoadError() {
+
+    this.imageErrorService.create(
+      this.candidate.candidate_uuid,
+      this.candidate.profile_photo,
+      'candidate'
+    );
+
+    this.candidate.profile_photo = null;
   }
 
   /**

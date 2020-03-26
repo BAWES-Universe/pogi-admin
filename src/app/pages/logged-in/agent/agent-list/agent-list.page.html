@@ -59,8 +59,8 @@
     <ion-item-sliding *ngFor="let agent of agents">
       <ion-item (click)="rowSelected(agent)" tappable>
         <ion-avatar slot="start">
-          <img *ngIf="agent.profile_photo" [src]="agent.profile_photo_url">
-          <img *ngIf="!agent.profile_photo" src="assets/images/profile-male.jpg">
+          <ion-img *ngIf="agent.profile_photo" (ionError)="onImageLoadError(agent)" [src]="agent.profile_photo_url"></ion-img>
+          <ion-img *ngIf="!agent.profile_photo" src="assets/images/profile-male.jpg"></ion-img>
         </ion-avatar>
         <ion-label>
           <h3>

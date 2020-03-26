@@ -3,6 +3,7 @@ import { Router } from '@angular/router';
 import { PreLoad } from 'src/app/util/preLoad';
 // services
 import { EmployerAccessRequestService } from 'src/app/services/logged-in/employer.access.request.service';
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 // models
 import { EmployerAccessRequest } from 'src/app/models/employer.access.request';
 
@@ -28,6 +29,7 @@ export class AccessRequestListPage implements OnInit {
 
   constructor(
     public router: Router,
+    public imageErrorService: ImageErrorService,
     public employerAccessRequestService: EmployerAccessRequestService
   ) { }
 
@@ -93,5 +95,20 @@ export class AccessRequestListPage implements OnInit {
    */
   rowSelected(model) {
     this.router.navigate(['access-request-view', model.request_uuid]);
+  }
+
+  /**
+   * log image load error in backend 
+   * @param employer 
+   */
+  onImageLoadError(employer) {
+
+    this.imageErrorService.create(
+      employer.employer_uuid,
+      employer.employer_logo,
+      'employer'
+    );
+
+    employer.employer_logo = null;
   }
 }

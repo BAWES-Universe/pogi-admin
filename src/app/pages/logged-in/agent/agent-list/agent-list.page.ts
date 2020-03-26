@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { PreLoad } from 'src/app/util/preLoad';
+import { AlertController, LoadingController, ToastController } from '@ionic/angular';
 // models
 import { Agent } from 'src/app/models/agent';
 // services
 import { AgentService } from 'src/app/services/logged-in/agent.service';
-import { AlertController, LoadingController, ToastController } from '@ionic/angular';
 import { CommonService } from '../../../../services/common.service';
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 
 
 @Component({
@@ -35,6 +36,7 @@ export class AgentListPage implements OnInit {
     public _loadingCtrl: LoadingController,
     public _toastCtrl: ToastController,
     public agentService: AgentService,
+    public imageErrorService: ImageErrorService,
     public commonService: CommonService
   ) { }
 
@@ -184,6 +186,17 @@ export class AgentListPage implements OnInit {
     }, _ => {
       loader.dismiss();
     });
+  }
+
+  onImageLoadError(agent) { 
+
+    this.imageErrorService.create(
+      agent.agent_uuid,
+      agent.profile_photo,
+      'agent'
+    );    
+    
+    agent.profile_photo = null;  
   }
 }
 

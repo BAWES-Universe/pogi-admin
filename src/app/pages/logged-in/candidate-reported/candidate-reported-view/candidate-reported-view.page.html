@@ -12,8 +12,15 @@
 <ion-content  class="ion-padding" >
 
     <div *ngIf="model">
-        <ion-avatar item-left *ngIf="model.candidate.profile_photo">
-            <img [src]="model.candidate.profile_photo_url">
+        <ion-avatar item-left >
+            <ion-img *ngIf="model.candidate.profile_photo"
+                (ionError)="onImageLoadError(model.candidate)" 
+                [src]="model.candidate.profile_photo_url"></ion-img>
+
+            <ion-img 
+                *ngIf="!model.candidate.profile_photo"
+                [src]="model.candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
+                ></ion-img>
         </ion-avatar>
 
         <ion-item>

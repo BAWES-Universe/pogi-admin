@@ -2,6 +2,8 @@ import { Component, OnInit, EventEmitter, Output, Input } from '@angular/core';
 import { Router } from '@angular/router';
 //models
 import { Candidate } from 'src/app/models/candidate';
+//services
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 
 
 @Component({
@@ -18,6 +20,7 @@ export class CandidateComponent implements OnInit {
   @Output() toggle: EventEmitter<any> = new EventEmitter();
 
   constructor(
+    public imageErrorService: ImageErrorService,
     public router: Router
   ) {
  
@@ -49,5 +52,20 @@ export class CandidateComponent implements OnInit {
    */
   candidateDetailPage(candidate) {
     this.router.navigate(['/candidate-view', candidate.candidate_uuid]);
+  }
+
+  /**
+   * log image load error in backend 
+   * @param candidate 
+   */
+  onImageLoadError(candidate) {
+
+    this.imageErrorService.create(
+      candidate.candidate_uuid,
+      candidate.profile_photo,
+      'candidate'
+    );
+
+    candidate.profile_photo = null;
   }
 }

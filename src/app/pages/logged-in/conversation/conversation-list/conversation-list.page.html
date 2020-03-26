@@ -21,9 +21,19 @@
             <ion-item class="candidate-detail" *ngIf="msg && msg.candidate" (click)="detail(msg)" tappable no-lines>
                 <div class="employer-detail">
                     <div class="pull-left logo">
-                        <ion-thumbnail *ngIf="msg.candidate && msg.candidate.profile_photo">
-                            <img class="circle" [scrollObservable]="container.ionScroll" lazyLoad="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/{{ msg.candidate.profile_photo }}"
-                                 width="45">
+                        <ion-thumbnail *ngIf="msg.candidate">
+                            <ion-img 
+                                *ngIf="msg.candidate.profile_photo"
+                                class="circle" 
+                                (ionError)="onImageLoadError(msg.candidate)"
+                                src="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/{{ msg.candidate.profile_photo }}"
+                                width="45"></ion-img>
+                            
+                            <ion-img 
+                                *ngIf="!msg.candidate.profile_photo"
+                                [src]="msg.candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
+                                class="circle" width="45"></ion-img>
+
                         </ion-thumbnail>
                         <div *ngIf="msg.candidate && !msg.candidate.profile_photo">
                             <div [style.backgroundColor]="initialsColor(msg.candidate)" class="no-profile-pic circle">

@@ -29,8 +29,8 @@
     <div *ngIf="employer && segment == 'details'">
 
         <ion-avatar class="employer-logo">
-            <img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo">
-            <img [src]="employer.employer_logo_url" *ngIf="employer.employer_logo">
+            <ion-img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo"></ion-img>
+            <ion-img (ionError)="onImageLoadError(employer)" [src]="employer.employer_logo_url" *ngIf="employer.employer_logo"></ion-img>
         </ion-avatar>
 
         <ion-list>
