@@ -4,8 +4,10 @@ import { AlertController, ToastController, ModalController } from '@ionic/angula
 //services
 import { PaymentService } from 'src/app/services/logged-in/payment.service';
 import { EmployerService } from 'src/app/services/logged-in/employer.service';
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 //models
 import { Employer } from 'src/app/models/employer';
+//pages
 import { EmployerReachOutLimitFormPage } from '../employer-reach-out-limit-form/employer-reach-out-limit-form.page';
 
 
@@ -29,6 +31,7 @@ export class EmployerViewPage implements OnInit {
     public alertCtrl: AlertController,
     public toastCtrl: ToastController,
     public paymentService: PaymentService,
+    public imageErrorService: ImageErrorService,
     public employerService: EmployerService,
     public _modalCtrl: ModalController
   ) {
@@ -135,5 +138,20 @@ export class EmployerViewPage implements OnInit {
    */
   jobSelected(model) {
     this.router.navigate(['job-view', model.job_uuid]);
+  }
+
+  /**
+   * log image load error in backend 
+   * @param employer 
+   */
+  onImageLoadError(employer) {
+
+    this.imageErrorService.create(
+      employer.employer_uuid,
+      employer.employer_logo,
+      'employer'
+    );
+
+    employer.employer_logo = null;
   }
 }

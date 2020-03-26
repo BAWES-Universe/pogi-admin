@@ -77,11 +77,11 @@
     <ion-item-sliding *ngFor="let candidate of candidates">
       <ion-item tappable (click)="rowSelected(candidate)">
         <ion-avatar slot="start">
-          <img  *ngIf="!candidate.profile_photo" [src]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
-          class="circle" width="100">
+          <ion-img *ngIf="!candidate.profile_photo" [src]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
+            class="circle" width="100"></ion-img>
 
-          <img  *ngIf=" candidate.profile_photo" [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
-          class="circle" width="100">
+          <ion-img (onError)="onImageLoadError(candidate)" *ngIf="candidate.profile_photo" [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
+            class="circle" width="100"></ion-img>
 
         </ion-avatar>
         <ion-label>
