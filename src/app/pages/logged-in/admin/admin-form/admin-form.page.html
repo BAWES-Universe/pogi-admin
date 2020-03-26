@@ -8,7 +8,7 @@
 
     <ion-buttons slot="end">
       <ion-button clear color="primary"
-                  [disabled]="!form || !form.valid"
+                  [disabled]="!form || !form.valid || !form.dirty"
                   (click)="save()">
         Save
       </ion-button>
