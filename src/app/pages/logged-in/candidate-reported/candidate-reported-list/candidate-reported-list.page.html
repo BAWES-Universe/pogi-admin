@@ -47,12 +47,13 @@
                 </ion-button>
             </ion-item-options>
         </ion-item-sliding>
+
+        <loading-modal [loading]="loading" type="candidate-reported-list"></loading-modal>
+
     </ion-list>
 
-    <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
-
     <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+        <ion-infinite-scroll-content [loadingSpinner]="true"></ion-infinite-scroll-content>
     </ion-infinite-scroll>
 
 </ion-content>

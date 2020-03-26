@@ -68,10 +68,15 @@ export class LanguageListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.languageService.list(this.currentPage).subscribe(response => {
       for (let language of response.json()) {
         this.languages.push(language);
       }
+
+      this.loading = false;
+
       infiniteScroll.target.complete();
     });
   }

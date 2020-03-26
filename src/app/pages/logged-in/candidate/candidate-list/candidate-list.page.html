@@ -14,62 +14,64 @@
 <ion-content #container>
 
   <!-- Filter -->
-  <ion-card>
-    <ion-list>
-      <ion-list-header>
-        Filter by
-      </ion-list-header>
-      <ion-grid>
-        <ion-row>
-          <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
-            <ion-item>
-              <ion-label color="primary" position="floating">Name</ion-label>
-              <ion-input type="text" [(ngModel)]="filterParams.name"></ion-input>
-            </ion-item>
-          </ion-col>
-          <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
-            <ion-item>
-              <ion-label color="primary" position="floating">Email</ion-label>
-              <ion-input type="text" [(ngModel)]="filterParams.email"></ion-input>
-            </ion-item>
-          </ion-col>
-          <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
-            <ion-item>
-              <ion-label color="primary" position="floating">Contact no</ion-label>
-              <ion-input [(ngModel)]="filterParams.contact_number"></ion-input>
-            </ion-item>
-          </ion-col>
-          <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
-            <ion-item>
-              <ion-label color="primary" position="floating">Gender</ion-label>
-              <ion-select interface="popover" [(ngModel)]="filterParams.gender">
-                <ion-select-option>All</ion-select-option>
-                <ion-select-option value="0">Male</ion-select-option>
-                <ion-select-option value="1">Female</ion-select-option>
-                <ion-select-option value="2">Other</ion-select-option>
-              </ion-select>
-            </ion-item>
-          </ion-col>
-          <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
-            <ion-item>
-              <ion-label color="primary" position="floating">City</ion-label>
-              <ion-input [(ngModel)]="filterParams.city" (click)="pickCity()" readonly></ion-input>
-            </ion-item>
-          </ion-col>
-          <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
-            <ion-item>
-              <ion-label color="primary">Show Deleted Records Also</ion-label>
-              <ion-checkbox [(ngModel)]="filterParams.deleted"></ion-checkbox>
-            </ion-item>
-          </ion-col>
-        </ion-row>
-      </ion-grid>
 
-      <ion-item>
-        <ion-button (click)="loadData(1);">Submit</ion-button>
-        <ion-button (click)="resetFilter();" color="secondary">Reset</ion-button>
-      </ion-item>
-    </ion-list>
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title> Filter by</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
+      <ion-list>
+        <ion-grid>
+          <ion-row>
+            <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
+              <ion-item>
+                <ion-label color="primary" position="floating">Name</ion-label>
+                <ion-input type="text" [(ngModel)]="filterParams.name"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
+              <ion-item>
+                <ion-label color="primary" position="floating">Email</ion-label>
+                <ion-input type="text" [(ngModel)]="filterParams.email"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
+              <ion-item>
+                <ion-label color="primary" position="floating">Contact no</ion-label>
+                <ion-input [(ngModel)]="filterParams.contact_number"></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
+              <ion-item>
+                <ion-label color="primary" position="floating">Gender</ion-label>
+                <ion-select interface="popover" [(ngModel)]="filterParams.gender">
+                  <ion-select-option>All</ion-select-option>
+                  <ion-select-option value="0">Male</ion-select-option>
+                  <ion-select-option value="1">Female</ion-select-option>
+                  <ion-select-option value="2">Other</ion-select-option>
+                </ion-select>
+              </ion-item>
+            </ion-col>
+            <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
+              <ion-item>
+                <ion-label color="primary" position="floating">City</ion-label>
+                <ion-input [(ngModel)]="filterParams.city" (click)="pickCity()" readonly></ion-input>
+              </ion-item>
+            </ion-col>
+            <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
+              <ion-item>
+                <ion-label color="primary">Show Deleted Records Also</ion-label>
+                <ion-checkbox [(ngModel)]="filterParams.deleted"></ion-checkbox>
+              </ion-item>
+            </ion-col>
+          </ion-row>
+        </ion-grid>
+      </ion-list>
+    </ion-card-content>
+    <ion-card-header>
+      <ion-button (click)="loadData(1)">Submit</ion-button>
+      <ion-button (click)="resetFilter()" color="secondary">Reset</ion-button>
+    </ion-card-header>
   </ion-card>
 
   <ion-list>
@@ -77,10 +79,12 @@
     <ion-item-sliding *ngFor="let candidate of candidates">
       <ion-item tappable (click)="rowSelected(candidate)">
         <ion-avatar slot="start">
-          <ion-img *ngIf="!candidate.profile_photo" [src]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
+          <ion-img *ngIf="!candidate.profile_photo"
+            [src]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
             class="circle" width="100"></ion-img>
 
-          <ion-img (onError)="onImageLoadError(candidate)" *ngIf="candidate.profile_photo" [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
+          <ion-img (onError)="onImageLoadError(candidate)" *ngIf="candidate.profile_photo"
+            [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
             class="circle" width="100"></ion-img>
 
         </ion-avatar>
@@ -106,12 +110,12 @@
 
     </ion-item-sliding>
 
-    <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
+    <loading-modal [loading]="loading" type="candidate-list"></loading-modal>
 
   </ion-list>
 
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    <ion-infinite-scroll-content [loadingSpinner]="null"></ion-infinite-scroll-content>
   </ion-infinite-scroll>
 
 </ion-content>

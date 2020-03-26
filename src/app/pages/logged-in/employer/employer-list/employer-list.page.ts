@@ -101,6 +101,8 @@ export class EmployerListPage implements OnInit {
    */
   doInfinite(infiniteScroll) {
 
+    this.loading = true; 
+
     if (this.currentPage == this.totalPage) {
       return infiniteScroll.target.complete();
     }
@@ -111,6 +113,8 @@ export class EmployerListPage implements OnInit {
       for (const employer of response.json()) {
         this.employers.push(employer);
       }
+      this.loading = false; 
+
       infiniteScroll.target.complete();
     });
   }

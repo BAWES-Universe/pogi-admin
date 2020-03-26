@@ -1,13 +1,12 @@
-
 <!--------------------------- thumb-text -------------------->
 
 <div class="thumb-text timeline-item ion-padding" *ngIf="loading && type == 'thumb-text'">
   <div class="animated-background loader">
-      <div class="background-masker header-top"></div>
-      <div class="background-masker header-left"></div>
-      <div class="background-masker header-right"></div>
-      <div class="background-masker header-bottom"></div>
-      <div class="background-masker subheader-left"></div>
+    <div class="background-masker header-top"></div>
+    <div class="background-masker header-left"></div>
+    <div class="background-masker header-right"></div>
+    <div class="background-masker header-bottom"></div>
+    <div class="background-masker subheader-left"></div>
   </div>
 </div>
 
@@ -15,12 +14,322 @@
 
 <div class="text timeline-item ion-padding" *ngIf="loading && type == 'text'">
   <div class="animated-background loader">
-      <div class="background-masker header-top"></div>
+    <div class="background-masker header-top"></div>
   </div>
   <div class="animated-background loader">
-      <div class="background-masker header-top"></div>
+    <div class="background-masker header-top"></div>
   </div>
   <div class="animated-background loader">
-      <div class="background-masker header-top"></div>
+    <div class="background-masker header-top"></div>
   </div>
+</div>
+ 
+<!--------------------------- card-list -------------------->
+
+<div class="card-list" *ngIf="loading && type == 'card-list'">
+  <ion-item> 
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text> 
+    </ion-label>
+  </ion-item>
+  
+  <ion-item> 
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text> 
+    </ion-label>
+  </ion-item>
+  
+  <ion-item> 
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text> 
+    </ion-label>
+  </ion-item>
+</div>
+
+<!--------------------------- promo-code-list -------------------->
+
+<div class="promo-code-list" *ngIf="loading && type == 'promo-code-list'">
+  <ion-item> 
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item> 
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item> 
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+</div>
+
+<!--------------------------- agent-list -------------------->
+
+<div class="agent-list" *ngIf="loading && type == 'agent-list'">
+  <ion-item>
+    <ion-avatar slot="start">
+      <ion-skeleton-text animated class="thumbnail"></ion-skeleton-text>
+    </ion-avatar>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item>
+    <ion-avatar slot="start">
+      <ion-skeleton-text animated class="thumbnail"></ion-skeleton-text>
+    </ion-avatar>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item>
+    <ion-avatar slot="start">
+      <ion-skeleton-text animated class="thumbnail"></ion-skeleton-text>
+    </ion-avatar>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+</div>
+
+<!--------------------------- job-reported-list -------------------->
+
+<div class="job-reported-list" *ngIf="loading && type == 'job-reported-list'">
+  <ion-item> 
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item> 
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item> 
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+
+</div>
+
+<!--------------------------- candidate-reported-list -------------------->
+
+<div class="candidate-reported-list" *ngIf="loading && type == 'candidate-reported-list'">
+  <ion-item>
+    <ion-avatar slot="start">
+      <ion-skeleton-text animated class="thumbnail"></ion-skeleton-text>
+    </ion-avatar>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item>
+    <ion-avatar slot="start">
+      <ion-skeleton-text animated class="thumbnail"></ion-skeleton-text>
+    </ion-avatar>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+  
+  <ion-item>
+    <ion-avatar slot="start">
+      <ion-skeleton-text animated class="thumbnail"></ion-skeleton-text>
+    </ion-avatar>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+
+</div>
+
+<!--------------------------- candidate-list -------------------->
+
+<div class="candidate-list" *ngIf="loading && type == 'candidate-list'">
+  <ion-item>
+    <ion-avatar slot="start">
+      <ion-skeleton-text animated class="thumbnail"></ion-skeleton-text>
+    </ion-avatar>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item>
+    <ion-avatar slot="start">
+      <ion-skeleton-text animated class="thumbnail"></ion-skeleton-text>
+    </ion-avatar>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item>
+    <ion-avatar slot="start">
+      <ion-skeleton-text animated class="thumbnail"></ion-skeleton-text>
+    </ion-avatar>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+</div>
+
+<!--------------------------- question-list -------------------->
+
+<div class="question-list" *ngIf="loading && type == 'question-list'">
+  <ion-item>
+    <ion-label>
+      <ion-skeleton-text animated class="question"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>
+      <ion-skeleton-text animated class="question"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>
+      <ion-skeleton-text animated class="question"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+</div>
+
+<!--------------------------- image-error -------------------->
+
+<div class="image-error" *ngIf="loading && type == 'image-error'">
+  <ion-item>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+</div>
+
+<!--------------------------- admin -------------------->
+
+<div class="admin" *ngIf="loading && type == 'admin'">
+  <ion-item>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+
+  <ion-item>
+    <ion-label>
+      <ion-skeleton-text animated class="title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-label>
+  </ion-item>
+</div>
+
+<!------------------------ messages -------------------->
+
+<div *ngIf="loading && type == 'messages'" #container>
+  <ion-card class="messages">
+    <ion-card-content>
+
+      <div class="background-masker image"></div>
+
+      <h2 class="background-masker name"></h2>
+
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="messages">
+    <ion-card-content>
+
+      <div class="background-masker image"></div>
+
+      <h2 class="background-masker name"></h2>
+
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-card-content>
+  </ion-card>
+
+  <ion-card class="messages">
+    <ion-card-content>
+
+      <div class="background-masker image"></div>
+
+      <h2 class="background-masker name"></h2>
+
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
+    </ion-card-content>
+  </ion-card>
+
 </div>

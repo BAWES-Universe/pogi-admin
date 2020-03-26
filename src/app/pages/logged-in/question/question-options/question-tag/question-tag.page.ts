@@ -64,7 +64,13 @@ export class QuestionTagPage implements OnInit {
     }
 
     this.page += 1;
+    
+    this.loading = true;
+
     this.tagService.list(this.page, this.query).subscribe(items => {
+      
+      this.loading = false;
+
       for (let item of items.json()) {
         this.tagListData.push(item);
       }

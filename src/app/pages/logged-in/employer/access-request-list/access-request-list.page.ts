@@ -25,7 +25,7 @@ export class AccessRequestListPage implements OnInit {
     name: null
   };
 
-  public requests: EmployerAccessRequest[];
+  public requests: EmployerAccessRequest[] = [];
 
   constructor(
     public router: Router,
@@ -82,10 +82,15 @@ export class AccessRequestListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true; 
+
     this.employerAccessRequestService.list(this.currentPage).subscribe(response => {
       for (const request of response.json()) {
         this.requests.push(request);
       }
+      
+      this.loading = false; 
+
       infiniteScroll.target.complete();
     });
   }

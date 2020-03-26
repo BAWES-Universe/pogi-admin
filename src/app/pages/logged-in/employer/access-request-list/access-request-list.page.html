@@ -12,7 +12,7 @@
 </ion-header>
 <ion-content>
 
-  <ion-list *ngIf="requests">
+  <ion-list>
     <ion-item (click)="rowSelected(request)" tappable *ngFor="let request of requests">
       <ion-avatar slot="start">
         <ion-img *ngIf="request.employer.employer_logo_url" (ionError)="onImageLoadError(request.employer)" [src]="request.employer.employer_logo_url"></ion-img>
@@ -27,12 +27,11 @@
 
     <no-items *ngIf="!loading && (requests.length == 0)" message="~ {{ 'No Request yet' }} ~"></no-items>
 
+    <loading-modal [loading]="loading" type="candidate-list"></loading-modal>
+
   </ion-list>
 
-  <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
-  <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
-
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    <ion-infinite-scroll-content [loadingSpinner]="null"></ion-infinite-scroll-content>
   </ion-infinite-scroll>
 </ion-content>

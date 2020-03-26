@@ -73,10 +73,16 @@ export class EmployerPage implements OnInit {
         }
 
         this.page += 1;
+
+        this.loading = true;
+
         this.employerService.list(this.page, '&employer_company_name=' + this.query).subscribe(items => {
             for (let item of items.json()) {
                 this.employerListData.push(item);
             }
+
+            this.loading = false;
+
             infiniteScroll.target.complete();
         });
     }

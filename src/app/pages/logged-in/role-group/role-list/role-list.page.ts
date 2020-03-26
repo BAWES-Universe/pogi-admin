@@ -83,10 +83,15 @@ export class RoleListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.roleService.list(this.currentPage).subscribe(response => {
       for (let role of response.json()) {
         this.roles.push(role);
       }
+      
+      this.loading = false;
+
       infiniteScroll.target.complete();
     });
   }

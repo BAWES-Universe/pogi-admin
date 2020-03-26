@@ -19,18 +19,13 @@
   </ion-refresher>
 
   <ion-searchbar (ionChange)="onSearchInput($event)" [(ngModel)]="keyword" placeholder="Search City"></ion-searchbar>
-
-  <loading-modal [loading]="loading" type="text"></loading-modal>
-
+ 
   <ion-list>
     <ion-item-sliding *ngFor="let city of cities">
       <ion-item (click)="rowSelected(city)">
         <ion-label>
-          {{ city.city_name_en }} <br />
-        <span class="location">
-          <ion-icon name="pin"></ion-icon>
-          {{ city.city_latitude }} - {{ city.city_longitude }}
-        </span>
+          <h2>{{ city.city_name_en }}</h2> 
+          <p *ngIf="city.country">{{ city.country.country_name_en }}</p>
         </ion-label>
       </ion-item>
 
@@ -42,10 +37,13 @@
       </ion-item-options>
 
     </ion-item-sliding>
+
+    <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>
+
   </ion-list>
 
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    <ion-infinite-scroll-content [loadingSpinner]="null"></ion-infinite-scroll-content>
   </ion-infinite-scroll>
 
 </ion-content>

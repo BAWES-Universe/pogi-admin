@@ -62,7 +62,12 @@ export class QuestionConclusionPage implements OnInit {
     }
 
     this.page += 1;
+    
+    this.loading = true;
+
     this._service.list(this.page, this.query).subscribe(items => {
+      this.loading = false;
+
       for (let item of items.json()) {
         this.listData.push(item);
       }

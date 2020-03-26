@@ -94,13 +94,20 @@ export class ConversationListPage implements OnInit {
         }
 
         this.currentPage += 1;
+
+        this.loading = true; 
+
         this._conversationService.list(this.currentPage).subscribe(items => {
             for (let item of items.json()) {
                 this.conversations.push(item);
             }
-            infiniteScroll.target.complete();
+            
+            this.loading = false; 
+
+            infiniteScroll.target.complete();            
         },
         error => { 
+            this.loading = false;
             infiniteScroll.target.complete(); 
         });
     }
