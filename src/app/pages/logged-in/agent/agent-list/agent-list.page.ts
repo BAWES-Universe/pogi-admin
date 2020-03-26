@@ -119,7 +119,12 @@ export class AgentListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.agentService.list(this.currentPage, this.urlParams()).subscribe(response => {
+
+      this.loading = false;
+
       for (const agent of response.json()) {
         this.agents.push(agent);
       }

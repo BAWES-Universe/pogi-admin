@@ -74,10 +74,16 @@ export class JobPage implements OnInit {
         }
 
         this.page += 1;
+
+        this.loading = true;
+
         this.jobService.list(this.page, '&job_title=' + this.query).subscribe(items => {
             for (let item of items.json()) {
                 this.jobListData.push(item);
             }
+
+            this.loading = false;
+
             infiniteScroll.target.complete();
         });
     }

@@ -94,10 +94,15 @@ export class ImageErrorPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.imageErrorService.list(this.currentPage).subscribe(response => {
       for (let row of response.json()) {
         this.errorsList.push(row);
       }
+
+      this.loading = false;
+
       infiniteScroll.target.complete();
     });
   }

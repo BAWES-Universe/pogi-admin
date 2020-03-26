@@ -67,10 +67,16 @@ export class MajorPage implements OnInit {
         }
 
         this.page += 1;
+
+        this.loading = true;
+
         this.majorService.list(this.page, { keyword: this.query }).subscribe(items => {
             for(let item of items.json()) {
                 this.majorListData.push(item);
             }
+
+            this.loading = false;
+
             infiniteScroll.target.complete();
         });
     }

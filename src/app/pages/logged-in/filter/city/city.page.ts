@@ -73,10 +73,16 @@ export class CityPage implements OnInit {
         }
 
         this.page += 1;
+
+        this.loading = true;
+
         this.cityService.list(this.page, { keyword: this.query }).subscribe(items => {
             for (let item of items.json()) {
                 this.cityListData.push(item);
             }
+
+            this.loading = false;
+
             infiniteScroll.target.complete();
         });
     }

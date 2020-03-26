@@ -74,12 +74,17 @@ export class PromoCodeListPage implements OnInit {
       return infiniteScroll.target.complete();
     }
 
+    this.loading = true; 
+
     this.currentPage++;
 
     this.promoService.list(this.currentPage, this.keyword).subscribe(response => {
       for (let tag of response.json()) {
         this.promoCodes.push(tag);
       }
+      
+      this.loading = false; 
+
       infiniteScroll.target.complete();
     });
   }

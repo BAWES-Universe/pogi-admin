@@ -68,10 +68,15 @@ export class CityPopularPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.cityService.listMostSearched(this.currentPage, { keyword: this.keyword }).subscribe(response => {
       for (let city of response.json()) {
         this.cities.push(city);
       }
+      
+      this.loading = false;
+
       infiniteScroll.target.complete();
     });
   }

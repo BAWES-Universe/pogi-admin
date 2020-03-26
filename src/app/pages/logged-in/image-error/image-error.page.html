@@ -18,8 +18,6 @@
     </ion-refresher-content>
   </ion-refresher>
 
-  <loading-modal [loading]="loading" type="text"></loading-modal>
-
   <ion-list>
     <ion-item-sliding *ngFor="let row of errorsList">
       <ion-item (click)="rowSelected(row)">
@@ -39,10 +37,15 @@
       </ion-item-options>
 
     </ion-item-sliding>
+
+    <loading-modal [loading]="loading" type="image-error"></loading-modal>
+
   </ion-list>
 
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    <ion-infinite-scroll-content [loadingSpinner]="null"></ion-infinite-scroll-content>
   </ion-infinite-scroll>
+
   <div class="no-data ion-text-center" *ngIf="errorsList && errorsList.length == 0">No Error Image Found</div>
+  
 </ion-content>

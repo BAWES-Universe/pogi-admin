@@ -84,10 +84,15 @@ export class CardListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.paymentService.listCards(this.currentPage, this.urlParams()).subscribe(response => {
       for (let card of response.json()) {
         this.cards.push(card);
       }
+
+      this.loading = false;
+
       infiniteScroll.target.complete();
     });
   }

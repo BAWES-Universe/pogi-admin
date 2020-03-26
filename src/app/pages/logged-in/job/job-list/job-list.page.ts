@@ -137,10 +137,15 @@ export class JobListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.jobService.list(this.currentPage, this.urlParams()).subscribe(response => {
       for (let job of response.json()) {
         this.jobs.push(job);
       }
+
+      this.loading = false;
+
       infiniteScroll.target.complete();
     });
   }

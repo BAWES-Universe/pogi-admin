@@ -92,11 +92,16 @@ export class CountryPage implements OnInit {
 
         this.page += 1;
 
+        this.loading = true;
+
         this.countryService.list(this.page, this.query).subscribe(items => {
 
             for (let item of items.json()) {
                 this.countryListData.push(item);
             }
+
+            this.loading = false;
+
             infiniteScroll.target.complete();
 
         }, err => {

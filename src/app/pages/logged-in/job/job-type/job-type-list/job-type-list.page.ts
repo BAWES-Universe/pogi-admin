@@ -69,10 +69,16 @@ export class JobTypeListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true; 
+
     this.jobTypeService.list(this.currentPage).subscribe(response => {
+      
+      this.loading = false; 
+      
       for (let jobType of response.json()) {
         this.jobTypes.push(jobType);
       }
+
       infiniteScroll.target.complete();
     });
   }

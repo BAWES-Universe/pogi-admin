@@ -89,10 +89,15 @@ export class CandidateReportedListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.candidateService.listReported(this.currentPage).subscribe(response => {
       for (let candidate of response) {
         this.candidateReportedListData.push(candidate);
       }
+
+      this.loading = false;
+
       infiniteScroll.target.complete();
     });
   }

@@ -55,6 +55,7 @@ export class TagListPage implements OnInit {
   loadData(page: number) {
     // Load list of tag
     this.loading = true;
+    
     this.tagService.list(page, this.keyword).subscribe(response => {
       this.currentPage = page;
       this.totalPage = response.headers.get('X-Pagination-Page-Count');
@@ -71,6 +72,8 @@ export class TagListPage implements OnInit {
    */
   doInfinite(infiniteScroll) {
 
+    this.loading = true;
+
     if (this.currentPage == this.totalPage) {
       return infiniteScroll.target.complete();
     }
@@ -82,6 +85,8 @@ export class TagListPage implements OnInit {
         this.tags.push(tag);
       }
       infiniteScroll.target.complete();
+
+      this.loading = false;
     });
   }
 

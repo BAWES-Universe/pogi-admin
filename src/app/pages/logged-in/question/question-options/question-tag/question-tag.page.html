@@ -22,10 +22,10 @@
           </ion-label>
       </ion-item>
 
-      <loading-modal [loading]="loading" type="text"></loading-modal>
+      <loading-modal [loading]="loading" type="question-text"></loading-modal>
   </ion-list>
 
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-      <ion-infinite-scroll-content></ion-infinite-scroll-content>
+      <ion-infinite-scroll-content [loadingSpinner]="null"></ion-infinite-scroll-content>
   </ion-infinite-scroll>
 </ion-content>

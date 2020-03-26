@@ -59,10 +59,15 @@ export class CountryListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.countryService.list(this.currentPage).subscribe(response => {
       for (let country of response.json()) {
         this.countries.push(country);
       }
+
+      this.loading = true;
+
       infiniteScroll.target.complete();
     });
   }

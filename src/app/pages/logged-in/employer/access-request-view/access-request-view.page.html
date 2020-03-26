@@ -19,7 +19,7 @@
         </ion-segment-button>
     </ion-segment>
 
-    <loading-modal *ngIf="loading" type="text"></loading-modal>
+    <loading-modal [loading]="loading" type="question-list"></loading-modal>
 
     <div *ngIf="request && request.employer && segment == 'details'">
         <ion-avatar>
