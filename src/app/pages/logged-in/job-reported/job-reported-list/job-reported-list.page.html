@@ -15,7 +15,7 @@
     <ion-list>
         <ion-item-sliding #item *ngFor="let jobReported of jobReportedListData">
             <ion-item (click)="rowSelected(jobReported)" tappable>
-                    <ion-label>
+              <ion-label *ngIf="jobReported.job">
                 <h2>{{ jobReported.job.job_title }}</h2>
                 <p *ngIf="jobReported.job.job_status == 0">Status: Draft</p>
                 <p *ngIf="jobReported.job.job_status == 1">Status: Open</p>
@@ -24,9 +24,12 @@
                 </ion-label>
             </ion-item>
             <ion-item-options side="end">
-                <ion-button *ngIf="jobReported.job.job_status != 2" color="danger" (click)="close(jobReported)">
+                <ion-button *ngIf="jobReported.job && jobReported.job.job_status != 2" color="danger" (click)="close(jobReported)">
                     Close
                 </ion-button>
+              <ion-button *ngIf="!jobReported.job" color="danger" (click)="close(jobReported)">
+                Close
+              </ion-button>
             </ion-item-options>
         </ion-item-sliding>
     </ion-list>
