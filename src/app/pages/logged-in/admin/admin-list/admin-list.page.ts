@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import {Router} from '@angular/router';
-import {AlertController, LoadingController, NavController, ToastController} from '@ionic/angular';
+import {AlertController, NavController, ToastController} from '@ionic/angular';
 import {CommonService} from '../../../../services/common.service';
 import {AdminService} from '../../../../services/logged-in/admin.service';
 import {Admin} from '../../../../models/admin';
@@ -21,7 +21,6 @@ export class AdminListPage implements OnInit {
       public router: Router,
       public navCtrl: NavController,
       public _alertCtrl: AlertController,
-      public _loadingCtrl: LoadingController,
       public _toastCtrl: ToastController,
       public adminService: AdminService,
       public commonService: CommonService
@@ -142,11 +141,11 @@ export class AdminListPage implements OnInit {
    * @param model
    */
   async deleteConfirmed(model) {
-    const loader = await this._loadingCtrl.create();
-    loader.present();
+    // Load list of agent
+    this.loading = true;
 
     this.adminService.delete(model.admin_uuid).subscribe(jsonResp => {
-      loader.dismiss();
+      this.loading = false;
 
       if (jsonResp.operation === 'error') {
 
@@ -163,9 +162,10 @@ export class AdminListPage implements OnInit {
           duration: 3000
         }).then(toast => toast.present());
       }
+      this.admins = [];
       this.loadData(1);
     }, _ => {}, () => {
-      loader.dismiss();
+      this.loading = false;
     });
   }
 }

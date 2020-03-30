@@ -1,13 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LoadingController, AlertController } from '@ionic/angular';
-//services 
+// services
 import { AgentService } from 'src/app/services/logged-in/agent.service';
 import { PaymentService } from 'src/app/services/logged-in/payment.service';
 import { CommonService } from 'src/app/services/common.service';
 import { InvoiceService } from 'src/app/services/logged-in/invoice.service';
 import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
-//models
+// models
 import { Agent } from 'src/app/models/agent';
 import { StripeSource } from 'src/app/models/stripe.source';
 import { Invoice } from 'src/app/models/invoice';
@@ -29,24 +29,24 @@ export class AgentViewPage implements OnInit {
   public initials;
 
   public bgColorsAvailable: string[] = [
-    "#39ca74",
-    "#29bb9c",
-    "#f19b2c",
-    "#e54d42",
-    "#3a99d8",
-    "#f0c330",
+    '#39ca74',
+    '#29bb9c',
+    '#f19b2c',
+    '#e54d42',
+    '#3a99d8',
+    '#f0c330',
   ];
-  
+
   public bgColorWhenNoPhoto: string;
 
   public cardList: StripeSource[];
 
-  public loadingInvoice: boolean = false; 
-  
+  public loadingInvoice = false;
+
   public currentPage;
   public totalPage;
   public totalInvoices;
-  
+
   public invoices: Invoice[];
 
   constructor(
@@ -64,7 +64,7 @@ export class AgentViewPage implements OnInit {
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewDidEnter() {
     this.agent_uuid = this.route.snapshot.paramMap.get('agent_uuid');
 
     this.loadData();
@@ -74,19 +74,19 @@ export class AgentViewPage implements OnInit {
   }
 
   /**
-   * Load agent's detail 
+   * Load agent's detail
    */
   async loadData() {
-    let loader = await this._loadingCtrl.create();
+    const loader = await this._loadingCtrl.create();
     loader.present();
 
     this.agentService.view(this.agent_uuid).subscribe(data => {
       loader.dismiss();
-      
+
       this.agent = data;
 
       this.getInitials();
-    }, _ => { 
+    }, _ => {
       loader.dismiss();
     });
   }
@@ -103,12 +103,12 @@ export class AgentViewPage implements OnInit {
    */
   getInitials() {
     if (!this.agent.profile_photo) {
-      let name = this.agent.first_name + ' ' + this.agent.last_name;
-      let initials = name.match(/\b\w/g) || [];
+      const name = this.agent.first_name + ' ' + this.agent.last_name;
+      const initials = name.match(/\b\w/g) || [];
       this.initials = ((initials.shift() || '') + (initials.pop() || '')).toUpperCase();
 
       // get which color to use
-      let colorNumber = (this.initials.charCodeAt(0)) % this.bgColorsAvailable.length;
+      const colorNumber = (this.initials.charCodeAt(0)) % this.bgColorsAvailable.length;
       this.bgColorWhenNoPhoto = this.bgColorsAvailable[colorNumber];
     }
   }
@@ -124,10 +124,10 @@ export class AgentViewPage implements OnInit {
 
   /**
    * change agent status
-   * @param status 
+   * @param status
    */
   async changeStatus(status: number) {
-    let confirm = await this.alertCtrl.create({
+    const confirm = await this.alertCtrl.create({
       header: 'Change Agent Status',
       message: 'Are you sure you want to change agent status?',
       buttons: [
@@ -137,7 +137,8 @@ export class AgentViewPage implements OnInit {
         },
         {
           text: 'No',
-          handler: () => { }
+          handler: () => {
+          }
         }
       ]
     });
@@ -145,13 +146,13 @@ export class AgentViewPage implements OnInit {
   }
 
   /**
-   * on status change confirm 
-   * @param status 
+   * on status change confirm
+   * @param status
    */
   async confirmdStatusChange(status) {
-    let loader = await this._loadingCtrl.create();
+    const loader = await this._loadingCtrl.create();
     loader.present();
-    
+
     this.agentService.statusChange(this.agent.agent_uuid, status).subscribe(response => {
 
       if (response.operation == 'success') {
@@ -159,23 +160,23 @@ export class AgentViewPage implements OnInit {
       } else {
         this.alertCtrl.create({
           message: this.commonService.errorMessage(response.message),
-          buttons: ["Ok"]
+          buttons: ['Ok']
         }).then(alert => alert.present());
       }
 
       loader.dismiss();
     }, _ => {
       loader.dismiss();
-    })
+    });
   }
 
   /**
-   * Load invoices 
+   * Load invoices
    */
   loadInvoice() {
     this.loadingInvoice = true;
 
-    let urlParams = '&agent_uuid=' + this.agent_uuid;
+    const urlParams = '&agent_uuid=' + this.agent_uuid;
 
     this.invoiceService.list(1, urlParams).subscribe(response => {
       this.loadingInvoice = false;
@@ -191,8 +192,8 @@ export class AgentViewPage implements OnInit {
   }
 
   /**
-   * Load invoice on scroll to down 
-   * @param infiniteScroll 
+   * Load invoice on scroll to down
+   * @param infiniteScroll
    */
   doInfinite(infiniteScroll) {
 
@@ -202,10 +203,10 @@ export class AgentViewPage implements OnInit {
 
     this.currentPage++;
 
-    let urlParams = '&agent_uuid=' + this.agent_uuid;
+    const urlParams = '&agent_uuid=' + this.agent_uuid;
 
     this.invoiceService.list(this.currentPage, urlParams).subscribe(response => {
-      for (let invoice of response.json()) {
+      for (const invoice of response.json()) {
         this.invoices.push(invoice);
       }
       infiniteScroll.target.complete();
@@ -213,16 +214,16 @@ export class AgentViewPage implements OnInit {
   }
 
   /**
-   * Open invoice detail page 
-   * @param invoice 
+   * Open invoice detail page
+   * @param invoice
    */
   invoiceSelected(invoice) {
     this.router.navigate(['invoice-view', invoice.invoice_uuid]);
   }
 
   /**
-   * open employer detail page 
-   * @param employer 
+   * open employer detail page
+   * @param employer
    */
   showEmployerDetail(employer) {
     this.router.navigate(['employer-view', employer.employer_uuid]);
@@ -238,20 +239,20 @@ export class AgentViewPage implements OnInit {
       employer.employer_uuid,
       employer.employer_logo,
       'employer'
-    );    
-     
-    employer.employer_logo = null; 
+    );
+
+    employer.employer_logo = null;
   }
 
-  onImageLoadError() { 
+  onImageLoadError() {
 
     this.imageErrorService.create(
       this.agent.agent_uuid,
       this.agent.profile_photo,
       'agent'
-    );    
-    
-    this.agent.profile_photo = null; 
+    );
+
+    this.agent.profile_photo = null;
 
     this.getInitials();
   }

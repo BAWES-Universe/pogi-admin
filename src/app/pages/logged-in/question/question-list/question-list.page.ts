@@ -1,15 +1,15 @@
-import { Component, OnInit } from '@angular/core';
-import { LoadingController, AlertController, ToastController, ModalController } from '@ionic/angular';
-import { Router } from '@angular/router';
+import {Component, OnInit} from '@angular/core';
+import {AlertController, ToastController, ModalController} from '@ionic/angular';
+import {Router} from '@angular/router';
 import { PreLoad } from 'src/app/util/preLoad';
-//models
+// models
 import { Major } from 'src/app/models/major';
 import { Tag } from 'src/app/models/tag';
 import { Question } from 'src/app/models/question';
-//services
+// services
 import { CommonService } from 'src/app/services/common.service';
 import { QuestionService } from 'src/app/services/logged-in/question.service';
-//pages
+// pages
 import { QuestionFormPage } from '../question-form/question-form.page';
 import { QuestionMajorPage } from '../question-options/question-major/question-major.page';
 import { QuestionTagPage } from '../question-options/question-tag/question-tag.page';
@@ -25,10 +25,10 @@ export class QuestionListPage implements OnInit {
 
   public currentPage = 1;
   public totalPage = 0;
-  public loading: boolean = false;
+  public loading = false;
   public questions: Question[];
 
-  //filter variable
+  // filter variable
   public major: Major = new Major;
   public tag: Tag = new Tag;
 
@@ -36,7 +36,6 @@ export class QuestionListPage implements OnInit {
     public router: Router,
     public commonService: CommonService,
     public questionService: QuestionService,
-    public _loadingCtrl: LoadingController,
     public _alertCtrl: AlertController,
     public _toastCtrl: ToastController,
     public _modalCtrl: ModalController
@@ -48,13 +47,13 @@ export class QuestionListPage implements OnInit {
 
   /**
    * load question list
-   * @param page 
+   * @param page
    */
   loadData(page: number) {
     // Load list of question
     this.loading = true;
 
-    let urlParams = this.urlParams();
+    const urlParams = this.urlParams();
 
     this.questionService.list(page, urlParams).subscribe(response => {
       this.currentPage = page;
@@ -68,7 +67,7 @@ export class QuestionListPage implements OnInit {
 
   /**
    * Infinite scoll functionality
-   * @param infiniteScroll 
+   * @param infiniteScroll
    */
   doInfinite(infiniteScroll) {
 
@@ -78,10 +77,10 @@ export class QuestionListPage implements OnInit {
 
     this.currentPage++;
 
-    let urlParams = this.urlParams();
+    const urlParams = this.urlParams();
 
     this.questionService.list(this.currentPage, urlParams).subscribe(response => {
-      for (let question of response.json()) {
+      for (const question of response.json()) {
         this.questions.push(question);
       }
       infiniteScroll.target.complete();
@@ -99,29 +98,29 @@ export class QuestionListPage implements OnInit {
    * Loads the create page
    */
   async create() {
-    let modal = await this._modalCtrl.create({
+    const modal = await this._modalCtrl.create({
       component: QuestionFormPage,
       componentProps: {
         model: new Question
       }
     });
     modal.onDidDismiss().then(e => {
-      let data = e.data; 
+      const data = e.data;
 
       if (data && data['refresh']) {
         this.questions = [];
-        this.loadData(1);//load first page
+        this.loadData(1); // load first page
       }
     });
     modal.present();
   }
 
   /**
-   * Edit question 
-   * @param model 
+   * Edit question
+   * @param model
    */
   async edit(model) {
-    let modal = await this._modalCtrl.create({
+    const modal = await this._modalCtrl.create({
       component: QuestionFormPage,
       componentProps: {
         model: model,
@@ -130,11 +129,11 @@ export class QuestionListPage implements OnInit {
     });
     // Refresh List if required
     modal.onDidDismiss().then(e => {
-      let data = e.data; 
+      const data = e.data;
 
       if (data && data['refresh']) {
         this.questions = [];
-        this.loadData(1);//load first page
+        this.loadData(1); // load first page
       }
     });
     modal.present();
@@ -142,11 +141,11 @@ export class QuestionListPage implements OnInit {
 
   /**
    * Delete question
-   * @param model 
+   * @param model
    */
   async delete(model) {
 
-    let confirm = await this._alertCtrl.create({
+    const confirm = await this._alertCtrl.create({
       header: 'Delete Question?',
       message: 'Are you sure you want to delete this Question?',
       buttons: [
@@ -164,34 +163,35 @@ export class QuestionListPage implements OnInit {
 
   /**
    * on delete confirmed
-   * @param model 
+   * @param model
    */
   async deleteConfirmed(model) {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     this.questionService.delete(model.question_uuid).subscribe(jsonResp => {
+        if (jsonResp.operation == 'error') {
+          this._alertCtrl.create({
+            header: 'Deletion Error!',
+            message: this.commonService.errorMessage(jsonResp.message),
+            buttons: ['OK']
+          }).then(alert => alert.present());
+        }
 
-      loader.dismiss();
+        if (jsonResp.operation == 'success') {
+          this._toastCtrl.create({
+            message: jsonResp.message,
+            duration: 3000
+          }).then(toast => toast.present());
 
-      if (jsonResp.operation == 'error') {
-        this._alertCtrl.create({
-          header: 'Deletion Error!',
-          message: this.commonService.errorMessage(jsonResp.message),
-          buttons: ['OK']
-        }).then(alert => alert.present());
-      }
+          this.questions = [];
+          this.loadData(1); // load first page
+        }
+      }, error => {
+        this.loading = false;
+      },
+      () => {
 
-      if (jsonResp.operation == 'success') {
-        this._toastCtrl.create({
-          message: jsonResp.message,
-          duration: 3000
-        }).then(toast => toast.present());
-
-        this.questions = [];
-        this.loadData(1);//load first page
-      }
-    });
+      });
   }
 
   /**
@@ -200,17 +200,19 @@ export class QuestionListPage implements OnInit {
   urlParams() {
     let urlParams = '';
 
-    if (this.major && this.major.major_uuid)
+    if (this.major && this.major.major_uuid) {
       urlParams += '&major_uuid=' + this.major.major_uuid;
+    }
 
-    if (this.tag && this.tag.tag_uuid)
+    if (this.tag && this.tag.tag_uuid) {
       urlParams += '&tag_uuid=' + this.tag.tag_uuid;
+    }
 
     return urlParams;
   }
 
   /**
-   * Reset question filter 
+   * Reset question filter
    */
   resetFilter() {
     this.major.major_uuid = null;
@@ -219,19 +221,19 @@ export class QuestionListPage implements OnInit {
     this.tag.tag_name_en = null;
 
     this.questions = [];
-    this.loadData(1);//reload all result
+    this.loadData(1); // reload all result
   }
 
   /**
-   * Select major to filter 
+   * Select major to filter
    */
   async selectMajor() {
-    let mdl = await this._modalCtrl.create({
+    const mdl = await this._modalCtrl.create({
       component: QuestionMajorPage,
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
-      let data = e.data; 
+      const data = e.data;
 
       if (data && data['major']) {
         this.major = data['major'];
@@ -243,13 +245,13 @@ export class QuestionListPage implements OnInit {
    * Select tag to filter
    */
   async selectTag() {
-    let mdl = await this._modalCtrl.create({
+    const mdl = await this._modalCtrl.create({
       component: QuestionTagPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
-      let data = e.data; 
-      
+      const data = e.data;
+
       if (data && data['tag']) {
         this.tag = data['tag'];
       }
