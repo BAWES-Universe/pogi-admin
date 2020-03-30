@@ -23,10 +23,10 @@ export class CityService {
      */
     listMostSearched(page: number, filterParams): Observable<any> {
         let url = this._cityEndpoint + '/most-searched?expand=country&page=' + page;
- 
-        if(filterParams.keyword)
-         url += '&keyword=' + filterParams.keyword;
- 
+
+        if (filterParams.keyword)
+            url += '&keyword=' + filterParams.keyword;
+
         return this._authhttp.getResponse(url);
     }
 
@@ -36,22 +36,22 @@ export class CityService {
      * @returns {Observable<any>}
      */
     detail(id): Observable<any> {
-        return this._authhttp.get(this._cityEndpoint + '/'+id+ '?expand=country');
+        return this._authhttp.get(this._cityEndpoint + '/' + id + '?expand=country');
     }
 
     /**
      * List cities
      * @returns {Observable<any>}
      */
-   list(page: number, filterParams): Observable<any> {
-       let url = this._cityEndpoint + '?expand=country&page=' + page;
+    list(page: number, filterParams): Observable<any> {
+        let url = this._cityEndpoint + '?expand=country&page=' + page;
 
-       if(filterParams.keyword)
-        url += '&keyword=' + filterParams.keyword;
+        if (filterParams.keyword)
+            url += '&keyword=' + filterParams.keyword;
 
-       return this._authhttp.getResponse(url);
-   }
-   
+        return this._authhttp.getResponse(url);
+    }
+
     /**
     * Create city 
     * @returns {Observable<any>}
@@ -59,11 +59,11 @@ export class CityService {
     create(city: City): Observable<any> {
         const url = this._cityEndpoint;
         let params = {
-            'name_en' : city.city_name_en,
-            'name_ar' : city.city_name_ar,
+            'name_en': city.city_name_en,
+            'name_ar': city.city_name_ar,
             'latitude': city.city_latitude,
-            'longitude': city.city_longitude,   
-            'popularity': city.popularity,        
+            'longitude': city.city_longitude,
+            'popularity': city.popularity,
             'country_uuid': city.country_uuid
         };
         return this._authhttp.post(url, params);
@@ -76,8 +76,8 @@ export class CityService {
     update(city: City): Observable<any> {
         const url = this._cityEndpoint + '/' + city.city_uuid;
         let params = {
-            'name_en' : city.city_name_en,
-            'name_ar' : city.city_name_ar,            
+            'name_en': city.city_name_en,
+            'name_ar': city.city_name_ar,
             'latitude': city.city_latitude,
             'longitude': city.city_longitude,
             'popularity': city.popularity,
