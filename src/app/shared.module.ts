@@ -1,13 +1,13 @@
 import { NgModule } from '@angular/core';
 import { LazyLoadImageModule } from 'ng-lazyload-image';
-//modules
+// modules
 import { LoadingModalModule } from './components/loading-modal/loading-modal.module';
 import { NoItemsModule } from './components/no-items/no-items.module';
 import { CandidateModule } from './components/candidate/candidate.module';
 import { SelectSearchModule } from './components/select-search/select-search.module';
-//pipes
-import { TimeAgoPipe } from './pipes/timeago.pipe';
-import {ConvertToBoldPipe} from "./pipes/convert-to-bold";
+// pipes
+import {TimeAgoPipe} from './pipes/timeago.pipe';
+import {ConvertToBoldPipe} from './pipes/convert-to-bold';
 
 
 /**

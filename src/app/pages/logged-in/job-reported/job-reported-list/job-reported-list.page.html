@@ -21,16 +21,21 @@
                 <p *ngIf="jobReported.job.job_status == 1">Status: Open</p>
                 <p *ngIf="jobReported.job.job_status == 2">Status: Closed</p>
                 <p *ngIf="jobReported.job.job_status == 3">Status: Pending</p>
-                </ion-label>
+              </ion-label>
+              <ion-label *ngIf="!jobReported.job">
+                <h4>Job Not found!</h4>
+              </ion-label>
             </ion-item>
-            <ion-item-options side="end">
-                <ion-button *ngIf="jobReported.job && jobReported.job.job_status != 2" color="danger" (click)="close(jobReported)">
-                    Close
-                </ion-button>
-              <ion-button *ngIf="!jobReported.job" color="danger" (click)="close(jobReported)">
-                Close
-              </ion-button>
-            </ion-item-options>
+          <ion-item-options side="end">
+            <ion-button *ngIf="jobReported.job && jobReported.job.job_status != 2" color="danger"
+                        (click)="close(jobReported)">
+              Close
+            </ion-button>
+
+            <ion-button *ngIf="!jobReported.job" color="danger" (click)="remove(jobReported)">
+              Remove
+            </ion-button>
+          </ion-item-options>
         </ion-item-sliding>
 
         <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>

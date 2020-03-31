@@ -2,10 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AlertController, ToastController } from '@ionic/angular';
 import { PreLoad } from 'src/app/util/preLoad';
-//services
+// services
 import { JobService } from 'src/app/services/logged-in/job.service';
 import { CommonService } from 'src/app/services/common.service';
-//models
+// models
 import { JobReported } from 'src/app/models/job.reported';
 
 
@@ -19,8 +19,8 @@ export class JobReportedListPage implements OnInit {
 
     public currentPage = 1;
     public totalPage = 0;
-    public total = 0;
-    public loading: boolean = false;
+  public total = 0;
+  public loading = false;
 
     public jobReportedListData: JobReported[];
 
@@ -58,10 +58,10 @@ export class JobReportedListPage implements OnInit {
             });
     }
 
-    /**
-     * Infinite scroll functionality
-     * @param infiniteScroll 
-     */
+  /**
+   * Infinite scroll functionality
+   * @param infiniteScroll
+   */
     doInfinite(infiniteScroll) {
 
         if (this.currentPage == this.totalPage) {
@@ -71,38 +71,50 @@ export class JobReportedListPage implements OnInit {
         this.currentPage++;
 
         this.jobService.listReported(this.currentPage).subscribe(response => {
-            for (let job of response) {
-                this.jobReportedListData.push(job);
-            }
+          for (const job of response) {
+            this.jobReportedListData.push(job);
+          }
             infiniteScroll.target.complete();
         });
     }
 
-    /**
-     * Close job reported by candidate 
-     * @param jobReported 
-     */
+  /**
+   * Close job reported by candidate
+   * @param jobReported
+   */
     close(jobReported: JobReported) {
         this.jobService.changeStatus(jobReported.job, 2).subscribe(result => {
-            if (result.operation == 'success') {
-                this.toastCtrl.create({
-                    message: result.message,
-                    duration: 3000
-                }).then(toast => toast.present());
+          if (result.operation == 'success') {
+            this.toastCtrl.create({
+              message: result.message,
+              duration: 3000
+            }).then(toast => toast.present());
 
-                this.loadData();
-            }
-            else {
-                this.alertCtrl.create({
-                    message: this.commonService.errorMessage(result.message),
-                    buttons: ['Okay']
-                }).then(alert => alert.present());
-            }
+            this.loadData();
+          } else {
+            this.alertCtrl.create({
+              message: this.commonService.errorMessage(result.message),
+              buttons: ['Okay']
+            }).then(alert => alert.present());
+          }
         });
-    }
+  }
 
-    /**
-     * When its selected
+  remove(jobReported: JobReported) {
+    this.jobService.removeReportedJob(jobReported.job_reported_uuid).subscribe(result => {
+      if (result.operation == 'success') {
+        this.loadData();
+      } else {
+        this.alertCtrl.create({
+          message: this.commonService.errorMessage(result.message),
+          buttons: ['Okay']
+        }).then(alert => alert.present());
+      }
+    });
+  }
+
+  /**
+   * When its selected
      */
     rowSelected(model) {
         this.router.navigate(['job-reported-view', model.job_reported_uuid]);

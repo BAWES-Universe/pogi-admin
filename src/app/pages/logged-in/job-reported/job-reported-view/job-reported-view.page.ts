@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LoadingController } from '@ionic/angular';
-//models
+// models
 import { JobReported } from 'src/app/models/job.reported';
 import { Job } from 'src/app/models/job';
 import { Candidate } from 'src/app/models/candidate';
-//services
+// services
 import { JobService } from 'src/app/services/logged-in/job.service';
 
 
@@ -16,9 +16,9 @@ import { JobService } from 'src/app/services/logged-in/job.service';
 })
 export class JobReportedViewPage implements OnInit {
 
-    public job_reported_uuid: string;
-
-    public model: JobReported;
+  public job_reported_uuid: string;
+  public loading = false;
+  public model: JobReported;
 
     constructor(
         public loadingCtrl: LoadingController,
@@ -31,37 +31,36 @@ export class JobReportedViewPage implements OnInit {
     ngOnInit() { }
 
     ionViewDidEnter() {
-        //this.model = this.navParams.get('model');
+      // this.model = this.navParams.get('model');
         this.job_reported_uuid = this.route.snapshot.paramMap.get('job_reported_uuid');
 
         this.loadData();
     }
 
-    /**
-     * Load industry detail 
-     */
+  /**
+   * Load industry detail
+   */
     async loadData() {
-        let loader = await this.loadingCtrl.create();
-        loader.present();
+    this.loading = true;
 
         this.jobService.viewReported(this.job_reported_uuid).subscribe(data => {
-            this.model = data;
-            loader.dismiss();
+          this.model = data;
+          this.loading = false;
         });
     }
 
-    /**
-     * Open job page 
-     * @param candidate 
-     */
+  /**
+   * Open job page
+   * @param job
+   */
     openJobPage(job: Job) {
         this.router.navigate(['job-view', job.job_uuid]);
     }
 
-    /**
-     * Open candidate page 
-     * @param candidate 
-     */
+  /**
+   * Open candidate page
+   * @param candidate
+   */
     openCandidatePage(candidate: Candidate) {
         this.router.navigate(['candidate-view', candidate.candidate_uuid]);
     }
