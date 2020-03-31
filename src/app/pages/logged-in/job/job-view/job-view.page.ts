@@ -2,14 +2,14 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
 import { Storage } from '@ionic/storage';
-//services
+// services
 import { JobService } from 'src/app/services/logged-in/job.service';
 import { CommonService } from 'src/app/services/common.service';
-//models
+// models
 import { CandidateTimeline } from 'src/app/models/candidate.timline';
 import { JobFilter } from 'src/app/models/job.filter';
 import { Job } from 'src/app/models/job';
-//pages
+// pages
 import { ApplicantFilterPage } from '../applicant-filter/applicant-filter.page';
 import { PreLoad } from 'src/app/util/preLoad';
 
@@ -17,35 +17,35 @@ import { PreLoad } from 'src/app/util/preLoad';
 @Component({
     selector: 'page-job-view',
     templateUrl: './job-view.page.html',
-    styleUrls: ['./job-view.page.scss'],
+  styleUrls: ['./job-view.page.scss'],
 })
 @PreLoad('JobTrackPage')
 export class JobViewPage implements OnInit {
 
-    public job_uuid: string;
-    public job: Job;
+  public job_uuid: string;
+  public job: Job;
 
-    public jobLoaded: boolean = false;
+  public jobLoaded = false;
 
-    public applicantQuery: string = '';
-    public sections: string = 'description';
-    public candidateTimeline: CandidateTimeline[];
-    public loading: boolean = false;
-    public noAppliacntsToList: boolean = false;
-    public noActivity: boolean = false;
+  public applicantQuery = '';
+  public sections = 'description';
+  public candidateTimeline: CandidateTimeline[];
+  public loading = false;
+  public noAppliacntsToList = false;
+  public noActivity = false;
 
-    public loadingApplicants: boolean = false;
-    public currentPageApplicant: number = 0;//algolia use 0 based index 
-    public pageCountApplicant: number;
+  public loadingApplicants = false;
+  public currentPageApplicant = 0; // algolia use 0 based index
+  public pageCountApplicant: number;
 
-    public stats: any[];
+  public stats: any[];
 
-    public filterApplicants: JobFilter = new JobFilter;
-    public isFilterApplicantsUsed: boolean = false;
+  public filterApplicants: JobFilter = new JobFilter;
+  public isFilterApplicantsUsed = false;
 
-    constructor(
-        public router: Router,
-        public route: ActivatedRoute,
+  constructor(
+    public router: Router,
+    public route: ActivatedRoute,
         public jobService: JobService,
         public commonService: CommonService,
         public _loadingCtrl: LoadingController,
@@ -57,7 +57,7 @@ export class JobViewPage implements OnInit {
     ngOnInit() { }
 
     ionViewDidEnter() {
-        //this.job = this.params.get('model');
+      // this.job = this.params.get('model');
         this.job_uuid = this.route.snapshot.paramMap.get('job_uuid');
 
         this.storage.ready().then(_ => {
@@ -69,11 +69,11 @@ export class JobViewPage implements OnInit {
         });
     }
 
-    /**
-     * load data
-     * @param page 
-     * @param job_uuid 
-     */
+  /**
+   * load data
+   * @param page
+   * @param job_uuid
+   */
     loadDetail() {
         this.jobService.detail(this.job_uuid).subscribe(response => {
             this.job = response;
@@ -84,57 +84,58 @@ export class JobViewPage implements OnInit {
         });
     }
 
-    /**
-     * View payment detail 
-     * @param payment 
-     */
+  /**
+   * View payment detail
+   * @param payment
+   */
     viewPaymentDetail(payment) {
         this.router.navigate(['payment-view', payment.payment_uuid]);
     }
 
-    /**
-     * Show filte rpage to select filter params for applicants 
-     */
+  /**
+   * Show filte rpage to select filter params for applicants
+   */
     async showApplicantFilter() {
         this.filterApplicants.title = 'Search applicants';
 
-        let model = await this._modalCtrl.create({
-            component: ApplicantFilterPage,
-            componentProps: this.filterApplicants
-        });
+    const model = await this._modalCtrl.create({
+      component: ApplicantFilterPage,
+      componentProps: this.filterApplicants
+    });
         model.onDidDismiss().then(e => {
 
-            if (!e)
-                return null;
+          if (!e) {
+            return null;
+          }
 
-            //reset page on filter update 
-            this.currentPageApplicant = 0;
-            this.job.applicants = [];
+          // reset page on filter update
+          this.currentPageApplicant = 0;
+          this.job.applicants = [];
 
-            this.filterApplicants = e.data;//set applicant's filter 
+          this.filterApplicants = e.data; // set applicant's filter
 
-            this.loadApplicants();
+          this.loadApplicants();
         });
         model.present();
     }
 
-    /**
-     * Search applicants 
-     * @param ev 
-     */
+  /**
+   * Search applicants
+   * @param ev
+   */
     onApplicantSearch(ev: any) {
-        this.noAppliacntsToList = false;
-        //reset page on filter update 
-        this.currentPageApplicant = 0;//algolia use 0 based pagination 
-        this.job.applicants = [];
-        this.filterApplicants.query = ev.target.value;
-        this.loadApplicants();
-    }
+    this.noAppliacntsToList = false;
+    // reset page on filter update
+    this.currentPageApplicant = 0; // algolia use 0 based pagination
+    this.job.applicants = [];
+    this.filterApplicants.query = ev.target.value;
+    this.loadApplicants();
+  }
 
-    /**
-     * Load data based on segment selected
-     * @param event 
-     */
+  /**
+   * Load data based on segment selected
+   * @param event
+   */
     segmentChanged(event) {
         if (this.sections == 'track') {
             this.loadTrackStats();
@@ -143,9 +144,9 @@ export class JobViewPage implements OnInit {
         }
     }
 
-    /**
-     * List job activity 
-     */
+  /**
+   * List job activity
+   */
     listActivity() {
         this.loading = true;
         this.jobService.listActivity(this.job.job_uuid).subscribe(response => {
@@ -172,20 +173,19 @@ export class JobViewPage implements OnInit {
         }
     }
 
-    /**
-     * track stats
-     * @param page 
-     */
+  /**
+   * track stats
+   * @param page
+   */
     async loadTrackStats() {
-        let loader = await this._loadingCtrl.create();
-        loader.present();
+    this.loading = true;
 
         this.jobService.trackStats(this.job.job_uuid).subscribe(response => {
             this.stats = response;
         },
             error => { },
             () => {
-                loader.dismiss();
+              this.loading = false;
             });
     }
 
@@ -196,10 +196,11 @@ export class JobViewPage implements OnInit {
 
         this.noAppliacntsToList = false;
 
-        if (this.currentPageApplicant == 0)
-            this.job.applicants = [];
+      if (this.currentPageApplicant == 0) {
+        this.job.applicants = [];
+      }
 
-        let params = this.urlParamsForApplicants();
+      const params = this.urlParamsForApplicants();
 
         this.loadingApplicants = true;
 
@@ -207,8 +208,8 @@ export class JobViewPage implements OnInit {
 
             this.loadingApplicants = false;
 
-            for (let applicant of response.hits) {
-                this.job.applicants.push(applicant);
+            for (const applicant of response.hits) {
+              this.job.applicants.push(applicant);
             }
 
             this.currentPageApplicant = response.page;
@@ -223,9 +224,9 @@ export class JobViewPage implements OnInit {
             });
     }
 
-    /**
-     * Filter params for applicants 
-     */
+  /**
+   * Filter params for applicants
+   */
     urlParamsForApplicants() {
         let url = '';
         this.isFilterApplicantsUsed = false;
@@ -257,34 +258,34 @@ export class JobViewPage implements OnInit {
 
         if (this.filterApplicants.majorSelected) {
 
-            for (let major of this.filterApplicants.majorSelected) {
-                url += '&majors[]=' + major.major_name_en;
-                this.isFilterApplicantsUsed = true;
-            }
+          for (const major of this.filterApplicants.majorSelected) {
+            url += '&majors[]=' + major.major_name_en;
+            this.isFilterApplicantsUsed = true;
+          }
         }
 
         if (this.filterApplicants.countrySelected) {
 
-            for (let country of this.filterApplicants.countrySelected) {
-                this.isFilterApplicantsUsed = true;
-                url += '&countries[]=' + country.country_uuid;
-            }
+          for (const country of this.filterApplicants.countrySelected) {
+            this.isFilterApplicantsUsed = true;
+            url += '&countries[]=' + country.country_uuid;
+          }
         }
 
         if (this.filterApplicants.tagSelected) {
 
-            for (let tag of this.filterApplicants.tagSelected) {
-                url += '&tags[]=' + tag.tag_name_en;
-                this.isFilterApplicantsUsed = true;
-            }
+          for (const tag of this.filterApplicants.tagSelected) {
+            url += '&tags[]=' + tag.tag_name_en;
+            this.isFilterApplicantsUsed = true;
+          }
         }
         return url;
     }
 
-    /**
-     * Load more applicants on scroll down 
-     * @param infiniteScroll 
-     */
+  /**
+   * Load more applicants on scroll down
+   * @param infiniteScroll
+   */
     doInfiniteApplicants(infiniteScroll) {
 
         if (this.sections != 'applicants') {
@@ -302,35 +303,34 @@ export class JobViewPage implements OnInit {
         infiniteScroll.target.complete();
     }
 
-    /**
-     * Close job
-     * @param job 
-     */
+  /**
+   * Close job
+   * @param job
+   */
     async closeJob(job: Job) {
-        let confirm = await this._alertCtrl.create({
-            header: 'Unpublish Job?',
-            message: 'Are you sure you want to Unpublish this job?',
-            buttons: [
-                {
-                    text: 'Yes',
-                    handler: () => this.deleteConfirmed(job)
-                },
-                {
-                    text: 'No'
-                }
+    const confirm = await this._alertCtrl.create({
+      header: 'Unpublish Job?',
+      message: 'Are you sure you want to Unpublish this job?',
+      buttons: [
+        {
+          text: 'Yes',
+          handler: () => this.deleteConfirmed(job)
+        },
+        {
+          text: 'No'
+        }
             ]
         });
         confirm.present();
     }
 
-    /**
-     * on delete confirmed
-     * @param job 
-     */
+  /**
+   * on delete confirmed
+   * @param job
+   */
     async deleteConfirmed(job) {
 
-        let loader = await this._loadingCtrl.create();
-        loader.present();
+    this.loading = true;
 
         this.jobService.changeStatus(this.job, 2).subscribe(jsonResp => {
 
@@ -342,19 +342,19 @@ export class JobViewPage implements OnInit {
                 }).then(alert => alert.present());
             }
 
-            if (jsonResp.operation == 'success') {
-                this._alertCtrl.create({
-                    header: 'Error!',
-                    message: this.commonService.errorMessage(jsonResp.message),
-                    subHeader: jsonResp.message,
-                    buttons: ['OK']
-                }).then(alert => alert.present());
-            }
+          if (jsonResp.operation == 'success') {
+            this._alertCtrl.create({
+              header: 'Error!',
+              message: this.commonService.errorMessage(jsonResp.message),
+              subHeader: jsonResp.message,
+              buttons: ['OK']
+            }).then(alert => alert.present());
+          }
 
-            this.dismiss();
-        }, error => { 
+          this.dismiss();
+        }, error => {
         }, () => {
-            loader.dismiss();
+          this.loading = false;
         });
     }
 

@@ -8,19 +8,20 @@
     </ion-toolbar>
 </ion-header>
 
-<ion-content  class="ion-padding" >
+<ion-content class="ion-padding">
 
-  <ion-list *ngIf="industry">
+  <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>
+  <ion-list *ngIf="industry && !loading">
     <ion-item>
-        <ion-label>
-      <h5>Industry ID</h5>
-      <p>{{ industry.industry_uuid }}</p>
+      <ion-label>
+        <h5>Industry ID</h5>
+        <p>{{ industry.industry_uuid }}</p>
       </ion-label>
     </ion-item>
 
     <ion-item>
-        <ion-label>
-      <h5>Industry Name</h5>
+      <ion-label>
+        <h5>Industry Name</h5>
       <p>{{ industry.industry_name_en }}</p>
       </ion-label>
     </ion-item>

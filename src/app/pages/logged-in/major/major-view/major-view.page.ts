@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { LoadingController } from '@ionic/angular';
-//services
+// services
 import { MajorService } from 'src/app/services/logged-in/major.service';
-//models 
+// models
 import { Major } from 'src/app/models/major';
 
 
@@ -15,37 +14,36 @@ import { Major } from 'src/app/models/major';
 export class MajorViewPage implements OnInit {
 
   public major: Major;
-
+  public loading = false;
   public major_uuid: string;
 
   constructor(
     public route: ActivatedRoute,
     public majorService: MajorService,
-    public loadingCtrl: LoadingController
   ) {
   }
 
-  ngOnInit() { }
+  ngOnInit() {
+  }
 
-  ionViewDidEnter() { 
-    //this.major = params.get('model');
+  ionViewDidEnter() {
+    // this.major = params.get('model');
     this.major_uuid = this.route.snapshot.paramMap.get('major_uuid');
 
     this.loadData();
   }
 
   /**
-   * Load major details 
+   * Load major details
    */
   async loadData() {
-    let loader = await this.loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     this.majorService.view(this.major_uuid).subscribe(data => {
-      loader.dismiss();
+      this.loading = false;
       this.major = data;
     }, _ => {
-      loader.dismiss();
+      this.loading = false;
     });
   }
 }

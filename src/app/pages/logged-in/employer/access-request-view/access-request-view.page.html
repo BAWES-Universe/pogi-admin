@@ -10,28 +10,30 @@
 
 <ion-content  class="ion-padding" >
 
-    <ion-segment [(ngModel)]="segment">
-        <ion-segment-button selected value="details">
-            Employer Details
-        </ion-segment-button>
-        <ion-segment-button value="agents">
-            Agents Detail (Requester)
-        </ion-segment-button>
+    <ion-segment [(ngModel)]="segment" *ngIf="!loading">
+      <ion-segment-button selected value="details">
+        Employer Details
+      </ion-segment-button>
+      <ion-segment-button value="agents">
+        Agents Detail (Requester)
+      </ion-segment-button>
     </ion-segment>
 
+  <loading-modal [loading]="loading" type="tabs"></loading-modal>
     <loading-modal [loading]="loading" type="question-list"></loading-modal>
 
-    <div *ngIf="request && request.employer && segment == 'details'">
-        <ion-avatar>
-            <ion-img *ngIf="request.employer.profile_photo_url" (ionError)="onImageLoadError(request.employer)" [src]="request.employer.employer_logo_url"></ion-img>
-            <ion-img *ngIf="!request.employer.employer_logo_url" src="assets/images/company-logo.png"></ion-img>
-        </ion-avatar>
+  <div *ngIf="!loading && request && request.employer && segment == 'details'">
+    <ion-avatar>
+      <ion-img *ngIf="request.employer.profile_photo_url" (ionError)="onImageLoadError(request.employer)"
+               [src]="request.employer.employer_logo_url"></ion-img>
+      <ion-img *ngIf="!request.employer.employer_logo_url" src="assets/images/company-logo.png"></ion-img>
+    </ion-avatar>
 
-        <ion-list>
-            <ion-item>
-                <ion-label>
-                    <h5>Employer ID</h5>
-                    <p>{{ request.employer.employer_uuid }}</p>
+    <ion-list>
+      <ion-item>
+        <ion-label>
+          <h5>Employer ID</h5>
+          <p>{{ request.employer.employer_uuid }}</p>
                 </ion-label>
             </ion-item>
 

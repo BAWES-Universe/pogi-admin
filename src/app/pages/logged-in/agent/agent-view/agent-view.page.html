@@ -8,18 +8,18 @@
 </ion-header>
 
 <ion-content class="ion-padding" #container>
-
-    <ion-segment [(ngModel)]="segment">
-        <ion-segment-button checked value="details">
-            Details
-        </ion-segment-button>
-        <ion-segment-button value="cards">
-            Cards
-        </ion-segment-button>
-        <ion-segment-button value="employers">
-            Employers
-        </ion-segment-button>
-        <ion-segment-button value="invoices">
+  <loading-modal [loading]="loading" type="candidate-tabs"></loading-modal>
+  <ion-segment [(ngModel)]="segment" *ngIf="!loading">
+    <ion-segment-button checked value="details">
+      Details
+    </ion-segment-button>
+    <ion-segment-button value="cards">
+      Cards
+    </ion-segment-button>
+    <ion-segment-button value="employers">
+      Employers
+    </ion-segment-button>
+    <ion-segment-button value="invoices">
             Invoices
         </ion-segment-button>
         <ion-segment-button value="source_search">
@@ -27,17 +27,17 @@
         </ion-segment-button>
     </ion-segment>
 
-    <div *ngIf="agent && agent.sourceSearch && segment == 'source_search'">
+  <div *ngIf="loading && agent && agent.sourceSearch && segment == 'source_search'">
 
-        <ion-list>
-            <ion-card *ngFor="let sourceSearch of agent.sourceSearch">
-                <ion-item>
-                    <ion-label>
-                        <h5>Search UUID</h5>
-                        <p>{{ sourceSearch.search_uuid }}</p>
-                    </ion-label>
-                </ion-item>
-                <ion-item>
+    <ion-list>
+      <ion-card *ngFor="let sourceSearch of agent.sourceSearch">
+        <ion-item>
+          <ion-label>
+            <h5>Search UUID</h5>
+            <p>{{ sourceSearch.search_uuid }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item>
                     <ion-label>
                         <h5>Agent UUID</h5>
                         <p>{{ sourceSearch.agent_uuid }}</p>
@@ -152,8 +152,8 @@
         <ion-list>
             <ion-item tappable (click)="cardSelected(card)" *ngFor="let card of cardList">
                 <div tappble class="card-detail">
-                    <ion-img src="assets/images/cards/{{ card.card_brand}}.png" 
-                        (ionError)="onCardLoadError()"></ion-img>
+                  <ion-img src="assets/images/cards/{{ card.card_brand}}.png"
+                           (ionError)="onCardLoadError()"></ion-img>
                     <span class="card-number">
                         <span>XXXX XXXX XXXX</span>
                         {{ card.card_last4 }}
@@ -168,13 +168,13 @@
     <div *ngIf="agent && agent.employers && segment == 'employers'">
         <ion-list>
             <ion-item (click)="showEmployerDetail(employer)" tappable *ngFor="let employer of agent.employers">
-                <ion-avatar slot="start">
-                    <ion-img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo"></ion-img>
-                    <ion-img 
-                        (ionError)="onEmployerLogoError(employer)" 
-                        [src]="employer.employer_logo_url"
-                        *ngIf="employer.employer_logo"></ion-img>
-                </ion-avatar>
+              <ion-avatar slot="start">
+                <ion-img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo"></ion-img>
+                <ion-img
+                  (ionError)="onEmployerLogoError(employer)"
+                  [src]="employer.employer_logo_url"
+                  *ngIf="employer.employer_logo"></ion-img>
+              </ion-avatar>
                 <ion-label>
                     <h2>{{ employer.employer_company_name }}</h2>
                 </ion-label>

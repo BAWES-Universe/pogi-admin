@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { LoadingController, AlertController } from '@ionic/angular';
+import {ActivatedRoute, Router} from '@angular/router';
+import {AlertController} from '@ionic/angular';
 // services
 import { AgentService } from 'src/app/services/logged-in/agent.service';
 import { PaymentService } from 'src/app/services/logged-in/payment.service';
@@ -25,6 +25,7 @@ export class AgentViewPage implements OnInit {
   public agent_uuid: string;
 
   public segment = 'details';
+  public loading = false;
 
   public initials;
 
@@ -53,7 +54,6 @@ export class AgentViewPage implements OnInit {
     public router: Router,
     public route: ActivatedRoute,
     public alertCtrl: AlertController,
-    public _loadingCtrl: LoadingController,
     public agentService: AgentService,
     public commonService: CommonService,
     public paymentService: PaymentService,
@@ -77,17 +77,16 @@ export class AgentViewPage implements OnInit {
    * Load agent's detail
    */
   async loadData() {
-    const loader = await this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     this.agentService.view(this.agent_uuid).subscribe(data => {
-      loader.dismiss();
+      this.loading = false;
 
       this.agent = data;
 
       this.getInitials();
     }, _ => {
-      loader.dismiss();
+      this.loading = false;
     });
   }
 
@@ -150,8 +149,7 @@ export class AgentViewPage implements OnInit {
    * @param status
    */
   async confirmdStatusChange(status) {
-    const loader = await this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     this.agentService.statusChange(this.agent.agent_uuid, status).subscribe(response => {
 
@@ -164,9 +162,9 @@ export class AgentViewPage implements OnInit {
         }).then(alert => alert.present());
       }
 
-      loader.dismiss();
+      this.loading = false;
     }, _ => {
-      loader.dismiss();
+      this.loading = false;
     });
   }
 
