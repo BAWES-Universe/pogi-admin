@@ -2,9 +2,9 @@ import { Component, OnInit, Input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
-//models
+// models
 import { Industry } from 'src/app/models/industry';
-//services
+// services
 import { CommonService } from 'src/app/services/common.service';
 import { IndustryService } from 'src/app/services/logged-in/industry.service';
 
@@ -16,7 +16,7 @@ import { IndustryService } from 'src/app/services/logged-in/industry.service';
 })
 export class IndustryFormPage implements OnInit {
 
-  public loading: boolean = false;
+  public loading = false;
 
   public industry_uuid: string;
 
@@ -39,9 +39,9 @@ export class IndustryFormPage implements OnInit {
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewDidEnter() {
     // Load the passed model if available
-    //this.model = params.get('model');
+    // this.model = params.get('model');
     this.industry_uuid = this.route.snapshot.params.industry_uuid;
 
     if (!this.model && this.industry_uuid) {
@@ -60,24 +60,24 @@ export class IndustryFormPage implements OnInit {
       this.model = response;
 
       this._initForm();
-    })
+    });
   }
 
   /**
-   * initialize form 
+   * initialize form
    */
   _initForm() {
     if (this.model && this.model.industry_uuid) { // Show Create Form
-      this.operation = "Update";
+      this.operation = 'Update';
       this.form = this._fb.group({
         name_en: [this.model.industry_name_en, Validators.required],
         name_ar: [this.model.industry_name_en, Validators.required]
       });
     } else {
-      this.operation = "Create";
+      this.operation = 'Create';
       this.form = this._fb.group({
-        name_en: ["", Validators.required],
-        name_ar: ["", Validators.required]
+        name_en: ['', Validators.required],
+        name_ar: ['', Validators.required]
       });
     }
   }
@@ -94,7 +94,7 @@ export class IndustryFormPage implements OnInit {
    * Close the page
    */
   close() {
-    let data = { 'refresh': false };
+    const data = {'refresh': false};
     this._modalCtrl.dismiss(data);
   }
 
@@ -102,8 +102,7 @@ export class IndustryFormPage implements OnInit {
    * Save the model
    */
   async save() {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     this.updateModelDataFromForm();
 
@@ -117,26 +116,26 @@ export class IndustryFormPage implements OnInit {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
+        this.loading = false;
 
       // On Success
-      if (jsonResponse.operation == "success") {
-        // Close the page
-        let data = { 'refresh': true, 'model': jsonResponse.detail };
-        this._modalCtrl.dismiss(data);
-      }
+        if (jsonResponse.operation == 'success') {
+          // Close the page
+          const data = {'refresh': true, 'model': jsonResponse.detail};
+          this._modalCtrl.dismiss(data);
+        }
 
       // On Failure
-      if (jsonResponse.operation == "error") {
-        this._alertCtrl.create({
-          message: this.commonService.errorMessage(jsonResponse.message),
-          buttons: ["Ok"]
-        }).then(prompt => prompt.present());
-      }
+        if (jsonResponse.operation == 'error') {
+          this._alertCtrl.create({
+            message: this.commonService.errorMessage(jsonResponse.message),
+            buttons: ['Ok']
+          }).then(prompt => prompt.present());
+        }
     },
     error => { },
     () => {
-      loader.dismiss();
+      this.loading = false;
     });
   }
 }

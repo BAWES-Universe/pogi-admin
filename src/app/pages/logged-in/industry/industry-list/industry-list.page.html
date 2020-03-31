@@ -15,10 +15,9 @@
 </ion-header>
 <ion-content>
   <ion-list>
-
     <ion-item-sliding *ngFor="let industry of industries">
       <ion-item tappable (click)="rowSelected(industry)">
-          <ion-label>{{ industry.industry_name_en }}</ion-label>
+        <ion-label>{{ industry.industry_name_en }}</ion-label>
       </ion-item>
 
       <ion-item-options side="end">
@@ -31,12 +30,9 @@
           Delete
         </ion-button>
       </ion-item-options>
-
     </ion-item-sliding>
-
-    <loading-modal [loading]="loading" type="question-list"></loading-modal>
-
   </ion-list>
+  <loading-modal [loading]="loading" type="question-list"></loading-modal>
 
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
     <ion-infinite-scroll-content [loadingSpinner]="null"></ion-infinite-scroll-content>
