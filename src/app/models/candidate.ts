@@ -16,12 +16,12 @@ export class Candidate {
     objective: string;
     dob: string;
     email: string;
-    new_email: string; 
+    new_email: string;
     email_preferene: number;
     contact_number: string;
     contact_number_prefix: number;
     gender: number;
-    language_pref: string; 
+    language_pref: string;
     banned: number;
     profile_photo: string;
     profile_video: string;
@@ -40,6 +40,8 @@ export class Candidate {
     isProfileCompleted: boolean;
     candidate_created_at: string;
     candidate_updated_at: number;
+    email_verification: number;
+    last_active: number;
     country: Country;
     city: City;
     nationality: Country;

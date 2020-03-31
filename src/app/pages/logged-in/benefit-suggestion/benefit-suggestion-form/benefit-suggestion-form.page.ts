@@ -2,9 +2,9 @@ import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
-//models
+// models
 import { BenefitSuggestion } from 'src/app/models/benefit.suggestion';
-//services
+// services
 import { CommonService } from 'src/app/services/common.service';
 import { BenefitSuggestionService } from 'src/app/services/logged-in/benefit.suggestion.service';
 
@@ -24,7 +24,8 @@ export class BenefitSuggestionFormPage implements OnInit {
 
   public benefit_suggestion_uuid: string;
 
-  public loading: boolean = false;
+  public loading = false;
+  public saving = false;
 
   constructor(
     public commonService: CommonService,
@@ -32,7 +33,6 @@ export class BenefitSuggestionFormPage implements OnInit {
     public route: ActivatedRoute,
     public _fb: FormBuilder,
     public modalCtrl: ModalController,
-    public _loadingCtrl: LoadingController,
     public _alertCtrl: AlertController
   ) {
   }
@@ -40,7 +40,7 @@ export class BenefitSuggestionFormPage implements OnInit {
   ngOnInit() { }
 
   ionViewDidEnter() {
-    if(!this.model) {
+    if (!this.model) {
       this.benefit_suggestion_uuid = this.route.snapshot.params['benefit_suggestion_uuid'];
       this.loadData();
     } else {
@@ -62,16 +62,16 @@ export class BenefitSuggestionFormPage implements OnInit {
 
   initForm() {
     if (this.model && this.model.benefit_suggestion_uuid) { // Show Create Form
-      this.operation = "Update";
+      this.operation = 'Update';
       this.form = this._fb.group({
         name_en: [this.model.benefit_name, Validators.required],
         name_ar: [this.model.benefit_name_ar, Validators.required]
       });
     } else {
-      this.operation = "Create";
+      this.operation = 'Create';
       this.form = this._fb.group({
-        name_en: ["", Validators.required],
-        name_ar: ["", Validators.required],
+        name_en: ['', Validators.required],
+        name_ar: ['', Validators.required],
       });
     }
   }
@@ -88,7 +88,7 @@ export class BenefitSuggestionFormPage implements OnInit {
    * Close the page
    */
   close() {
-    let data = { 'refresh': false };
+    const data = {'refresh': false};
     this.modalCtrl.dismiss(data);
   }
 
@@ -96,8 +96,7 @@ export class BenefitSuggestionFormPage implements OnInit {
    * Save the model
    */
   async save() {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.saving = true;
 
     this.updateModelDataFromForm();
 
@@ -113,24 +112,24 @@ export class BenefitSuggestionFormPage implements OnInit {
     action.subscribe(jsonResponse => {
 
       // On Success
-      if (jsonResponse.operation == "success") {
+      if (jsonResponse.operation == 'success') {
         // Close the page
-        let data = { 'refresh': true, 'model': jsonResponse.detail };
+        const data = {'refresh': true, 'model': jsonResponse.detail};
         this.modalCtrl.dismiss(data);
       }
 
       // On Failure
-      if (jsonResponse.operation == "error") {
+      if (jsonResponse.operation == 'error') {
 
         this._alertCtrl.create({
           message: this.commonService.errorMessage(jsonResponse.message),
-          buttons: ["Ok"]
+          buttons: ['Ok']
         }).then(alert => alert.present());
       }
 
-      loader.dismiss();
+      this.saving = false;
     }, _ => {
-      loader.dismiss();
+      this.saving = false;
     });
   }
 }

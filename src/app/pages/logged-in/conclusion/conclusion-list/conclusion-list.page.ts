@@ -1,11 +1,11 @@
 import { Component, OnInit } from '@angular/core';
-import { Router } from '@angular/router';
-import { LoadingController, AlertController, ToastController, ModalController } from '@ionic/angular';
-import { PreLoad } from 'src/app/util/preLoad';
-//services
+import {Router} from '@angular/router';
+import {AlertController, ToastController, ModalController} from '@ionic/angular';
+import {PreLoad} from 'src/app/util/preLoad';
+// services
 import { CommonService } from 'src/app/services/common.service';
 import { ConclusionService } from 'src/app/services/logged-in/conclusion.service';
-//models
+// models
 import { Conclusion } from 'src/app/models/conclusion';
 import { ConclusionFormPage } from '../conclusion-form/conclusion-form.page';
 
@@ -21,7 +21,7 @@ export class ConclusionListPage implements OnInit {
 
   public currentPage = 1;
   public totalPage = 0;
-  public loading: boolean = false;
+  public loading = false;
 
   public conclusions: Conclusion[];
 
@@ -29,7 +29,6 @@ export class ConclusionListPage implements OnInit {
 
   constructor(
     public router: Router,
-    public _loadingCtrl: LoadingController,
     public _alertCtrl: AlertController,
     public _toastCtrl: ToastController,
     public _modalCtrl: ModalController,
@@ -37,13 +36,13 @@ export class ConclusionListPage implements OnInit {
     public conclusionService: ConclusionService
   ) { }
 
-  ngOnInit() { 
+  ngOnInit() {
     this.loadData(this.currentPage);
   }
 
   /**
-   * On search 
-   * @param ev 
+   * On search
+   * @param ev
    */
   onSearchInput(ev: any) {
     this.keyword = ev.target.value;
@@ -53,7 +52,7 @@ export class ConclusionListPage implements OnInit {
 
   /**
    * load conclusion list
-   * @param page 
+   * @param page
    */
   loadData(page: number) {
     // Load list of conclusion
@@ -72,7 +71,7 @@ export class ConclusionListPage implements OnInit {
 
   /**
    * Infinite scroll functionality
-   * @param infiniteScroll 
+   * @param infiniteScroll
    */
   doInfinite(infiniteScroll) {
 
@@ -83,7 +82,7 @@ export class ConclusionListPage implements OnInit {
     this.currentPage++;
 
     this.conclusionService.list(this.currentPage, this.keyword).subscribe(response => {
-      for (let conclusion of response.json()) {
+      for (const conclusion of response.json()) {
         this.conclusions.push(conclusion);
       }
       infiniteScroll.target.complete();
@@ -91,10 +90,10 @@ export class ConclusionListPage implements OnInit {
   }
 
   /**
-   * Open popup modal to add new conclusion 
+   * Open popup modal to add new conclusion
    */
   async create() {
-    let modal = await this._modalCtrl.create({
+    const modal = await this._modalCtrl.create({
       component: ConclusionFormPage,
       componentProps: {
         model: new Conclusion
@@ -103,18 +102,18 @@ export class ConclusionListPage implements OnInit {
     // Refresh List if required
     modal.onDidDismiss().then(e => {
       if (e.data && e.data['refresh']) {
-        this.loadData(1);//load first page
+        this.loadData(1); // load first page
       }
     });
     modal.present();
   }
 
   /**
-   * Edit conclusion 
-   * @param model 
+   * Edit conclusion
+   * @param model
    */
   async edit(model) {
-    let modal = await this._modalCtrl.create({
+    const modal = await this._modalCtrl.create({
       component: ConclusionFormPage,
       componentProps: {
         model: model,
@@ -123,7 +122,7 @@ export class ConclusionListPage implements OnInit {
     });
     modal.onDidDismiss().then(e => {
       if (e.data && e.data['refresh']) {
-        this.loadData(1);//load first page
+        this.loadData(1); // load first page
       }
     });
     modal.present();
@@ -131,11 +130,11 @@ export class ConclusionListPage implements OnInit {
 
   /**
    * Delete conclusion
-   * @param model 
+   * @param model
    */
   async delete(model) {
 
-    let confirm = await this._alertCtrl.create({
+    const confirm = await this._alertCtrl.create({
       header: 'Delete Conclusion?',
       message: 'Are you sure you want to delete this Conclusion?',
       buttons: [
@@ -153,32 +152,31 @@ export class ConclusionListPage implements OnInit {
 
   /**
    * on delete confirmed
-   * @param model 
+   * @param model
    */
   async deleteConfirmed(model) {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     this.conclusionService.delete(model.conclusion_uuid).subscribe(jsonResp => {
 
       if (jsonResp.operation == 'error') {
-        let alert = this._alertCtrl.create({
+        const alert = this._alertCtrl.create({
           header: 'Deletion Error!',
           message: this.commonService.errorMessage(jsonResp.message),
           buttons: ['OK']
         }).then(alert => alert.present());
       }
 
-      if (jsonResp.operation == 'success') {
-        this._toastCtrl.create({
-          message: jsonResp.message,
-          duration: 3000
-        }).then(toast => toast.present());
-      }
-      this.loadData(1);//load first page
-    }, error => { },
+        if (jsonResp.operation == 'success') {
+          this._toastCtrl.create({
+            message: jsonResp.message,
+            duration: 3000
+          }).then(toast => toast.present());
+        }
+        this.loadData(1); // load first page
+      }, error => { },
       () => {
-        loader.dismiss();
+        this.loading = false;
       });
   }
 

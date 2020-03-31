@@ -23,31 +23,31 @@
     <div class="background-masker header-top"></div>
   </div>
 </div>
- 
+
 <!--------------------------- card-list -------------------->
 
 <div class="card-list" *ngIf="loading && type == 'card-list'">
-  <ion-item> 
+  <ion-item>
     <ion-label>
       <ion-skeleton-text animated class="title"></ion-skeleton-text>
       <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
-      <ion-skeleton-text animated class="message"></ion-skeleton-text> 
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
     </ion-label>
   </ion-item>
-  
-  <ion-item> 
+
+  <ion-item>
     <ion-label>
       <ion-skeleton-text animated class="title"></ion-skeleton-text>
       <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
-      <ion-skeleton-text animated class="message"></ion-skeleton-text> 
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
     </ion-label>
   </ion-item>
-  
-  <ion-item> 
+
+  <ion-item>
     <ion-label>
       <ion-skeleton-text animated class="title"></ion-skeleton-text>
       <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
-      <ion-skeleton-text animated class="message"></ion-skeleton-text> 
+      <ion-skeleton-text animated class="message"></ion-skeleton-text>
     </ion-label>
   </ion-item>
 </div>
@@ -55,7 +55,7 @@
 <!--------------------------- promo-code-list -------------------->
 
 <div class="promo-code-list" *ngIf="loading && type == 'promo-code-list'">
-  <ion-item> 
+  <ion-item>
     <ion-label>
       <ion-skeleton-text animated class="title"></ion-skeleton-text>
       <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
@@ -63,8 +63,8 @@
       <ion-skeleton-text animated class="message"></ion-skeleton-text>
     </ion-label>
   </ion-item>
-  
-  <ion-item> 
+
+  <ion-item>
     <ion-label>
       <ion-skeleton-text animated class="title"></ion-skeleton-text>
       <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
@@ -72,8 +72,8 @@
       <ion-skeleton-text animated class="message"></ion-skeleton-text>
     </ion-label>
   </ion-item>
-  
-  <ion-item> 
+
+  <ion-item>
     <ion-label>
       <ion-skeleton-text animated class="title"></ion-skeleton-text>
       <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
@@ -97,7 +97,7 @@
       <ion-skeleton-text animated class="message"></ion-skeleton-text>
     </ion-label>
   </ion-item>
-  
+
   <ion-item>
     <ion-avatar slot="start">
       <ion-skeleton-text animated class="thumbnail"></ion-skeleton-text>
@@ -109,7 +109,7 @@
       <ion-skeleton-text animated class="message"></ion-skeleton-text>
     </ion-label>
   </ion-item>
-  
+
   <ion-item>
     <ion-avatar slot="start">
       <ion-skeleton-text animated class="thumbnail"></ion-skeleton-text>
@@ -126,21 +126,21 @@
 <!--------------------------- job-reported-list -------------------->
 
 <div class="job-reported-list" *ngIf="loading && type == 'job-reported-list'">
-  <ion-item> 
+  <ion-item>
     <ion-label>
       <ion-skeleton-text animated class="title"></ion-skeleton-text>
       <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
     </ion-label>
   </ion-item>
-  
-  <ion-item> 
+
+  <ion-item>
     <ion-label>
       <ion-skeleton-text animated class="title"></ion-skeleton-text>
       <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
     </ion-label>
   </ion-item>
-  
-  <ion-item> 
+
+  <ion-item>
     <ion-label>
       <ion-skeleton-text animated class="title"></ion-skeleton-text>
       <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
@@ -161,7 +161,7 @@
       <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
     </ion-label>
   </ion-item>
-  
+
   <ion-item>
     <ion-avatar slot="start">
       <ion-skeleton-text animated class="thumbnail"></ion-skeleton-text>
@@ -171,7 +171,7 @@
       <ion-skeleton-text animated class="sub-title"></ion-skeleton-text>
     </ion-label>
   </ion-item>
-  
+
   <ion-item>
     <ion-avatar slot="start">
       <ion-skeleton-text animated class="thumbnail"></ion-skeleton-text>
@@ -332,4 +332,40 @@
     </ion-card-content>
   </ion-card>
 
+</div>
+
+<div class="two-tab-list" *ngIf="loading && type == 'tabs'">
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-skeleton-text animated class=""></ion-skeleton-text>
+      </ion-col>
+      <ion-col>
+        <ion-skeleton-text animated class=""></ion-skeleton-text>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</div>
+
+
+<div class="two-tab-list" *ngIf="loading && type == 'candidate-tabs'">
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-skeleton-text animated class=""></ion-skeleton-text>
+      </ion-col>
+      <ion-col>
+        <ion-skeleton-text animated class=""></ion-skeleton-text>
+      </ion-col>
+      <ion-col>
+        <ion-skeleton-text animated class=""></ion-skeleton-text>
+      </ion-col>
+      <ion-col>
+        <ion-skeleton-text animated class=""></ion-skeleton-text>
+      </ion-col>
+      <ion-col>
+        <ion-skeleton-text animated class=""></ion-skeleton-text>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
 </div>

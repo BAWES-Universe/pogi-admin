@@ -9,7 +9,7 @@
 
 <ion-content  class="ion-padding"  #container>
 
-  <div *ngIf="tag">
+  <div *ngIf="tag && !loading">
     <ion-segment [(ngModel)]="segment">
       <ion-segment-button value="detail">
         Detail
@@ -44,21 +44,21 @@
 
     <!-------------- candidates -------------->
 
-    <div *ngIf="segment == 'candidates'">
+    <div *ngIf="segment == 'candidates' && !loading">
 
       <ion-list>
-        <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
+        <loading-modal [loading]="loadingcandidate" type="thumb-text"></loading-modal>
 
         <ion-item-sliding *ngFor="let candidate of candidates">
 
           <ion-item (click)="rowSelected(candidate)">
             <ion-avatar slot="start">
-              <ion-img 
-                (ionError)="onImageLoadError(candidate)"  
-                [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
-                class="circle" width="100"></ion-img>
+              <ion-img *ngIf="candidate.profile_photo"
+                       (ionError)="onImageLoadError(candidate)"
+                       [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
+                       class="circle" width="100"></ion-img>
 
-              <ion-img 
+              <ion-img
                 *ngIf="!candidate.profile_photo"
                 [src]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
                 class="circle" width="100"></ion-img>
@@ -85,5 +85,6 @@
       <no-items message="~ No Candidates to list ~" *ngIf="noCandidates"></no-items>
     </div>
   </div>
-
+  <loading-modal [loading]="loading" type="tabs"></loading-modal>
+  <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>
 </ion-content>

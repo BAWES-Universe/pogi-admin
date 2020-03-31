@@ -51,14 +51,16 @@
                 Conclusion Tags
             </ion-item-divider>
 
-            <ng-container *ngFor="let candidateTag of conclusion.conclusionTags">
-                <ion-item *ngIf="candidateTag.tag">
-                    <ion-label>
-                        <h5>{{ candidateTag.tag.tag_name_en }}</h5>
-                    </ion-label>
-                </ion-item>
-            </ng-container>
+          <ng-container *ngFor="let candidateTag of conclusion.conclusionTags">
+            <ion-item *ngIf="candidateTag.tag">
+              <ion-label>
+                <h5>{{ candidateTag.tag.tag_name_en }}</h5>
+              </ion-label>
+            </ion-item>
+          </ng-container>
         </ng-container>
 
     </ion-list>
+  <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>
+  <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>
 </ion-content>

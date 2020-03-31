@@ -72,11 +72,11 @@
                     [src]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
                     class="circle" width="100"></ion-img>
 
-                <ion-img 
-                    (ionError)="onImageLoadError()"
-                    *ngIf="candidate.profile_photo"
-                    [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
-                    class="circle" width="100"></ion-img>
+                <ion-img
+                  (ionError)="onImageLoadError()"
+                  *ngIf="candidate.profile_photo"
+                  [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidate.profile_photo"
+                  class="circle" width="100"></ion-img>
 
             </ion-avatar>
 
@@ -438,8 +438,8 @@
                     <ng-container *ngFor="let candidateConclusion of candidate.candidateConclusions">
                         <ion-item *ngIf="candidateConclusion.conclusion">
                             <ion-label>
-                                <h3>{{ candidateConclusion.conclusion.conclusion_title }}</h3>
-                                <p>{{ candidateConclusion.conclusion.conclusion_description }}</p>
+                              <h3>{{ candidateConclusion.conclusion.conclusion_title }}</h3>
+                              <p>{{ candidateConclusion.conclusion.conclusion_description }}</p>
                             </ion-label>
                         </ion-item>
                     </ng-container>
@@ -448,7 +448,13 @@
         </div>
     </div>
 
-    <br />
+  <loading-modal [loading]="loading" type="candidate-tabs"></loading-modal>
+  <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>
+  <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>
+  <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>
+  <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>
+
+  <br/>
 </ion-content>
 
 <ion-footer class="ion-no-padding">

@@ -161,14 +161,20 @@
         display: inline-block;
         width: 180px;
         padding-bottom: 0;
-        margin-bottom: 0;
+      margin-bottom: 0;
     }
 
-    ion-skeleton-text {
-        margin-top: 0;
-        display: inline-block;
-        width: calc(100% - 100px);
-        height: 14px;
-    }
+  ion-skeleton-text {
+    margin-top: 0;
+    display: inline-block;
+    width: calc(100% - 100px);
+    height: 14px;
+  }
+}
+
+.two-tab-list {
+  ion-skeleton-text {
+    height: 40px;
+  }
 }
 

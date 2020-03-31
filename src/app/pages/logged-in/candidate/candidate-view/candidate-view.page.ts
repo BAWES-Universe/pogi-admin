@@ -2,9 +2,9 @@ import { Component, OnInit, Input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ModalController, ToastController, AlertController, LoadingController } from '@ionic/angular';
 import { Location } from '@angular/common';
-//model 
+//model
 import { Candidate } from 'src/app/models/candidate';
-//services 
+//services
 import { CandidateService } from 'src/app/services/logged-in/candidate.service';
 import { CommonService } from 'src/app/services/common.service';
 import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
@@ -25,7 +25,7 @@ export class CandidateViewPage implements OnInit {
 
   public inCompleteOptionalTasks = [];
   public inCompleteRequiredTasks = [];
- 
+  public loading = false;
   @Input() candidate_uuid: string;
   @Input() candidate: Candidate;
 
@@ -53,32 +53,31 @@ export class CandidateViewPage implements OnInit {
   }
 
   /**
-   * load candidate details 
+   * load candidate details
    */
   async loadData() {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     let candidate = new Candidate;
     candidate.candidate_uuid = this.candidate_uuid;
 
     this.candidateService.detail(candidate).subscribe(data => {
       this.candidate = data;
-      this.loadCandidateJobSeeking(loader);
+      this.loadCandidateJobSeeking();
 
       this.isInComplete();
 
-      loader.dismiss();
+      this.loading = false;
 
     }, () => {
-      loader.dismiss();
+      this.loading = false;
     })
   }
 
-  loadCandidateJobSeeking(loader) {
+  loadCandidateJobSeeking() {
 
     this.candidateService.getJobSeekingPref(this.candidate.candidate_uuid).subscribe(jobListingData => {
-      loader.dismiss();
+      this.loading = false;
       if (this.candidate && jobListingData.preference) {
         this.candidate.preference_remote = jobListingData.preference.preference_remote;
         this.candidate.preferedCities = jobListingData.preference.cities;
@@ -112,13 +111,12 @@ export class CandidateViewPage implements OnInit {
   }
 
   /**
-   * on status change confirmed 
-   * @param status 
+   * on status change confirmed
+   * @param status
    */
   async changeStatusConfirmed(status) {
 
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     this.candidateService.changeStatus(this.candidate, status).subscribe(jsonResp => {
 
@@ -138,13 +136,13 @@ export class CandidateViewPage implements OnInit {
         }).then(toast => toast.present());
       }
 
-      loader.dismiss();
+      this.loading = false;
 
       this.dismiss();
 
     }, _ => {
 
-      loader.dismiss();
+      this.loading = false;
     });
   }
 
@@ -172,7 +170,7 @@ export class CandidateViewPage implements OnInit {
   }
 
   /**
-   * is basic details incomplete 
+   * is basic details incomplete
    */
   inCompleteBasic() {
     let inCompleteRequiredTasks = [];
@@ -180,7 +178,7 @@ export class CandidateViewPage implements OnInit {
     if (
       !this.candidate.firstname || this.candidate.firstname.length == 0 ||
       !this.candidate.lastname || this.candidate.lastname.length == 0
-    ) { 
+    ) {
       inCompleteRequiredTasks.push('User name');
     }
 
@@ -215,7 +213,7 @@ export class CandidateViewPage implements OnInit {
    * is education incomplete
    */
   inCompleteEducation() {
-    let inCompleteRequiredTasks = []; 
+    let inCompleteRequiredTasks = [];
 
     if (this.candidate && this.candidate.candidateEducations && this.candidate.candidateEducations.length == 0) {
       inCompleteRequiredTasks.push('Education');
@@ -224,8 +222,8 @@ export class CandidateViewPage implements OnInit {
     return inCompleteRequiredTasks;
   }
 
-  /**	
-   * is experience incomplete 	
+  /**
+   * is experience incomplete
    */
   inCompleteExperience() {
     let inCompleteOptionalTasks = [];
@@ -237,8 +235,8 @@ export class CandidateViewPage implements OnInit {
     return inCompleteOptionalTasks;
   }
 
-  /**	
-   * is skills incomplete 	
+  /**
+   * is skills incomplete
    */
   inCompleteSkills() {
     let inCompleteOptionalTasks = [];
@@ -250,8 +248,8 @@ export class CandidateViewPage implements OnInit {
     return inCompleteOptionalTasks;
   }
 
-  /**	
-   * is language incomplete 	
+  /**
+   * is language incomplete
    */
   inCompleteLanguage() {
     let inCompleteOptionalTasks = [];
@@ -264,7 +262,7 @@ export class CandidateViewPage implements OnInit {
   }
 
   /**
-   * log image load error in backend 
+   * log image load error in backend
    */
   onImageLoadError() {
 
@@ -278,7 +276,7 @@ export class CandidateViewPage implements OnInit {
   }
 
   /**
-   * dismiss view 
+   * dismiss view
    */
   dismiss() {
     this.location.back();
