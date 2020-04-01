@@ -25,7 +25,7 @@ export class JobService {
      * @returns {Observable<any>}
      */
     list(page: number, urlParams: string = ''): Observable<any> {
-      const url = this._endpoint + '?expand=candidateInvitation,jobType,candidateInvitation,jobType,employer,offices,questions,candidateJobApplications,applicants,payments,location,agent&page=' + page + urlParams;
+      const url = this._endpoint + '?expand=candidateInvitation,jobType,employer,offices,questions,candidateJobApplications,applicants,payments,location,agent&page=' + page + urlParams;
         return this._authHttp.getResponse(url);
     }
 
@@ -34,7 +34,7 @@ export class JobService {
      * @returns {Observable<any>}
      */
     detail(job_uuid: string): Observable<any> {
-      const url = this._endpoint + '/' + job_uuid + '?expand=candidateInvitation,jobType,candidateInvitation,jobType,employer,questions,candidateJobApplications,applicants,payments,location,agent,jobBenefit';
+      const url = this._endpoint + '/' + job_uuid + '?expand=candidateInvitation,jobType,employer,questions,candidateJobApplications,applicants,payments,location,agent,jobBenefit';
         return this._authHttp.get(url);
     }
 

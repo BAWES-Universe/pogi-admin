@@ -225,6 +225,20 @@
             </ion-item>
           </ion-card>
 
+          <ion-card tappable [class.disabled]="!stats.matched" (click)="showTrackPage('matched', stats.matched)">
+            <ion-item>
+              <ion-label>
+                <h2 class="name">
+                  <ion-icon name="clipboard"></ion-icon> &nbsp;&nbsp; {{ "Matched" }}
+                </h2>
+                <div item-end class="navigation-btn">
+                  {{ stats.matched }} Total Applicants &nbsp;&nbsp;
+                  <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
+                </div>
+              </ion-label>
+            </ion-item>
+          </ion-card>
+
           <ion-card tappable [class.disabled]="!stats.rejected" (click)="showTrackPage('rejected', stats.rejected)">
             <ion-item>
               <ion-label>

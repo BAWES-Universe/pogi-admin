@@ -81,6 +81,7 @@ export class JobViewPage implements OnInit {
             this.stats = response.trackStats;
 
             this.jobLoaded = true;
+          console.log(response);
         });
     }
 
@@ -169,10 +170,10 @@ export class JobViewPage implements OnInit {
      */
     showTrackPage(page, total) {
         if (parseInt(total) > 0) {
-            this.router.navigate(['track', {
-                'job_uuid': this.job.job_uuid,
-                'type': page
-            }]);
+          this.router.navigate(['job-track', {
+            'job_uuid': this.job.job_uuid,
+            'type': page
+          }]);
         }
     }
 
@@ -185,6 +186,7 @@ export class JobViewPage implements OnInit {
 
         this.jobService.trackStats(this.job.job_uuid).subscribe(response => {
             this.stats = response;
+            console.log(response);
         },
             error => { },
             () => {
@@ -210,16 +212,19 @@ export class JobViewPage implements OnInit {
         this.jobService.jobApplicationList(this.currentPageApplicant, this.job.job_uuid, params).subscribe(response => {
 
             this.loadingApplicants = false;
+            if (response.hits) {
+              for (const applicant of response.hits) {
+                this.job.applicants.push(applicant);
+              }
 
-            for (const applicant of response.hits) {
-              this.job.applicants.push(applicant);
-            }
+              this.currentPageApplicant = response.page;
+              this.pageCountApplicant = response.nbPages;
 
-            this.currentPageApplicant = response.page;
-            this.pageCountApplicant = response.nbPages;
-
-            if (this.job.applicants.length == 0) {
+              if (this.job.applicants.length == 0) {
                 this.noAppliacntsToList = true;
+              }
+            } else {
+              this.noAppliacntsToList = true;
             }
         },
             error => {
@@ -282,7 +287,6 @@ export class JobViewPage implements OnInit {
             this.isFilterApplicantsUsed = true;
           }
         }
-    console.log(url);
         return url;
     }
 
