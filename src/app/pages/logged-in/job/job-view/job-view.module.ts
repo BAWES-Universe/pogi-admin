@@ -1,12 +1,14 @@
-import { NgModule } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { FormsModule } from '@angular/forms';
-import { Routes, RouterModule } from '@angular/router';
+import {NgModule} from '@angular/core';
+import {CommonModule} from '@angular/common';
+import {FormsModule} from '@angular/forms';
+import {Routes, RouterModule} from '@angular/router';
 
-import { IonicModule } from '@ionic/angular';
+import {IonicModule} from '@ionic/angular';
 
-import { JobViewPage } from './job-view.page';
-import { SharedModule } from 'src/app/shared.module';
+import {JobViewPage} from './job-view.page';
+import {SharedModule} from 'src/app/shared.module';
+import {Geolocation} from '@ionic-native/geolocation/ngx';
+
 
 const routes: Routes = [
   {
@@ -22,6 +24,9 @@ const routes: Routes = [
     SharedModule,
     IonicModule,
     RouterModule.forChild(routes)
+  ],
+  providers: [
+    Geolocation
   ],
   declarations: [JobViewPage]
 })

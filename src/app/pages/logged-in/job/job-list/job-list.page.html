@@ -63,11 +63,17 @@
               <ion-checkbox [(ngModel)]="filterParams.job_pay"></ion-checkbox>
             </ion-item>
           </ion-col>
+          <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
+            <ion-item (click)="pickEmployer()">
+              <ion-label color="primary" position="floating">Employer</ion-label>
+              <ion-input type="text" [(ngModel)]="filterParams.employer"></ion-input>
+            </ion-item>
+          </ion-col>
         </ion-row>
       </ion-grid>
 
-      <!--job_location 
-      employer_uuid 
+      <!--job_location
+      employer_uuid
       agent_uuid-->
 
       <ion-item>
@@ -92,6 +98,7 @@
           </small>
           <small>
             <p *ngIf="job.jobType">Type : {{ job.jobType.job_type_name_en }}</p>
+            <p *ngIf="job.employer">Employer : {{ job.employer.employer_company_name }}</p>
           </small>
         </ion-label>
       </ion-item>

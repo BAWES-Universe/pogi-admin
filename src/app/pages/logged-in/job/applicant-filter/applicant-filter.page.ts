@@ -96,7 +96,7 @@ export class ApplicantFilterPage implements OnInit {
    * close view
    */
   dismiss() {
-
+    console.log(this.form.value.gender);
     const params = {
       'location': this.city ? this.city.city_uuid : null,
       'latitude': this.latitude,
@@ -111,6 +111,7 @@ export class ApplicantFilterPage implements OnInit {
       'countrySelected': this.countrySelected,
       'tagSelected': this.tagSelected,
     };
+    console.log(params);
 
     this.modalCtrl.dismiss(params);
   }
@@ -252,7 +253,7 @@ export class ApplicantFilterPage implements OnInit {
 		mdl.present();
 		mdl.onDidDismiss().then(e => {
       if (e.data) {
-        this.form.controls.gender.setValue(e.data.gender);
+        this.form.controls.gender.setValue(e.data.id);
       }
 		});
   }
@@ -267,12 +268,15 @@ export class ApplicantFilterPage implements OnInit {
     });
 		mdl.present();
 		mdl.onDidDismiss().then(e => {
-      if (!e.data || !e.data.tagSelected) {
+      console.log(e.data);
+      if (!e.data || !e.data.tag) {
         return null;
       }
-
-			this.tagSelected = e.data.tagSelected;
-		});
+      if (!this.tagSelected) {
+        this.tagSelected = [];
+      }
+      this.tagSelected.push(e.data.tag);
+    });
   }
 
   /**
@@ -300,11 +304,15 @@ export class ApplicantFilterPage implements OnInit {
     });
 		mdl.present();
 		mdl.onDidDismiss().then(e => {
-      if (!e.data || !e.data.majorSelected) {
+
+      if (!e.data || !e.data.major) {
         return null;
       }
 
-      this.majorSelected = e.data.majorSelected;
+      if (!this.majorSelected) {
+        this.majorSelected = [];
+      }
+      this.majorSelected.push(e.data.major);
     });
   }
 

@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
 import { ModalController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
-//services
+// services
 import { CountryService } from 'src/app/services/logged-in/country.service';
-//models
+// models
 import { Country } from 'src/app/models/country';
 
 
@@ -14,10 +14,10 @@ import { Country } from 'src/app/models/country';
 })
 export class CountryPage implements OnInit {
 
-    public countryListData: any[] = [];
-    public page: number = 1;
-    public totalPage = 0;
-    public query: string = '';
+  public countryListData: any[] = [];
+  public page = 1;
+  public totalPage = 0;
+  public query = '';
 
     public loading;
     public noDataToList = false;
@@ -39,29 +39,30 @@ export class CountryPage implements OnInit {
 
         this.countrySelected = this.route.snapshot.paramMap.get('countrySelected');
 
-        if (!this.countrySelected)
-            this.countrySelected = [];
+      if (!this.countrySelected) {
+        this.countrySelected = [];
+      }
 
         this.loadData('');
-    } 
+    }
 
-    /**
-     * Load the items
-     * @param {*} ev 
-     * @memberof SearchItemPage
-     */
+  /**
+   * Load the items
+   * @param {*} ev
+   * @memberof SearchItemPage
+   */
     onSearchInput(ev: any) {
-        // Load new set of items based on user input 
+    // Load new set of items based on user input
         this.countryListData = [];
         this.query = ev.target.value;
         this.page = 1;
         this.loadData(ev.target.value);
     }
 
-    /**
-     * Load countrys
-     * @param keyword 
-     */
+  /**
+   * Load countrys
+   * @param keyword
+   */
     loadData(keyword) {
         this.loading = true;
         this.noDataToList = false;
@@ -80,10 +81,10 @@ export class CountryPage implements OnInit {
         });
     }
 
-    /*
-     * Method perform infinite scroll which 
-     * will load more data just like pagination
-     */
+  /*
+   * Method perform infinite scroll which
+   * will load more data just like pagination
+   */
     doInfinite(infiniteScroll) {
 
         if (this.page >= this.totalPage) {
@@ -96,9 +97,9 @@ export class CountryPage implements OnInit {
 
         this.countryService.list(this.page, this.query).subscribe(items => {
 
-            for (let item of items.json()) {
-                this.countryListData.push(item);
-            }
+          for (const item of items.json()) {
+            this.countryListData.push(item);
+          }
 
             this.loading = false;
 
@@ -109,54 +110,57 @@ export class CountryPage implements OnInit {
         });
     }
 
-    /**
-     * Remove if already added else add to selected country list 
-     * @param country 
-     */
+  /**
+   * Remove if already added else add to selected country list
+   * @param country
+   */
     rowSelected(country: Country) {
-        if(!this.canSelectMultple) {
-            this.modalCtrl.dismiss({
-                country: country
-            });
-        } else if (this.isSelected(country)) {
-            this.remove(country);
-        } else {
-            this.countrySelected.push(country);
-        }
+    if (!this.canSelectMultple) {
+      this.modalCtrl.dismiss({
+        country: country
+      });
+    } else if (this.isSelected(country)) {
+      this.remove(country);
+    } else {
+      this.countrySelected.push(country);
+    }
+    this.dismiss();
     }
 
-    /**
-     * Remove country from selected list 
-     */
+  /**
+   * Remove country from selected list
+   */
     remove(m: Country) {
 
-        let countrySelected: Country[] = [];
+    const countrySelected: Country[] = [];
 
-        for (let i of this.countrySelected) {
-            if (i.country_uuid != m.country_uuid)
-                countrySelected.push(i);
-        }
-
-        this.countrySelected = countrySelected;
+    for (const i of this.countrySelected) {
+      if (i.country_uuid != m.country_uuid) {
+        countrySelected.push(i);
+      }
     }
 
-    /**
-     * Check if added in selected country list
-     * @param m 
-     */
+    this.countrySelected = countrySelected;
+  }
+
+  /**
+   * Check if added in selected country list
+   * @param m
+   */
     isSelected(m: Country) {
-        for (let i of this.countrySelected) {
-            if (i.country_uuid == m.country_uuid)
-                return true;
-        }
-        return false;
+    for (const i of this.countrySelected) {
+      if (i.country_uuid == m.country_uuid) {
+        return true;
+      }
     }
+    return false;
+  }
 
     /**
      * close the model
      */
     dismiss() {
-        let data = { 'countrySelected': this.countrySelected };
+      const data = {'countrySelected': this.countrySelected};
         this.modalCtrl.dismiss(data);
     }
 }

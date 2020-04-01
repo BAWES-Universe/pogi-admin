@@ -96,16 +96,19 @@ export class JobViewPage implements OnInit {
    * Show filte rpage to select filter params for applicants
    */
     async showApplicantFilter() {
-        this.filterApplicants.title = 'Search applicants';
+    if (!this.filterApplicants.title) {
+      this.filterApplicants = new JobFilter;
+    }
+    this.filterApplicants.title = 'Search applicants';
 
     const model = await this._modalCtrl.create({
       component: ApplicantFilterPage,
       componentProps: this.filterApplicants
     });
-        model.onDidDismiss().then(e => {
+    model.onDidDismiss().then(e => {
 
-          if (!e) {
-            return null;
+      if (!e) {
+        return null;
           }
 
           // reset page on filter update
@@ -273,12 +276,13 @@ export class JobViewPage implements OnInit {
         }
 
         if (this.filterApplicants.tagSelected) {
-
+          console.log(this.filterApplicants);
           for (const tag of this.filterApplicants.tagSelected) {
             url += '&tags[]=' + tag.tag_name_en;
             this.isFilterApplicantsUsed = true;
           }
         }
+    console.log(url);
         return url;
     }
 
