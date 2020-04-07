@@ -26,7 +26,13 @@ export class Job {
 	salary_currency: string;
 	job_created_at: string;
 	job_updated_at: string;
-	employer: Employer;	
+	job_views_today: number;
+	job_views_week: number;
+	job_views_month: number;
+	job_impressions_today: number;
+	job_impressions_week: number;
+	job_impressions_month: number;
+	employer: Employer;
 	location: City;
 	jobType: JobType;
 	questions: Question[];

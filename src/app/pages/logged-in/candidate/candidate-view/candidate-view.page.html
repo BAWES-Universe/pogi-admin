@@ -294,18 +294,53 @@
 
             <ion-item>
                 <ion-label>
-                    <h5>Updated At</h5>
-                    <p>{{ candidate.candidate_updated_at }}</p>
+                  <h5>Updated At</h5>
+                  <p>{{ candidate.candidate_updated_at }}</p>
                 </ion-label>
             </ion-item>
-            <ion-item>
-                <ion-label>
-                    <h5>Last Active</h5>
-                    <p>{{ candidate.last_active }}</p>
-                </ion-label>
-            </ion-item>
+          <ion-item>
+            <ion-label>
+              <h5>Last Active</h5>
+              <p>{{ candidate.last_active }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h5>Today Views</h5>
+              <p>{{ candidate.candidate_views_today }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h5>Week Views</h5>
+              <p>{{ candidate.candidate_views_week }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h5>Month View</h5>
+              <p>{{ candidate.candidate_views_month }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h5>today impressions</h5>
+              <p>{{ candidate.candidate_impressions_today }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h5>Week impressions</h5>
+              <p>{{ candidate.candidate_impressions_week }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h5>Month Impressions</h5>
+              <p>{{ candidate.candidate_impressions_month }}</p>
+            </ion-label>
+          </ion-item>
         </div>
-
         <!-------------------- educations ---------------------->
 
         <div *ngIf="segment == 'education'">
