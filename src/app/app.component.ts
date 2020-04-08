@@ -108,12 +108,21 @@ export class AppComponent {
         ]
       },
       {
-        title : 'Region',
+        title: 'Region',
         menu: [
-          { title: 'City', component: '/city-list' },
-          { title: 'Country', component: '/country-list' },
-          { title: 'Language', component: '/language-list'},
-          { title: 'School', component: '/school-list' },
+          {title: 'City', component: '/city-list'},
+          {title: 'Country', component: '/country-list'},
+          {title: 'Language', component: '/language-list'},
+          {title: 'School', component: '/school-list'},
+        ]
+      },
+      {
+        title: 'Analytics',
+        menu: [
+          {title: 'Job View', component: '/job-view-list'},
+          {title: 'Job Impression', component: '/job-impression-list'},
+          {title: 'Source View', component: '/source-view-list'},
+          {title: 'Source Impression', component: '/source-impression-list'},
         ]
       }
     ];

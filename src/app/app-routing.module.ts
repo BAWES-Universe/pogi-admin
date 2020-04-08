@@ -721,6 +721,34 @@ const routes: Routes = [
     }
   },
   {
+    path: 'job-view-list',
+    loadChildren: './pages/logged-in/analytics/job/job-view-list/job-view-list.module#JobViewListModule',
+    data: {
+      name: 'JobViewListPage'
+    }
+  },
+  {
+    path: 'job-impression-list',
+    loadChildren: './pages/logged-in/analytics/job/job-impression-list/job-impression-list.module#JobImpressionListModule',
+    data: {
+      name: 'JobImpressionListPage'
+    }
+  },
+  {
+    path: 'source-view-list',
+    loadChildren: './pages/logged-in/analytics/source/source-view-list/source-view-list.module#SourceViewListModule',
+    data: {
+      name: 'SourceViewListPage'
+    }
+  },
+  {
+    path: 'source-impression-list',
+    loadChildren: './pages/logged-in/analytics/source/source-impression-list/source-impression-list.module#SourceImpressionListModule',
+    data: {
+      name: 'SourceImpressionListPage'
+    }
+  },
+  {
     path: '**',
     redirectTo: 'not-found'
   }

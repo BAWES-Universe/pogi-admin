@@ -64,6 +64,10 @@ import {SelectiveLoadingStrategy} from './util/SelectiveLoadingStrategy';
 import {RoleFormPageModule} from './pages/logged-in/role-group/role-form/role-form.module';
 import {ImageErrorPageModule} from './pages/logged-in/image-error/image-error.module';
 import {LocationPageModule} from './pages/logged-in/location/location.module';
+import {JobViewListModule} from "./pages/logged-in/analytics/job/job-view-list/job-view-list.module";
+import {JobImpressionListModule} from "./pages/logged-in/analytics/job/job-impression-list/job-impression-list.module";
+import {SourceViewListModule} from "./pages/logged-in/analytics/source/source-view-list/source-view-list.module";
+import {SourceImpressionListModule} from "./pages/logged-in/analytics/source/source-impression-list/source-impression-list.module";
 
 export function startupServiceFactory(authService: AuthService): Function {
   return () => authService.load();
@@ -126,7 +130,11 @@ export function startupServiceFactory(authService: AuthService): Function {
     RoleFormPageModule,
     CountryPageModule,
     LocationPageModule,
-    ImageErrorPageModule
+    ImageErrorPageModule,
+    JobViewListModule,
+    JobImpressionListModule,
+    SourceViewListModule,
+    SourceImpressionListModule
   ],
   providers: [
     StatusBar,
