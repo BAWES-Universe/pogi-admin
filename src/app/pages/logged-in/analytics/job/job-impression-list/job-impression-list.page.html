@@ -39,12 +39,13 @@
 
   <ion-list>
 
-    <ion-item tappable *ngFor="let jobView of impressions">
+    <ion-item tappable *ngFor="let impression of impressions">
       <ion-label>
-        <h5>Jobs : {{jobView.job.job_title}}</h5>
-        <h5>Candidate : {{jobView.candidate.firstname}} {{jobView.candidate.lastname}}</h5>
-        <small>IpAddress: {{jobView.impression_ip_address}}</small><br/>
-        <small>date: {{jobView.impression_datetime}}</small>
+        <h5 *ngIf="impression.job">Jobs : {{impression.job.job_title}}</h5>
+        <h5 *ngIf="impression.candidate">Candidate
+          : {{impression.candidate.firstname}} {{impression.candidate.lastname}}</h5>
+        <small>IpAddress: {{impression.impression_ip_address}}</small><br/>
+        <small>date: {{impression.impression_datetime}}</small>
       </ion-label>
     </ion-item>
 

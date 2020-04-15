@@ -41,8 +41,8 @@
 
     <ion-item tappable *ngFor="let jobView of views">
       <ion-label>
-        <h5>Jobs : {{jobView.job.job_title}}</h5>
-        <h5>Candidate : {{jobView.candidate.firstname}} {{jobView.candidate.lastname}}</h5>
+        <h5 *ngIf="jobView.job">Jobs : {{jobView.job.job_title}}</h5>
+        <h5 *ngIf="jobView.candidate">Candidate : {{jobView.candidate.firstname}} {{jobView.candidate.lastname}}</h5>
         <small>IpAddress: {{jobView.view_ip_address}}</small><br/>
         <small>date: {{jobView.view_datetime}}</small>
       </ion-label>
