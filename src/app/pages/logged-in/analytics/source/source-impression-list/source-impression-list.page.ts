@@ -118,7 +118,7 @@ export class SourceImpressionListPage implements OnInit {
         }, {
           text: 'yes',
           handler: () => {
-            this.analyticsService.emptySourceViewTable().subscribe(response => {
+            this.analyticsService.emptySourceImpressionTable().subscribe(response => {
               this.loadData(1);
             });
           }
