@@ -1,5 +1,5 @@
 import {Component, OnInit} from '@angular/core';
-import {ModalController} from '@ionic/angular';
+import {AlertController, ModalController} from '@ionic/angular';
 import {Router} from '@angular/router';
 // services
 import {AnalyticsService} from '../../../../../services/logged-in/ayalytics.service';
@@ -23,6 +23,7 @@ export class JobImpressionListPage implements OnInit {
 
   constructor(
     public router: Router,
+    public alertCtrl: AlertController,
     public modalCtrl: ModalController,
     public analyticsService: AnalyticsService
   ) {
@@ -100,5 +101,30 @@ export class JobImpressionListPage implements OnInit {
 
       infiniteScroll.target.complete();
     });
+  }
+
+  async removeData() {
+    const alert = await this.alertCtrl.create({
+      header: 'Confirm!',
+      message: 'Are you sure to remove all data?',
+      buttons: [
+        {
+          text: 'Cancel',
+          role: 'cancel',
+          cssClass: 'secondary',
+          handler: (blah) => {
+            console.log('Confirm Cancel: blah');
+          }
+        }, {
+          text: 'yes',
+          handler: () => {
+            this.analyticsService.emptyJobImpressionTable().subscribe(response => {
+              this.loadData(1);
+            });
+          }
+        }
+      ]
+    });
+    await alert.present();
   }
 }

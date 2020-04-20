@@ -35,4 +35,24 @@ export class AnalyticsService {
     let url = this._paymentEndpoint + '/source-impression-list?expand=agent,employer,candidate&page=' + page + urlParams;
     return this._authHttp.getResponse(url);
   }
+
+  emptyJobImpressionTable() {
+    let url = this._paymentEndpoint + '/job-impression-empty';
+    return this._authHttp.delete(url);
+  }
+
+  emptyJobViewTable() {
+    let url = this._paymentEndpoint + '/job-view-empty';
+    return this._authHttp.delete(url);
+  }
+
+  emptySourceImpressionTable() {
+    let url = this._paymentEndpoint + '/source-impression-empty';
+    return this._authHttp.delete(url);
+  }
+
+  emptySourceViewTable() {
+    let url = this._paymentEndpoint + '/source-view-empty';
+    return this._authHttp.delete(url);
+  }
 }
