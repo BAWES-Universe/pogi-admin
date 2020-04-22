@@ -102,29 +102,4 @@ export class JobImpressionListPage implements OnInit {
       infiniteScroll.target.complete();
     });
   }
-
-  async removeData() {
-    const alert = await this.alertCtrl.create({
-      header: 'Confirm!',
-      message: 'Are you sure to remove all data?',
-      buttons: [
-        {
-          text: 'Cancel',
-          role: 'cancel',
-          cssClass: 'secondary',
-          handler: (blah) => {
-            console.log('Confirm Cancel: blah');
-          }
-        }, {
-          text: 'yes',
-          handler: () => {
-            this.analyticsService.emptyJobImpressionTable().subscribe(response => {
-              this.loadData(1);
-            });
-          }
-        }
-      ]
-    });
-    await alert.present();
-  }
 }
