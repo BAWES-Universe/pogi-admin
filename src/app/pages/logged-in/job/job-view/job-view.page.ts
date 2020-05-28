@@ -42,6 +42,8 @@ export class JobViewPage implements OnInit {
 
   public filterApplicants: JobFilter = new JobFilter;
   public isFilterApplicantsUsed = false;
+  public max_sal = 0;
+  public min_sal = 0;
 
   constructor(
     public router: Router,
@@ -369,4 +371,26 @@ export class JobViewPage implements OnInit {
     dismiss() {
         this._modalCtrl.dismiss();
     }
+
+
+  /**
+   * update job
+   */
+  async update() {
+    const loader = await this._loadingCtrl.create();
+    loader.present();
+
+    if (this.job.job_uuid) {
+      this.jobService.update(this.job).subscribe(jsonResponse => {
+          loader.dismiss();
+          this._alertCtrl.create({
+            message: this.commonService.errorMessage(jsonResponse.message),
+            buttons: ['Ok']
+          }).then(prompt => prompt.present());
+        }, _ => {}
+        , () => {
+          loader.dismiss();
+        });
+    }
+  }
 }

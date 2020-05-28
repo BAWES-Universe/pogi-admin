@@ -39,8 +39,21 @@ export class JobService {
     }
 
   /**
+   * update job
+   * @param job
+   */
+    update(job: Job): Observable<any> {
+      return this._authHttp.patch(this._endpoint + '/' + job.job_uuid, {
+        'job_salary_min' : job.job_salary_min,
+        'job_salary_max' : job.job_salary_max,
+      });
+    }
+
+  /**
    * get short list profile
+   * @param page
    * @param job_uuid
+   * @param type
    */
     getShortlistedProfile(page: number, job_uuid: string, type: string): Observable<any> {
     const url = this._endpoint + '/track/' + job_uuid + '?expand=city,country&type=' + type + '&page=' + page;
