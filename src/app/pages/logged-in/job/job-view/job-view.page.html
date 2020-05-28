@@ -105,11 +105,19 @@
             </ion-label>
           </ion-item>
 
-          <ion-item *ngIf="job.job_salary_currency && job.job_salary_min">
+          <ion-item *ngIf="job.job_salary_currency">
             <ion-label>
-              <p>{{job.job_salary_currency}} {{job.job_salary_min}} - {{job.job_salary_currency}}
-                {{job.job_salary_max}}</p>
+              <h5>Currency</h5>
+              <p>{{ job.job_salary_currency }}</p>
             </ion-label>
+          </ion-item>
+          <ion-item *ngIf="job.job_salary_currency">
+            <ion-label>Salary Min Range</ion-label>
+            <ion-input type="text" [(ngModel)]="job.job_salary_min"></ion-input>
+          </ion-item>
+          <ion-item *ngIf="job.job_salary_currency">
+              <ion-label>Salary Max Range</ion-label>
+              <ion-input type="text" [(ngModel)]="job.job_salary_max"></ion-input>
           </ion-item>
 
           <ion-item>
@@ -180,7 +188,7 @@
         </ion-grid>
 
         <ion-list class="applicants-list">
-          
+
           <candidate [candidate]="candidate" selectable="1" *ngFor="let candidate of job.applicants"
             [job_id]="this.job.job_uuid"></candidate>
 
@@ -301,5 +309,14 @@
 
 </ion-content>
 <ion-footer *ngIf="job && job.job_status == 1">
-  <ion-button (click)="closeJob(job)" expand="full">Close This Job </ion-button>
+  <ion-grid>
+    <ion-row>
+      <ion-col>
+        <ion-button (click)="closeJob(job)" expand="full">Close This Job </ion-button>
+      </ion-col>
+      <ion-col>
+        <ion-button (click)="update()" expand="full" color="success">Update</ion-button>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
 </ion-footer>
