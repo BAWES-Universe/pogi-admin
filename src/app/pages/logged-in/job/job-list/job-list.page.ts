@@ -1,11 +1,13 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute, Router } from '@angular/router';
-import { PreLoad } from 'src/app/util/preLoad';
-//services
-import { JobService } from 'src/app/services/logged-in/job.service';
-import { JobTypeService } from 'src/app/services/logged-in/job.type.service';
-//models
-import { Job } from 'src/app/models/job';
+import {Component, OnInit} from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
+import {PreLoad} from 'src/app/util/preLoad';
+// services
+import {JobService} from 'src/app/services/logged-in/job.service';
+import {JobTypeService} from 'src/app/services/logged-in/job.type.service';
+// models
+import {Job} from 'src/app/models/job';
+import {EmployerPage} from '../../filter/employer/employer.page';
+import {ModalController} from '@ionic/angular';
 
 
 @Component({
@@ -16,10 +18,10 @@ import { Job } from 'src/app/models/job';
 @PreLoad('JobViewPage')
 export class JobListPage implements OnInit {
 
-  public currentPage: number = 1;
+  public currentPage = 1;
   public totalPage = 0;
   public totalJobs = 0;
-  public loading: boolean = false;
+  public loading = false;
 
   public jobs: Job[];
   public jobTypeListData = [];
@@ -29,26 +31,31 @@ export class JobListPage implements OnInit {
     job_type_uuid: any,
     job_is_remote_work: number,
     job_pay: number,
-    job_status: any
+    job_status: any,
+    employer_uuid: string,
+    employer: string
   } = {
-      job_title: null,
-      job_type_uuid: null,
-      job_is_remote_work: null,
-      job_pay: null,
-      job_status: null
-    };
+    job_title: null,
+    job_type_uuid: null,
+    job_is_remote_work: null,
+    job_pay: null,
+    job_status: null,
+    employer_uuid: null,
+    employer: null
+  };
 
   constructor(
     public router: Router,
     public route: ActivatedRoute,
     public jobService: JobService,
+    public modalCtrl: ModalController,
     public jobTypeService: JobTypeService
   ) {
   }
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewDidEnter() {
     this.filterParams.job_status = this.route.snapshot.paramMap.get('job_status');
 
     this.loadData(this.currentPage);
@@ -57,12 +64,13 @@ export class JobListPage implements OnInit {
 
   /**
    * load major list
-   * @param page 
+   * @param page
    */
   loadData(page: number) {
 
-    if (page == 1)
+    if (page == 1) {
       this.jobs = [];
+    }
 
     // Load list of major
     this.loading = true;
@@ -79,7 +87,7 @@ export class JobListPage implements OnInit {
   }
 
   /**
-   * Load job types 
+   * Load job types
    */
   loadJobTypes() {
     this.jobTypeService.list(1).subscribe(result => {
@@ -93,26 +101,35 @@ export class JobListPage implements OnInit {
   urlParams() {
     let url = '';
 
-    if (this.filterParams.job_title)
+    if (this.filterParams.job_title) {
       url += '&job_title=' + encodeURIComponent(this.filterParams.job_title);
+    }
 
-    if (this.filterParams.job_type_uuid && this.filterParams.job_type_uuid != 'All')
+    if (this.filterParams.job_type_uuid && this.filterParams.job_type_uuid != 'All') {
       url += '&job_type_uuid=' + encodeURIComponent(this.filterParams.job_type_uuid);
+    }
 
-    if (this.filterParams.job_is_remote_work)
+    if (this.filterParams.job_is_remote_work) {
       url += '&job_is_remote_work=1';
+    }
 
-    if (this.filterParams.job_pay)
+    if (this.filterParams.job_pay) {
       url += '&job_pay=1';
+    }
 
-    if (this.filterParams.job_status && this.filterParams.job_status != 'All')
+    if (this.filterParams.job_status && this.filterParams.job_status != 'All') {
       url += '&job_status=' + this.filterParams.job_status;
+    }
+
+    if (this.filterParams.employer_uuid) {
+      url += '&employer_uuid=' + this.filterParams.employer_uuid;
+    }
 
     return url;
   }
 
   /**
-   * Reset filter 
+   * Reset filter
    */
   resetFilter() {
     this.filterParams = {
@@ -120,14 +137,16 @@ export class JobListPage implements OnInit {
       job_type_uuid: null,
       job_is_remote_work: null,
       job_pay: null,
-      job_status: null
+      job_status: null,
+      employer_uuid: null,
+      employer: null
     };
     this.loadData(1);
   }
 
   /**
    * Infinite scroll functionality
-   * @param infiniteScroll 
+   * @param infiniteScroll
    */
   doInfinite(infiniteScroll) {
 
@@ -137,10 +156,15 @@ export class JobListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.jobService.list(this.currentPage, this.urlParams()).subscribe(response => {
-      for (let job of response.json()) {
+      for (const job of response.json()) {
         this.jobs.push(job);
       }
+
+      this.loading = false;
+
       infiniteScroll.target.complete();
     });
   }
@@ -150,5 +174,18 @@ export class JobListPage implements OnInit {
    */
   rowSelected(model) {
     this.router.navigate(['job-view', model.job_uuid]);
+  }
+
+  async pickEmployer() {
+    const mdl = await this.modalCtrl.create({
+      component: EmployerPage
+    });
+    mdl.present();
+    mdl.onDidDismiss().then(e => {
+      if (e.data && e.data['employer']) {
+        this.filterParams.employer = e.data['employer'].employer_company_name;
+        this.filterParams.employer_uuid = e.data['employer'].employer_uuid;
+      }
+    });
   }
 }

@@ -1,6 +1,6 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { LoadingController, AlertController } from '@ionic/angular';
+import {ActivatedRoute} from '@angular/router';
+import {AlertController} from '@ionic/angular';
 //services
 import { PaymentService } from 'src/app/services/logged-in/payment.service';
 //models
@@ -18,12 +18,11 @@ export class PaymentViewPage implements OnInit {
 
   public payment_uuid: string;
   public payment: Payment;
+  public loading = false;
 
   constructor(
     public route: ActivatedRoute,
-    public loadingCtrl: LoadingController,
     public alertCtrl: AlertController,
-    public _loadingCtrl: LoadingController,
     public paymentService: PaymentService
   ) {
 
@@ -38,20 +37,19 @@ export class PaymentViewPage implements OnInit {
   }
 
   /**
-   * View payment detail 
+   * View payment detail
    */
   async loadData() {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     this.paymentService.view(this.payment_uuid).subscribe(data => {
       this.payment = data;
-      loader.dismiss();
+      this.loading = false;
     });
   }
 
   /**
-   * Refund to user 
+   * Refund to user
    */
   async refund() {
     let alert = await this.alertCtrl.create({
@@ -74,19 +72,16 @@ export class PaymentViewPage implements OnInit {
   }
 
   /**
-   * Refund confirm 
+   * Refund confirm
    */
   async refundConfirm() {
-    let loading = await this.loadingCtrl.create({
-      message: 'Please wait...'
-    });
-    loading.present();
+    this.loading = true;
 
     this.paymentService.refund(this.payment.stripePayment.id).subscribe(data => {
-      loading.dismiss();
+      this.loading = false;
       this.payment.stripeRefund = data.stripeRefund;
     }, err => {
-      loading.dismiss();
+      this.loading = false;
     });
   }
 }

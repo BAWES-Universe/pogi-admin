@@ -178,10 +178,15 @@ export class PaymentListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.paymentService.list(this.currentPage, this.urlParams()).subscribe(response => {
       for (let payments of response.json()) {
         this.payments.push(payments);
       }
+
+      this.loading = false;
+
       infiniteScroll.target.complete();
     });
   }

@@ -1,12 +1,12 @@
 <ion-item tappable (click)="candidateDetailPage(candidate)">
     <ion-avatar slot="start">
-        <img *ngIf="candidate.profile_photo"
-            [src]="candidate.gender == 0?'assets/images/profile-male.jpg':'assets/images/profile-female.jpg'"
-            lazyLoad="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/{{ candidate.profile_photo }}"
-            class="circle" width="100">
+        <ion-img *ngIf="candidate.profile_photo"
+            (ionError)="onImageLoadError(candidate)"
+            src="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/{{ candidate.profile_photo }}"
+            class="circle" width="100"></ion-img>
 
-        <img *ngIf="!candidate.profile_photo"
-            [src]="candidate.gender == 0?'assets/images/profile-male.jpg':'assets/images/profile-female.jpg'">
+        <ion-img *ngIf="!candidate.profile_photo"
+            [src]="candidate.gender == 0?'assets/images/profile-male.jpg':'assets/images/profile-female.jpg'"></ion-img>
     </ion-avatar>
     <ion-label>
         <h2 class="name">{{ candidate.firstname }} {{ candidate.lastname }}</h2>

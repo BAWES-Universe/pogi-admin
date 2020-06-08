@@ -59,8 +59,8 @@
     <ion-item-sliding *ngFor="let agent of agents">
       <ion-item (click)="rowSelected(agent)" tappable>
         <ion-avatar slot="start">
-          <img *ngIf="agent.profile_photo" [src]="agent.profile_photo_url">
-          <img *ngIf="!agent.profile_photo" src="assets/images/profile-male.jpg">
+          <ion-img *ngIf="agent.profile_photo" (ionError)="onImageLoadError(agent)" src="https://res.cloudinary.com/bawes/image/upload/w_40,h_40,c_thumb,g_face/agent-photo/{{ agent.profile_photo }}"></ion-img>
+          <ion-img *ngIf="!agent.profile_photo" src="assets/images/profile-male.jpg"></ion-img>
         </ion-avatar>
         <ion-label>
           <h3>
@@ -90,12 +90,13 @@
       </ion-item-options>
 
     </ion-item-sliding>
+
+    <loading-modal [loading]="loading" type="agent-list"></loading-modal>
+
   </ion-list>
 
-  <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
-
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-    <ion-infinite-scroll-content loadingSpinner="bubbles" loadingText="Loading more data...">
+    <ion-infinite-scroll-content [loadingSpinner]="null">
     </ion-infinite-scroll-content>
   </ion-infinite-scroll>
 </ion-content>

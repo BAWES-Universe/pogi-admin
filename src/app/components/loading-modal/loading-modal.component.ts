@@ -10,16 +10,17 @@ export class LoadingModalComponent implements OnInit {
   @Input() type: string;
   @Input() loading: boolean;
 
-  constructor() {}
- 
+  constructor() {
+  }
+
   ngOnInit() {
   }
 
-  show(){
+  show() {
     this.loading = true;
   }
- 
-  hide(){
+
+  hide() {
     this.loading = false;
   }
 

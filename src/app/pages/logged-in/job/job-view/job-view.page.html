@@ -1,7 +1,7 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-back-button defaultHref="home"></ion-back-button>
     </ion-buttons>
 
     <ion-title>{{ job?job.job_title:null }}</ion-title>
@@ -157,7 +157,42 @@
               <p *ngIf="job.job_status == 3">Pending</p>
             </ion-label>
           </ion-item>
-
+          <ion-item>
+            <ion-label>
+              <h5>job_views_today</h5>
+              <p>{{ job.job_views_today }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h5>week views</h5>
+              <p>{{ job.job_views_week }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h5>month views</h5>
+              <p>{{ job.job_views_month }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h5>today impressions</h5>
+              <p>{{ job.job_impressions_today }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h5>week impressions</h5>
+              <p>{{ job.job_impressions_week }}</p>
+            </ion-label>
+          </ion-item>
+          <ion-item>
+            <ion-label>
+              <h5>month impressions</h5>
+              <p>{{ job.job_impressions_month }}</p>
+            </ion-label>
+          </ion-item>
           <ion-item>
             <ion-label>
               <h5>Created On</h5>
@@ -227,6 +262,20 @@
                 </h2>
                 <div item-end class="navigation-btn">
                   {{ stats.hired }} Total Applicants &nbsp;&nbsp;
+                  <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
+                </div>
+              </ion-label>
+            </ion-item>
+          </ion-card>
+
+          <ion-card tappable [class.disabled]="!stats.matched" (click)="showTrackPage('matched', stats.matched)">
+            <ion-item>
+              <ion-label>
+                <h2 class="name">
+                  <ion-icon name="clipboard"></ion-icon> &nbsp;&nbsp; {{ "Matched" }}
+                </h2>
+                <div item-end class="navigation-btn">
+                  {{ stats.matched }} Total Applicants &nbsp;&nbsp;
                   <ion-icon item-end class="arrow" name="arrow-round-forward"></ion-icon>
                 </div>
               </ion-label>
@@ -308,6 +357,7 @@
   </div>
 
 </ion-content>
+
 <ion-footer *ngIf="job && job.job_status == 1">
   <ion-grid>
     <ion-row>

@@ -38,6 +38,7 @@ export class BenefitSuggestionListPage implements OnInit {
   ngOnInit() { }
 
   ionViewDidEnter() {
+    this.currentPage = 1;
     this.loadData(this.currentPage);
   }
 
@@ -148,11 +149,10 @@ export class BenefitSuggestionListPage implements OnInit {
    */
   async confirmDelete(model) {
 
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     this._benefitService.delete(model.benefit_suggestion_uuid).subscribe(jsonResp => {
-      loader.dismiss();
+      this.loading = false;
 
       if (jsonResp.operation == 'error') {
         this._alertCtrl.create({
@@ -171,7 +171,7 @@ export class BenefitSuggestionListPage implements OnInit {
         this.loadData(1);//load first page
       }
     }, _ => {
-      loader.dismiss();
+      this.loading = false;
     });
   }
 }

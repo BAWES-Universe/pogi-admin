@@ -7,6 +7,7 @@ import { CandidateReported } from 'src/app/models/candidate.reported';
 //services 
 import { CommonService } from 'src/app/services/common.service';
 import { CandidateService } from 'src/app/services/logged-in/candidate.service';
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 
 
 @Component({
@@ -29,6 +30,7 @@ export class CandidateReportedListPage implements OnInit {
     public toastCtrl: ToastController,
     public alertCtrl: AlertController,
     public commonService: CommonService,
+    public imageErrorService: ImageErrorService,
     public candidateService: CandidateService,
     public platform: Platform
   ) {
@@ -87,10 +89,15 @@ export class CandidateReportedListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.candidateService.listReported(this.currentPage).subscribe(response => {
       for (let candidate of response) {
         this.candidateReportedListData.push(candidate);
       }
+
+      this.loading = false;
+
       infiniteScroll.target.complete();
     });
   }
@@ -141,6 +148,21 @@ export class CandidateReportedListPage implements OnInit {
         }).then(alert => alert.present());
       }
     });
+  }
+
+  /**
+   * log image load error on backend 
+   * @param candidate 
+   */
+  onImageLoadError(candidate) {
+
+    this.imageErrorService.create(
+      candidate.candidate_uuid,
+      candidate.profile_photo,
+      'candidate'
+    );
+
+    candidate.profile_photo = null;
   }
 
   /**

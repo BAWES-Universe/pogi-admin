@@ -77,15 +77,21 @@ export class JobTrackPage implements OnInit {
     }
 
     this.currentPage += 1;
+    
     this.loading = true;
+
     this.jobService.getShortlistedProfile(this.currentPage, this.job_uuid, this.type).subscribe(items => {
       this.loading = false;
+      
       for (let item of items.json()) {
         this.shorlisted.push(item);
       }
+
       infiniteScroll.target.complete();
     },
     error => { 
+      this.loading = false;
+
       infiniteScroll.target.complete(); 
     });
   }

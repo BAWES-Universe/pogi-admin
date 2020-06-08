@@ -1,13 +1,13 @@
 <ion-header>
     <ion-toolbar>
         <ion-buttons slot="start">
-            <ion-back-button></ion-back-button>
+            <ion-back-button (click)="dismiss()"></ion-back-button>
         </ion-buttons>
 
         <ion-title>Question Rule</ion-title>
 
         <ion-buttons slot="end">
-            <ion-button clear color="primary" [disabled]="!form || !form.valid" (click)="save()">
+            <ion-button clear color="primary" [disabled]="!form || !form.valid || !form.dirty" (click)="save()">
                 Save
             </ion-button>
         </ion-buttons>

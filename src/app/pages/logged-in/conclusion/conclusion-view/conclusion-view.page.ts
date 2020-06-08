@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { LoadingController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
-//models
+// models
 import { Conclusion } from 'src/app/models/conclusion';
-//services
+// services
 import { ConclusionService } from 'src/app/services/logged-in/conclusion.service';
 
 
@@ -16,36 +15,35 @@ export class ConclusionViewPage implements OnInit {
 
     public conclusion_uuid: string;
 
-    public conclusion: Conclusion;
+  public conclusion: Conclusion;
+  public loading = false;
 
     constructor(
         public route: ActivatedRoute,
-        public _loadingCtrl: LoadingController,
         public conclusionService: ConclusionService
     ) { }
 
     ngOnInit() { }
 
-    ionViewDidEnter() { 
-        this.conclusion_uuid = this.route.snapshot.paramMap.get('conclusion_uuid');
-        //this.conclusion = params.get('model');
+  ionViewDidEnter() {
+    this.conclusion_uuid = this.route.snapshot.paramMap.get('conclusion_uuid');
+    // this.conclusion = params.get('model');
 
-        this.loadData();
-    }
+    this.loadData();
+  }
 
-    /**
-     * Load conclustion data 
-     */
+  /**
+   * Load conclustion data
+   */
     async loadData() {
-        let loader = await this._loadingCtrl.create();
-        loader.present();
+    this.loading = true;
 
         this.conclusionService.view(this.conclusion_uuid).subscribe(data => {
             this.conclusion = data;
         },
         error => { },
         () => {
-            loader.dismiss();
+          this.loading = false;
         });
     }
 }

@@ -1,7 +1,7 @@
 <ion-header>
     <ion-toolbar>
         <ion-buttons slot="start">
-            <ion-back-button></ion-back-button>
+            <ion-back-button defaultHref="home"></ion-back-button>
         </ion-buttons>
         <ion-title  class="ion-text-center"> {{ title }}</ion-title>
     </ion-toolbar>
@@ -40,56 +40,60 @@
               <div class="clearfix"></div>
           </div>
         </div>
-        <form [formGroup]="form">
+<!--        <form [formGroup]="form">-->
 
-          <div class="picker">
-            <div class="picker-name" (click)="pickMajor()">
-              {{ "Major" }} <ion-icon name="add"></ion-icon>
-            </div>
-            <div class="major" *ngFor="let major of majorSelected">
-              {{ major.major_name_en }}
-              <ion-icon name="close" (click)="removeMajor(major)"></ion-icon>
-            </div>
-          </div>
+      <div class="picker" tappable>
+        <div class="picker-name" (click)="pickMajor()">
+          {{ "Major" }}
+          <ion-icon name="add"></ion-icon>
+        </div>
+        <div class="major" *ngFor="let major of majorSelected">
+          {{ major.major_name_en }}
+          <ion-icon name="close" (click)="removeMajor(major)"></ion-icon>
+        </div>
+      </div>
 
-          <div class="picker">
-            <div class="picker-name" (click)="pickTag()">
-              {{ "Tags" }} <ion-icon name="add"></ion-icon>
-            </div>
-            <div class="tag" *ngFor="let tag of tagSelected">
-              {{ tag.tag_name_en }}
-              <ion-icon name="close" (click)="removeTag(tag)"></ion-icon>
-            </div>
-          </div>
+      <div class="picker" tappable>
+        <div class="picker-name" (click)="pickTag()">
+          {{ "Tags" }}
+          <ion-icon name="add"></ion-icon>
+        </div>
+        <div class="tag" *ngFor="let tag of tagSelected">
+          {{ tag.tag_name_en }}
+          <ion-icon name="close" (click)="removeTag(tag)"></ion-icon>
+        </div>
+      </div>
 
-          <div class="picker">
-            <div class="picker-name" (click)="pickCountry()">
-                {{ "Nationality" }} <ion-icon name="add"></ion-icon>
-            </div>
-            <div class="tag" *ngFor="let country of countrySelected">
-              {{ country.country_nationality_name_en }}
-              <ion-icon name="close" (click)="removeCountry(country)"></ion-icon>
-            </div>
-          </div>
+      <div class="picker" tappable>
+        <div class="picker-name" (click)="pickCountry()">
+          {{ "Nationality" }}
+          <ion-icon name="add"></ion-icon>
+        </div>
+        <div class="tag" *ngFor="let country of countrySelected">
+          {{ country.country_nationality_name_en }}
+          <ion-icon name="close" (click)="removeCountry(country)"></ion-icon>
+        </div>
+      </div>
 
-          <div class="picker">
-            <div class="picker-name" (click)="pickGender()">
-                {{ "Gender" }} <ion-icon name="add"></ion-icon>
-            </div>
-            <div class="tag" *ngIf="form.value.gender == '0'">
-              {{ "Male" }}
-              <ion-icon name="close" (click)="resetGender()"></ion-icon>
-            </div>
-            <div class="tag" *ngIf="form.value.gender == '1'">
-              {{ "Female" }}
-              <ion-icon name="close" (click)="resetGender()"></ion-icon>
+      <div class="picker" tappable *ngIf="form">
+        <div class="picker-name" (click)="pickGender()">
+          {{ "Gender" }}
+          <ion-icon name="add"></ion-icon>
+        </div>
+        <div class="tag" *ngIf="form.value.gender == '0'">
+          {{ "Male" }}
+          <ion-icon name="close" (click)="resetGender()"></ion-icon>
+        </div>
+        <div class="tag" *ngIf="form.value.gender == '1'">
+          {{ "Female" }}
+          <ion-icon name="close" (click)="resetGender()"></ion-icon>
             </div>
             <div class="tag" *ngIf="form.value.gender == '2'">
               {{ "Other" }}
               <ion-icon name="close" (click)="resetGender()"></ion-icon>
             </div>
           </div>
-        </form>
+      <!--        </form>-->
       </ion-list>
   </ion-content>
   <ion-footer>

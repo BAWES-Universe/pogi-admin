@@ -1,10 +1,10 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import { LoadingController } from '@ionic/angular';
-//services
-import { CountryService } from 'src/app/services/logged-in/country.service';
-//models
-import { Country } from 'src/app/models/country';
+import {Component, OnInit} from '@angular/core';
+import {ActivatedRoute} from '@angular/router';
+
+// services
+import {CountryService} from 'src/app/services/logged-in/country.service';
+// models
+import {Country} from 'src/app/models/country';
 
 
 @Component({
@@ -16,9 +16,9 @@ export class CountryViewPage implements OnInit {
 
   public country_uuid: string;
   public country: Country;
+  public loading = false;
 
   constructor(
-    public _loadingCtrl: LoadingController,
     public countryService: CountryService,
     public route: ActivatedRoute
   ) {
@@ -26,25 +26,24 @@ export class CountryViewPage implements OnInit {
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewDidEnter() {
     this.country_uuid = this.route.snapshot.paramMap.get('country_uuid');
-    //this.country = params.get('model');
+    // this.country = params.get('model');
 
     this.loadData();
   }
 
   /**
-   * Load data 
+   * Load data
    */
   async loadData() {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     this.countryService.view(this.country_uuid).subscribe(data => {
       this.country = data;
-    }, error => { 
-    },() => {
-      loader.dismiss();
+    }, error => {
+    }, () => {
+      this.loading = false;
     });
   }
 }

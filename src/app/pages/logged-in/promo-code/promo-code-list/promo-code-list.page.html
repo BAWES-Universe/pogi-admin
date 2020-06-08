@@ -15,8 +15,6 @@
 
   <ion-searchbar (ionInput)="onSearchInput($event)" [(value)]="keyword" placeholder="Search Code"></ion-searchbar>
 
-  <loading-modal [loading]="loading" type="text"></loading-modal>
-
   <ion-list>
     <ion-item-sliding *ngFor="let row of promoCodes">
       <ion-item (click)="rowSelected(row)">
@@ -41,10 +39,13 @@
       </ion-item-options>
 
     </ion-item-sliding>
+
+    <loading-modal [loading]="loading" type="promo-code-list"></loading-modal>
+
   </ion-list>
 
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    <ion-infinite-scroll-content [loadingSpinner]="null"></ion-infinite-scroll-content>
   </ion-infinite-scroll>
 
 </ion-content>

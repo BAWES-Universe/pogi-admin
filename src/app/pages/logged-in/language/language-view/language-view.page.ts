@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { LoadingController } from '@ionic/angular';
-//services 
+// services
 import { LanguageService } from 'src/app/services/logged-in/language.service';
-//models
+// models
 import { Language } from 'src/app/models/language';
 
 
@@ -16,37 +15,37 @@ export class LanguageViewPage implements OnInit {
 
   public language: Language;
   public language_uuid: string;
+  public loading = false;
 
   constructor(
     public route: ActivatedRoute,
-    public loadingCtrl: LoadingController,
     public languageService: LanguageService,
   ) {
 
   }
 
-  ngOnInit() { }
+  ngOnInit() {
+  }
 
-  ionViewDidEnter() { 
-    //this.language = this.route.snapshot.paramMap.get('model');
+  ionViewDidEnter() {
+    // this.language = this.route.snapshot.paramMap.get('model');
     this.language_uuid = this.route.snapshot.paramMap.get('language_uuid');
 
     this.loadData();
   }
 
   /**
-   * Load language detail 
+   * Load language detail
    */
   async loadData() {
-    let loader = await this.loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     this.languageService.view(this.language_uuid).subscribe(data => {
-      loader.dismiss();
+      this.loading = false;
 
       this.language = data;
     }, _ => {
-      loader.dismiss();
+      this.loading = false;
     });
   }
 }

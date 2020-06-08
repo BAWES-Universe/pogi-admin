@@ -2,10 +2,10 @@ import { Component, OnInit, Input } from '@angular/core';
 import { FormGroup, FormBuilder, Validators } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { LoadingController, AlertController, ModalController } from '@ionic/angular';
-//services
+// services
 import { CommonService } from 'src/app/services/common.service';
 import { MajorService } from 'src/app/services/logged-in/major.service';
-//models 
+// models
 import { Major } from 'src/app/models/major';
 
 
@@ -16,7 +16,8 @@ import { Major } from 'src/app/models/major';
 })
 export class MajorFormPage implements OnInit {
 
-  public loading: boolean = false;
+  public loading = false;
+  public saving = false;
 
   public major_uuid: string;
 
@@ -40,7 +41,7 @@ export class MajorFormPage implements OnInit {
   ngOnInit() { }
 
   ionViewDidEnter() {
-    //this.model = params.get('model');
+    // this.model = params.get('model');
 
     this.major_uuid = this.route.snapshot.paramMap.get('major_uuid');
 
@@ -65,16 +66,16 @@ export class MajorFormPage implements OnInit {
 
   _initForm() {
     if (this.model && this.model.major_uuid) { // Show Create Form
-      this.operation = "Update";
+      this.operation = 'Update';
       this.form = this._fb.group({
         name_en: [this.model.major_name_en, Validators.required],
         name_ar: [this.model.major_name_en, Validators.required]
       });
     } else {
-      this.operation = "Create";
+      this.operation = 'Create';
       this.form = this._fb.group({
-        name_en: ["", Validators.required],
-        name_ar: ["", Validators.required],
+        name_en: ['', Validators.required],
+        name_ar: ['', Validators.required],
       });
     }
   }
@@ -91,7 +92,7 @@ export class MajorFormPage implements OnInit {
    * Close the page
    */
   close() {
-    let data = { 'refresh': false };
+    const data = {'refresh': false};
     this.modalCtrl.dismiss(data);
   }
 
@@ -99,8 +100,7 @@ export class MajorFormPage implements OnInit {
    * Save the model
    */
   async save() {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.saving = true;
 
     this.updateModelDataFromForm();
 
@@ -114,21 +114,21 @@ export class MajorFormPage implements OnInit {
     }
 
     action.subscribe(jsonResponse => {
-      loader.dismiss();
+      this.saving = false;
 
       // On Success
-      if (jsonResponse.operation == "success") {
+      if (jsonResponse.operation == 'success') {
         // Close the page
-        let data = { 'refresh': true, 'model': jsonResponse.detail };
+        const data = {'refresh': true, 'model': jsonResponse.detail};
         this.modalCtrl.dismiss(data);
       }
 
       // On Failure
-      if (jsonResponse.operation == "error") {
+      if (jsonResponse.operation == 'error') {
 
         this._alertCtrl.create({
           message: this.commonService.errorMessage(jsonResponse.message),
-          buttons: ["Ok"]
+          buttons: ['Ok']
         }).then(prompt => prompt.present());
       }
     });

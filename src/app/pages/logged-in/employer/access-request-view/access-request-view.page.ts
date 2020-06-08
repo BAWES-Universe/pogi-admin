@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
-import {ModalController, AlertController, ToastController, LoadingController, NavController} from '@ionic/angular';
+import {ActivatedRoute} from '@angular/router';
+import {ModalController, AlertController, ToastController, NavController} from '@ionic/angular';
 // services
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 import { EmployerAccessRequestService } from 'src/app/services/logged-in/employer.access.request.service';
 // models
 import { EmployerAccessRequest } from 'src/app/models/employer.access.request';
@@ -27,8 +28,8 @@ export class AccessRequestViewPage implements OnInit {
         public modalCtrl: ModalController,
         public alertCtrl: AlertController,
         public toastCtrl: ToastController,
+        public imageErrorService: ImageErrorService,
         public employerAccessRequestService: EmployerAccessRequestService,
-        public _loadingCtrl: LoadingController,
         public _nav: NavController
     ) {
 
@@ -46,15 +47,14 @@ export class AccessRequestViewPage implements OnInit {
      * load employer access request
      */
     async loadData() {
-        this.loading = await this._loadingCtrl.create();
-        this.loading.present();
+      this.loading = true;
 
         this.employerAccessRequestService.view(this.request_uuid).subscribe(response => {
             this.request = response;
-        }, error => {},
-        () => {
-            this.loading.dismiss();
-        });
+        }, error => { },
+            () => {
+              this.loading = false;
+            });
     }
 
     /**
@@ -85,5 +85,20 @@ export class AccessRequestViewPage implements OnInit {
             ]
         });
         alert.present();
+    }
+
+  /**
+   * log image load error in backend
+   * @param employer
+   */
+    onImageLoadError(employer) {
+
+        this.imageErrorService.create(
+            employer.employer_uuid,
+            employer.employer_logo,
+            'employer'
+        );
+
+        employer.employer_logo = null;
     }
 }

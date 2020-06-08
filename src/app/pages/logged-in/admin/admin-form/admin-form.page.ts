@@ -1,10 +1,9 @@
-import {Component, Input, OnInit} from '@angular/core';
+import {Component, OnInit} from '@angular/core';
 import {FormBuilder, FormGroup, Validators} from '@angular/forms';
 import {Admin} from '../../../../models/admin';
-import {ActivatedRoute, Router} from '@angular/router';
+import {ActivatedRoute} from '@angular/router';
 import {CommonService} from '../../../../services/common.service';
-import {CountryService} from '../../../../services/logged-in/country.service';
-import {AlertController, LoadingController, ModalController, NavController} from '@ionic/angular';
+import {AlertController, LoadingController, NavController} from '@ionic/angular';
 import {AdminService} from '../../../../services/logged-in/admin.service';
 
 @Component({

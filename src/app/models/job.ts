@@ -23,9 +23,15 @@ export class Job {
 	job_current_num_applicants: number;
 	job_status: number;
 	salary: number;
-  job_salary_min: number;
-  job_salary_max: number;
+	job_salary_min: number;
+	job_salary_max: number;
 	salary_currency: string;
+	job_views_today: number;
+	job_views_week: number;
+	job_views_month: number;
+	job_impressions_today: number;
+	job_impressions_week: number;
+	job_impressions_month: number;
 	job_created_at: string;
 	job_updated_at: string;
 	employer: Employer;

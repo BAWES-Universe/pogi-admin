@@ -1,25 +1,25 @@
 <ion-header>
     <ion-toolbar>
         <ion-buttons slot="start">
-            <ion-back-button></ion-back-button>
+            <ion-back-button defaultHref="home"></ion-back-button>
         </ion-buttons>
         <ion-title *ngIf="agent">{{ agent.first_name }} {{ agent.last_name }}</ion-title>
     </ion-toolbar>
 </ion-header>
 
-<ion-content  class="ion-padding"  #container>
-
-    <ion-segment [(ngModel)]="segment">
-        <ion-segment-button checked value="details">
-            Details
-        </ion-segment-button>
-        <ion-segment-button value="cards">
-            Cards
-        </ion-segment-button>
-        <ion-segment-button value="employers">
-            Employers
-        </ion-segment-button>
-        <ion-segment-button value="invoices">
+<ion-content class="ion-padding" #container>
+  <loading-modal [loading]="loading" type="candidate-tabs"></loading-modal>
+  <ion-segment [(ngModel)]="segment" *ngIf="!loading">
+    <ion-segment-button checked value="details">
+      Details
+    </ion-segment-button>
+    <ion-segment-button value="cards">
+      Cards
+    </ion-segment-button>
+    <ion-segment-button value="employers">
+      Employers
+    </ion-segment-button>
+    <ion-segment-button value="invoices">
             Invoices
         </ion-segment-button>
         <ion-segment-button value="source_search">
@@ -27,17 +27,17 @@
         </ion-segment-button>
     </ion-segment>
 
-    <div *ngIf="agent && agent.sourceSearch && segment == 'source_search'">
+  <div *ngIf="loading && agent && agent.sourceSearch && segment == 'source_search'">
 
-        <ion-list>
-            <ion-card *ngFor="let sourceSearch of agent.sourceSearch">
-                <ion-item>
-                    <ion-label>
-                        <h5>Search UUID</h5>
-                        <p>{{ sourceSearch.search_uuid }}</p>
-                    </ion-label>
-                </ion-item>
-                <ion-item>
+    <ion-list>
+      <ion-card *ngFor="let sourceSearch of agent.sourceSearch">
+        <ion-item>
+          <ion-label>
+            <h5>Search UUID</h5>
+            <p>{{ sourceSearch.search_uuid }}</p>
+          </ion-label>
+        </ion-item>
+        <ion-item>
                     <ion-label>
                         <h5>Agent UUID</h5>
                         <p>{{ sourceSearch.agent_uuid }}</p>
@@ -64,19 +64,21 @@
             </ion-card>
         </ion-list>
 
-        <no-items message="~ No Source Search ~" *ngIf="!agent.sourceSearch || agent.sourceSearch.length == 0"></no-items>
+        <no-items message="~ No Source Search ~" *ngIf="!agent.sourceSearch || agent.sourceSearch.length == 0">
+        </no-items>
 
     </div>
 
     <div *ngIf="agent && segment == 'details'">
 
-        <ion-avatar *ngIf="agent.profile_photo">
-            <img [scrollObservable]="container.ionSlideWillChange" defaultImage="assets/images/profile-male.jpg"
-              [lazyLoad]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/agent-photo/' + agent.profile_photo"
-              class="circle" width="100">
-          </ion-avatar>
+        <ion-avatar *ngIf="agent.profile_photo" class="agent-photo">
+            <ion-img (ionError)="onImageLoadError()"
+                [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/agent-photo/' + agent.profile_photo"
+                class="circle"></ion-img>
+        </ion-avatar>
 
-        <div *ngIf="!agent.profile_photo" [style.backgroundColor]="bgColorWhenNoPhoto" class="no-profile-pic circle agent-photo">
+        <div *ngIf="!agent.profile_photo" [style.backgroundColor]="bgColorWhenNoPhoto"
+            class="no-profile-pic circle agent-photo">
             <span>{{initials}}</span>
         </div>
 
@@ -150,7 +152,8 @@
         <ion-list>
             <ion-item tappable (click)="cardSelected(card)" *ngFor="let card of cardList">
                 <div tappble class="card-detail">
-                    <img src="assets/images/cards/{{ card.card_brand}}.png" lazyLoad="assets/images/cards/{{card.card_brand}}.png">
+                  <ion-img src="assets/images/cards/{{ card.card_brand}}.png"
+                           (ionError)="onCardLoadError()"></ion-img>
                     <span class="card-number">
                         <span>XXXX XXXX XXXX</span>
                         {{ card.card_last4 }}
@@ -165,10 +168,13 @@
     <div *ngIf="agent && agent.employers && segment == 'employers'">
         <ion-list>
             <ion-item (click)="showEmployerDetail(employer)" tappable *ngFor="let employer of agent.employers">
-                <ion-avatar slot="start">
-                    <img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo">
-                    <img [src]="employer.employer_logo_url" *ngIf="employer.employer_logo">
-                </ion-avatar>
+              <ion-avatar slot="start">
+                <ion-img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo"></ion-img>
+                <ion-img
+                  (ionError)="onEmployerLogoError(employer)"
+                  [src]="employer.employer_logo_url"
+                  *ngIf="employer.employer_logo"></ion-img>
+              </ion-avatar>
                 <ion-label>
                     <h2>{{ employer.employer_company_name }}</h2>
                 </ion-label>

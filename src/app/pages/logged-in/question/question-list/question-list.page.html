@@ -2,9 +2,9 @@
   <ion-toolbar>
     <ion-buttons slot="start">
       <ion-menu-toggle>
-          <ion-button>
-              <ion-icon slot="icon-only" name="menu"></ion-icon>
-            </ion-button>
+        <ion-button>
+          <ion-icon slot="icon-only" name="menu"></ion-icon>
+        </ion-button>
       </ion-menu-toggle>
     </ion-buttons>
     <ion-title>Questions </ion-title>
@@ -14,47 +14,50 @@
 <ion-content>
 
   <ion-card>
-    <ion-list lines="none">
-      <ion-list-header>
-        Filter by
-      </ion-list-header>
+    <ion-card-header>
+      <ion-card-title>Filter by</ion-card-title>
+    </ion-card-header>
+    <ion-card-content>
 
-      <!-- Filter by Major -->
-      <ion-item>
-        <ion-label color="primary" stacked>Major</ion-label>
-        <ion-input type="text" placeholder="Select Major" [(ngModel)]="major.major_name_en" (click)="selectMajor()"
-          disabled></ion-input>
-      </ion-item>
+      <ion-list>
 
-      <!-- Filter by Tag -->
-      <ion-item>
-        <ion-label color="primary" stacked>Tag</ion-label>
-        <ion-input type="text" placeholder="Select Tag" [(ngModel)]="tag.tag_name_en" (click)="selectTag()" disabled></ion-input>
-      </ion-item>
+        <!-- Filter by Major -->
+        <ion-item>
+          <ion-label position="floating" color="primary">Major</ion-label>
+          <ion-input type="text" [(ngModel)]="major.major_name_en" (click)="selectMajor()"></ion-input>
+        </ion-item>
 
-      <ion-item>
-        <ion-button (click)="loadData(1);">Submit</ion-button>
-        <ion-button (click)="resetFilter();" color="secondary">Reset</ion-button>
-      </ion-item>
-    </ion-list>
+        <!-- Filter by Tag -->
+        <ion-item>
+          <ion-label position="floating" color="primary">Tag</ion-label>
+          <ion-input type="text" [(ngModel)]="tag.tag_name_en" (click)="selectTag()"></ion-input>
+        </ion-item>
+
+      </ion-list>
+
+    </ion-card-content>
+
+    <ion-card-header>
+      <ion-button (click)="loadData(1);">Submit</ion-button>
+      <ion-button (click)="resetFilter();" color="secondary">Reset</ion-button>
+    </ion-card-header>
+
   </ion-card>
 
   <ion-list>
-
-    <loading-modal [loading]="loading" type="text"></loading-modal>
 
     <ion-item-sliding *ngFor="let question of questions">
       <ion-item tappable (click)="rowSelected(question)">
         <ion-label>
           {{ question.question_text }}
           <ng-container *ngIf="question.question_type == '4'">
-              <br />
-              <small>File Max size : {{ question.question_file_maxsize/1024 }} KB<br />
-                File Extensions : {{ question.question_file_extensions }}</small>
+            <br />
+            <small>File Max size : {{ question.question_file_maxsize/1024 }} KB<br />
+              File Extensions : {{ question.question_file_extensions }}</small>
           </ng-container>
         </ion-label>
 
-        <ion-badge color="dark"  class="ion-float-right">
+        <ion-badge color="dark" class="ion-float-right">
           <span *ngIf="question.question_type == '1'">Boolean</span>
           <span *ngIf="question.question_type == '2'">Multiple Choice</span>
           <span *ngIf="question.question_type == '3'">Text Input</span>
@@ -63,15 +66,15 @@
           <span *ngIf="question.question_type == '6'">Decimal</span>
         </ion-badge>
 
-        <ion-badge color="dark"  class="ion-float-right" *ngIf="question.question_required">
+        <ion-badge color="dark" class="ion-float-right" *ngIf="question.question_required">
           Required
         </ion-badge>
 
-        <ion-badge color="dark"  class="ion-float-right" *ngIf="question.question_common_to_all">
+        <ion-badge color="dark" class="ion-float-right" *ngIf="question.question_common_to_all">
           Common
         </ion-badge>
 
-        <ion-badge color="dark"  class="ion-float-right" *ngIf="question.question_hide_from_employer">
+        <ion-badge color="dark" class="ion-float-right" *ngIf="question.question_hide_from_employer">
           Hidden
         </ion-badge>
       </ion-item>
@@ -88,6 +91,9 @@
       </ion-item-options>
 
     </ion-item-sliding>
+
+    <loading-modal [loading]="loading" type="question-list"></loading-modal>
+
   </ion-list>
 
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)" *ngIf="questions">

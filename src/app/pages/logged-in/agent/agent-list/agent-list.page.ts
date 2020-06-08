@@ -1,12 +1,13 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import { PreLoad } from 'src/app/util/preLoad';
+import {PreLoad} from 'src/app/util/preLoad';
+import {AlertController, ToastController} from '@ionic/angular';
 // models
 import { Agent } from 'src/app/models/agent';
 // services
 import { AgentService } from 'src/app/services/logged-in/agent.service';
-import { AlertController, LoadingController, ToastController } from '@ionic/angular';
 import { CommonService } from '../../../../services/common.service';
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 
 
 @Component({
@@ -32,9 +33,9 @@ export class AgentListPage implements OnInit {
   constructor(
     public router: Router,
     public _alertCtrl: AlertController,
-    public _loadingCtrl: LoadingController,
     public _toastCtrl: ToastController,
     public agentService: AgentService,
+    public imageErrorService: ImageErrorService,
     public commonService: CommonService
   ) { }
 
@@ -117,7 +118,12 @@ export class AgentListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.agentService.list(this.currentPage, this.urlParams()).subscribe(response => {
+
+      this.loading = false;
+
       for (const agent of response.json()) {
         this.agents.push(agent);
       }
@@ -159,11 +165,11 @@ export class AgentListPage implements OnInit {
    * @param model
    */
   async deleteConfirmed(model) {
-    const loader = await this._loadingCtrl.create();
-    loader.present();
+
+    this.loading = true;
 
     this.agentService.delete(model.agent_uuid).subscribe(jsonResp => {
-      loader.dismiss();
+      this.loading = false;
 
       if (jsonResp.operation === 'error') {
 
@@ -180,10 +186,22 @@ export class AgentListPage implements OnInit {
           duration: 3000
         }).then(toast => toast.present());
       }
+      this.agents = [];
       this.loadData(1);
     }, _ => {
-      loader.dismiss();
+      this.loading = false;
     });
+  }
+
+  onImageLoadError(agent) {
+
+    this.imageErrorService.create(
+      agent.agent_uuid,
+      agent.profile_photo,
+      'agent'
+    );
+
+    agent.profile_photo = null;
   }
 }
 

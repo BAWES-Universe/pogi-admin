@@ -1,7 +1,7 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-back-button defaultHref="home"></ion-back-button>
     </ion-buttons>
     <ion-title *ngIf="city">{{ city.city_name_en }}</ion-title>
   </ion-toolbar>
@@ -9,9 +9,7 @@
 
 <ion-content  class="ion-padding" >
 
-  <loading-modal [loading]="loading" type="text"></loading-modal>
-  <loading-modal [loading]="loading" type="text"></loading-modal>
-  <loading-modal [loading]="loading" type="text"></loading-modal>
+  <loading-modal [loading]="loading" type="question-list"></loading-modal>
 
   <div *ngIf="city">
     <ion-item>

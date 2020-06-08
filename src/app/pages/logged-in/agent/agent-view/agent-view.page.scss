@@ -4,8 +4,13 @@ ion-header {
 }
 
 .agent-photo {
-    margin-top: 15px;
-    margin-bottom: 15px;
+    width: 130px;
+    height: 130px;
+    margin: 15px auto;;
+
+    img {
+        display: block;
+    }
 }
 
 .no-profile-pic {
@@ -117,7 +122,8 @@ p.price-label {
         height: 12px;
     }
 
-    .fixed-content, .scroll-content {
+    .fixed-content,
+    .scroll-content {
         margin-top: 77px !important;
     }
 }

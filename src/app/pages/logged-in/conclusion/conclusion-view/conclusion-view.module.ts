@@ -5,7 +5,8 @@ import { Routes, RouterModule } from '@angular/router';
 
 import { IonicModule } from '@ionic/angular';
 
-import { ConclusionViewPage } from './conclusion-view.page';
+import {ConclusionViewPage} from './conclusion-view.page';
+import {LoadingModalModule} from '../../../../components/loading-modal/loading-modal.module';
 
 const routes: Routes = [
   {
@@ -16,6 +17,7 @@ const routes: Routes = [
 
 @NgModule({
   imports: [
+    LoadingModalModule,
     CommonModule,
     FormsModule,
     IonicModule,

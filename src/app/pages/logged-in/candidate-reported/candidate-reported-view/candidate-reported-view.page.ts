@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 //services 
 import { CandidateService } from 'src/app/services/logged-in/candidate.service';
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 //models
 import { CandidateReported } from 'src/app/models/candidate.reported';
 import { Candidate } from 'src/app/models/candidate';
@@ -22,6 +23,7 @@ export class CandidateReportedViewPage implements OnInit {
   constructor(
     public route: ActivatedRoute,
     public router: Router,
+    public imageErrorService: ImageErrorService,
     public candidateService: CandidateService
   ) {
   }
@@ -64,5 +66,16 @@ export class CandidateReportedViewPage implements OnInit {
     }, _ => {
       this.loading = false
     });
+  }
+
+  onImageLoadError(candidate) {
+
+    this.imageErrorService.create(
+      candidate.candidate_uuid,
+      candidate.profile_photo,
+      'candidate'
+    );
+
+    candidate.profile_photo = null;
   }
 }

@@ -24,7 +24,7 @@ export class ConclusionService {
         let url = this._conclusionEndpoint + '?page=' + page + '&expand=conclusionTags&query=' + keyword;
         return this._authhttp.getResponse(url);
     }
-    
+
     /**
      * Return conclusion detail
      * @returns {Observable<any>}
@@ -35,9 +35,9 @@ export class ConclusionService {
     }
 
     /**
-    * Create conclusion 
-    * @returns {Observable<any>}
-    */
+     * Create conclusion
+     * @returns {Observable<any>}
+     */
     create(conclusion: Conclusion): Observable<any> {
         const url = this._conclusionEndpoint;
         let params = {
@@ -49,10 +49,10 @@ export class ConclusionService {
         return this._authhttp.post(url, params);
     }
 
-    /**
-    * Update conclusion 
-    * @returns {Observable<any>}
-    */
+  /**
+   * Update conclusion
+   * @returns {Observable<any>}
+   */
     update(conclusion: Conclusion): Observable<any> {
         const url = this._conclusionEndpoint + '/' + conclusion.conclusion_uuid;
         let params = {
@@ -64,10 +64,10 @@ export class ConclusionService {
         return this._authhttp.patch(url, params);
     }
 
-    /**
-    * Delete conclusion 
-    * @returns {Observable<any>}
-    */
+  /**
+   * Delete conclusion
+   * @returns {Observable<any>}
+   */
     delete(conclusion_uuid: string): Observable<any> {
         const url = this._conclusionEndpoint + '/' + conclusion_uuid;
         return this._authhttp.delete(url);

@@ -1,9 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import { LoadingController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
-//models
+// models
 import { Industry } from 'src/app/models/industry';
-//services
+// services
 import { IndustryService } from 'src/app/services/logged-in/industry.service';
 
 
@@ -16,36 +15,36 @@ export class IndustryViewPage implements OnInit {
 
   public industry_uuid: string;
   public industry: Industry;
+  public loading = false;
 
   constructor(
     public route: ActivatedRoute,
-    public _loadingCtrl: LoadingController,
     public industryService: IndustryService
   ) {
   }
 
-  ngOnInit() { }
+  ngOnInit() {
+  }
 
-  ionViewDidEnter() { 
-    //this.industry = params.get('model');
+  ionViewDidEnter() {
+    // this.industry = params.get('model');
     this.industry_uuid = this.route.snapshot.paramMap.get('industry_uuid');
 
     this.loadData();
   }
 
   /**
-   * Load industry detail 
+   * Load industry detail
    */
   async loadData() {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
-
+    this.loading = true;
     this.industryService.view(this.industry_uuid).subscribe(data => {
-      this.industry = data;
-    },
-    error => { },
-    () => {
-      loader.dismiss();
-    });
+        this.industry = data;
+      },
+      error => {
+      },
+      () => {
+        this.loading = false;
+      });
   }
 }

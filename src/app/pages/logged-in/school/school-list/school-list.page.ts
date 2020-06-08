@@ -81,10 +81,16 @@ export class SchoolListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.schoolService.list(this.currentPage, { data_source: this.data_source, keyword: this.keyword }).subscribe(response => {
+      
       for (let universities of response.json()) {
         this.schools.push(universities);
       }
+
+      this.loading = false;
+
       infiniteScroll.target.complete();
     });
   }

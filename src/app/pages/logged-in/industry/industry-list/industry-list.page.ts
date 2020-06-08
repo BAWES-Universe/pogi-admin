@@ -85,10 +85,15 @@ export class IndustryListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+
     this.industryService.list(this.currentPage, this.query).subscribe(response => {
       for (let industry of response.json()) {
         this.industries.push(industry);
       }
+
+      this.loading = false;
+
       infiniteScroll.target.complete();
     });
   }

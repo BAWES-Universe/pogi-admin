@@ -1,7 +1,7 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-back-button defaultHref="home"></ion-back-button>
     </ion-buttons>
     <ion-title>Conversation Detail</ion-title>
   </ion-toolbar>
@@ -26,27 +26,27 @@
           </div>
 
           <div class="conversation-content">
-            <pre class="email-text">{{ email.email_text }}</pre>
+            <p [innerHTML]="email.email_text | convertToBold" class="email-text"></p>
             <span class="email-attachment clearfix" *ngFor="let attachment of email.emailAttachments">
               <div class="text pull-left">
                 <ion-icon name="attach"></ion-icon>
                 {{ attachment.attachment_file_name }}
               </div>
               <div class="download-btn pull-right">
-                <a href="{{ 'https://' + environment.s3Domain + '.s3.amazonaws.com/' + attachment.attachment_s3_path }}"
+                <a href="{{ 'https://' + s3Domain + '.s3.amazonaws.com/' + attachment.attachment_s3_path }}"
                   target="_blank">
                   <ion-icon name="arrow-round-down"></ion-icon>
                 </a>
               </div>
             </span>
-            <span class="email-created_at">{{ email.email_created_at+'+0000' | date:'shortTime'}}</span>
+            <span class="email-created_at">{{ toDate(email.email_created_at) | date: 'hh:mm a' }}</span>
           </div>
 
           <div class="clearfix"></div>
         </div>
       </ng-container>
     </ng-container>
-    
+
     <no-items *ngIf="emailGroups.length == 0 && !loadingEmails" message="~ {{ 'No Conversation yet' }} ~"></no-items>
   </div>
 </ion-content>

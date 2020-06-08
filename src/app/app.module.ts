@@ -1,7 +1,7 @@
 import { NgModule, ErrorHandler, APP_INITIALIZER, Injector } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouteReuseStrategy } from '@angular/router';
-//import { Geolocation } from '@ionic-native/geolocation';
+// import { Geolocation } from '@ionic-native/geolocation';
 import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
 import { SplashScreen } from '@ionic-native/splash-screen/ngx';
 import { StatusBar } from '@ionic-native/status-bar/ngx';
@@ -52,17 +52,22 @@ import { QuestionNationalityPageModule } from './pages/logged-in/question/questi
 import { QuestionGenderPageModule } from './pages/logged-in/question/question-options/question-gender/question-gender.module';
 import { QuestionConclusionPageModule } from './pages/logged-in/question/question-options/question-conclusion/question-conclusion.module';
 import { RoleGroupFormPageModule } from './pages/logged-in/role-group/role-group-form/role-group-form.module';
-import { SchoolFormPageModule } from './pages/logged-in/school/school-form/school-form.module';
-import { TagFormPageModule } from './pages/logged-in/tag/tag-form/tag-form.module';
-import { ForgotPasswordPageModule } from './pages/start-pages/forgot-password/forgot-password.module';
-import { UpdatePasswordPageModule } from './pages/start-pages/update-password/update-password.module';
-import { SchoolGroupPageModule } from './pages/logged-in/school/school-group/school-group.module';
-import { DegreeGroupFormPageModule } from './pages/logged-in/degree-group/degree-group-form/degree-group-form.module';
-import { EmployerReachOutLimitFormPageModule } from './pages/logged-in/employer/employer-reach-out-limit-form/employer-reach-out-limit-form.module';
-import { JobTypeFormPageModule } from './pages/logged-in/job/job-type/job-type-form/job-type-form.module';
-import { SelectiveLoadingStrategy } from './util/SelectiveLoadingStrategy';
-import { RoleFormPageModule } from './pages/logged-in/role-group/role-form/role-form.module';
-import {ImageErrorPageModule} from "./pages/logged-in/image-error/image-error.module";
+import {SchoolFormPageModule} from './pages/logged-in/school/school-form/school-form.module';
+import {TagFormPageModule} from './pages/logged-in/tag/tag-form/tag-form.module';
+import {ForgotPasswordPageModule} from './pages/start-pages/forgot-password/forgot-password.module';
+import {UpdatePasswordPageModule} from './pages/start-pages/update-password/update-password.module';
+import {SchoolGroupPageModule} from './pages/logged-in/school/school-group/school-group.module';
+import {DegreeGroupFormPageModule} from './pages/logged-in/degree-group/degree-group-form/degree-group-form.module';
+import {EmployerReachOutLimitFormPageModule} from './pages/logged-in/employer/employer-reach-out-limit-form/employer-reach-out-limit-form.module';
+import {JobTypeFormPageModule} from './pages/logged-in/job/job-type/job-type-form/job-type-form.module';
+import {SelectiveLoadingStrategy} from './util/SelectiveLoadingStrategy';
+import {RoleFormPageModule} from './pages/logged-in/role-group/role-form/role-form.module';
+import {ImageErrorPageModule} from './pages/logged-in/image-error/image-error.module';
+import {LocationPageModule} from './pages/logged-in/location/location.module';
+import {JobViewListModule} from "./pages/logged-in/analytics/job/job-view-list/job-view-list.module";
+import {JobImpressionListModule} from "./pages/logged-in/analytics/job/job-impression-list/job-impression-list.module";
+import {SourceViewListModule} from "./pages/logged-in/analytics/source/source-view-list/source-view-list.module";
+import {SourceImpressionListModule} from "./pages/logged-in/analytics/source/source-impression-list/source-impression-list.module";
 
 export function startupServiceFactory(authService: AuthService): Function {
   return () => authService.load();
@@ -84,7 +89,7 @@ export function startupServiceFactory(authService: AuthService): Function {
     IonicModule.forRoot(),
     AppRoutingModule,
     ServiceWorkerModule.register('ngsw-worker.js', { enabled: environment.serviceWorker }),
-    //modal pages
+    // modal pages
     CityFormPageModule,
     BenefitSuggestionFormPageModule,
     ConclusionFormPageModule,
@@ -124,7 +129,12 @@ export function startupServiceFactory(authService: AuthService): Function {
     JobTypeFormPageModule,
     RoleFormPageModule,
     CountryPageModule,
-    ImageErrorPageModule
+    LocationPageModule,
+    ImageErrorPageModule,
+    JobViewListModule,
+    JobImpressionListModule,
+    SourceViewListModule,
+    SourceImpressionListModule
   ],
   providers: [
     StatusBar,
@@ -141,7 +151,7 @@ export function startupServiceFactory(authService: AuthService): Function {
       deps: [AuthService],
       multi: true
     },
-    //{ provide: ErrorHandler, useClass: ErrorHandler },
+    // { provide: ErrorHandler, useClass: ErrorHandler },
     { provide: ErrorHandler, useClass: SentryErrorHandler },
   ],
   bootstrap: [AppComponent]

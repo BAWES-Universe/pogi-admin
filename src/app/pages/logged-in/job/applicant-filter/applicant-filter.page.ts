@@ -4,9 +4,9 @@ import { FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { Storage } from '@ionic/storage';
-//services
+// services
 import { JobService } from 'src/app/services/logged-in/job.service';
-//models
+// models
 import { Major } from 'src/app/models/major';
 import { Country } from 'src/app/models/country';
 import { Tag } from 'src/app/models/tag';
@@ -27,37 +27,37 @@ import { CityPage } from '../../filter/city/city.page';
 export class ApplicantFilterPage implements OnInit {
 
   public form: FormGroup;
-  
-  @Input() filterParams:string;
+
+  @Input() filterParams: string;
   @Input() query: string;
 
   @Input() title: string;
-  
-  //filters
+
+  // filters
   @Input() latitude;
   @Input() longitude;
   @Input() majorSelected: Major[];
   @Input() countrySelected: Country[];
   @Input() tagSelected: Tag[];
 
-  //location filter
-  @Input() autoDetectLocation: boolean = false;    
+  // location filter
+  @Input() autoDetectLocation = false;
   @Input() city: City;
 
-  distanceRange: any = { lower: 0, upper: 90 };  
-  
+  distanceRange: any = {lower: 0, upper: 90};
+
   @Input() distanceFrom;
   @Input() distanceTo;
 
   degrees = [
-    { id: 1, title: "Diploma"},
-    { id: 2, title: "Bachelor"},
-    { id: 3, title: "Masters"},
-    { id: 4, title: "PhD"},
+    {id: 1, title: 'Diploma'},
+    {id: 2, title: 'Bachelor'},
+    {id: 3, title: 'Masters'},
+    {id: 4, title: 'PhD'},
   ];
 
   shownGroup = null;
-  
+
   constructor(
     public route: ActivatedRoute,
     public storage: Storage,
@@ -71,36 +71,39 @@ export class ApplicantFilterPage implements OnInit {
   ) {
   }
 
-  ngOnInit() { }
+  ngOnInit() {
+  }
 
-  ionViewDidEnter() { 
-    
-    if(!this.distanceFrom)
+  ionViewDidEnter() {
+
+    if (!this.distanceFrom) {
       this.distanceFrom = 0;
+    }
 
-    if(!this.distanceTo)
+    if (!this.distanceTo) {
       this.distanceTo = 90;
-      
-    this.distanceRange = { lower: this.distanceFrom, upper: this.distanceTo };
+    }
+
+    this.distanceRange = {lower: this.distanceFrom, upper: this.distanceTo};
 
     this.form = this._fb.group({
-      city_uuid: [this.city?this.city.city_uuid:null],
-      gender: []//params.get('gender')
+      city_uuid: [this.city ? this.city.city_uuid : null],
+      gender: []// params.get('gender')
     });
   }
-  
+
   /**
    * close view
    */
   dismiss() {
-
-    let params = {
-      'location': this.city?this.city.city_uuid:null,
+    console.log(this.form.value.gender);
+    const params = {
+      'location': this.city ? this.city.city_uuid : null,
       'latitude': this.latitude,
       'longitude': this.longitude,
-      'city' : this.city,//to preserve selected city
-      'query' : this.query,
-      'gender':this.form.value.gender,
+      'city': this.city, // to preserve selected city
+      'query': this.query,
+      'gender': this.form.value.gender,
       'distanceFrom': this.distanceRange.lower > 0 ? this.distanceRange.lower : null,
       'distanceTo': this.distanceRange.upper < 90 ? this.distanceRange.upper : null,
       'autoDetectLocation': this.autoDetectLocation,
@@ -108,6 +111,7 @@ export class ApplicantFilterPage implements OnInit {
       'countrySelected': this.countrySelected,
       'tagSelected': this.tagSelected,
     };
+    console.log(params);
 
     this.modalCtrl.dismiss(params);
   }
@@ -116,39 +120,33 @@ export class ApplicantFilterPage implements OnInit {
    * Filter form submit
    */
   submit() {
-    if(this.autoDetectLocation) 
-    {
+    if (this.autoDetectLocation) {
       this.getGeolocation();
-    } 
-    else 
-    {
-      if(!this.city) {
-        
+    } else {
+      if (!this.city) {
+
         this._alertCtrl.create({
-          message: "Please select your city or select <i>autodetect my position</i>",
-          buttons: ["Okay"]
+          message: 'Please select your city or select <i>autodetect my position</i>',
+          buttons: ['Okay']
         }).then(prompt => prompt.present());
 
         return false;
       }
 
       this.dismiss();
-    }       
+    }
   }
-  
+
   /**
-   * Get geolocation 
+   * Get geolocation
    */
   getGeolocation() {
     this.storage.get('location-permission').then(value => {
-        if(value) 
-        {
-            this._geoLocation();
-        }
-        else
-        {
-            this._permissionPage();
-        }
+      if (value) {
+        this._geoLocation();
+      } else {
+        this._permissionPage();
+      }
     });
   }
 
@@ -156,12 +154,12 @@ export class ApplicantFilterPage implements OnInit {
    * Open location permission page
    */
   async _permissionPage() {
-    let popover = await this.popoverCtrl.create({
+    const popover = await this.popoverCtrl.create({
       component: LocationPage,
-      'cssClass': 'popup-location-permission' 
+      'cssClass': 'popup-location-permission'
     });
     popover.onDidDismiss().then(e => {
-      if(e.data && e.data.latitude) { 
+      if (e.data && e.data.latitude) {
         this.latitude = e.data.latitude;
         this.longitude = e.data.longitude;
         this.dismiss();
@@ -171,22 +169,22 @@ export class ApplicantFilterPage implements OnInit {
   }
 
   /**
-   * get location 
+   * get location
    */
   async _geoLocation() {
-    let loading = await this._loadingCtrl.create({
+    const loading = await this._loadingCtrl.create({
       message: 'Searching Location ...'
     });
     loading.present();
 
-    let locationOptions = { enableHighAccuracy: false, timeout: 5000, maximumAge: 1200 };
+    const locationOptions = {enableHighAccuracy: false, timeout: 5000, maximumAge: 1200};
 
     this.geolocation.getCurrentPosition(locationOptions).then(resp => {
 
       loading.dismiss();
 
-      if(resp && resp.coords) {
-          
+      if (resp && resp.coords) {
+
         this.storage.set('location-permission', true).then(value => {
           this.latitude = resp.coords.latitude;
           this.longitude = resp.coords.longitude;
@@ -197,32 +195,32 @@ export class ApplicantFilterPage implements OnInit {
         this.storage.set('location-permission', false).then(value => {
           this.getLocationByIp();
         });
-      }        
+      }
 
-    }).catch(error => {    
+    }).catch(error => {
       this.storage.set('location-permission', false).then(value => {
         loading.dismiss();
         this.getLocationByIp();
       });
     });
   }
-  
+
   /**
-   * Get location by IP address 
+   * Get location by IP address
    */
   async getLocationByIp() {
 
-    let loading = await this._loadingCtrl.create({
+    const loading = await this._loadingCtrl.create({
       message: 'Getting Location By IP...'
     });
     loading.present();
 
     this._jobService.getLocationByIp().subscribe(result => {
-      
+
       loading.dismiss();
 
-      if(result.loc) {
-          
+      if (result.loc) {
+
         this.latitude = result.loc.split(',')[0];
         this.longitude = result.loc.split(',')[1];
         this.dismiss();
@@ -233,29 +231,29 @@ export class ApplicantFilterPage implements OnInit {
           message: 'Error getting location',
           buttons: ['Ok']
         }).then(prompt => prompt.present());
-      }    
+      }
     });
   }
 
   /**
-   * Reset gender field in form 
+   * Reset gender field in form
    */
   resetGender() {
     this.form.controls.gender.setValue(null);
   }
 
   /**
-   * Open popup to select gender 
+   * Open popup to select gender
    */
   async pickGender() {
-    let mdl = await this.modalCtrl.create({
+    const mdl = await this.modalCtrl.create({
       component: GenderPage,
-      componentProps: { 'gender': this.form.value.gender }
+      componentProps: {'gender': this.form.value.gender}
     });
 		mdl.present();
 		mdl.onDidDismiss().then(e => {
-      if(e.data) {
-        this.form.controls.gender.setValue(e.data.gender);
+      if (e.data) {
+        this.form.controls.gender.setValue(e.data.id);
       }
 		});
   }
@@ -264,28 +262,33 @@ export class ApplicantFilterPage implements OnInit {
    * Open tag page to select tag
    */
   async pickTag() {
-    let mdl = await this.modalCtrl.create({
+    const mdl = await this.modalCtrl.create({
       component: TagPage,
-      componentProps: { 'tagSelected': this.tagSelected }
+      componentProps: {'tagSelected': this.tagSelected}
     });
 		mdl.present();
 		mdl.onDidDismiss().then(e => {
-      if(!e.data || !e.data.tagSelected) 
+      console.log(e.data);
+      if (!e.data || !e.data.tag) {
         return null;
-
-			this.tagSelected = e.data.tagSelected;
-		});
+      }
+      if (!this.tagSelected) {
+        this.tagSelected = [];
+      }
+      this.tagSelected.push(e.data.tag);
+    });
   }
 
   /**
    * Remove tag from select filter list
    */
   removeTag(tag: Tag) {
-    let tagSelected: Tag[] = [];
+    const tagSelected: Tag[] = [];
 
-    for(let i of this.tagSelected) {
-      if(i.tag_uuid != tag.tag_uuid) 
+    for (const i of this.tagSelected) {
+      if (i.tag_uuid != tag.tag_uuid) {
         tagSelected.push(i);
+      }
     }
 
     this.tagSelected = tagSelected;
@@ -295,84 +298,92 @@ export class ApplicantFilterPage implements OnInit {
    * Open major page to select major
    */
   async pickMajor() {
-    let mdl = await this.modalCtrl.create({
+    const mdl = await this.modalCtrl.create({
       component: MajorPage,
-      componentProps: { 'majorSelected': this.majorSelected }
+      componentProps: {'majorSelected': this.majorSelected}
     });
 		mdl.present();
 		mdl.onDidDismiss().then(e => {
-      if(!e.data || !e.data.majorSelected) 
+
+      if (!e.data || !e.data.major) {
         return null;
-     
-      this.majorSelected = e.data.majorSelected;
-		});
+      }
+
+      if (!this.majorSelected) {
+        this.majorSelected = [];
+      }
+      this.majorSelected.push(e.data.major);
+    });
   }
 
   /**
-   * Remove major from select major list 
+   * Remove major from select major list
    */
   removeMajor(major: Major) {
-    let majorSelected: Major[] = [];
-    
-    for(let i of this.majorSelected) {
-      if(i.major_uuid != major.major_uuid) 
+    const majorSelected: Major[] = [];
+
+    for (const i of this.majorSelected) {
+      if (i.major_uuid != major.major_uuid) {
         majorSelected.push(i);
+      }
     }
 
     this.majorSelected = majorSelected;
   }
-  
+
   /**
    * Open country page to select country
    */
   async pickCountry() {
-    let mdl = await this.modalCtrl.create({
+    const mdl = await this.modalCtrl.create({
       component: CountryPage,
-      componentProps: { 'countrySelected': this.countrySelected }
+      componentProps: {'countrySelected': this.countrySelected}
     });
 		mdl.present();
 		mdl.onDidDismiss().then(e => {
-      if(!e.data || !e.data.countrySelected) 
+      if (!e.data || !e.data.countrySelected) {
         return null;
+      }
 
 			this.countrySelected = e.data.countrySelected;
 		});
   }
 
   /**
-   * Remove country from selected country list 
+   * Remove country from selected country list
    */
   removeCountry(country: Country) {
-    let countrySelected: Country[] = [];
-    
-    for(let i of this.countrySelected) {
-      if(i.country_uuid != country.country_uuid) 
+    const countrySelected: Country[] = [];
+
+    for (const i of this.countrySelected) {
+      if (i.country_uuid != country.country_uuid) {
         countrySelected.push(i);
+      }
     }
 
     this.countrySelected = countrySelected;
   }
-  
+
   /**
    * Open city page to select city
    */
   async pickCity() {
-    let mdl = await this.modalCtrl.create({
+    const mdl = await this.modalCtrl.create({
       component: CityPage,
     });
 		mdl.present();
 		mdl.onDidDismiss().then(e => {
-			if(e.data && e.data.city) {
+      if (e.data && e.data.city) {
         this.city = e.data.city;
         this.latitude = e.data.city.city_latitude;
         this.longitude = e.data.city.city_longitude;
-			}
-		});
+      }
+    });
   }
 
   /**
    * toggle div
-   * @param group 
+   * @param group
    */
   toggleGroup(group) {
     if (this.isGroupShown(group)) {
@@ -384,7 +395,7 @@ export class ApplicantFilterPage implements OnInit {
 
   /**
    * show hide div
-   * @param group 
+   * @param group
    */
   isGroupShown(group) {
       return this.shownGroup === group;
@@ -394,17 +405,17 @@ export class ApplicantFilterPage implements OnInit {
    * Reset filter
    */
   reset() {
-    //location
+    // location
     this.city = this.latitude = this.longitude = this.autoDetectLocation = null;
-      
-    //range
-    this.distanceRange = { lower: 0, upper: 90 };
+
+    // range
+    this.distanceRange = {lower: 0, upper: 90};
 
     this.majorSelected = [];
     this.countrySelected = [];
     this.tagSelected = [];
 
-    //form
+    // form
     this.form.reset();
   }
 }

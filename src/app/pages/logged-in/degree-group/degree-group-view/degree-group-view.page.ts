@@ -39,7 +39,7 @@ export class DegreeGroupViewPage implements OnInit {
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewDidEnter() {
     //this.degree_group = this.route.snapshot.paramMap.get('model');
     this.degree_group_uuid = this.route.snapshot.paramMap.get('degree_group_uuid');
 
@@ -59,7 +59,7 @@ export class DegreeGroupViewPage implements OnInit {
   }
 
   /**
-   * Open degree detail page 
+   * Open degree detail page
    */
   async rowSelected(degree) {
     let modal = await this._modalCtrl.create({
@@ -84,7 +84,7 @@ export class DegreeGroupViewPage implements OnInit {
   async create() {
     let model = new Degree;
     model.degree_group_uuid = this.degree_group_uuid;
-    
+
     let modal = await this._modalCtrl.create({
       component: DegreeFormPage,
       componentProps: {
@@ -100,8 +100,8 @@ export class DegreeGroupViewPage implements OnInit {
   }
 
   /**
-   * Edit degree 
-   * @param model 
+   * Edit degree
+   * @param model
    */
   async edit(model) {
     let modal = await this._modalCtrl.create({
@@ -122,10 +122,10 @@ export class DegreeGroupViewPage implements OnInit {
 
   /**
    * Delete degree
-   * @param model 
+   * @param model
    */
   async delete(model) {
-   
+
     let confirm = await this._alertCtrl.create({
       header: 'Delete Degree?',
       message: 'Are you sure you want to delete this Degree?',
@@ -143,12 +143,11 @@ export class DegreeGroupViewPage implements OnInit {
   }
 
   /**
-   * on delete confirmed 
-   * @param model 
+   * on delete confirmed
+   * @param model
    */
   async deleteConfirmed(model) {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.loading = true;
 
     this.degreeService.delete(model.degree_uuid).subscribe(jsonResp => {
 
@@ -160,18 +159,20 @@ export class DegreeGroupViewPage implements OnInit {
         }).then(alert => alert.present());
       }
 
-      if (jsonResp.operation == 'success') {
-        this._toastCtrl.create({
-          message: jsonResp.message,
-          duration: 3000
-        }).then(toast => toast.present());
+        if (jsonResp.operation == 'success') {
+          this._toastCtrl.create({
+            message: jsonResp.message,
+            duration: 3000
+          }).then(toast => toast.present());
 
-        this.loadData();//load first page
+          this.loadData();//load first page
+        }
+      },
+      error => {
+      },
+      () => {
+        this.loading = false;
       }
-    },
-    error => { },
-    () => { 
-      loader.dismiss(); }
     );
   }
 }

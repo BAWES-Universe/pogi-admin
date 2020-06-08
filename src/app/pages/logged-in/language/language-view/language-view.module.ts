@@ -5,7 +5,8 @@ import { Routes, RouterModule } from '@angular/router';
 
 import { IonicModule } from '@ionic/angular';
 
-import { LanguageViewPage } from './language-view.page';
+import {LanguageViewPage} from './language-view.page';
+import {LoadingModalModule} from "../../../../components/loading-modal/loading-modal.module";
 
 const routes: Routes = [
   {
@@ -19,7 +20,8 @@ const routes: Routes = [
     CommonModule,
     FormsModule,
     IonicModule,
-    RouterModule.forChild(routes)
+    RouterModule.forChild(routes),
+    LoadingModalModule
   ],
   declarations: [LanguageViewPage]
 })

@@ -1,0 +1,33 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-toggle>
+        <ion-button>
+          <ion-icon slot="icon-only" name="menu"></ion-icon>
+        </ion-button>
+      </ion-menu-toggle>
+    </ion-buttons>
+    <ion-title>Job Impression List</ion-title>
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-list>
+
+    <ion-item tappable *ngFor="let impression of impressions">
+      <ion-label>
+        <h5 *ngIf="impression.job">Jobs : {{impression.job.job_title}}</h5>
+        <h5 *ngIf="impression.candidate">Candidate
+          : {{impression.candidate.firstname}} {{impression.candidate.lastname}}</h5>
+        <small>IpAddress: {{impression.impression_ip_address}}</small><br/>
+        <small>date: {{impression.impression_datetime}}</small>
+      </ion-label>
+    </ion-item>
+
+    <loading-modal [loading]="loading" type="card-list"></loading-modal>
+
+  </ion-list>
+
+  <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
+    <ion-infinite-scroll-content [loadingSpinner]="null"></ion-infinite-scroll-content>
+  </ion-infinite-scroll>
+</ion-content>

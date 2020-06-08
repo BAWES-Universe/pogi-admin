@@ -70,10 +70,15 @@ export class RoleGroupListPage implements OnInit {
 
     this.currentPage++;
 
+    this.loading = true;
+    
     this.roleGroupService.list(this.currentPage).subscribe(response => {
       for (let role of response.json()) {
         this.roleGroups.push(role);
       }
+
+      this.loading = false;
+
       infiniteScroll.target.complete();
     });
   }

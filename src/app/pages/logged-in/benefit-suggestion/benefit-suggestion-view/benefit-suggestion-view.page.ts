@@ -1,8 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-//services
+// services
 import { BenefitSuggestionService } from 'src/app/services/logged-in/benefit.suggestion.service';
-//models
+// models
 import { BenefitSuggestion } from 'src/app/models/benefit.suggestion';
 
 
@@ -13,7 +13,7 @@ import { BenefitSuggestion } from 'src/app/models/benefit.suggestion';
 })
 export class BenefitSuggestionViewPage implements OnInit {
 
-  public loading: boolean = false; 
+  public loading = false;
 
   public benefit_suggestion_uuid: string;
 
@@ -34,16 +34,16 @@ export class BenefitSuggestionViewPage implements OnInit {
   }
 
   /**
-   * load benefit details 
+   * load benefit details
    */
   loadData() {
-    this.loading = true; 
+    this.loading = true;
 
     this._benefitService.view(this.benefit_suggestion_uuid).subscribe(data => {
-      
-      this.loading = false; 
 
-      this.benefit = data; 
+      this.loading = false;
+
+      this.benefit = data;
     });
   }
 }

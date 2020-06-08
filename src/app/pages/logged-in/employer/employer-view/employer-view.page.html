@@ -1,7 +1,7 @@
 <ion-header>
     <ion-toolbar>
         <ion-buttons slot="start">
-            <ion-back-button></ion-back-button>
+            <ion-back-button defaultHref="home"></ion-back-button>
         </ion-buttons>
         <ion-title *ngIf="employer">{{ employer.employer_company_name }}</ion-title>
     </ion-toolbar>
@@ -24,13 +24,13 @@
         </ion-segment-button>
     </ion-segment>
 
-    <loading-modal *ngIf="loading" type="text"></loading-modal>
+    <loading-modal [loading]="loading" type="question-list"></loading-modal>
 
     <div *ngIf="employer && segment == 'details'">
 
         <ion-avatar class="employer-logo">
-            <img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo">
-            <img [src]="employer.employer_logo_url" *ngIf="employer.employer_logo">
+            <ion-img src="assets/images/company-logo.png" *ngIf="!employer.employer_logo"></ion-img>
+            <ion-img (ionError)="onImageLoadError(employer)" [src]="employer.employer_logo_url" *ngIf="employer.employer_logo"></ion-img>
         </ion-avatar>
 
         <ion-list>

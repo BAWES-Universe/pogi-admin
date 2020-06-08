@@ -1,1 +1,180 @@
 
+.admin {
+
+    ion-skeleton-text {
+        padding: 0;
+        margin: 0 0 10px;
+    }
+
+    .title {
+        width: 100px;
+        height: 14px;
+    }
+
+    .sub-title {
+        width: 200px;
+        height: 12px;
+    }
+
+    .message {
+        width: 80%;
+        height: 12px;
+        margin: 0;
+    }
+}
+
+.promo-code-list,
+.agent-list,
+.candidate-reported-list,
+.job-reported-list,
+.candidate-list {
+
+    ion-skeleton-text {
+        padding: 0;
+        margin: 0 0 10px;
+    }
+
+    .title {
+        width: 100px;
+        height: 14px;
+    }
+
+    .sub-title {
+        width: 200px;
+        height: 12px;
+    }
+
+    .message {
+        width: 80%;
+        height: 12px;
+    }
+
+    .message:last-child {
+        margin: 0;
+    }
+}
+
+.job-reported-list,
+.candidate-reported-list {
+    .sub-title {
+        margin-bottom: 5px;
+    }
+}
+
+.card-list {
+
+    ion-skeleton-text {
+        padding: 0;
+        margin: 0 0 10px;
+    }
+
+    .title {
+        width: 100px;
+        height: 14px;
+    }
+
+    .sub-title {
+        width: 200px;
+        height: 12px;
+    }
+
+    .message {
+        width: 80%;
+        height: 12px;
+    }
+
+    .message:last-child {
+        margin: 0;
+    }
+}
+
+.image-error {
+    .title {
+        width: 200px;
+        margin-top: 0px;
+    }
+
+    .sub-title {
+        width: 220px;
+        margin-bottom: 0px;
+    }
+}
+
+.question-list {
+
+    ion-skeleton-text {
+        margin: 0;
+        padding: 0;
+        height: 18px;
+    }
+
+    ion-item:nth-child(1) ion-skeleton-text {
+        width: 70%;
+    }
+
+    ion-item:nth-child(2) ion-skeleton-text {
+        width: 50%;
+    }
+
+    ion-item:nth-child(3) ion-skeleton-text {
+        width: 90%;
+    }
+}
+
+.messages {
+    position: relative;
+    border-radius: 4px;
+    background-color: #ffffff;
+    box-shadow: 0 0 2px 0 rgba(0, 0, 0, 0.2) !important;
+    height: 70px;
+
+    .image {
+        margin: 0 15px 0 0;
+    }
+
+    .background-masker {
+        animation-duration: 1s;
+        animation-fill-mode: forwards;
+        animation-iteration-count: infinite;
+        animation-name: placeHolderShimmer;
+        animation-timing-function: linear;
+        background: #f6f7f8;
+        background: linear-gradient(to right, #eeeeee 8%, #dddddd 18%, #eeeeee 33%);
+        background-size: 800px 104px;
+        height: 96px;
+        position: relative;
+    }
+
+    .image {
+        float: left;
+        width: 45px;
+        height: 45px;
+        padding: 1px;
+        border: 1px solid #f2f2f2;
+        background: #bdbdbd;
+        border-radius: 100%;
+    }
+
+    .name {
+        height: 16px;
+        max-width: calc(100% - 90px);
+        display: inline-block;
+        width: 180px;
+        padding-bottom: 0;
+      margin-bottom: 0;
+    }
+
+  ion-skeleton-text {
+    margin-top: 0;
+    display: inline-block;
+    width: calc(100% - 100px);
+    height: 14px;
+  }
+}
+
+.two-tab-list {
+  ion-skeleton-text {
+    height: 40px;
+  }
+}
+

@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { AlertController, LoadingController, ModalController } from '@ionic/angular';
 import { Geolocation } from '@ionic-native/geolocation/ngx';
 import { Storage } from '@ionic/storage';
-//services
+// services
 import { AuthService } from 'src/app/services/auth.service';
 import { JobService } from 'src/app/services/logged-in/job.service';
 
@@ -27,15 +27,15 @@ export class LocationPage implements OnInit {
   ngOnInit() { }
 
   /**
-  * Get location by 
-  */
+   * Get location by
+   */
   async getLocation() {
-    let loading = await this.loadingCtrl.create({
-      message: "Searching Location ..."
+    const loading = await this.loadingCtrl.create({
+      message: 'Searching Location ...'
     });
     loading.present();
 
-    let locationOptions = { enableHighAccuracy: false, timeout: 5000, maximumAge: 1200 };
+    const locationOptions = {enableHighAccuracy: false, timeout: 5000, maximumAge: 1200};
 
     this.geolocation.getCurrentPosition(locationOptions).then(resp => {
 
@@ -48,8 +48,7 @@ export class LocationPage implements OnInit {
             resp.coords.longitude
           );
         });
-      }
-      else {
+      } else {
         this.storage.set('location-permission', false).then(value => {
           this.skip();
         });
@@ -64,11 +63,11 @@ export class LocationPage implements OnInit {
   }
 
   /**
-  * Get location permission by ip address 
-  */
+   * Get location permission by ip address
+   */
   async skip() {
-    let loading = await this.loadingCtrl.create({
-      message: "Getting Location By IP..."
+    const loading = await this.loadingCtrl.create({
+      message: 'Getting Location By IP...'
     });
     loading.present();
 
@@ -81,21 +80,20 @@ export class LocationPage implements OnInit {
           result.loc.split(',')[0],
           result.loc.split(',')[1]
         );
-      }
-      else {
+      } else {
         this.alertCtrl.create({
-          message: "Error getting location",
-          buttons: ["Ok"]
+          message: 'Error getting location',
+          buttons: ['Ok']
         }).then(prompt => prompt.present());
       }
     });
   }
 
   /**
-  * Set location 
-  * @param latitude 
-  * @param longitude 
-  */
+   * Set location
+   * @param latitude
+   * @param longitude
+   */
   _setLocation(latitude, longitude) {
     this.storage.set('location', {
       'latitude': latitude,

@@ -1,1 +1,16 @@
 
+
+
+ion-card {
+    ion-card-header:first-child {
+        padding-bottom: 7px;
+    }
+
+    ion-list {
+        padding: 0;
+    }
+
+    ion-card-header:last-child {
+        padding-top: 7px;
+    }
+}

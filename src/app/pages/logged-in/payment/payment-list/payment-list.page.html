@@ -66,7 +66,7 @@
   </ion-card>
 
   <ion-list>
-    <loading-modal [loading]="loading" type="text"></loading-modal>
+   
     <ion-item (click)="rowSelected(payment)" tappable *ngFor="let payment of payments">
       <ion-label>
         <h5>ID : {{ payment.payment_uuid }}</h5>
@@ -76,10 +76,13 @@
         <small>Date : {{payment.payment_datetime | date}}</small>
       </ion-label>
     </ion-item>
+    
+    <loading-modal [loading]="loading" type="promo-code-list"></loading-modal>
+
   </ion-list>
 
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    <ion-infinite-scroll-content [loadingSpinner]="null"></ion-infinite-scroll-content>
   </ion-infinite-scroll>
 
 </ion-content>

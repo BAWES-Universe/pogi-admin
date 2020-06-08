@@ -21,9 +21,16 @@
         <ion-item-sliding #item *ngFor="let candidateReported of candidateReportedListData">
             <ion-item (click)="rowSelected(candidateReported)" tappable>
                 <ion-avatar slot="start">
-                    <img [scrollObservable]="container.ionSlideWillChange" [defaultImage]="candidateReported.candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
-                        [lazyLoad]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidateReported.candidate.profile_photo"
-                        class="circle" width="100">
+                    <ion-img 
+                        *ngIf="candidateReported.candidate.profile_photo"
+                        (ionError)="onImageLoadError(candidateReported.candidate)"
+                        [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidateReported.candidate.profile_photo"
+                        class="circle" width="100"></ion-img>
+                    
+                    <ion-img 
+                        *ngIf="!candidateReported.candidate.profile_photo"
+                        [src]="candidateReported.candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"
+                        class="circle" width="100"></ion-img>
                 </ion-avatar>
                 <ion-label>
                     <h2>{{ candidateReported.candidate.firstname }} {{ candidateReported.candidate.lastname }}</h2>
@@ -40,12 +47,13 @@
                 </ion-button>
             </ion-item-options>
         </ion-item-sliding>
+
+        <loading-modal [loading]="loading" type="candidate-reported-list"></loading-modal>
+
     </ion-list>
 
-    <loading-modal [loading]="loading" type="thumb-text"></loading-modal>
-
     <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-        <ion-infinite-scroll-content></ion-infinite-scroll-content>
+        <ion-infinite-scroll-content [loadingSpinner]="true"></ion-infinite-scroll-content>
     </ion-infinite-scroll>
 
 </ion-content>

@@ -85,6 +85,8 @@ export class SchoolPage implements OnInit {
 
         this.page += 1;
 
+        this.loading = true;
+
         this.schoolService.list(this.page, {
             data_source: this.data_source,
             keyword: this.query
@@ -92,6 +94,9 @@ export class SchoolPage implements OnInit {
             for (let item of items.json()) {
                 this.schoolListData.push(item);
             }
+
+            this.loading = false;
+
             infiniteScroll.target.complete();
         });
     }

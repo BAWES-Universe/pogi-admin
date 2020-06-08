@@ -2,10 +2,10 @@ import { Component, OnInit } from '@angular/core';
 import { Validators, FormBuilder, FormGroup } from '@angular/forms';
 import { ModalController, AlertController, LoadingController } from '@ionic/angular';
 import { ActivatedRoute } from '@angular/router';
-//services
+// services
 import { QuestionService } from 'src/app/services/logged-in/question.service';
 import { CommonService } from 'src/app/services/common.service';
-//models
+// models
 import { Question } from 'src/app/models/question';
 import { TagQuestion } from 'src/app/models/tag.question';
 import { MajorQuestion } from 'src/app/models/major.question';
@@ -13,7 +13,7 @@ import { QuestionConclusion } from 'src/app/models/question.conclusion';
 import { QuestionGender } from 'src/app/models/question.gender';
 import { QuestionNationality } from 'src/app/models/question.nationality';
 import { QuestionChoice } from 'src/app/models/question.choice';
-//pages
+// pages
 import { QuestionMajorPage } from '../question-options/question-major/question-major.page';
 import { QuestionConclusionPage } from '../question-options/question-conclusion/question-conclusion.page';
 import { QuestionTagPage } from '../question-options/question-tag/question-tag.page';
@@ -29,14 +29,11 @@ import { QuestionChoicePage } from '../question-choice/question-choice.page';
 })
 export class QuestionFormPage implements OnInit {
 
-  public loading: boolean = false;
-
+  public loading = false;
+  public saving = false;
   public model: Question;
-
   public operation: string;
-
   public question_uuid: string;
-
   public form: FormGroup;
 
   constructor(
@@ -51,9 +48,9 @@ export class QuestionFormPage implements OnInit {
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewDidEnter() {
     // Load the passed model if available
-    //this.model = params.get('model');
+    // this.model = params.get('model');
 
     this.question_uuid = this.route.snapshot.params.question_uuid;
 
@@ -78,7 +75,7 @@ export class QuestionFormPage implements OnInit {
 
   _initForm() {
     if (this.model && this.model.question_uuid) { // Show Create Form
-      this.operation = "Update";
+      this.operation = 'Update';
       this.form = this._fb.group({
         common_to_all: [this.model.question_common_to_all],
         hide_from_employer: [this.model.question_hide_from_employer],
@@ -90,44 +87,46 @@ export class QuestionFormPage implements OnInit {
         sort_order: [this.model.question_sort_order]
       });
     } else {
-      this.operation = "Create";
+      this.operation = 'Create';
       this.form = this._fb.group({
-        required: [""],
+        required: [''],
         common_to_all: [false],
         hide_from_employer: [false],
-        type: ["", Validators.required],
-        text: ["", Validators.required],
-        text_ar: ["", Validators.required],
-        file_maxsize: [""],
+        type: ['', Validators.required],
+        text: ['', Validators.required],
+        text_ar: ['', Validators.required],
+        file_maxsize: [''],
         file_extensions: ['pdf,doc,docx,png,jpg'],
-        sort_order: [""]
+        sort_order: ['']
       });
     }
   }
 
   /**
-   * Add tag to question 
+   * Add tag to question
    */
   async addTag() {
-    let mdl = await this._modalCtrl.create({
+    const mdl = await this._modalCtrl.create({
       component: QuestionTagPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
-      let data = e.data; 
+      const data = e.data;
 
       if (data && data['tag']) {
         let exist = false;
-        let tagQuestion = new TagQuestion;
+        const tagQuestion = new TagQuestion;
         tagQuestion.tag_uuid = data['tag'].tag_uuid;
         tagQuestion.tag = data['tag'];
 
-        if (!this.model.tagQuestions)
+        if (!this.model.tagQuestions) {
           this.model.tagQuestions = [];
+        }
 
-        for (let i of this.model.tagQuestions) {
-          if (i.tag_uuid == data['tag'].tag_uuid)
+        for (const i of this.model.tagQuestions) {
+          if (i.tag_uuid == data['tag'].tag_uuid) {
             exist = true;
+          }
         }
 
         if (!exist) {
@@ -138,41 +137,44 @@ export class QuestionFormPage implements OnInit {
   }
 
   /**
-   * Remove tag 
+   * Remove tag
    * @param tag_uuid string
    */
   removeTag(tag_uuid: string) {
-    let tagQuestions: TagQuestion[] = [];
-    for (let i of this.model.tagQuestions) {
-      if (i.tag_uuid != tag_uuid)
+    const tagQuestions: TagQuestion[] = [];
+    for (const i of this.model.tagQuestions) {
+      if (i.tag_uuid != tag_uuid) {
         tagQuestions.push(i);
+      }
     }
     this.model.tagQuestions = tagQuestions;
   }
 
   /**
-   * Add major to question 
+   * Add major to question
    */
   async addMajor() {
-    let mdl = await this._modalCtrl.create({
+    const mdl = await this._modalCtrl.create({
       component: QuestionMajorPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
-      let data = e.data; 
+      const data = e.data;
 
       if (data && data['major']) {
         let exist = false;
-        let majorQuestion = new MajorQuestion;
+        const majorQuestion = new MajorQuestion;
         majorQuestion.major_uuid = data['major'].major_uuid;
         majorQuestion.major = data['major'];
 
-        if (!this.model.majorQuestions)
+        if (!this.model.majorQuestions) {
           this.model.majorQuestions = [];
+        }
 
-        for (let i of this.model.majorQuestions) {
-          if (i.major_uuid == data['major'].major_uuid)
+        for (const i of this.model.majorQuestions) {
+          if (i.major_uuid == data['major'].major_uuid) {
             exist = true;
+          }
         }
         if (!exist) {
           this.model.majorQuestions.push(majorQuestion);
@@ -185,25 +187,27 @@ export class QuestionFormPage implements OnInit {
    * Add conclusion to question
    */
   async addConclusion() {
-    let mdl = await this._modalCtrl.create({
+    const mdl = await this._modalCtrl.create({
       component: QuestionConclusionPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
-      let data = e.data; 
+      const data = e.data;
 
       if (data && data['conclusion']) {
         let exist = false;
-        let model = new QuestionConclusion();
+        const model = new QuestionConclusion();
         model.conclusion_uuid = data['conclusion'].conclusion_uuid;
         model.conclusion = data['conclusion'];
 
-        if (!this.model.questionConclusion)
+        if (!this.model.questionConclusion) {
           this.model.questionConclusion = [];
+        }
 
-        for (let i of this.model.questionConclusion) {
-          if (i.conclusion_uuid == data['conclusion'].conclusion_uuid)
+        for (const i of this.model.questionConclusion) {
+          if (i.conclusion_uuid == data['conclusion'].conclusion_uuid) {
             exist = true;
+          }
         }
         if (!exist) {
           this.model.questionConclusion.push(model);
@@ -216,25 +220,27 @@ export class QuestionFormPage implements OnInit {
    * Add gender to question
    */
   async addGender() {
-    let mdl = await this._modalCtrl.create({
+    const mdl = await this._modalCtrl.create({
       component: QuestionGenderPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
-      let data = e.data; 
+      const data = e.data;
 
       if (data && data['gender_title']) {
         let exist = false;
-        let model = new QuestionGender();
+        const model = new QuestionGender();
         model.gender = data['id'];
         model.gender_title = data['gender_title'];
 
-        if (!this.model.questionGender)
+        if (!this.model.questionGender) {
           this.model.questionGender = [];
+        }
 
-        for (let i of this.model.questionGender) {
-          if (i.gender == data['id'])
+        for (const i of this.model.questionGender) {
+          if (i.gender == data['id']) {
             exist = true;
+          }
         }
         if (!exist) {
           this.model.questionGender.push(model);
@@ -247,25 +253,27 @@ export class QuestionFormPage implements OnInit {
    * Add nationality to question
    */
   async addNationality() {
-    let mdl = await this._modalCtrl.create({
+    const mdl = await this._modalCtrl.create({
       component: QuestionNationalityPage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
-      let data = e.data; 
+      const data = e.data;
 
       let exist = false;
       if (data && data['country']) {
-        let model = new QuestionNationality();
+        const model = new QuestionNationality();
         model.country = data['country'];
         model.country_uuid = data['country'].country_uuid;
 
-        if (!this.model.questionNationality)
+        if (!this.model.questionNationality) {
           this.model.questionNationality = [];
+        }
 
-        for (let i of this.model.questionNationality) {
-          if (i.country_uuid == data['country'].country_uuid)
+        for (const i of this.model.questionNationality) {
+          if (i.country_uuid == data['country'].country_uuid) {
             exist = true;
+          }
         }
         if (!exist) {
           this.model.questionNationality.push(model);
@@ -279,10 +287,11 @@ export class QuestionFormPage implements OnInit {
    * @param country_uuid string
    */
   removeNationality(country_uuid: string) {
-    let model: QuestionNationality[] = [];
-    for (let i of this.model.questionNationality) {
-      if (i.country_uuid != country_uuid)
+    const model: QuestionNationality[] = [];
+    for (const i of this.model.questionNationality) {
+      if (i.country_uuid != country_uuid) {
         model.push(i);
+      }
     }
     this.model.questionNationality = model;
   }
@@ -292,10 +301,11 @@ export class QuestionFormPage implements OnInit {
    * @param id string
    */
   removeGender(id: number) {
-    let model: QuestionGender[] = [];
-    for (let i of this.model.questionGender) {
-      if (i.gender != id)
+    const model: QuestionGender[] = [];
+    for (const i of this.model.questionGender) {
+      if (i.gender != id) {
         model.push(i);
+      }
     }
     this.model.questionGender = model;
   }
@@ -305,10 +315,11 @@ export class QuestionFormPage implements OnInit {
    * @param uuid string
    */
   removeConclusion(uuid: string) {
-    let model: QuestionConclusion[] = [];
-    for (let i of this.model.questionConclusion) {
-      if (i.conclusion_uuid != uuid)
+    const model: QuestionConclusion[] = [];
+    for (const i of this.model.questionConclusion) {
+      if (i.conclusion_uuid != uuid) {
         model.push(i);
+      }
     }
     this.model.questionConclusion = model;
   }
@@ -318,29 +329,31 @@ export class QuestionFormPage implements OnInit {
    * @param major_uuid string
    */
   removeMajor(major_uuid: string) {
-    let majorQuestions: MajorQuestion[] = [];
-    for (let i of this.model.majorQuestions) {
-      if (i.major_uuid != major_uuid)
+    const majorQuestions: MajorQuestion[] = [];
+    for (const i of this.model.majorQuestions) {
+      if (i.major_uuid != major_uuid) {
         majorQuestions.push(i);
+      }
     }
     this.model.majorQuestions = majorQuestions;
   }
 
   /**
-   * Add question choice to question 
+   * Add question choice to question
    */
   async addQuestionChoice() {
-    let mdl = await this._modalCtrl.create({
+    const mdl = await this._modalCtrl.create({
       component: QuestionChoicePage
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
-      let data = e.data; 
+      const data = e.data;
 
       if (data && data['questionChoice']) {
 
-        if (!this.model.questionChoices)
+        if (!this.model.questionChoices) {
           this.model.questionChoices = [];
+        }
 
         this.model.questionChoices.push(data['questionChoice']);
       }
@@ -352,10 +365,11 @@ export class QuestionFormPage implements OnInit {
    * @param key number
    */
   removeQuestionChoice(key: number) {
-    let questionChoices: QuestionChoice[] = [];
-    for (let i in this.model.questionChoices) {
-      if (parseInt(i) != key)
+    const questionChoices: QuestionChoice[] = [];
+    for (const i in this.model.questionChoices) {
+      if (parseInt(i) != key) {
         questionChoices.push(this.model.questionChoices[i]);
+      }
     }
     this.model.questionChoices = questionChoices;
   }
@@ -365,8 +379,8 @@ export class QuestionFormPage implements OnInit {
    */
   updateModelDataFromForm() {
     this.model.question_uuid = this.model.question_uuid;
-    this.model.question_common_to_all = this.form.value.common_to_all ? 1: 0;
-    this.model.question_hide_from_employer = this.form.value.hide_from_employer? 1: 0;
+    this.model.question_common_to_all = this.form.value.common_to_all ? 1 : 0;
+    this.model.question_hide_from_employer = this.form.value.hide_from_employer ? 1 : 0;
     this.model.question_type = this.form.value.type;
     this.model.question_text = this.form.value.text;
     this.model.question_text_ar = this.form.value.text_ar;
@@ -379,7 +393,7 @@ export class QuestionFormPage implements OnInit {
    * Close the page
    */
   close() {
-    let data = { 'refresh': false };
+    const data = {'refresh': false};
     this._modalCtrl.dismiss(data);
   }
 
@@ -387,8 +401,7 @@ export class QuestionFormPage implements OnInit {
    * Save the model
    */
   async save() {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.saving = true;
 
     this.updateModelDataFromForm();
 
@@ -406,22 +419,24 @@ export class QuestionFormPage implements OnInit {
 
 
       // On Success
-      if (jsonResponse.operation == "success") {
-        // Close the page
-        let data = { 'refresh': true, 'model': jsonResponse.detail };
-        this._modalCtrl.dismiss(data);
-      }
+        if (jsonResponse.operation == 'success') {
+          // Close the page
+          const data = {'refresh': true, 'model': jsonResponse.detail};
+          this._modalCtrl.dismiss(data);
+        }
 
       // On Failure
-      if (jsonResponse.operation == "error") {
+        if (jsonResponse.operation == 'error') {
 
-        this._alertCtrl.create({
-          message: this.commonService.errorMessage(jsonResponse.message),
-          buttons: ["Ok"]
-        }).then(prompt => prompt.present());
-      }
+          this._alertCtrl.create({
+            message: this.commonService.errorMessage(jsonResponse.message),
+            buttons: ['Ok']
+          }).then(prompt => prompt.present());
+        }
     }, error => { },
-      () => { loader.dismiss(); }
+      () => {
+        this.saving = false;
+      }
     );
   }
 }

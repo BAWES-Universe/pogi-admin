@@ -13,8 +13,6 @@
 
 <ion-content>
   
-  <loading-modal [loading]="loading" type="text"></loading-modal>
-
   <ion-list>
     <ion-item-sliding *ngFor="let degreeGroup of degreeGroups">
       <ion-item tappable (click)="rowSelected(degreeGroup)">
@@ -31,10 +29,12 @@
       </ion-item-options>
 
     </ion-item-sliding>
+
+    <loading-modal [loading]="loading" type="question-list"></loading-modal>
   </ion-list>
 
   <ion-infinite-scroll (ionInfinite)="doInfinite($event)">
-    <ion-infinite-scroll-content></ion-infinite-scroll-content>
+    <ion-infinite-scroll-content [loadingSpinner]="null"></ion-infinite-scroll-content>
   </ion-infinite-scroll>
 
 </ion-content>

@@ -1,36 +1,38 @@
 import { Injectable } from '@angular/core';
-import { Observable } from 'rxjs';
-import {AuthHttpService} from "./authhttp.service";
+import {Observable} from 'rxjs';
+import {AuthHttpService} from './authhttp.service';
 
 /**
  * Image Error Functionality on the server
  */
 @Injectable({
-    providedIn: 'root'
+  providedIn: 'root'
 })
 export class ImageErrorService {
-    public _endpoint: string = "/image-error";
+  public _endpoint = '/image-error';
 
-    constructor(
-      private _authhttp: AuthHttpService,
-    ) { }
+  constructor(
+    private _authhttp: AuthHttpService,
+  ) {
+  }
 
-    create(uuid: string,image:string,type:string) : Observable<any> {
-        let url = this._endpoint;
-        let params = {
-            'user_uuid' : uuid,
-            'user_image' : image,
-            'user_type' : type
-        };
-        return this._authhttp.post(url, params);
-    }
+  create(uuid: string, image: string, type: string): Observable<any> {
+    console.log('create image error request');
+    const url = this._endpoint;
+    const params = {
+      'user_uuid': uuid,
+      'user_image': image,
+      'user_type': type
+    };
+    return this._authhttp.post(url, params);
+  }
 
   /**
    * List Errors
    * @returns {Observable<any>}
    */
   list(page: number): Observable<any> {
-    let url = this._endpoint + '?page=' + page;
+    const url = this._endpoint + '?page=' + page;
 
     return this._authhttp.getResponse(url);
   }

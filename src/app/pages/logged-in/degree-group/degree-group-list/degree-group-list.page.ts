@@ -59,6 +59,8 @@ export class DegreeGroupListPage implements OnInit {
    */
   doInfinite(infiniteScroll) {
 
+    this.loading = true;
+
     if (this.currentPage == this.totalPage) {
       return infiniteScroll.target.complete();
     }
@@ -70,6 +72,8 @@ export class DegreeGroupListPage implements OnInit {
         this.degreeGroups.push(degree);
       }
       infiniteScroll.target.complete();
+
+      this.loading = false;
     });
   }
 

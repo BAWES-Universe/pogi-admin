@@ -2,10 +2,10 @@ import { Component, OnInit, Input } from '@angular/core';
 import { Validators, FormBuilder, FormGroup } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 import { ModalController, LoadingController, AlertController } from '@ionic/angular';
-//services
+// services
 import { CommonService } from 'src/app/services/common.service';
 import { ConclusionService } from 'src/app/services/logged-in/conclusion.service';
-//models
+// models
 import { Conclusion } from 'src/app/models/conclusion';
 import { ConclusionTag } from 'src/app/models/conclusion.tag';
 import { TagPage } from '../../filter/tag/tag.page';
@@ -21,7 +21,8 @@ export class ConclusionFormPage implements OnInit {
 
   public conclusion_uuid: string;
 
-  public loading: boolean = false;
+  public loading = false;
+  public saving = false;
 
   @Input() model: Conclusion;
 
@@ -42,31 +43,31 @@ export class ConclusionFormPage implements OnInit {
 
   _initForm() {
     if (this.model && this.model.conclusion_uuid) { // Show Create Form
-      this.operation = "Update";
+      this.operation = 'Update';
       this.form = this._fb.group({
         title: [this.model.conclusion_title, Validators.required],
         description: [this.model.conclusion_description, Validators.required],
         operator: [this.model.conclusion_operator, Validators.required]
       });
-    } else { 
-      this.operation = "Create";
+    } else {
+      this.operation = 'Create';
       this.form = this._fb.group({
-        title: ["", Validators.required],
-        description: ["", Validators.required],
-        operator: ["", Validators.required]
+        title: ['', Validators.required],
+        description: ['', Validators.required],
+        operator: ['', Validators.required]
       });
-    } 
+    }
   }
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewDidEnter() {
     // Load the passed model if available
-    //this.model = params.get('model');
+    // this.model = params.get('model');
 
     this.conclusion_uuid = this.route.snapshot.paramMap.get('conclusion_uuid');
 
-    if(!this.model && this.conclusion_uuid) {
+    if (!this.model && this.conclusion_uuid) {
       this.loadData();
     } else {
       this._initForm();
@@ -98,18 +99,18 @@ export class ConclusionFormPage implements OnInit {
    * Close the page
    */
   close() {
-    let data = { 'refresh': false };
+    const data = {'refresh': false};
     this._modalCtrl.dismiss(data);
   }
 
   /**
-   * Remove tag from tag list 
-   * @param conclusionTag 
+   * Remove tag from tag list
+   * @param conclusionTag
    */
   removeTag(conclusionTag) {
-    let conclusionTags = [];
+    const conclusionTags = [];
 
-    for (let a of this.model.conclusionTags) {
+    for (const a of this.model.conclusionTags) {
       if (a.tag_uuid != conclusionTag.tag_uuid) {
         conclusionTags.push(a);
       }
@@ -119,10 +120,10 @@ export class ConclusionFormPage implements OnInit {
   }
 
   /**
-   * Open pop up modal to select tag 
+   * Open pop up modal to select tag
    */
   async pickTag() {
-    let mdl = await this._modalCtrl.create({
+    const mdl = await this._modalCtrl.create({
       component: TagPage,
       componentProps: {
         model: new Tag
@@ -130,18 +131,27 @@ export class ConclusionFormPage implements OnInit {
     });
     mdl.present();
     mdl.onDidDismiss().then(e => {
-      if (e.data && e.data['tagSelected']) {
+      this.form.markAsDirty();
+      if (e.data && e.data.tag) {
 
-        for (let tag of e.data['tagSelected']) {
-          let model = new ConclusionTag;
-          model.tag_uuid = tag.tag_uuid;
-          model.tag = tag;
+        const model = new ConclusionTag;
+        model.tag_uuid = e.data.tag.tag_uuid;
+        model.tag = e.data.tag;
 
-          if (!this.model.conclusionTags)
-            this.model.conclusionTags = [];
-
-          this.model.conclusionTags.push(model);
+        if (!this.model.conclusionTags) {
+          this.model.conclusionTags = [];
         }
+        this.model.conclusionTags.push(model);
+        // for (const tag of e.data.tag) {
+        //   const model = new ConclusionTag;
+        //   model.tag_uuid = tag.tag_uuid;
+        //   model.tag = tag;
+        //
+        //   if (!this.model.conclusionTags) {
+        //     this.model.conclusionTags = [];
+        //   }
+        //   this.model.conclusionTags.push(model);
+        // }
       }
     });
   }
@@ -150,11 +160,9 @@ export class ConclusionFormPage implements OnInit {
    * Save the model
    */
   async save() {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.saving = true;
 
     this.updateModelDataFromForm();
-
     let action;
     if (!this.model.conclusion_uuid) {
       // Create
@@ -167,24 +175,25 @@ export class ConclusionFormPage implements OnInit {
     action.subscribe(jsonResponse => {
 
       // On Success
-      if (jsonResponse.operation == "success") {
-        // Close the page
-        let data = { 'refresh': true, 'model': jsonResponse.detail };
-        this._modalCtrl.dismiss(data);
-      }
+        if (jsonResponse.operation == 'success') {
+          // Close the page
+          const data = {'refresh': true, 'model': jsonResponse.detail};
+          this._modalCtrl.dismiss(data);
+        }
 
-      // On Failure
-      if (jsonResponse.operation == "error") {
+        // On Failure
+        if (jsonResponse.operation == 'error') {
 
-        this._alertCtrl.create({
-          message: this.commonService.errorMessage(jsonResponse.message),
-          buttons: ["Ok"]
-        }).then(prompt => prompt.present());
-      }
-    },
-    error => { },
-    () => { 
-      loader.dismiss(); 
-    });
+          this._alertCtrl.create({
+            message: this.commonService.errorMessage(jsonResponse.message),
+            buttons: ['Ok']
+          }).then(prompt => prompt.present());
+        }
+      },
+      error => {
+      },
+      () => {
+        this.saving = false;
+      });
   }
 }

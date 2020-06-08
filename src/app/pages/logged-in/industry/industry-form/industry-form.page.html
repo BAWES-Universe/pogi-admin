@@ -1,16 +1,17 @@
 <ion-header>
     <ion-toolbar>
         <ion-buttons slot="start">
-            <ion-back-button></ion-back-button>
+            <ion-back-button (click)="close()"></ion-back-button>
         </ion-buttons>
 
     <ion-title>{{ operation }}</ion-title>
 
     <ion-buttons slot="end">
       <ion-button clear color="primary"
-        [disabled]="!form || !form.valid"
-        (click)="save()">
-        Save
+                  [disabled]="!form || !form.valid || !form.dirty || loading"
+                  (click)="save()">
+        <span *ngIf="!loading">Save</span>
+        <ion-spinner *ngIf="loading"></ion-spinner>
       </ion-button>
     </ion-buttons>
     </ion-toolbar>

@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Validators, FormBuilder, FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
-import { LoadingController, AlertController, ModalController } from '@ionic/angular';
+import {ActivatedRoute} from '@angular/router';
+import {AlertController, ModalController} from '@ionic/angular';
 //models
 import { Degree } from 'src/app/models/degree';
 //services
@@ -17,6 +17,7 @@ import { CommonService } from 'src/app/services/common.service';
 export class DegreeFormPage implements OnInit {
 
   public loading: boolean = false;
+  public saving: boolean = false;
 
   public degree_uuid: string;
 
@@ -30,7 +31,6 @@ export class DegreeFormPage implements OnInit {
     public commonService: CommonService,
     public degreeService: DegreeService,
     public _fb: FormBuilder,
-    public _loadingCtrl: LoadingController,
     public modalCtrl: ModalController,
     public _alertCtrl: AlertController
   ) {
@@ -38,7 +38,7 @@ export class DegreeFormPage implements OnInit {
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewDidEnter() {
     // Load the passed model if available
     //this.model = params.get('model');
 
@@ -100,13 +100,12 @@ export class DegreeFormPage implements OnInit {
    * Save the model
    */
   async save() {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.saving = true;
 
     this.updateModelDataFromForm();
 
     let action;
-    
+
     if (!this.model.degree_uuid) {
       // Create
       action = this.degreeService.create(this.model);
@@ -135,7 +134,7 @@ export class DegreeFormPage implements OnInit {
     },
       error => { },
       () => {
-        loader.dismiss();
+        this.saving = false;
       });
   }
 }

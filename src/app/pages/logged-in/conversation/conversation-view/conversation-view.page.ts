@@ -1,7 +1,6 @@
 import { Component, OnInit, ViewChild } from '@angular/core';
 import { ActivatedRoute, Router } from '@angular/router';
 import { environment } from '../../../../../environments/environment';
-import { } from '@ionic/angular';
 //service
 import { ConversationService } from 'src/app/services/logged-in/conversation.service';
 
@@ -18,8 +17,8 @@ export class ConversationViewPage implements OnInit {
   public emailSubscription;
 
   public conversation_uuid;
-
   public loadingEmails: boolean = true;
+  s3Domain;
 
   @ViewChild('content',{ read: true, static: false }) public content: any;
 
@@ -27,7 +26,9 @@ export class ConversationViewPage implements OnInit {
     private router: Router,
     private route: ActivatedRoute,
     private _conversationService: ConversationService
-  ) { }
+  ) {
+    this.s3Domain = environment.s3Domain;
+  }
 
   ngOnInit() { }
 
@@ -77,7 +78,8 @@ export class ConversationViewPage implements OnInit {
    * @param date
    */
   toDate(date) {
-    return new Date(date.replace(/-/g, "/"));
+    if (date)
+      return new Date(date.replace(/-/g, '/') + ' UTC');
   }
 
   loadData(scrollToBottom = false, loader = false) {

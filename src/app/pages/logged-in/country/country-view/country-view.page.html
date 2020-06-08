@@ -1,15 +1,16 @@
 <ion-header>
   <ion-toolbar>
     <ion-buttons slot="start">
-      <ion-back-button></ion-back-button>
+      <ion-back-button defaultHref="home"></ion-back-button>
     </ion-buttons>
     <ion-title *ngIf="country">{{ country.country_name_en }}</ion-title>
   </ion-toolbar>
 </ion-header>
 
-<ion-content  class="ion-padding" >
+<ion-content class="ion-padding">
 
-  <ion-list *ngIf="country">
+  <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>
+  <ion-list *ngIf="country && !loading">
     <ion-item>
       <ion-label>
         <h5>Country ID</h5>

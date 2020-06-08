@@ -1,7 +1,7 @@
 import { Component, OnInit, Input } from '@angular/core';
 import { Validators, FormBuilder, FormGroup } from '@angular/forms';
-import { ActivatedRoute } from '@angular/router';
-import { ModalController, LoadingController, AlertController } from '@ionic/angular';
+import {ActivatedRoute} from '@angular/router';
+import {ModalController, AlertController} from '@ionic/angular';
 //models
 import { DegreeGroup } from 'src/app/models/degree.group';
 //services
@@ -25,6 +25,7 @@ export class DegreeGroupFormPage implements OnInit {
   public degree_group_uuid: string;
 
   public loading: boolean = false;
+  public saving: boolean = false;
 
   constructor(
     public route: ActivatedRoute,
@@ -32,14 +33,13 @@ export class DegreeGroupFormPage implements OnInit {
     public degreeGroupService: DegreeGroupService,
     public _fb: FormBuilder,
     public _modalCtrl: ModalController,
-    public _loadingCtrl: LoadingController,
     public _alertCtrl: AlertController
   ) {
   }
 
   ngOnInit() { }
 
-  ionViewDidEnter() { 
+  ionViewDidEnter() {
     this.degree_group_uuid = this.route.snapshot.paramMap.get('degree_group_uuid');
 
     if (!this.model && this.degree_group_uuid) {
@@ -50,7 +50,7 @@ export class DegreeGroupFormPage implements OnInit {
   }
 
   /**
-   * load degree detail 
+   * load degree detail
    */
   loadData() {
     this.loading = true;
@@ -69,14 +69,14 @@ export class DegreeGroupFormPage implements OnInit {
         name_ar: [this.model.degree_group_name_en, Validators.required],
         sort_order: [this.model.degree_group_sort_order, Validators.required]
       });
-    } else { 
+    } else {
       this.operation = "Create";
       this.form = this._fb.group({
         name_en: ["", Validators.required],
         name_ar: ["", Validators.required],
         sort_order: ["", Validators.required]
       });
-    } 
+    }
   }
 
   /**
@@ -100,8 +100,7 @@ export class DegreeGroupFormPage implements OnInit {
    * Save the model
    */
   async save() {
-    let loader = await this._loadingCtrl.create();
-    loader.present();
+    this.saving = true;
 
     this.updateModelDataFromForm();
 
@@ -134,7 +133,7 @@ export class DegreeGroupFormPage implements OnInit {
     },
     error => { },
     () => {
-      loader.dismiss();
+      this.saving = false;
     });
   }
 }
