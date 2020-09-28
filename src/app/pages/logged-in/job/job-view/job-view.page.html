@@ -40,35 +40,35 @@
       <div *ngSwitchCase="'description'">
         <div *ngIf="jobLoaded">
 
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>Employer</h5>
               <p>{{ job.employer.employer_company_name}}</p>
             </ion-label>
           </ion-item>
 
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>Created By (Agent)</h5>
               <p>{{ job.agent.first_name }} {{ job.agent.last_name }}</p>
             </ion-label>
           </ion-item>
 
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>Type</h5>
               <p *ngIf="job.jobType">{{ job.jobType.job_type_name_en }}</p>
             </ion-label>
           </ion-item>
 
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>City</h5>
               <p *ngIf="job.location">{{ job.location.city_name_ar }}</p>
             </ion-label>
           </ion-item>
 
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>Paid Job</h5>
               <p *ngIf="job.job_pay">Yes</p>
@@ -76,28 +76,28 @@
             </ion-label>
           </ion-item>
 
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>Compensation</h5>
               <p>{{ job.job_compensation }}</p>
             </ion-label>
           </ion-item>
 
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>latitude</h5>
               <p>{{ job.job_latitude }}</p>
             </ion-label>
           </ion-item>
 
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>longitude</h5>
               <p>{{ job.job_longitude }}</p>
             </ion-label>
           </ion-item>
 
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>Is Remote work?</h5>
               <p *ngIf="job.job_is_remote_work">Yes</p>
@@ -106,21 +106,24 @@
           </ion-item>
 
           <ion-item *ngIf="job.job_salary_currency">
+            <div tabindex="0"></div>
             <ion-label>
               <h5>Currency</h5>
               <p>{{ job.job_salary_currency }}</p>
             </ion-label>
           </ion-item>
           <ion-item *ngIf="job.job_salary_currency">
+            <div tabindex="0"></div>
             <ion-label>Salary Min Range</ion-label>
             <ion-input type="text" [(ngModel)]="job.job_salary_min"></ion-input>
           </ion-item>
           <ion-item *ngIf="job.job_salary_currency">
+            <div tabindex="0"></div>
               <ion-label>Salary Max Range</ion-label>
               <ion-input type="text" [(ngModel)]="job.job_salary_max"></ion-input>
           </ion-item>
 
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>Responsibilities</h5>
               <p>{{ job.job_responsibilities }}</p>
@@ -128,27 +131,28 @@
           </ion-item>
 
           <ion-item *ngIf="job.jobBenefit">
+            <div tabindex="0"></div>
             <ion-label>
               <h5>Benefits</h5>
               <p *ngFor="let benefit of job.jobBenefit">{{benefit.benefit}}</p>
             </ion-label>
           </ion-item>
 
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>Desired Skill</h5>
               <p>{{ job.job_desired_skill }}</p>
             </ion-label>
           </ion-item>
 
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>Current Number of Applicants</h5>
               <p>{{ job.job_current_num_applicants }}</p>
             </ion-label>
           </ion-item>
 
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>Status</h5>
               <p *ngIf="job.job_status == 0">Draft</p>
@@ -157,43 +161,43 @@
               <p *ngIf="job.job_status == 3">Pending</p>
             </ion-label>
           </ion-item>
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>job_views_today</h5>
               <p>{{ job.job_views_today }}</p>
             </ion-label>
           </ion-item>
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>week views</h5>
               <p>{{ job.job_views_week }}</p>
             </ion-label>
           </ion-item>
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>month views</h5>
               <p>{{ job.job_views_month }}</p>
             </ion-label>
           </ion-item>
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>today impressions</h5>
               <p>{{ job.job_impressions_today }}</p>
             </ion-label>
           </ion-item>
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>week impressions</h5>
               <p>{{ job.job_impressions_week }}</p>
             </ion-label>
           </ion-item>
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>month impressions</h5>
               <p>{{ job.job_impressions_month }}</p>
             </ion-label>
           </ion-item>
-          <ion-item>
+          <ion-item><div tabindex="0"></div>
             <ion-label>
               <h5>Created On</h5>
               <p>{{ job.job_created_at }}</p>
@@ -241,7 +245,7 @@
         <div *ngIf="stats">
           <ion-card tappable [class.disabled]="!stats.shortlisted"
             (click)="showTrackPage('shortlisted',stats.shortlisted)">
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
               <ion-label>
                 <h2 class="name">
                   <ion-icon name="eye"></ion-icon> &nbsp;&nbsp; {{ "ShortList" }}
@@ -255,7 +259,7 @@
           </ion-card>
 
           <ion-card tappable [class.disabled]="!stats.hired" (click)="showTrackPage('hired',stats.hired)">
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
               <ion-label>
                 <h2 class="name">
                   <ion-icon name="clipboard"></ion-icon> &nbsp;&nbsp; {{ "Hired" }}
@@ -269,7 +273,7 @@
           </ion-card>
 
           <ion-card tappable [class.disabled]="!stats.matched" (click)="showTrackPage('matched', stats.matched)">
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
               <ion-label>
                 <h2 class="name">
                   <ion-icon name="clipboard"></ion-icon> &nbsp;&nbsp; {{ "Matched" }}
@@ -283,7 +287,7 @@
           </ion-card>
 
           <ion-card tappable [class.disabled]="!stats.rejected" (click)="showTrackPage('rejected', stats.rejected)">
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
               <ion-label>
                 <h2 class="name">
                   <ion-icon name="clipboard"></ion-icon> &nbsp;&nbsp; {{ "Rejected" }}
@@ -297,7 +301,7 @@
           </ion-card>
 
           <ion-card tappable [class.disabled]="!stats.invited" (click)="showTrackPage('invited',stats.invited)">
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
               <ion-label>
                 <h2 class="name">
                   <ion-icon name="mail"></ion-icon> &nbsp;&nbsp; {{ "Invited" }}
@@ -343,6 +347,7 @@
 
       <div *ngSwitchCase="'payment'">
         <ion-item (click)="viewPaymentDetail(payment)" tappable *ngFor="let payment of job.payments">
+          <div tabindex="0"></div>
           <ion-label>
             <h5>ID : {{ payment.payment_uuid }}</h5>
             <h3>Total : {{ payment.payment_total }}</h3>

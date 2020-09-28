@@ -34,6 +34,7 @@
   <ion-list>
     <ion-item-sliding *ngFor="let school of schools">
       <ion-item tappable (click)="rowSelected(school)">
+        <div tabindex="0"></div>
           <ion-label><span>{{ school.name_en }}</span><br /></ion-label>
         <ion-badge slot="end">{{ school.candidateEducationsCount}} Candidates</ion-badge>
       </ion-item>

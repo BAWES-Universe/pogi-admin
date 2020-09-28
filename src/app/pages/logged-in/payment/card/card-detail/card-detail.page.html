@@ -11,56 +11,56 @@
 
   <ng-container *ngIf="card">
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Stripe Source ID</h5>
         <p>{{ card.stripe_source_uuid }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Card Number</h5>
         <p>XXXX XXXX XXXX {{ card.card_last4 }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Card Brand</h5>
         <p>{{ card.card_brand }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Card Country</h5>
         <p>{{ card.card_country }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Card Cvc Check</h5>
         <p>{{ card.card_cvc_check }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Exp Month:</h5>
         <p>{{ card.card_exp_month }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Exp Year:</h5>
         <p>{{ card.card_exp_year }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Stripe ID </h5>
         <p>{{ card.stripe_id }}</p>
@@ -73,6 +73,7 @@
 
     <ion-list>
       <ion-item tappable *ngFor="let payment of card.payments" (click)="paymentDetail(payment)">
+        <div tabindex="0"></div>
         <ion-card>
           <ion-card-header>
             {{payment.description}}

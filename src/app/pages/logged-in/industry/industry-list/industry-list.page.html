@@ -17,6 +17,7 @@
   <ion-list>
     <ion-item-sliding *ngFor="let industry of industries">
       <ion-item tappable (click)="rowSelected(industry)">
+        <div tabindex="0"></div>
         <ion-label>{{ industry.industry_name_en }}</ion-label>
       </ion-item>
 

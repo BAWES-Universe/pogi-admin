@@ -15,6 +15,7 @@
     <ion-list>
         <ion-item-sliding #item *ngFor="let jobReported of jobReportedListData">
             <ion-item (click)="rowSelected(jobReported)" tappable>
+              <div tabindex="0"></div>
               <ion-label *ngIf="jobReported.job">
                 <h2>{{ jobReported.job.job_title }}</h2>
                 <p *ngIf="jobReported.job.job_status == 0">Status: Draft</p>

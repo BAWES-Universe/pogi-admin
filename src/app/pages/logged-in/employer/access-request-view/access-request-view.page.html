@@ -30,14 +30,14 @@
     </ion-avatar>
 
     <ion-list>
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-label>
           <h5>Employer ID</h5>
           <p>{{ request.employer.employer_uuid }}</p>
                 </ion-label>
             </ion-item>
 
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Company Name</h5>
                     <p>{{ request.employer.employer_company_name }}</p>
@@ -45,6 +45,7 @@
             </ion-item>
 
             <ion-item *ngIf="request.employer.industry">
+                <div tabindex="0"></div>
                 <ion-label>
                     <h5>Industry</h5>
                     <p>{{ request.employer.industry.industry_name_en }}</p>
@@ -52,6 +53,7 @@
             </ion-item>
 
             <ion-item *ngIf="request.employer.city">
+                <div tabindex="0"></div>
                 <ion-label>
                     <h5>City</h5>
                     <p>{{ request.employer.city.city_name_en }}</p>
@@ -59,6 +61,7 @@
             </ion-item>
 
             <ion-item *ngIf="request.employer.adminAgent">
+                <div tabindex="0"></div>
                 <ion-label>
                     <h5>Owner</h5>
                     <p>
@@ -69,28 +72,28 @@
                 </ion-label>
             </ion-item>
 
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Credit</h5>
                     <p>{{ request.employer.credit }}</p>
                 </ion-label>
             </ion-item>
 
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Website</h5>
                     <p>{{ request.employer.employer_website }}</p>
                 </ion-label>
             </ion-item>
 
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Description</h5>
                     <p>{{ request.employer.employer_company_desc }}</p>
                 </ion-label>
             </ion-item>
 
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Employees</h5>
                     <p>{{ request.employer.employer_num_employees }}</p>
@@ -98,6 +101,7 @@
             </ion-item>
 
             <ion-item *ngIf="request.employer.employer_social_twitter">
+                <div tabindex="0"></div>
                 <ion-label>
                     <h5>Twitter</h5>
                     <p>https://twitter.com/{{ request.employer.employer_social_twitter }}</p>
@@ -105,6 +109,7 @@
             </ion-item>
 
             <ion-item *ngIf="request.employer.employer_social_facebook">
+                <div tabindex="0"></div>
                 <ion-label>
                     <h5>Facebook</h5>
                     <p>https://facebook.com/{{ request.employer.employer_social_facebook }}</p>
@@ -112,6 +117,7 @@
             </ion-item>
 
             <ion-item *ngIf="request.employer.employer_social_instagram">
+                <div tabindex="0"></div>
                 <ion-label>
                     <h5>Instagram</h5>
                     <p>https://instagram.com/{{ request.employer.employer_social_instagram }}</p>
@@ -123,57 +129,57 @@
 
     <div *ngIf="request && request.agent && segment == 'agents'">
         <ion-list>
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Agent ID</h5>
                     <p>{{ request.agent.agent_uuid }}</p>
                 </ion-label>
             </ion-item>
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Agent Name</h5>
                     <p>{{ request.agent.first_name }} {{ request.agent.last_name }}</p>
                 </ion-label>
             </ion-item>
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Contact number</h5>
                     <p>{{ request.agent.contact_number }}</p>
                 </ion-label>
             </ion-item>
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Email</h5>
                     <p>{{ request.agent.email }}</p>
                 </ion-label>
             </ion-item>
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Is email verified?</h5>
                     <p *ngIf="request.agent.email_verification">Yes</p>
                     <p *ngIf="!request.agent.email_verification">No</p>
                 </ion-label>
             </ion-item>
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Account Status</h5>
                     <p *ngIf="request.agent.status">Active</p>
                     <p *ngIf="!request.agent.status">In Active</p>
                 </ion-label>
             </ion-item>
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Email preference</h5>
                     <p>{{ request.agent.email_preference }}</p>
                 </ion-label>
             </ion-item>
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Created at</h5>
                     <p>{{ request.agent.created_at }}</p>
                 </ion-label>
             </ion-item>
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
                 <ion-label>
                     <h5>Updated at</h5>
                     <p>{{ request.agent.updated_at }}</p>

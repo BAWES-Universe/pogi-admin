@@ -21,7 +21,7 @@
   <ion-list>
     <ion-item-sliding *ngFor="let roleGroup of roleGroups">
       <ion-item tappable (click)="rowSelected(roleGroup)">
-          <ion-label> {{ roleGroup.role_group_name_en }}</ion-label>
+        <div tabindex="0"></div><ion-label> {{ roleGroup.role_group_name_en }}</ion-label>
       </ion-item>
 
       <ion-item-options side="end">

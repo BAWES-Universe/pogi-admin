@@ -11,35 +11,35 @@
 
   <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>
   <ion-list *ngIf="country && !loading">
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Country ID</h5>
         <p>{{ country.country_uuid }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Country Name</h5>
         <p>{{ country.country_name_en }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Country Name - Arabic</h5>
         <p>{{ country.country_name_ar }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Country Nationality</h5>
         <p>{{ country.country_nationality_name_en }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Country Nationality - Arabic</h5>
         <p>{{ country.country_nationality_name_ar }}</p>

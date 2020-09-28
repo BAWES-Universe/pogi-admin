@@ -12,28 +12,28 @@
 
   <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>
   <ion-list *ngIf="industry && !loading">
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Industry ID</h5>
         <p>{{ industry.industry_uuid }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Industry Name</h5>
       <p>{{ industry.industry_name_en }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
         <ion-label>
       <h5>Industry Name - Arabic</h5>
       <p>{{ industry.industry_name_ar }}</p>
       </ion-label>
     </ion-item>
 
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
         <ion-label>
       <h5>Industry Icon</h5>
       <p>{{ industry.industry_icon }} -

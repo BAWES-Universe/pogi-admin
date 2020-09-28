@@ -78,6 +78,7 @@
 
     <ion-item-sliding *ngFor="let candidate of candidates">
       <ion-item tappable (click)="rowSelected(candidate)">
+        <div tabindex="0"></div>
         <ion-avatar slot="start">
           <ion-img *ngIf="!candidate.profile_photo"
             [src]="candidate.gender == 0?'assets/images/profile-male.jpg': 'assets/images/profile-female.jpg'"

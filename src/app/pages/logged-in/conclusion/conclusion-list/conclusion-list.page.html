@@ -18,6 +18,7 @@
     <ion-list>
         <ion-item-sliding *ngFor="let conclusion of conclusions">
             <ion-item tappable (click)="rowSelected(conclusion)">
+                <div tabindex="0"></div>
                     <ion-label>
                 {{ conclusion.conclusion_title }}
                 <ion-badge  class="ion-float-right">{{ conclusion.conclusion_candidate_count }}</ion-badge>
