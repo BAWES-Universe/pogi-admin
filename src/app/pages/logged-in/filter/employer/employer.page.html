@@ -15,6 +15,7 @@
 
   <ion-list>
       <ion-item *ngFor="let m of employerListData;let i= index" tappable (click)="rowSelected(m)">
+        <div tabindex="0"></div>
             <ion-label>{{ m.employer_company_name }}</ion-label>
       </ion-item>
 

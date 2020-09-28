@@ -12,6 +12,7 @@
 
   <ion-list *ngIf="major && !loading">
     <ion-item>
+      <div tabindex="0"></div>
       <ion-label>
         <h5>Major ID</h5>
         <p>{{ major.major_uuid }}</p>
@@ -19,6 +20,7 @@
     </ion-item>
 
     <ion-item>
+      <div tabindex="0"></div>
       <ion-label>
         <h5>Major Name</h5>
       <p>{{ major.major_name_en }}</p>
@@ -26,6 +28,7 @@
     </ion-item>
 
     <ion-item>
+      <div tabindex="0"></div>
         <ion-label>
       <h5>Major Name - Arabic</h5>
       <p>{{ major.major_name_ar }}</p>

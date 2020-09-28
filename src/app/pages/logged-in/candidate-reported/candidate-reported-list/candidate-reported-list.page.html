@@ -20,6 +20,7 @@
     <ion-list>
         <ion-item-sliding #item *ngFor="let candidateReported of candidateReportedListData">
             <ion-item (click)="rowSelected(candidateReported)" tappable>
+                <div tabindex="0"></div>
                 <ion-avatar slot="start">
                     <ion-img 
                         *ngIf="candidateReported.candidate.profile_photo"

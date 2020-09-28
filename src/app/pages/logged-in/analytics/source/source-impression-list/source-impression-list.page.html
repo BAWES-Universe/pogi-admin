@@ -40,6 +40,7 @@
   <ion-list>
 
     <ion-item tappable *ngFor="let impression of impressions">
+      <div tabindex="0"></div>
       <ion-label>
         <h5 *ngIf="impression.agent">Agent : {{impression.agent.first_name}} {{impression.agent.last_name}}</h5>
         <h5 *ngIf="impression.employer">Employer : {{impression.employer.employer_company_name}}</h5>

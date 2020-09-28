@@ -40,6 +40,7 @@
   <ion-list>
  
     <ion-item (click)="rowSelected(card)" tappable *ngFor="let card of cards">
+      <div tabindex="0"></div>
       <ion-label>
         <h5>XXXX XXXX XXXX {{card.card_last4}}</h5>
         <h3>Expiry Month/Year : {{ card.card_exp_month }}/{{ card.card_exp_year }}</h3>

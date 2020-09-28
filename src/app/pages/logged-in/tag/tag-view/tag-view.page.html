@@ -22,19 +22,19 @@
     <!-------------- detail -------------->
 
     <div *ngIf="segment == 'detail'">
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-label>
           <h5>Tag ID</h5>
           <p>{{ tag.tag_uuid }}</p>
         </ion-label>
       </ion-item>
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-label>
           <h5>Tag Name</h5>
           <p>{{ tag.tag_name_en }}</p>
         </ion-label>
       </ion-item>
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-label>
           <h5>Tag Description</h5>
           <p>{{ tag.tag_description }}</p>
@@ -52,6 +52,7 @@
         <ion-item-sliding *ngFor="let candidate of candidates">
 
           <ion-item (click)="rowSelected(candidate)">
+            <div tabindex="0"></div>
             <ion-avatar slot="start">
               <ion-img *ngIf="candidate.profile_photo"
                        (ionError)="onImageLoadError(candidate)"

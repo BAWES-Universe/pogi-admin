@@ -23,6 +23,7 @@
   <ion-list>
     <ion-item-sliding *ngFor="let city of cities">
       <ion-item (click)="rowSelected(city)">
+        <div tabindex="0"></div>
         <ion-label>
           <h2>{{ city.city_name_en }}</h2> 
           <p *ngIf="city.country">{{ city.country.country_name_en }}</p>

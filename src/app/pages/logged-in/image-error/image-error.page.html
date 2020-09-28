@@ -21,6 +21,7 @@
   <ion-list>
     <ion-item-sliding *ngFor="let row of errorsList">
       <ion-item (click)="rowSelected(row)">
+        <div tabindex="0"></div>
         <ion-label>
           {{ row.user_image }} <br />
         <span class="location">

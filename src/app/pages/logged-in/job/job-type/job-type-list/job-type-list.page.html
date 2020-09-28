@@ -16,6 +16,7 @@
   <ion-list>
     <ion-item-sliding *ngFor="let jobType of jobTypes">
       <ion-item tappable (click)="rowSelected(jobType)">
+        <div tabindex="0"></div>
           <ion-label>
             {{ jobType.job_type_name_en }}
             </ion-label>

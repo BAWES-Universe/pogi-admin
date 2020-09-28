@@ -49,6 +49,7 @@
       </ion-grid>
 
       <ion-item>
+        <div tabindex="0"></div>
         <ion-button (click)="loadData(1);">Submit</ion-button>
         <ion-button (click)="resetFilter();" color="secondary">Reset</ion-button>
       </ion-item>
@@ -58,6 +59,7 @@
   <ion-list>
     <ion-item-sliding *ngFor="let agent of agents">
       <ion-item (click)="rowSelected(agent)" tappable>
+        <div tabindex="0"></div>
         <ion-avatar slot="start">
           <ion-img *ngIf="agent.profile_photo" (ionError)="onImageLoadError(agent)" src="https://res.cloudinary.com/bawes/image/upload/w_40,h_40,c_thumb,g_face/agent-photo/{{ agent.profile_photo }}"></ion-img>
           <ion-img *ngIf="!agent.profile_photo" src="assets/images/profile-male.jpg"></ion-img>

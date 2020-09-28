@@ -15,6 +15,7 @@
 
   <ion-list>
       <ion-item *ngFor="let m of cityListData;let i= index" tappable (click)="rowSelected(m)">
+        <div tabindex="0"></div>
             <ion-label>{{ m.city_name_en }}</ion-label>
       </ion-item>
 

@@ -18,6 +18,7 @@
   <ion-list>
     <ion-item-sliding *ngFor="let tag of tags">
       <ion-item tappable (click)="rowSelected(tag)">
+        <div tabindex="0"></div>
           <ion-label>
         {{ tag.tag_name_en }}
         <ion-badge  class="ion-float-right" *ngIf="tag_candidate_count > 0">>{{ tag.tag_candidate_count }}</ion-badge>

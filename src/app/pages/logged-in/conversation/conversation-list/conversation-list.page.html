@@ -19,6 +19,7 @@
     <div class="main-div">
         <ng-container *ngFor="let msg of conversations">
             <ion-item class="candidate-detail" *ngIf="msg && msg.candidate" (click)="detail(msg)" tappable no-lines>
+                <div tabindex="0"></div>
                 <div class="employer-detail">
                     <div class="pull-left logo">
                         <ion-thumbnail *ngIf="msg.candidate && msg.candidate.profile_photo">
