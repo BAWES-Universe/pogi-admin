@@ -40,6 +40,7 @@
   <ion-list>
 
     <ion-item tappable *ngFor="let view of views">
+      <div tabindex="0"></div>
       <ion-label>
         <h5 *ngIf="view.agent">Agent : {{view.agent.first_name}} {{view.agent.last_name}}</h5>
         <h5 *ngIf="view.employer">Employer : {{view.employer.employer_company_name}}</h5>

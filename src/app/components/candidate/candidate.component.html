@@ -1,4 +1,5 @@
 <ion-item tappable (click)="candidateDetailPage(candidate)">
+    <div tabindex="0"></div>
     <ion-avatar slot="start">
         <ion-img *ngIf="candidate.profile_photo"
             (ionError)="onImageLoadError(candidate)"

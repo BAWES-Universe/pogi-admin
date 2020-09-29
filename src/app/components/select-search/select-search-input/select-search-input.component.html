@@ -1,4 +1,5 @@
 <ion-item (click)="onClick($event)" [class.no-value-selected]="!value">
+  <div tabindex="0"></div>
   {{ selectedItem? selectedItem[labelAttr] : placeholder }}
   <ion-icon name="md-arrow-dropdown"  class="ion-float-right"></ion-icon>
 </ion-item>

@@ -10,31 +10,31 @@
 <ion-content class="ion-padding">
   <loading-modal [loading]="loading" type="job-reported-list"></loading-modal>
   <div *ngIf="promoCode && !loading">
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>UUID</h5>
         <p>{{ promoCode.code_uuid }}</p>
       </ion-label>
     </ion-item>
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Code Text</h5>
         <p>{{ promoCode.code_text }}</p>
       </ion-label>
     </ion-item>
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Max Usage</h5>
         <p>{{ promoCode.code_max_usage }}</p>
       </ion-label>
     </ion-item>
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Credit</h5>
         <p>{{ promoCode.code_credit }}</p>
       </ion-label>
     </ion-item>
-    <ion-item>
+    <ion-item><div tabindex="0"></div>
       <ion-label>
         <h5>Expiry Date</h5>
         <p>{{ promoCode.code_expiry_date | date }}</p>

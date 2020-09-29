@@ -22,7 +22,7 @@
         <ion-row>
           <!--
           <ion-col col-lg-4 col-md-6 col-sm-12 col-xs-12>
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
               <ion-label color="primary" position="floating">Payment Type</ion-label>
               <ion-select interface="popover" [(ngModel)]="filterParams.payment_type_uuid">
                 <ion-select-option>All</ion-select-option>
@@ -32,25 +32,25 @@
           </ion-col>
           -->
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
               <ion-label color="primary" position="floating">Employer</ion-label>
               <ion-input readonly [(ngModel)]="filterParams.employer" (click)="pickEmployer()"></ion-input>
             </ion-item>
           </ion-col>
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
               <ion-label color="primary" position="floating">Agent</ion-label>
               <ion-input readonly [(ngModel)]="filterParams.agent" (click)="pickAgent()"></ion-input>
             </ion-item>
           </ion-col>
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
               <ion-label color="primary" position="floating">Job</ion-label>
               <ion-input readonly [(ngModel)]="filterParams.job" (click)="pickJob()"></ion-input>
             </ion-item>
           </ion-col>
           <ion-col size-lg="4" size-md="6" size-sm="12" size-xs="12">
-            <ion-item>
+            <ion-item><div tabindex="0"></div>
               <ion-label color="primary" position="floating">Date</ion-label>
               <ion-datetime displayFormat="MM/DD/YYYY" [(ngModel)]="filterParams.date"></ion-datetime>
             </ion-item>
@@ -58,7 +58,7 @@
         </ion-row>
       </ion-grid>
 
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-button (click)="loadData(1);">Submit</ion-button>
         <ion-button (click)="resetFilter();" color="secondary">Reset</ion-button>
       </ion-item>
@@ -68,6 +68,7 @@
   <ion-list>
    
     <ion-item (click)="rowSelected(payment)" tappable *ngFor="let payment of payments">
+      <div tabindex="0"></div>
       <ion-label>
         <h5>ID : {{ payment.payment_uuid }}</h5>
         <h3>Total : {{ payment.payment_total }}</h3>

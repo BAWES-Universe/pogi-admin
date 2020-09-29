@@ -24,6 +24,7 @@
   <ion-list>
     <ion-item-sliding *ngFor="let role of roles">
       <ion-item tappable>
+        <div tabindex="0"></div>
         <ion-label>
           {{ role.role_name_en }} <br />
           <small *ngIf="role.roleGroup">{{role.roleGroup.role_group_name_en}}</small>

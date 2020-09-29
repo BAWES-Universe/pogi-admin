@@ -30,14 +30,14 @@
 
     <div *ngIf="tab=='detail'">
 
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-label>
           <h5>Question ID</h5>
           <p>{{ question.question_uuid }}</p>
         </ion-label>
       </ion-item>
 
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-label>
           <h5>Is common to all candidates?</h5>
           <p *ngIf="question.question_common_to_all">Yes</p>
@@ -45,7 +45,7 @@
         </ion-label>
       </ion-item>
 
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-label>
           <h5>Hidden from employers?</h5>
           <p *ngIf="question.question_hide_from_employer">Yes</p>
@@ -53,21 +53,21 @@
         </ion-label>
       </ion-item>
 
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-label>
           <h5>Question Type</h5>
           <p>{{ question.question_type_name }}</p>
         </ion-label>
       </ion-item>
 
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-label>
           <h5>Question</h5>
           <p>{{ question.question_text }}</p>
         </ion-label>
       </ion-item>
 
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-label>
           <h5>Question - Arabic</h5>
           <p>{{ question.question_text_ar }}</p>
@@ -75,6 +75,7 @@
       </ion-item>
 
       <ion-item *ngIf="question.question_type == '4'">
+        <div tabindex="0"></div>
         <ion-label>
           <h5>File size</h5>
           <p>{{ question.question_file_maxsize }}</p>
@@ -82,27 +83,28 @@
       </ion-item>
 
       <ion-item *ngIf="question.question_type == '4'">
+        <div tabindex="0"></div>
         <ion-label>
           <h5>File extensions</h5>
           <p>{{ question.question_file_extensions }}</p>
         </ion-label>
       </ion-item>
 
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-label>
           <h5>Question Sort Order</h5>
           <p>{{ question.question_sort_order }}</p>
         </ion-label>
       </ion-item>
 
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-label>
           <h5>Question Created At</h5>
           <p>{{ question.question_created_at }}</p>
         </ion-label>
       </ion-item>
 
-      <ion-item>
+      <ion-item><div tabindex="0"></div>
         <ion-label>
           <h5>Question Updated At</h5>
           <p>{{ question.question_updated_at }}</p>
@@ -115,6 +117,7 @@
 
       <ion-list>
         <ion-item tappable *ngFor="let questionChoice of question.questionChoices">
+          <div tabindex="0"></div>
           <ion-label>
             {{ questionChoice.question_choice_value}}
           </ion-label>
@@ -128,7 +131,7 @@
       <ion-list>
         <ng-container *ngFor="let row of question.questionConclusion">
           <ion-item tappable *ngIf="row.conclusion">
-            <ion-label>{{ row.conclusion.conclusion_title }}</ion-label>
+            <div tabindex="0"></div><ion-label>{{ row.conclusion.conclusion_title }}</ion-label>
           </ion-item>
         </ng-container>
       </ion-list>
@@ -139,7 +142,7 @@
 
       <ion-list>
         <ion-item tappable *ngFor="let row of question.questionNationality">
-          <ion-label>{{ row.country.country_name_en }}</ion-label>
+          <div tabindex="0"></div><ion-label>{{ row.country.country_name_en }}</ion-label>
         </ion-item>
       </ion-list>
 
@@ -149,7 +152,7 @@
 
       <ion-list>
         <ion-item tappable *ngFor="let row of question.questionGender">
-          <ion-label>{{ row.gender_title }}</ion-label>
+          <div tabindex="0"></div><ion-label>{{ row.gender_title }}</ion-label>
         </ion-item>
       </ion-list>
     </div>
@@ -160,7 +163,7 @@
       <ion-list>
         <ng-container *ngFor="let tagQuestion of question.tagQuestions">
           <ion-item *ngIf="tagQuestion.tag">
-            <ion-label>{{ tagQuestion.tag.tag_name_en }}</ion-label>
+            <div tabindex="0"></div><ion-label>{{ tagQuestion.tag.tag_name_en }}</ion-label>
           </ion-item>
         </ng-container>
       </ion-list>
@@ -172,7 +175,7 @@
 
       <ion-list *ngIf="question && question.majorQuestions">
         <ion-item tappable *ngFor="let majorQuestion of question.majorQuestions">
-          <ion-label>{{ majorQuestion.major.major_name_en }}</ion-label>
+          <div tabindex="0"></div><ion-label>{{ majorQuestion.major.major_name_en }}</ion-label>
         </ion-item>
       </ion-list>
     </div>
@@ -219,6 +222,7 @@
     <div *ngIf="tab=='answers'">
       <ion-list>
         <ion-item *ngFor="let answer of question.questionAnswers">
+          <div tabindex="0"></div>
           <ion-label>
             {{ answer.answer_value }}
             <div class="author" *ngIf="answer.candidate">

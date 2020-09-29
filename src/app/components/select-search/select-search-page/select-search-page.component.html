@@ -6,6 +6,7 @@
 
 <ion-list>
     <ion-item tappable *ngFor="let item of displayedCollection" (click)="onSelect(item)">
+      <div tabindex="0"></div>
       {{ item[labelAttr] }}
     </ion-item>
 </ion-list>

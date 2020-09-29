@@ -14,6 +14,7 @@
             </ion-list-header>
             <ion-menu-toggle auto-hide="false" *ngFor="let page of a.menu">
               <ion-item [routerDirection]="'root'" [routerLink]="[page.component]">
+                <div tabindex="0"></div>
                 <ion-label>
                   {{page.title}}
                 </ion-label>
@@ -22,6 +23,7 @@
           </ng-container>
 
           <ion-item tappable (click)="logout()">
+            <div tabindex="0"></div>
             <ion-label>
               Sign Out
             </ion-label>

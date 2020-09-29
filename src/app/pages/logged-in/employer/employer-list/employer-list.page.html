@@ -45,6 +45,7 @@
   <ion-list *ngIf="employers">
     <ion-item-sliding *ngFor="let employer of employers">
     <ion-item (click)="rowSelected(employer)" tappable>
+      <div tabindex="0"></div>
       <ion-avatar slot="start">
         <ion-img *ngIf="employer.employer_logo"
           (ionError)="onImageLoadError(employer)"

@@ -16,6 +16,7 @@
   <ion-list>
     <ion-item-sliding *ngFor="let language of languages">
       <ion-item tappable (click)="rowSelected(language)">
+        <div tabindex="0"></div>
           <ion-label>
         {{ language.language_name_en }}
         </ion-label>

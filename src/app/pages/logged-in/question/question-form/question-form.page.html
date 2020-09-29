@@ -47,11 +47,13 @@
 
                 <ion-list>
                     <ion-item *ngFor="let questionChoice of model.questionChoices;let i = index">
+                        <div tabindex="0"></div>
                         {{ questionChoice.question_choice_value}}<br/>
                         <small>{{ questionChoice.question_choice_value_ar}}</small>
                         <ion-icon name="close"  class="ion-float-right" (click)="removeQuestionChoice(i)"></ion-icon>
                     </ion-item>
                     <ion-item>
+                        <div tabindex="0"></div>
                         <ion-button (click)="addQuestionChoice()">+ Add Question Choice</ion-button>
                     </ion-item>
                 </ion-list>
@@ -102,11 +104,13 @@
                 <ion-list>
                     <ng-container *ngFor="let tagQuestion of model.tagQuestions">
                         <ion-item *ngIf="tagQuestion.tag">
+                            <div tabindex="0"></div>
                             {{ tagQuestion.tag.tag_name_en }}
                             <ion-icon name="close"  class="ion-float-right" (click)="removeTag(tagQuestion.tag_uuid)"></ion-icon>
                         </ion-item>
                     </ng-container>
                     <ion-item>
+                        <div tabindex="0"></div>
                         <ion-button (click)="addTag()">+ Add Tag</ion-button>
                     </ion-item>
                 </ion-list>
@@ -117,10 +121,13 @@
 
                 <ion-list>
                     <ion-item *ngFor="let majorQuestion of model.majorQuestions">
+                        <div tabindex="0"></div>
                         {{ majorQuestion.major.major_name_en }}
                         <ion-icon name="close"  class="ion-float-right" (click)="removeMajor(majorQuestion.major_uuid)"></ion-icon>
                     </ion-item>
+                    
                     <ion-item>
+                        <div tabindex="0"></div>
                         <ion-button (click)="addMajor()">+ Add Major</ion-button>
                     </ion-item>
                 </ion-list>
@@ -132,11 +139,13 @@
                 <ion-list>
                     <ng-container *ngFor="let row of model.questionConclusion">
                         <ion-item *ngIf="row.conclusion">
+                            <div tabindex="0"></div>
                             {{ row.conclusion.conclusion_title }}
                             <ion-icon name="close"  class="ion-float-right" (click)="removeConclusion(row.conclusion_uuid)"></ion-icon>
                         </ion-item>
                     </ng-container>
                     <ion-item>
+                        <div tabindex="0"></div>
                         <ion-button (click)="addConclusion()">+ Add Conclusions</ion-button>
                     </ion-item>
                 </ion-list>
@@ -147,10 +156,12 @@
 
                 <ion-list>
                     <ion-item *ngFor="let country of model.questionNationality">
+                        <div tabindex="0"></div>
                         {{ country.country.country_name_en }}
                         <ion-icon name="close"  class="ion-float-right" (click)="removeNationality(country.country_uuid)"></ion-icon>
                     </ion-item>
                     <ion-item>
+                        <div tabindex="0"></div>
                         <ion-button (click)="addNationality()">+ Add Nationality</ion-button>
                     </ion-item>
                 </ion-list>
@@ -161,10 +172,13 @@
 
                 <ion-list>
                     <ion-item *ngFor="let row of model.questionGender">
+                        <div tabindex="0"></div>
                         {{ row.gender_title }}
                         <ion-icon name="close"  class="ion-float-right" (click)="removeGender(row.gender)"></ion-icon>
                     </ion-item>
+                    
                     <ion-item>
+                        <div tabindex="0"></div>
                         <ion-button (click)="addGender()">+ Add Gender</ion-button>
                     </ion-item>
                 </ion-list>

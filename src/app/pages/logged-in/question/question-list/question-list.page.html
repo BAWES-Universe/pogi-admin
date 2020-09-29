@@ -22,13 +22,13 @@
       <ion-list>
 
         <!-- Filter by Major -->
-        <ion-item>
+        <ion-item><div tabindex="0"></div>
           <ion-label position="floating" color="primary">Major</ion-label>
           <ion-input type="text" [(ngModel)]="major.major_name_en" (click)="selectMajor()"></ion-input>
         </ion-item>
 
         <!-- Filter by Tag -->
-        <ion-item>
+        <ion-item><div tabindex="0"></div>
           <ion-label position="floating" color="primary">Tag</ion-label>
           <ion-input type="text" [(ngModel)]="tag.tag_name_en" (click)="selectTag()"></ion-input>
         </ion-item>
@@ -48,6 +48,7 @@
 
     <ion-item-sliding *ngFor="let question of questions">
       <ion-item tappable (click)="rowSelected(question)">
+        <div tabindex="0"></div>
         <ion-label>
           {{ question.question_text }}
           <ng-container *ngIf="question.question_type == '4'">

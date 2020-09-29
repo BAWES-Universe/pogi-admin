@@ -12,12 +12,12 @@
 
   <ion-list *ngIf="!loading && tagListData">
       <ion-item *ngFor="let tag of tagListData;let i= index" tappable (click)="rowSelected(tag)">
-            <ion-label>{{ tag.tag_name_en }}<br/>
+        <div tabindex="0"></div> <ion-label>{{ tag.tag_name_en }}<br/>
           <small>{{ tag.tag_description }}</small>
           </ion-label>
       </ion-item>
       <ion-item *ngIf="query && tagListData.length == 0" tappable (click)="showAddTag(query)">
-            <ion-label>
+        <div tabindex="0"></div>  <ion-label>
           Add <strong>"{{ query }}"</strong> as new Tag
           </ion-label>
       </ion-item>
