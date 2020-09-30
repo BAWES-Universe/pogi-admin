@@ -13,6 +13,7 @@
   <ion-searchbar (ionChange)="onSearchInput($event)" [(value)]="query" [debounce]="1000" placeholder="Search Role"></ion-searchbar>
 
   <ion-item>
+    <div tabindex="0"></div>
     <ion-label>Added by employer</ion-label>
     <ion-checkbox [(ngModel)]="data_source" (ionChange)="loadData(1)" value="1"></ion-checkbox>
   </ion-item>

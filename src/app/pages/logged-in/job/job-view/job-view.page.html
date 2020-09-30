@@ -112,11 +112,13 @@
               <p>{{ job.job_salary_currency }}</p>
             </ion-label>
           </ion-item>
+
           <ion-item *ngIf="job.job_salary_currency">
             <div tabindex="0"></div>
             <ion-label>Salary Min Range</ion-label>
             <ion-input type="text" [(ngModel)]="job.job_salary_min"></ion-input>
           </ion-item>
+          
           <ion-item *ngIf="job.job_salary_currency">
             <div tabindex="0"></div>
               <ion-label>Salary Max Range</ion-label>

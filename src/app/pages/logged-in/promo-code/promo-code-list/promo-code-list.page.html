@@ -18,6 +18,7 @@
   <ion-list>
     <ion-item-sliding *ngFor="let row of promoCodes">
       <ion-item (click)="rowSelected(row)">
+        <div tabindex="0"></div>
         <ion-label>
         {{ row.code_text }}<br>
         <small><span>Credit</span> {{ row.code_credit }} USD</small><br>
