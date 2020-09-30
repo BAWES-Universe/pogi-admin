@@ -25,6 +25,7 @@
     <ion-card-content>
       <ion-searchbar (ionInput)="onSearchInput($event)" [(value)]="keyword" placeholder="Search School"></ion-searchbar>
       <ion-item>
+        <div tabindex="0"></div>
         <ion-label>Added by candidates</ion-label>
         <ion-checkbox [(ngModel)]="data_source" (ionChange)="loadData(1)" value="1"></ion-checkbox>
       </ion-item>
