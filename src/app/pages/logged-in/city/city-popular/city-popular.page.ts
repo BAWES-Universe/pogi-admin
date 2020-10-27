@@ -48,8 +48,8 @@ export class CityPopularPage implements OnInit {
       this.loading = false;
       
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.totalCities = response.headers.get('X-Pagination-Total-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.totalCities = parseInt(response.headers.get('X-Pagination-Total-Count'));
       this.cities = response.json();
     }, _ => {
       this.loading = false;

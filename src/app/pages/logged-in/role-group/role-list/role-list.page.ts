@@ -62,7 +62,7 @@ export class RoleListPage implements OnInit {
     this.loading = true;
     this.roleService.list(page, { data_source: this.data_source, keyword: this.query }).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
       this.roles = response.json();
     },
       error => { },

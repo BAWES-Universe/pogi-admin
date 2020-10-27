@@ -180,8 +180,8 @@ export class AgentViewPage implements OnInit {
       this.loadingInvoice = false;
 
       this.currentPage = 1;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.totalInvoices = response.headers.get('X-Pagination-Total-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.totalInvoices = parseInt(response.headers.get('X-Pagination-Total-Count'));
       this.invoices = response.json();
     },
       error => {

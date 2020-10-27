@@ -68,8 +68,9 @@ export class CandidateReportedListPage implements OnInit {
         refresher.complete();
       }
       this.loading = false;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.total = response.headers.get('X-Pagination-Total-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.total = parseInt(response.headers.get('X-Pagination-Total-Count'));
+      
       this.candidateReportedListData = response.json();
     },
       () => {

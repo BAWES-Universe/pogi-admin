@@ -86,8 +86,8 @@ export class EmployerListPage implements OnInit {
     this.loading = true;
     this.employerService.list(page, this.urlParams()).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.totalEmployers = response.headers.get('X-Pagination-Total-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.totalEmployers = parseInt(response.headers.get('X-Pagination-Total-Count'));
       this.employers = response.json();
     },
       error => { },

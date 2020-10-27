@@ -67,7 +67,7 @@ export class JobViewListPage implements OnInit {
     this.loading = true;
     this.analyticsService.jobViewList(page, this.urlParams()).subscribe(response => {
         this.currentPage = page;
-        this.totalPage = response.headers.get('X-Pagination-Page-Count');
+        this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
         this.views = response.json();
       },
       error => {

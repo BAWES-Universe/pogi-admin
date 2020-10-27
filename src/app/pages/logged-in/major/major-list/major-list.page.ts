@@ -66,8 +66,8 @@ export class MajorListPage implements OnInit {
     this.loading = true;
     this.majorService.list(page, { data_source: this.data_source, keyword: this.query }).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.totalMajors = response.headers.get('X-Pagination-Total-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.totalMajors = parseInt(response.headers.get('X-Pagination-Total-Count'));
       this.majors = response.json();
 
       this.loading = false;

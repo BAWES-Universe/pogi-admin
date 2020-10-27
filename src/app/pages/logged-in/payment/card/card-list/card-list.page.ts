@@ -64,7 +64,7 @@ export class CardListPage implements OnInit {
     this.loading = true;
     this.paymentService.listCards(page, this.urlParams()).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
       this.cards = response.json();
     },
       error => { },

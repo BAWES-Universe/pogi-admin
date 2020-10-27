@@ -50,7 +50,7 @@ export class TagPage implements OnInit {
         this.tagService.list(this.page, keyword).subscribe(response => {
             this.loading = false;
             this.tagListData = response.json();
-            this.totalPage = response.headers.get('X-Pagination-Page-Count');
+            this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
         });
     }
 

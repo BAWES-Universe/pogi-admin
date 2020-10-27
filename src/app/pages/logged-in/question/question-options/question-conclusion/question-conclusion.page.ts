@@ -47,7 +47,7 @@ export class QuestionConclusionPage implements OnInit {
     this._service.list(this.page, keyword).subscribe(response => {
       this.loading = false;
       this.listData = response.json();
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
     });
   }
 

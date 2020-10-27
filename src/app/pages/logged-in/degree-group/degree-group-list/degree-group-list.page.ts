@@ -44,7 +44,7 @@ export class DegreeGroupListPage implements OnInit {
     this.loading = true;
     this.degreeGroupService.list(page).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
       this.degreeGroups = response.json();
     },
       error => { },

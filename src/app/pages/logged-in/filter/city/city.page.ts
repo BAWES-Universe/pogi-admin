@@ -55,7 +55,7 @@ export class CityPage implements OnInit {
             this.loading = false;
 
             //this.page = page;
-            this.totalPage = response.headers.get('X-Pagination-Page-Count');
+            this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
             this.cityListData = response.json();
 
             if (this.cityListData.length == 0)
