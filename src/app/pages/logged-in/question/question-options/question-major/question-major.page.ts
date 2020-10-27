@@ -47,7 +47,7 @@ export class QuestionMajorPage implements OnInit {
     this.majorService.list(this.page, { keyword: keyword }).subscribe(response => {
       this.loading = false;
       this.majorListData = response.json();
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
     });
   }
 

@@ -49,7 +49,7 @@ export class RoleGroupListPage implements OnInit {
     this.loading = true;
     this.roleGroupService.list(page).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
       this.roleGroups = response.json();
     },
       error => { },

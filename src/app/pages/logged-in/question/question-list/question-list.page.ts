@@ -57,7 +57,7 @@ export class QuestionListPage implements OnInit {
 
     this.questionService.list(page, urlParams).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
       this.questions = response.json();
     },
       error => { },

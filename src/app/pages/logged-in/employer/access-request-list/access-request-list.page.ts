@@ -61,8 +61,8 @@ export class AccessRequestListPage implements OnInit {
     this.loading = true;
     this.employerAccessRequestService.list(page).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.totalEmployers = response.headers.get('X-Pagination-Total-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.totalEmployers = parseInt(response.headers.get('X-Pagination-Total-Count'));
       this.requests = response.json();
     },
       error => { },

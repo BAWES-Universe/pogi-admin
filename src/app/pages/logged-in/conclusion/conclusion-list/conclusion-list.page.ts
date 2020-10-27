@@ -62,7 +62,7 @@ export class ConclusionListPage implements OnInit {
     this.conclusionService.list(page, this.keyword).subscribe(response => {
       this.loading = false;
       this.conclusions = response.json();
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
     },
       _ => {
         this.loading = false;

@@ -63,8 +63,8 @@ export class IndustryListPage implements OnInit {
     this.loading = true;
     this.industryService.list(page, this.query).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.totalIndustrys = response.headers.get('X-Pagination-Total-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.totalIndustrys = parseInt(response.headers.get('X-Pagination-Total-Count'));
       this.industries = response.json();
     },
     error => { },

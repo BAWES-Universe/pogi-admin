@@ -47,8 +47,8 @@ export class LanguageListPage implements OnInit {
     this.loading = true;
     this.languageService.list(page).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.totalLanguages = response.headers.get('X-Pagination-Total-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.totalLanguages = parseInt(response.headers.get('X-Pagination-Total-Count'));
       this.languages = response.json();
     },
       error => { },

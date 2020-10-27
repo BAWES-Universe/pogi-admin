@@ -66,7 +66,7 @@ export class SchoolPage implements OnInit {
             this.loading = false;
 
             //this.page = page;
-            this.totalPage = response.headers.get('X-Pagination-Page-Count');
+            this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
             this.schoolListData = response.json();
 
             if (this.schoolListData.length == 0)

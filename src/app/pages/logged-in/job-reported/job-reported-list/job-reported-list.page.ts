@@ -49,13 +49,15 @@ export class JobReportedListPage implements OnInit {
 
         this.jobService.listReported(this.currentPage).subscribe(response => {
             this.loading = false;
-            this.totalPage = response.headers.get('X-Pagination-Page-Count');
-            this.total = response.headers.get('X-Pagination-Total-Count');
+            
+            this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+            this.total = parseInt(response.headers.get('X-Pagination-Total-Count'));
+
             this.jobReportedListData = response.json();
         },
-            () => {
-                this.loading = false;
-            });
+        () => {
+            this.loading = false;
+        });
     }
 
   /**

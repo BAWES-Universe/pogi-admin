@@ -77,8 +77,8 @@ export class JobListPage implements OnInit {
 
     this.jobService.list(page, this.urlParams()).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.totalJobs = response.headers.get('X-Pagination-Total-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.totalJobs = parseInt(response.headers.get('X-Pagination-Total-Count'));
       this.jobs = response.json();
     },
       error => { },

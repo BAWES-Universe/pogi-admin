@@ -79,8 +79,8 @@ export class CityListPage implements OnInit {
           refresher.target.complete();
       }
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.totalCities = response.headers.get('X-Pagination-Total-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.totalCities = parseInt(response.headers.get('X-Pagination-Total-Count'));
       this.cities = response.json();
 
       this.loading = false;

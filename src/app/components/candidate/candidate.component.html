@@ -3,7 +3,7 @@
     <ion-avatar slot="start">
         <ion-img *ngIf="candidate.profile_photo"
             (ionError)="onImageLoadError(candidate)"
-            src="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/{{ candidate.profile_photo }}"
+            src="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face,q_auto:low/candidate-photo/{{ candidate.profile_photo }}"
             class="circle" width="100"></ion-img>
 
         <ion-img *ngIf="!candidate.profile_photo"
