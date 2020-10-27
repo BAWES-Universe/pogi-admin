@@ -158,7 +158,7 @@ export class PaymentListPage implements OnInit {
     this.loading = true;
     this.paymentService.list(page, this.urlParams()).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
       this.payments = response.json();
     },
       error => { },

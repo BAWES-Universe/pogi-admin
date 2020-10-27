@@ -56,7 +56,7 @@ export class PromoCodeListPage implements OnInit {
     this.loading = true;
     this.promoService.list(page, this.keyword).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
       this.promoCodes = response.json();
     },
       error => { },

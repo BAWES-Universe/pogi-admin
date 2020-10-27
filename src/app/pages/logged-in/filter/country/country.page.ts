@@ -71,7 +71,7 @@ export class CountryPage implements OnInit {
             this.loading = false;
 
             this.countryListData = response.json();
-            this.totalPage = response.headers.get('X-Pagination-Page-Count');
+            this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
 
             if (this.countryListData.length == 0) {
                 this.noDataToList = true;

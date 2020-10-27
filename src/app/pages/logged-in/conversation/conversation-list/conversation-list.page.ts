@@ -70,8 +70,8 @@ export class ConversationListPage implements OnInit {
         this._conversationService.list(this.currentPage, keyword).subscribe(response => {
             this.loading = false;
 
-            this.pageCount = response.headers.get('X-Pagination-Page-Count');
-            this.currentPage = response.headers.get('X-Pagination-Current-Page');
+            this.pageCount = parseInt(response.headers.get('X-Pagination-Page-Count'));
+            this.currentPage = parseInt(response.headers.get('X-Pagination-Current-Page'));
 
             this.conversations = response.json();
 

@@ -54,7 +54,7 @@ export class EmployerPage implements OnInit {
             this.loading = false;
 
           // this.page = page;
-            this.totalPage = response.headers.get('X-Pagination-Page-Count');
+            this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
             this.employerListData = response.json();
 
           if (this.employerListData.length == 0) {

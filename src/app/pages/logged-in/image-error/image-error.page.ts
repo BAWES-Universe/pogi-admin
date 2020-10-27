@@ -72,8 +72,8 @@ export class ImageErrorPage implements OnInit {
           refresher.target.complete();
       }
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.totalErrors = response.headers.get('X-Pagination-Total-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.totalErrors = parseInt(response.headers.get('X-Pagination-Total-Count'));
       this.errorsList = response.json();
 
       this.loading = false;

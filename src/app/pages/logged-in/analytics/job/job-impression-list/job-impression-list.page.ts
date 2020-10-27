@@ -67,7 +67,7 @@ export class JobImpressionListPage implements OnInit {
     this.loading = true;
     this.analyticsService.jobImpressionList(page, this.urlParams()).subscribe(response => {
         this.currentPage = page;
-        this.totalPage = response.headers.get('X-Pagination-Page-Count');
+        this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
         this.impressions = response.json();
       },
       error => {

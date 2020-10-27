@@ -60,8 +60,8 @@ export class SchoolListPage implements OnInit {
     this.loading = true;
     this.schoolService.list(page, { data_source: this.data_source, keyword: this.keyword }).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
-      this.totalSchools = response.headers.get('X-Pagination-Total-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.totalSchools = parseInt(response.headers.get('X-Pagination-Total-Count'));
       this.schools = response.json();
     },
       error => { },

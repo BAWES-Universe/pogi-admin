@@ -39,7 +39,7 @@ export class CountryListPage implements OnInit {
     this.loading = true;
     this.countryService.list(page).subscribe(response => {
       this.countries = response.json();
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
     },
       error => { },
       () => {

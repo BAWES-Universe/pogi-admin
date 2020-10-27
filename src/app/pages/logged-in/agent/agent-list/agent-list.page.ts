@@ -58,7 +58,7 @@ export class AgentListPage implements OnInit {
     this.loading = true;
     this.agentService.list(page, this.urlParams()).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
       this.agents = response.json();
     },
     error => {},

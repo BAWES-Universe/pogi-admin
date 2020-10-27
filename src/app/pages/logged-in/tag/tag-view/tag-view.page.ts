@@ -89,8 +89,8 @@ loadCandidates(page: number) {
         this.loadingcandidate = false;
 
         this.currentPage = page;
-        this.totalPage = response.headers.get('X-Pagination-Page-Count');
-        this.totalCandidates = response.headers.get('X-Pagination-Total-Count');
+        this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+        this.totalCandidates = parseInt(response.headers.get('X-Pagination-Total-Count'));
         this.candidates = response.json();
 
         if (this.candidates.length == 0) {

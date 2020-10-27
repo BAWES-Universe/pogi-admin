@@ -50,7 +50,7 @@ export class BenefitSuggestionListPage implements OnInit {
     this.loading = true;
     this._benefitService.list(page).subscribe(response => {
       this.currentPage = page;
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
       this.benefits = response.json();
     },
       error => { },

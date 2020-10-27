@@ -41,7 +41,7 @@ export class CurrencyPage implements OnInit {
     this.loading = true;
     this.currencyService.list(page).subscribe(response => {
       this.currencies = response.json();
-      this.totalPage = response.headers.get('X-Pagination-Page-Count');
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
     },
     error => {},
     () => {this.loading = false;}

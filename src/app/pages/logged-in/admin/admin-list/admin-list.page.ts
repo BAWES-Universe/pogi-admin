@@ -1,9 +1,9 @@
 import { Component, OnInit } from '@angular/core';
-import {Router} from '@angular/router';
-import {AlertController, NavController, ToastController} from '@ionic/angular';
-import {CommonService} from '../../../../services/common.service';
-import {AdminService} from '../../../../services/logged-in/admin.service';
-import {Admin} from '../../../../models/admin';
+import { Router } from '@angular/router';
+import { AlertController, NavController, ToastController } from '@ionic/angular';
+import { CommonService } from '../../../../services/common.service';
+import { AdminService } from '../../../../services/logged-in/admin.service';
+import { Admin } from '../../../../models/admin';
 
 @Component({
   selector: 'pogi-admin-list',
@@ -18,12 +18,12 @@ export class AdminListPage implements OnInit {
   public admins: Admin[];
 
   constructor(
-      public router: Router,
-      public navCtrl: NavController,
-      public _alertCtrl: AlertController,
-      public _toastCtrl: ToastController,
-      public adminService: AdminService,
-      public commonService: CommonService
+    public router: Router,
+    public navCtrl: NavController,
+    public _alertCtrl: AlertController,
+    public _toastCtrl: ToastController,
+    public adminService: AdminService,
+    public commonService: CommonService
   ) { }
 
   ngOnInit() {
@@ -42,17 +42,17 @@ export class AdminListPage implements OnInit {
 
     this.admins = [];
 
-    // Load list of agent
     this.loading = true;
+
     this.adminService.list(page).subscribe(response => {
-          this.currentPage = page;
-          this.totalPage = response.headers.get('X-Pagination-Page-Count');
-          this.admins = response.json();
-        },
-        error => {},
-        () => {
-          this.loading = false;
-        });
+      this.currentPage = page;
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.admins = response.json();
+    },
+    error => { },
+    () => {
+      this.loading = false;
+    });
   }
 
   // /**
@@ -164,7 +164,7 @@ export class AdminListPage implements OnInit {
       }
       this.admins = [];
       this.loadData(1);
-    }, _ => {}, () => {
+    }, _ => { }, () => {
       this.loading = false;
     });
   }
