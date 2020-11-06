@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import {ActivatedRoute, Router} from '@angular/router';
-import {AlertController} from '@ionic/angular';
+import { ActivatedRoute, Router } from '@angular/router';
+import { AlertController } from '@ionic/angular';
+import { environment } from 'src/environments/environment';
 // services
 import { AgentService } from 'src/app/services/logged-in/agent.service';
 import { PaymentService } from 'src/app/services/logged-in/payment.service';
@@ -49,6 +50,8 @@ export class AgentViewPage implements OnInit {
   public totalInvoices;
 
   public invoices: Invoice[];
+
+  public cloudinaryUrl = environment.cloudinaryUrl;
 
   constructor(
     public router: Router,

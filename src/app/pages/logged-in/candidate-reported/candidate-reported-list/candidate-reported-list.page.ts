@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { ToastController, AlertController, Platform } from '@ionic/angular';
 import { PreLoad } from 'src/app/util/preLoad';
+import { environment } from 'src/environments/environment';
 //models
 import { CandidateReported } from 'src/app/models/candidate.reported';
 //services 
@@ -24,6 +25,8 @@ export class CandidateReportedListPage implements OnInit {
   public loading: boolean = false;
   public isMobile: boolean = false;
   public candidateReportedListData: CandidateReported[];
+
+  public cloudinaryUrl = environment.cloudinaryUrl;
 
   constructor(
     public router: Router,

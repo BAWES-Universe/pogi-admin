@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
-import {PreLoad} from 'src/app/util/preLoad';
-import {AlertController, ToastController} from '@ionic/angular';
+import { PreLoad } from 'src/app/util/preLoad';
+import { AlertController, ToastController } from '@ionic/angular';
+import { environment } from 'src/environments/environment';
 // models
 import { Agent } from 'src/app/models/agent';
 // services
@@ -29,6 +30,8 @@ export class AgentListPage implements OnInit {
     email: null,
     deleted: null
   };
+
+  public cloudinaryUrl = environment.cloudinaryUrl;
 
   constructor(
     public router: Router,
@@ -61,10 +64,10 @@ export class AgentListPage implements OnInit {
       this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
       this.agents = response.json();
     },
-    error => {},
-    () => {
-      this.loading = false;
-    });
+      error => { },
+      () => {
+        this.loading = false;
+      });
   }
 
   /**

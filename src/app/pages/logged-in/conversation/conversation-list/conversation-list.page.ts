@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { PreLoad } from 'src/app/util/preLoad';
+import { environment } from 'src/environments/environment';
 // models
 import { Conversation } from '../../../../models/conversation';
 import { LoadingController, Events } from '@ionic/angular';
@@ -37,6 +38,8 @@ export class ConversationListPage implements OnInit {
   ];
 
   public showHeader = false;
+  
+  public cloudinaryUrl = environment.cloudinaryUrl;
 
   constructor(
     public _loadingCtrl: LoadingController,

@@ -1,7 +1,8 @@
 import { Component, OnInit } from '@angular/core';
-import {Router} from '@angular/router';
-import {ToastController, AlertController, ModalController} from '@ionic/angular';
-import {PreLoad} from 'src/app/util/preLoad';
+import { Router } from '@angular/router';
+import { ToastController, AlertController, ModalController } from '@ionic/angular';
+import { PreLoad } from 'src/app/util/preLoad';
+import { environment } from 'src/environments/environment';
 // services
 import { CommonService } from 'src/app/services/common.service';
 import { CandidateService } from 'src/app/services/logged-in/candidate.service';
@@ -37,6 +38,8 @@ export class CandidateListPage implements OnInit {
     city: null,
     deleted: null
   };
+
+  public cloudinaryUrl = environment.cloudinaryUrl;
 
   constructor(
     public router: Router,
