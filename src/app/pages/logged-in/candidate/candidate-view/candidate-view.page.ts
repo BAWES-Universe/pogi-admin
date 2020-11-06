@@ -2,6 +2,7 @@ import { Component, OnInit, Input } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { ModalController, ToastController, AlertController, LoadingController } from '@ionic/angular';
 import { Location } from '@angular/common';
+import { environment } from 'src/environments/environment';
 //model
 import { Candidate } from 'src/app/models/candidate';
 //services
@@ -17,6 +18,9 @@ import { ImageErrorService } from 'src/app/services/logged-in/image-error.servic
 })
 export class CandidateViewPage implements OnInit {
 
+  @Input() candidate_uuid: string;
+  @Input() candidate: Candidate;
+
   public segment = 'details';
 
   public JOBSEEK_ACTIVELY_LOOKING_FOR_JOB = '🔥 Actively Looking for a job';
@@ -26,8 +30,8 @@ export class CandidateViewPage implements OnInit {
   public inCompleteOptionalTasks = [];
   public inCompleteRequiredTasks = [];
   public loading = false;
-  @Input() candidate_uuid: string;
-  @Input() candidate: Candidate;
+
+  public cloudinaryUrl = environment.cloudinaryUrl;
 
   public tasks: any = [];
 

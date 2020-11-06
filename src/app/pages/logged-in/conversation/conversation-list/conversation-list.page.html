@@ -24,7 +24,7 @@
                     <div class="pull-left logo">
                         <ion-thumbnail *ngIf="msg.candidate && msg.candidate.profile_photo">
                             <ion-img class="circle" (ionError)="onImageLoadError(msg.candidate)"
-                                src="https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/{{ msg.candidate.profile_photo }}"
+                                src="{{ cloudinaryUrl }},w_150,h_150,c_thumb,g_face/candidate-photo/{{ msg.candidate.profile_photo }}"
                                 width="45"></ion-img>
                         </ion-thumbnail>
                         <div *ngIf="msg.candidate && !msg.candidate.profile_photo">

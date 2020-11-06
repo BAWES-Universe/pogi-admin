@@ -1,5 +1,6 @@
 import { Component, OnInit, EventEmitter, Output, Input } from '@angular/core';
 import { Router } from '@angular/router';
+import { environment } from 'src/environments/environment';
 //models
 import { Candidate } from 'src/app/models/candidate';
 //services
@@ -18,6 +19,8 @@ export class CandidateComponent implements OnInit {
   @Input() selectable;
 
   @Output() toggle: EventEmitter<any> = new EventEmitter();
+
+  public cloudinaryUrl = environment.cloudinaryUrl;
 
   constructor(
     public imageErrorService: ImageErrorService,

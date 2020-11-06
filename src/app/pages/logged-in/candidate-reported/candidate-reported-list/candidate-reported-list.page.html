@@ -25,7 +25,7 @@
                     <ion-img 
                         *ngIf="candidateReported.candidate.profile_photo"
                         (ionError)="onImageLoadError(candidateReported.candidate)"
-                        [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/candidate-photo/' + candidateReported.candidate.profile_photo"
+                        [src]="cloudinaryUrl + ',w_150,h_150,c_thumb,g_face/candidate-photo/' + candidateReported.candidate.profile_photo"
                         class="circle" width="100"></ion-img>
                     
                     <ion-img 

@@ -3,7 +3,9 @@ import { Injectable } from '@angular/core';
 /**
  * Define global functions 
  */
-@Injectable({ providedIn: 'root' })
+@Injectable({ 
+    providedIn: 'root' 
+})
 export class CommonService {
  
     /**

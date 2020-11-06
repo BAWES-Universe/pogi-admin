@@ -1,14 +1,15 @@
-import {Component, OnInit} from '@angular/core';
-import {ActivatedRoute, Router} from '@angular/router';
-import {ModalController, AlertController, ToastController} from '@ionic/angular';
+import { Component, OnInit } from '@angular/core';
+import { ActivatedRoute, Router } from '@angular/router';
+import { ModalController, AlertController, ToastController } from '@ionic/angular';
+import { environment } from 'src/environments/environment';
 // models
-import {Tag} from 'src/app/models/tag';
-import {Candidate} from 'src/app/models/candidate';
+import { Tag } from 'src/app/models/tag';
+import { Candidate } from 'src/app/models/candidate';
 // services
-import {CommonService} from 'src/app/services/common.service';
-import {TagService} from 'src/app/services/logged-in/tag.service';
-import {CandidateService} from 'src/app/services/logged-in/candidate.service';
-import {ImageErrorService} from 'src/app/services/logged-in/image-error.service';
+import { CommonService } from 'src/app/services/common.service';
+import { TagService } from 'src/app/services/logged-in/tag.service';
+import { CandidateService } from 'src/app/services/logged-in/candidate.service';
+import { ImageErrorService } from 'src/app/services/logged-in/image-error.service';
 
 
 @Component({
@@ -32,6 +33,8 @@ export class TagViewPage implements OnInit {
 
   public candidates: Candidate[];
 
+  public cloudinaryUrl = environment.cloudinaryUrl;
+
   constructor(
     private router: Router,
     public route: ActivatedRoute,
@@ -45,7 +48,7 @@ export class TagViewPage implements OnInit {
   ) {
   }
 
-ngOnInit() { }
+  ngOnInit() { }
 
   ionViewDidEnter() {
     // this.tag = params.get('model');
@@ -57,27 +60,27 @@ ngOnInit() { }
   /**
    * Load tag detail
    */
-async loadData() {
+  async loadData() {
 
     this.loading = true;
 
     this.tagService.view(this.tag_uuid).subscribe(response => {
-        this.loading = false;
+      this.loading = false;
 
-        this.tag = response;
+      this.tag = response;
 
-        this.loadCandidates(1);
-      },
+      this.loadCandidates(1);
+    },
       error => {
         this.loading = false;
-  });
-}
+      });
+  }
 
   /**
    * load agent list
    * @param page
    */
-loadCandidates(page: number) {
+  loadCandidates(page: number) {
 
     this.candidates = [];
     this.noCandidates = false;
@@ -86,61 +89,61 @@ loadCandidates(page: number) {
     this.loadingcandidate = true;
 
     this.candidateService.basicDetailList(page, this.urlParams()).subscribe(response => {
+      this.loadingcandidate = false;
+
+      this.currentPage = page;
+      this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
+      this.totalCandidates = parseInt(response.headers.get('X-Pagination-Total-Count'));
+      this.candidates = response.json();
+
+      if (this.candidates.length == 0) {
+        this.noCandidates = true;
+      }
+    },
+      error => {
         this.loadingcandidate = false;
-
-        this.currentPage = page;
-        this.totalPage = parseInt(response.headers.get('X-Pagination-Page-Count'));
-        this.totalCandidates = parseInt(response.headers.get('X-Pagination-Total-Count'));
-        this.candidates = response.json();
-
-        if (this.candidates.length == 0) {
-          this.noCandidates = true;
-        }
-      },
-  error => {
-    this.loadingcandidate = false;
-  });
-}
+      });
+  }
 
   /**
    * Infinite scroll functionality
    * @param infiniteScroll
    */
-doInfinite(infiniteScroll) {
+  doInfinite(infiniteScroll) {
 
     if (this.currentPage == this.totalPage) {
       return infiniteScroll.target.complete();
     }
 
-  this.currentPage++;
+    this.currentPage++;
 
-  this.candidateService.list(this.currentPage, this.urlParams()).subscribe(response => {
-    for (const candidate of response) {
-      this.candidates.push(candidate);
-    }
-    infiniteScroll.target.complete();
-  });
-}
+    this.candidateService.list(this.currentPage, this.urlParams()).subscribe(response => {
+      for (const candidate of response) {
+        this.candidates.push(candidate);
+      }
+      infiniteScroll.target.complete();
+    });
+  }
 
-/**
- * Filter parameter for api endpoint
- */
-urlParams() {
-  return '&tag_uuid=' + this.tag.tag_uuid;
-}
+  /**
+   * Filter parameter for api endpoint
+   */
+  urlParams() {
+    return '&tag_uuid=' + this.tag.tag_uuid;
+  }
 
-/**
- * When its selected
- */
-async rowSelected(model) {
-  this.router.navigate(['candidate-view', model.candidate_uuid]);
-}
+  /**
+   * When its selected
+   */
+  async rowSelected(model) {
+    this.router.navigate(['candidate-view', model.candidate_uuid]);
+  }
 
   /**
    * Delete Candidate
    * @param model
    */
-async deleteCandidate(model) {
+  async deleteCandidate(model) {
 
     const confirm = await this._alertCtrl.create({
       header: 'Delete Candidate?',
@@ -153,16 +156,16 @@ async deleteCandidate(model) {
         {
           text: 'No'
         }
-    ]
-  });
-  confirm.present();
-}
+      ]
+    });
+    confirm.present();
+  }
 
   /**
    * on delete confirmed
    * @param model
    */
-async deleteConfirmed(model) {
+  async deleteConfirmed(model) {
 
     this.loadingcandidate = true;
 

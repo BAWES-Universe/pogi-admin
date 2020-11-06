@@ -78,7 +78,7 @@
 
         <ion-avatar *ngIf="agent.profile_photo" class="agent-photo">
             <ion-img (ionError)="onImageLoadError()"
-                [src]="'https://res.cloudinary.com/bawes/image/upload/w_150,h_150,c_thumb,g_face/agent-photo/' + agent.profile_photo"
+                [src]="cloudinaryUrl + ',w_150,h_150,c_thumb,g_face/agent-photo/' + agent.profile_photo"
                 class="circle"></ion-img>
         </ion-avatar>
 
